@@ -1,0 +1,11 @@
+---
+description: BeamNG VLUA, GELUA, electrics.values, and inter-VM communication rules
+globs: **/lua/**/*.lua
+alwaysApply: false
+---
+
+- Respect BeamNG's three isolated VMs: `VLUA` (`/lua/vehicle/`, per-vehicle thread), `GELUA` (`/lua/ge/`, main thread), and `UI` (`/ui/`, separate CEF process). Shared libraries go in `/lua/common/`.
+- Put standard vehicle logic (lights, gauges, audio triggers, telemetry) in `updateGFX(dt)`.
+- Reserve per-physics-step code for direct physics/torque overrides and avoid table allocations inside it. The 2000 Hz hooks are `onPhysicsStep` (`lua/vehicle/main.lua`) and a controller's `update(dt)`; a controller's `updateFixedStep(dt)` runs at 100 Hz.
+- Reset hooks: controllers export `M.reset` (if absent the game runs `init` again); vehicle extensions use `onReset`. Neither is mandatory; use the one that fits the module to clear timers, smoothers, and `electrics.values` on `R`.
+- Use async queues (`obj:queueGameEngineLua`, `be:getPlayerVehicle(0):queueLuaCommand`, `bngApi.engineLua`) or VLUA mailboxes (GELUA → VLUA only) for cross-VM messaging. Never attempt direct cross-VM memory access.

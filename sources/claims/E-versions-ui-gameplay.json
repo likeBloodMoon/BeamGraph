@@ -1,0 +1,1350 @@
+{
+ "agent": "E-versions-ui-gameplay",
+ "fetched_on": "2026-12-12",
+ "pages_consulted": [
+  {
+   "url": "https://beamng.com/game/news/",
+   "title": "BeamNG news index",
+   "page_updated": null,
+   "game_version_shown": "0.40.6"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-37/",
+   "title": "BeamNG.drive v0.37 Release Notes",
+   "page_updated": "2025-09-16",
+   "game_version_shown": "0.37"
+  },
+  {
+   "url": "https://beamng.com/game/news/announce/user-folder-migration-changes",
+   "title": "User Folder and Migration Changes",
+   "page_updated": "2025-09-16",
+   "game_version_shown": "0.37"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-38",
+   "title": "BeamNG.drive v0.38 Release Notes",
+   "page_updated": "2025-12-10",
+   "game_version_shown": "0.38"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-39",
+   "title": "BeamNG.drive v0.39 Release Notes",
+   "page_updated": "2026-07-29",
+   "game_version_shown": "0.39"
+  },
+  {
+   "url": "https://beamng.com/game/news/blog/beamng-drive-v0-39/",
+   "title": "Long Time, Now See v0.39 (blog)",
+   "page_updated": "2026-07-29",
+   "game_version_shown": "0.39"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-39-3",
+   "title": "BeamNG.drive v0.39.3 & v0.39.4 Release Notes",
+   "page_updated": "2026-08-07",
+   "game_version_shown": "0.39.4"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40",
+   "title": "BeamNG.drive v0.40 Release Notes",
+   "page_updated": "2026-10-19",
+   "game_version_shown": "0.40"
+  },
+  {
+   "url": "https://beamng.com/game/news/announce/beamng-drive-v0-40-hotfixes/",
+   "title": "Hotfixes for BeamNG.drive v0.40",
+   "page_updated": "2026-11-06",
+   "game_version_shown": "0.40.x"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-4",
+   "title": "BeamNG.drive v0.40.4 Release Notes",
+   "page_updated": "2026-10-29",
+   "game_version_shown": "0.40.4"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-5",
+   "title": "BeamNG.drive v0.40.5 Release Notes",
+   "page_updated": "2026-11-06",
+   "game_version_shown": "0.40.5"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-6",
+   "title": "BeamNG.drive v0.40.6 Release Notes",
+   "page_updated": "2026-11-19",
+   "game_version_shown": "0.40.6"
+  },
+  {
+   "url": "https://documentation.beamng.com/support/userfolder/",
+   "title": "User Folder (support)",
+   "page_updated": "2026-07-17",
+   "game_version_shown": "0.40.2.0 (nav link)"
+  },
+  {
+   "url": "https://documentation.beamng.com/known-issues/",
+   "title": "Known Issues",
+   "page_updated": "2026-11-14",
+   "game_version_shown": "0.40"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/ui/",
+   "title": "User Interface (modding)",
+   "page_updated": "2021-03-20",
+   "game_version_shown": "0.40.2.0 (nav link)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/ui/app_creation/",
+   "title": "Creating an app",
+   "page_updated": "2025-08-25",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/resources/example-vue-mod-annas-toolbox.38765/",
+   "title": "Example Vue Mod (Anna's Toolbox)",
+   "page_updated": "2026-07-30",
+   "game_version_shown": "0.39"
+  },
+  {
+   "url": "https://www.beamng.com/goto/post?id=1741404",
+   "title": "Forum: External images, text and etc",
+   "page_updated": "2024-07-14",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://www.beamng.com/threads/new-asset-management-system.106367/",
+   "title": "Forum: New Asset Management System (staff)",
+   "page_updated": "2025-09-10",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/triggers/triggers2/",
+   "title": "Triggers2",
+   "page_updated": "2026-10-19",
+   "game_version_shown": "0.40.2.0 (nav link)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/input/interaction-maps/",
+   "title": "Interaction Maps (*.interaction.json)",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/input/actions/",
+   "title": "Actions",
+   "page_updated": "2026-06-08",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "title": "Occupant Slots",
+   "page_updated": "2026-10-19",
+   "game_version_shown": "0.40"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/flowgraph/",
+   "title": "Flowgraph",
+   "page_updated": "2021-06-22",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions",
+   "title": "Flowgraph Missions",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions/completingscenariolikeflowgraph",
+   "title": "Flowgraph Mission Example (ScenarioLike)",
+   "page_updated": "2021-12-03",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/gamemodes/missions/missioncreation",
+   "title": "Mission Creation",
+   "page_updated": "2026-03-16",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://docs.beamng.com/modding/levels/gameplay_data/",
+   "title": "Level Gameplay Data",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/lighting/pbl/",
+   "title": "Physically Based Lighting - Introduction",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.39"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/smooth_lighting/",
+   "title": "Smooth lighting emissive materials and light props",
+   "page_updated": "2026-07-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/materials_1.5",
+   "title": "Materials v1.5",
+   "page_updated": "2026-07-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "title": "Materials (*.materials.json)",
+   "page_updated": "2026-11-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/input/default-keyboard-bindings/",
+   "title": "Default keyboard bindings",
+   "page_updated": "2026-06-08",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/programming/virtualmachines/",
+   "title": "Virtual Machines",
+   "page_updated": "2024-09-09",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/world_editor/api_reference/gui_api",
+   "title": "World Editor GUI API",
+   "page_updated": "2021-12-07",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://docs.beammp.com/beamng/imgui-snippets",
+   "title": "BeamMP docs: ImGui snippets (community)",
+   "page_updated": null,
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/props/",
+   "title": "Props",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/common_issues",
+   "title": "Common Jbeam Issues",
+   "page_updated": "2023-08-17",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/vehicle/common_issues",
+   "title": "Common Material Issues",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "title": "Texture Cooker",
+   "page_updated": "2026-10-16",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle-art/optimization/materials-and-meshes/",
+   "title": "Material and Mesh Optimization",
+   "page_updated": "2026-04-15",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://docs.beamng.com/modding/levels/level_creation/section11/",
+   "title": "Asset pipeline (Blender -> DAE)",
+   "page_updated": "2026-06-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
+   "title": "TSStatic",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
+   "title": "Level Object Files (items.level.json)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/game/cn/news/version/0.40/",
+   "title": "News by version 0.40 (CN mirror)",
+   "page_updated": null,
+   "game_version_shown": "0.40.6"
+  },
+  {
+   "url": "https://beamng.com/game/cn/news/version/0.39/",
+   "title": "News by version 0.39 (CN mirror)",
+   "page_updated": null,
+   "game_version_shown": "0.39.4"
+  },
+  {
+   "url": "https://beamng.com/game/cn/news/version/0.38/",
+   "title": "News by version 0.38 (CN mirror)",
+   "page_updated": null,
+   "game_version_shown": "0.38.6"
+  },
+  {
+   "url": "https://beamng.com/game/cn/news/version/0.37/",
+   "title": "News by version 0.37 (CN mirror)",
+   "page_updated": null,
+   "game_version_shown": "0.37.6"
+  }
+ ],
+ "claims": [
+  {
+   "id": "E-versions-ui-gameplay-001",
+   "note": "README.md",
+   "claim": "Vault verified against BeamNG.drive v0.40.6 (latest version)",
+   "also_in": [
+    "AGENTS.md",
+    "CHANGELOG.md"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-6",
+   "source_section": null,
+   "evidence": "v0.40.6 exists, released 2026-11-19, and is the newest release on the news index as of 2026-12-12. Its notes list only 3 non-modding fixes (Hide UI, security, PS5 startup). Existence of version confirmed; 'verified against' it is unsubstantiated since vault has no links.",
+   "correction": "Keep the version tag but add links; note 0.40.6 changed nothing modding-relevant.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-002",
+   "note": "CHANGELOG.md",
+   "claim": "Guides cross-verified against October–November 2026 official v0.40.6 documentation",
+   "also_in": [
+    "README.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "source_section": null,
+   "evidence": "Many relevant docs pages carry last-modified dates far older (UI index 2021-03-20, app_creation 2025-08-25, flowgraph 2021-06-22, flowgraph missions 2025-01-24). Only some pages (triggers2, occupantslots, interaction maps 2026-10-19; materials file format 2026-11-30) date from Oct–Nov 2026. v0.40.6 released 2026-11-19, after most of those edits; docs nav links patch notes 0.40.2.0.",
+   "correction": "Say 'checked against docs pages last modified 2021–2026 (several updated for 0.40 on 2026-10-19)' and cite each page with its date.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-003",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.37: default User Folder moved from %LOCALAPPDATA%\\BeamNG.drive\\0.36\\ to %LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\",
+   "also_in": [
+    "AGENTS.md",
+    "Console Error & Symptom Index.md"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/announce/user-folder-migration-changes",
+   "source_section": null,
+   "evidence": "Announcement (2025-09-16) and v0.37 notes: old default appdata/local/BeamNG.drive/0.36/, new default appdata/local/BeamNG/BeamNG.drive/current/.",
+   "correction": null,
+   "install_check": "Launcher > Manage User Folder > Open in Explorer; confirm 'current' folder."
+  },
+  {
+   "id": "E-versions-ui-gameplay-004",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "Linux user folder is ~/.local/share/BeamNG/BeamNG.drive/current/",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/support/userfolder/",
+   "source_section": null,
+   "evidence": "User folder support page gives Linux path ~/.local/share/BeamNG/BeamNG.drive/current (or custom location).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-005",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.37: custom user-folder path moved from Windows Registry to BeamNG.drive.ini (userFolder = ...)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/announce/user-folder-migration-changes",
+   "source_section": null,
+   "evidence": "Announcement says Windows no longer stores anything in the registry and uses plain text files instead; old registry entries left untouched. Neither the announcement nor the userfolder support page names BeamNG.drive.ini or a userFolder key.",
+   "correction": "Re-checked 2026-12-14: the Version Information page documents BeamNG.drive.ini (%LOCALAPPDATA%\\BeamNG\\BeamNG.drive.ini, Linux ~/.local/share/BeamNG/BeamNG.drive.ini) with a userFolder key; empty/missing = default. Migration Guide now names the file. Source: https://documentation.beamng.com/support/version/",
+   "install_check": "Check install root / %LOCALAPPDATA%\\BeamNG for an .ini containing a userFolder entry."
+  },
+  {
+   "id": "E-versions-ui-gameplay-006",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.38: deprecation warning 'Warning, file dependency for location will be depreciated soon' for .dae/texture refs lacking explicit VFS paths",
+   "also_in": [
+    "AGENTS.md (Explicit VFS Paths v0.38+)"
+   ],
+   "status": "unverified",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-38",
+   "source_section": null,
+   "evidence": "v0.38 notes (2025-12-10) contain no 'depreca', 'dependency' (except SDL) or path-warning text. Staff asset-management thread (2025-09) only mentions .link files pointing to a central assets/ folder. Warning string not found anywhere.",
+   "correction": null,
+   "install_check": "Install check: grep lua/ and a real beamng.log for 'depreciated soon' / 'file dependency'.",
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-007",
+   "note": "agent-pack/AGENTS.md",
+   "claim": "Explicit VFS Paths (v0.38+): always write full virtual paths",
+   "also_in": [
+    "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md"
+   ],
+   "status": "advice",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-38/",
+   "source_section": null,
+   "evidence": "Writing full virtual paths is good practice (all doc examples do it), but no v0.38 or point-release note introduces a requirement. AGENTS.md already words it as best practice without a version tag.",
+   "correction": "Best practice: write full virtual paths. No version requirement is documented; drop the 'v0.38+' tag.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-008",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.38: updated deflated tire physics with precompressed rim-to-tire support beams",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": null,
+   "evidence": "Pressure Wheels docs: enableTireSupportBeams, default false, 'New argument in version 0.38', precompressed support beams wheel center to tire nodes keep deflated tire nodes off the rim; useful on very thick tires. Not in patch notes.",
+   "correction": "v0.38 added an opt-in pressureWheels option enableTireSupportBeams (default false, tuned with tireSupportBeam*) that keeps deflated tire nodes away from the rim. It is not a general tire physics change and is in the docs, not the release notes.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-009",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.39: physically-based light rendering & HDR; vehicle lights now use nits",
+   "also_in": [
+    "AGENTS.md",
+    "Console Error & Symptom Index.md"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39",
+   "source_section": null,
+   "evidence": "v0.39 notes (2026-07-29): vehicle light materials now use realistic nits output instead of old emissive system; HDR output on Vulkan and D3D12. PBL docs: Physically Based Lighting introduced in 0.39.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-010",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "Emissive materials use SDR emissive textures + emissiveIntensityNits",
+   "also_in": [
+    "AGENTS.md",
+    "Console Error & Symptom Index.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "source_section": null,
+   "evidence": "Materials file-format page (modified 2026-11-30) lists emissiveIntensityNits = physical emissive brightness per layer in nits. PBL intro says keep emissive colours within SDR 0-255 and drive brightness by nits value.",
+   "correction": null,
+   "install_check": "grep vehicles/*/main.materials.json in content/vehicles/*.zip for emissiveIntensityNits."
+  },
+  {
+   "id": "E-versions-ui-gameplay-011",
+   "note": "agent-pack/AGENTS.md",
+   "claim": "Leave ignoreExposure OFF for vehicle lights",
+   "also_in": [
+    "main.materials.json (PBR 1.5).md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "source_section": null,
+   "evidence": "The JSON key documented is emissiveIgnoreExposure (per layer; keeps UI elements at fixed screen brightness). No key named plain 'ignoreExposure' on the page.",
+   "correction": "Use the real key name emissiveIgnoreExposure.",
+   "install_check": "grep vanilla main.materials.json for emissiveIgnoreExposure."
+  },
+  {
+   "id": "E-versions-ui-gameplay-012",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.39: D3D12 renderer; low-VRAM GPUs fall back to D3D11 automatically",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39-3",
+   "source_section": null,
+   "evidence": "v0.39 made D3D12 the default on Windows. v0.39.3/0.39.4 notes (2026-08-07): launcher Safe Mode supports DX11 as fallback for GPUs with <=4 GB VRAM. No automatic in-game fallback stated.",
+   "correction": "D3D12 default since v0.39; since v0.39.3 the Launcher Safe Mode offers DX11 fallback for <=4 GB VRAM GPUs.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-013",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "GPU VRAM OOM crash on Intel D3D12 (v0.39.3+); switch to Vulkan or D3D11",
+   "also_in": [
+    "CHANGELOG.md"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39-3",
+   "source_section": "Rendering",
+   "evidence": "v0.39.3/0.39.4 notes and Known Issues (0.40): some D3D12 Intel drivers cause excessive VRAM use, possibly OOM; temporary workaround is Vulkan or D3D11. It is a known issue/workaround, not a fix.",
+   "correction": "Label as a known issue listed in v0.39.3 notes, not a 'fallback'.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-014",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.39: CEF welcome screens & screen dimming moved to CEF, freeing glowMap channels",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39-3/",
+   "source_section": null,
+   "evidence": "v0.39.3 & v0.39.4 notes (Aug 2026): 'Moved welcome screens to CEF. This frees up the glowmap to be used for dimming' for Vivace/Tograc, Ardente, Bastion, eSBR; also basic screen dimming added.",
+   "correction": "v0.39.3 hotfix (not v0.39.0): welcome screens moved to CEF on Cherrier Vivace/Tograc, Ardente, Bruckell Bastion, Hirochi eSBR, freeing the glowmap for dimming; basic screen dimming added to vehicles with LED screens and gauges.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-015",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.39 Camera Rings: vehicle cameras and freeroam cameras split into two rings switched with Ctrl+C",
+   "also_in": [
+    "CHANGELOG.md"
+   ],
+   "status": "contradicted",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/ge/extensions/core/camera*.lua and cameraModes/ (no ring code); settings/inputmaps/keyboard.json (no ctrl c); core/input/actions/camera.json",
+   "evidence": "No camera ring logic or Ctrl+C camera action exists in 0.40.6.0; matches absence from v0.39 notes.",
+   "correction": "There is no camera ring feature switched with Ctrl+C; the documented change is v0.40 renaming dash to driver.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-016",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.39: remove obsolete dummy materials (no longer required for glowMap)",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/glowmaps/",
+   "source_section": null,
+   "evidence": "GlowMaps page (modified July 2026): glowMap key material is auto-generated per vehicle, but common-folder materials still need dummy materials. Vehicle-art materials page still lists standard dummy names. No v0.39 note on it.",
+   "correction": "No v0.39 change. A glowMap key material needs no materials.json entry (generated per vehicle), but common-folder materials still need dummy materials; do not remove them wholesale.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-017",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.39: vanilla vehicles moved to shared light-bulb parts (slots2 bulb parts)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39",
+   "source_section": null,
+   "evidence": "v0.39 notes: vehicles share 'light bulbs' as separate common parts that project light. slots2/coreSlot/$electric details not in notes.",
+   "correction": null,
+   "install_check": "List vehicles/common/*light*bulb* jbeam in content/vehicles/common.zip."
+  },
+  {
+   "id": "E-versions-ui-gameplay-018",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "materialEmissiveScaling: {\"on_max\": 1}",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/smooth_lighting/",
+   "source_section": null,
+   "evidence": "Smooth lighting page: add a materialEmissiveScaling part at the end of the glowMap, usually \"on_max\":1. Filament electrics use a function_filament naming pattern (no specific names listed). Fading system since 0.34.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-019",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.40: Physical Occupants introduced; v0.40.4 moved occupant definitions into frames/bodies instead of main JBeam so old mods stay compatible",
+   "also_in": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-4",
+   "source_section": "Vehicles > Occupants",
+   "evidence": "v0.40 (2026-10-19): occupants physically sit inside vehicles. v0.40.4 (2026-10-29): moved occupant system definition to frames/body of cars instead of main JBeam, to reduce old mods becoming unusable. Note: occupantslots docs page (modified 2026-10-19, pre-0.40.4) still says occupantSystem goes in main JBeam.",
+   "correction": "Note that the docs page predates 0.40.4 and still shows main placement; verify against vanilla.",
+   "install_check": "grep content/vehicles/*.zip jbeam for \"occupantSystem\" and check whether it sits in body/frame parts or main part."
+  },
+  {
+   "id": "E-versions-ui-gameplay-020",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "Mount occupantSlots inside the body/frame JBeam (not main) with driver-seat slots2 metadata",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": null,
+   "evidence": "Docs: occupantSlots section is only allowed in files whose path contains 'occupant_generic'. Modders add a seat_occupant slot per seat using occupant_generic part, with $seatID, $isDriver (LHD/RHD), $TriggerHighlightMesh, $occupant_attachnodeFL/FR/RL/RR/TL/TR + Rigifier. occupantSystem {enabled,version:1} is the section placed in main (body/frame after 0.40.4).",
+   "correction": "Distinguish occupantSystem (vehicle-level, body/frame since 0.40.4) from occupantSlots (only inside occupant_generic files). Driver seat is marked with $isDriver. Lint rule checking occupantSlots placement is mis-targeted.",
+   "install_check": "grep vehicles/common for occupant_generic*.jbeam and seat_occupant slots in vanilla seat parts."
+  },
+  {
+   "id": "E-versions-ui-gameplay-021",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "Vehicle spawns in passenger seat / won't drive (v0.40+) due to missing driver-seat occupant metadata",
+   "also_in": [
+    "agent-pack/AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/common/jbeam/sections/occupantSlots.lua, lua/ge/extensions/gameplay/seatOccupants.lua, common.zip occupant_generic.jbeam",
+   "evidence": "$isDriver sets a slot to driver permission; others default to passenger. Driving input is blocked in a passenger seat. With no driver slot the game picks FL/FR, else nearest free seat.",
+   "correction": "Missing $isDriver makes every seat a passenger seat, so the vehicle cannot be driven. The player lands in a passenger seat only when no seat has ID FL/FR (by drive side) and the nearest free seat is a passenger seat.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-022",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.40: official vehicles unified parking brake, ESC mode and headlight triggers into shared generic triggers",
+   "also_in": [
+    "Flowgraph & Missions.md"
+   ],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40",
+   "source_section": "Vehicles",
+   "evidence": "v0.40 notes: parking-brake triggers added to all vehicles; 'replaced dedicated headlight trigger logic with generic one' only for Bruckell Nine; ESC-mode trigger added for Bruckell Bastion only.",
+   "correction": "Parking brake triggers added to all vehicles in v0.40; generic headlight trigger and ESC trigger were per-vehicle changes, not a global unification.",
+   "install_check": "grep vehicles/common/*.interaction.json and *.jbeam triggers2 for parkingbrake/esc."
+  },
+  {
+   "id": "E-versions-ui-gameplay-023",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "License plate sRGB fix in v0.40.4",
+   "also_in": [
+    "CHANGELOG.md"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-4",
+   "source_section": "Vehicles; Modding",
+   "evidence": "v0.40.4: fixed plates rendering to correctly use sRGB profile; modded plates should now render with right colors.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-024",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "License plate normal strength reduced in v0.40.5",
+   "also_in": [
+    "CHANGELOG.md"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-5",
+   "source_section": "Vehicles",
+   "evidence": "v0.40.5 (2026-11-06) license plates: reduced strength of normals to fix lighting issues.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-025",
+   "note": "agent-pack/AGENTS.md",
+   "claim": "Config Sanity (v0.40.5): .pc $fuel values must never exceed mainTank.fuelCapacity",
+   "also_in": [
+    "CHANGELOG.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-5",
+   "source_section": "Vehicles > Cherrier Percheron",
+   "evidence": "v0.40.5 only fixes some Cherrier Percheron configs whose PC-file fuel variables exceeded tank capacity. It is a vanilla content fix, not a new engine rule; neither '$fuel' nor 'fuelCapacity' is named.",
+   "correction": "Present as sanity check inspired by a v0.40.5 Percheron fix, not as a v0.40.5 rule. Also 'every part declares non-empty slotType' is not in v0.40.5 notes.",
+   "install_check": "Compare $fuel in vehicles/*/*.pc with energyStorage fuelCapacity in the same vehicle jbeam."
+  },
+  {
+   "id": "E-versions-ui-gameplay-026",
+   "note": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+   "claim": "v0.40: legacy 'show possibly broken mods' toggle removed from Mod Manager",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40",
+   "source_section": "User Interface",
+   "evidence": "v0.40 notes, User Interface (PC): removed the 'show possibly broken mods' button due to too many false positives.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-027",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "v0.40: scalable HUD layout metrics system (avoid mixing clientX/clientY into layout-pixel widths)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39-3/",
+   "source_section": null,
+   "evidence": "v0.39.3 notes: 'Implemented a new scalable metrics system for HUD apps and improved layout editor UI'. Not in v0.40 notes. The clientX/clientY guidance is not in any official source.",
+   "correction": "The scalable HUD app metrics system came in v0.39.3, not v0.40. The clientX/clientY advice is a general precaution, not documented.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-028",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "v0.40.4: sharper dedicated UI rendering layer enabled by default, saving ~100 MB VRAM on traditional fallback paths",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-4",
+   "source_section": "Virtual Reality",
+   "evidence": "v0.40.4, listed under Virtual Reality (PC): sharper UI rendering layer enabled by default when supported; separately, VRAM use reduced by another 100MB for traditional UI rendering (without the dedicated layer).",
+   "correction": "Note the items are in the VR section; the 100MB saving applies to the traditional (non-layer) path, it is not a result of the new layer.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-029",
+   "note": "04 - Configs, Lua & Gameplay/Flowgraph & Missions.md",
+   "claim": "v0.40 Rally: custom animated 3D countdown clocks (analog, 7-segment, matrix, bulb) also used in stage start 3D preview panel",
+   "also_in": [
+    "CHANGELOG.md"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40",
+   "source_section": null,
+   "evidence": "v0.40: support for dynamic in-world 3D modeled countdown clocks; modders can build analog, 7-segment, matrix, bulbs etc.; used for 3D preview panel too if enabled.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-030",
+   "note": "04 - Configs, Lua & Gameplay/Flowgraph & Missions.md",
+   "claim": "Default rally pacenotes use Enthusiast notes with predefined metadata enabling visual pacenotes; Pro lack trigger metadata",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40",
+   "source_section": null,
+   "evidence": "v0.40 changed default pacenotes from Pro to Enthusiast; Enthusiast uses predefined pacenote metadata so visual pacenotes available. Notes don't say this enables visual pacenotes on custom mod stages, nor explicitly that Pro lacks metadata.",
+   "correction": "Drop 'even on custom mod stages' unless verified.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-031",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "triggers2 header is [id, idRef:, idX:, idY:, type, size, baseRotation, rotation, translation, baseTranslation] with optional trailing options dict",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triggers/triggers2/",
+   "source_section": null,
+   "evidence": "Docs header matches exactly; idRef: is reference node, idX:/idY: are X/Y nodes; type box or sphere; size dict for box or radius for sphere; rotation and translation are 'unused right now' (animation).",
+   "correction": "Mention rotation/translation are currently unused.",
+   "install_check": "grep content/vehicles/*.zip *.jbeam for \"triggers2\" header rows."
+  },
+  {
+   "id": "E-versions-ui-gameplay-032",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "triggers2 introduced in v0.31",
+   "also_in": [
+    "Flowgraph & Missions.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triggers/triggers2/",
+   "source_section": null,
+   "evidence": "Docs: supported from BeamNG.tech and .drive 0.31 onward.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-033",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "baseTranslation is relative to idRef; use baseTranslationGlobal / baseTranslationGlobalElastic / baseTranslationGlobalRigid for absolute JBeam coords",
+   "also_in": [
+    "AGENTS.md",
+    "CHANGELOG.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triggers/triggers2/",
+   "source_section": "Optional keys",
+   "evidence": "Docs: baseTranslationGlobal = position in JBeam/world space in metres, overrides baseTranslation; Elastic keeps proportional distance to ref nodes; Rigid keeps fixed distance. translationOffset also exists (internal).",
+   "correction": null,
+   "install_check": "grep vanilla jbeam for baseTranslationGlobal inside triggers2 rows."
+  },
+  {
+   "id": "E-versions-ui-gameplay-034",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "v0.40 mesh triggers: \"mesh\" option hides the box and highlights named mesh while box remains the hitbox",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triggers/triggers2/",
+   "source_section": "Optional keys",
+   "evidence": "Docs: mesh (string or array) makes the clickable box invisible and highlights the mesh instead; each mesh must be unique within the vehicle; mesh triggers added in 0.40. alphaOnUsed does not affect mesh triggers.",
+   "correction": "Add: mesh name must be unique per vehicle; accepts array.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-035",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "baseRotation uses intrinsic Euler -X -Z -Y",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triggers/triggers2/",
+   "source_section": "baseRotation",
+   "evidence": "triggers2 page says intrinsic Euler -X -Z -Y for triggers2 (pivot at box corner). The props page, however, says props baseRotation uses -X -Z +Y. So the note is right for triggers2 only.",
+   "correction": "Specify: triggers2 baseRotation = -X -Z -Y; props baseRotation = -X -Z +Y.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-036",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "baseRotationGlobal (on props) uses intrinsic Euler +Y +Z +X",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/props/",
+   "source_section": null,
+   "evidence": "Props page: baseRotationGlobal = initial rotation in JBeam/world space (degrees), intrinsic Euler +Y +Z +X.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-037",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "triggerEventLinks2 header [triggerId:triggers2, triggerInput, inputAction]; action0=LMB, action1=Shift+LMB, action2=MMB",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triggers/triggers2/",
+   "source_section": "triggerEventLinks2",
+   "evidence": "Docs give that header; commonly used triggerInput values action0 (LMB), action1 (Shift+LMB), action2 (MMB) - described as common, not exhaustive. inputAction without prefix is looked up in *.interaction.json (vehicle or common folder); 'common:' prefix uses VehicleCommonActionMap. Optional isInverted (since 0.38).",
+   "correction": "Add 'common:' prefix and isInverted option.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-038",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "actionsEnabled section ([\"id\"] header + action IDs) enables interaction actions",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triggers/triggers2/",
+   "source_section": "actionsEnabled",
+   "evidence": "Docs: interaction actions are disabled by default (HUD tooltip hidden, code still runs on keypress); enable per part with actionsEnabled, header [\"id\"].",
+   "correction": "Clarify that disabled actions still run on keypress; actionsEnabled controls HUD visibility.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-039",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "*.interaction.json action maps live with the vehicle and define actions",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/input/interaction-maps/",
+   "source_section": null,
+   "evidence": "Interaction maps named *.interaction.json in vehicles/<name>/ (e.g. vehicles/common/common_default.interaction.json); top-level fileversion 2 (required) and actions object; per-action order, onDown/onChange/onUp, title, desc, isCentered, icon.",
+   "correction": "Add fileversion: 2 requirement and onChange/VALUE semantics.",
+   "install_check": "Open vehicles/common/common_default.interaction.json in content/vehicles/common.zip."
+  },
+  {
+   "id": "E-versions-ui-gameplay-040",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "Action ctx values: vlua (active vehicle), tlua (GELUA), bvlua (all vehicles), elua (async GELUA)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/input/actions/",
+   "source_section": "Writing Action Code",
+   "evidence": "Actions page: tlua = Game Engine Lua (default for regular actions), vlua = active vehicle Lua (default for vehicle actions), elua = GE Lua async (legacy/special), bvlua = all vehicles. Deprecated: ui, ts, slua.",
+   "correction": "Add deprecated values ui/ts/slua.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-041",
+   "note": "04 - Configs, Lua & Gameplay/Flowgraph & Missions.md",
+   "claim": "Three mission project templates: Empty Project, Barebones Mission Template, Simple Scenario-like Template",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions",
+   "source_section": null,
+   "evidence": "Flowgraph Missions page lists Empty Project (blank, advanced), Barebones Mission Template (3 states), Simple Scenario-like Template (reset loop + predefined elements).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-042",
+   "note": "04 - Configs, Lua & Gameplay/Flowgraph & Missions.md",
+   "claim": "Barebones template = Intro -> Gameplay -> Outro",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions",
+   "source_section": null,
+   "evidence": "Barebones uses Intro, Gameplay, Outro; Intro must include a 'Fade from black' node.",
+   "correction": "Add: Intro must contain a Fade from black node.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-043",
+   "note": "04 - Configs, Lua & Gameplay/Flowgraph & Missions.md",
+   "claim": "Reset trigger (R) should loop back to Intro/start state",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions",
+   "source_section": null,
+   "evidence": "Restart loop on R should rerun the Intro state; ScenarioLike example uses a Retry Detector -> Reset Fade -> Intro.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-044",
+   "note": "04 - Configs, Lua & Gameplay/Flowgraph & Missions.md",
+   "claim": "End Outro with Fade to Black; mission manager auto-unloads prefabs and fades back in",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions",
+   "source_section": null,
+   "evidence": "Outro's last node should fade to black; mission automatically unloads prefabs at end before fading back in.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-045",
+   "note": "04 - Configs, Lua & Gameplay/Flowgraph & Missions.md",
+   "claim": "Flowgraph files are *.flow.json; missions live under gameplay/missions/... with info.json",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://docs.beamng.com/modding/levels/gameplay_data/",
+   "source_section": null,
+   "evidence": "Level Gameplay Data page: gameplay/missions/<levelName>/<missionType>/<missionName>/, mission info.json (type, UI metadata, unlocks, rewards, start data), *.flow.json for flowgraph logic. Mission ID must begin with level identifier (Mission Creation page).",
+   "correction": null,
+   "install_check": "List gameplay/missions/ inside content/levels/<level>.zip."
+  },
+  {
+   "id": "E-versions-ui-gameplay-046",
+   "note": "04 - Configs, Lua & Gameplay/Flowgraph & Missions.md",
+   "claim": "Flowgraph runs in GELUA",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/ge/extensions/flowgraph/ (16 entries: manager.lua, graph.lua, nodes/, modules/ ...)",
+   "evidence": "Flowgraph code lives in the GE Lua extensions tree.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-047",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "Vue is the current primary UI stack; mod Vue code lives under /ui/ui-vue/mods/<name>/ as SFCs",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39",
+   "source_section": "User Interface / Modding",
+   "evidence": "v0.39 notes: Vue made the primary UI framework; modders start with ui/ui-vue/mods/README.md covering mod folder setup, Vue SFCs, UI slots, index.js load/unload entry points; AnnasToolbox example included. v0.40: createVueApp deprecated, use .vue files. Notes say 'Vue', never 'Vue 3'; exact <name> subfolder layout not shown.",
+   "correction": "Vue is primary since v0.39 and legacy Angular screens run through an Angular host (https://beamng.com/game/news/patch/beamng-drive-v0-39/). /ui/ui-vue/mods/<mod>/ is for Vue UI mods (menu slots, pause actions, routes) per ui/ui-vue/mods/README.md; HUD apps stay in ui/modules/apps (59 of 108 stock apps ship app.vue on 0.40.6.0, see M-install-ui-008).",
+   "install_check": "Read ui/ui-vue/mods/README.md in the game install; check package version in ui/ui-vue bundle."
+  },
+  {
+   "id": "E-versions-ui-gameplay-048",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "Vue HUD apps opt in with \"vue\": true in app.json",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/ui/app_creation/",
+   "source_section": null,
+   "evidence": "App creation docs (2025-08-25) list app.json keys name, author, version, description, directive, domElement, css (+preserveAspectRatio) only; no 'vue' key. v0.39/v0.40 notes and the Anna's Toolbox example page don't mention it.",
+   "correction": "Install 0.40.6.0: 41 of 108 stock app.json files set \"vue\": true, while 59 ship app.vue, so not every Vue app sets it (see M-install-ui-008/009). Not in https://documentation.beamng.com/modding/ui/app_creation/; copy the pattern from a stock Vue app.",
+   "install_check": "grep ui/modules/apps/*/app.json in install for \"vue\"."
+  },
+  {
+   "id": "E-versions-ui-gameplay-049",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "AngularJS 1.5.8 legacy stack kept for backwards compatibility",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/ui/app_creation/",
+   "source_section": null,
+   "evidence": "App creation docs: apps are AngularJS 1.5.8 directives in beamng.apps module, placed in <Userfolder>/ui/modules/apps. v0.39 notes: legacy Angular screens remain supported via an Angular host while being migrated.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-050",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "UI app app.json structure",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/ui/app_creation/",
+   "source_section": null,
+   "evidence": "Required files app.js, app.json, app.png (250x120). app.json required keys: name, author, version, description, directive, domElement, css; optional preserveAspectRatio; optional settings.json. v0.40 adds mock data snapshot (mockdata/snapshot.json) for layout editor.",
+   "correction": "Note's file path /ui/modules/apps/ is right; add the key list and v0.40 mockdata snapshot.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-051",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "OnBeforeResourceLoad filters external URLs; CSP worker-src 'none'; bundle assets locally",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "community",
+   "source_url": "https://www.beamng.com/goto/post?id=1741404",
+   "source_section": null,
+   "evidence": "Forum users (2024, not staff-badged) say the UI has a strict whitelist of allowed URLs/IPs, LAN exempt, only steamstatic works. No source names OnBeforeResourceLoad or the CSP worker-src value.",
+   "correction": "State: external resources are blocked by an allow-list (community reports); drop the CEF callback name and CSP detail unless probed.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-052",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "CEF runs with disable-gpu/disable-gpu-compositing; WebGL unreliable; 'CEF 148' builds",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "none",
+   "source_url": null,
+   "source_section": null,
+   "evidence": "No official source found for CEF version or GPU flags; v0.39 notes only say CEF was updated, no version.",
+   "correction": "Only a 2021 BeamNG staff report: GPU raster was off in CEF DevTools and WebGL appeared disabled (https://beamng.com/goto/post?id=1378616). The disable-gpu flag names and CEF version remain unsourced; check on your version.",
+   "install_check": "Check CEF version string via CEF DevTools (Ctrl+U) navigator.userAgent."
+  },
+  {
+   "id": "E-versions-ui-gameplay-053",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "Developer/editor overlays use Dear ImGui via GELUA (im.ImTextureHandler)",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/api_reference/gui_api",
+   "source_section": null,
+   "evidence": "World Editor GUI API docs reference imgui calls (ImVec2, BoolPtr, imgui.Begin). Community BeamMP docs show local im = ui_imgui. ImTextureHandler not found in any source.",
+   "correction": "Cite ui_imgui binding; verify ImTextureHandler name in install.",
+   "install_check": "grep lua/common/extensions/ui/imgui*.lua for ImTextureHandler."
+  },
+  {
+   "id": "E-versions-ui-gameplay-054",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "UI->GELUA via bngApi.engineLua; GELUA->UI via guihooks.trigger; GELUA->VLUA via be:getPlayerVehicle(0):queueLuaCommand",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/programming/virtualmachines/",
+   "source_section": null,
+   "evidence": "Virtual Machines page: bngApi.engineLua('...'), guihooks.trigger('myEvent'), be:getPlayerVehicle(0):queueLuaCommand, be:queueAllObjectLua, obj:queueGameEngineLua, mailboxes be:sendToMailbox / obj:getLastMailbox. beamng.sendEngineLua and be:executeJS not mentioned.",
+   "correction": "Mark beamng.sendEngineLua and be:executeJS as unverified.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-055",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "F5 reloads the main UI",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/input/default-keyboard-bindings/",
+   "source_section": null,
+   "evidence": "Default bindings: F5 = Reload UI (cefdev_reload_ui); Ctrl+U toggles UI console (CEF DevTools per v0.39 notes).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-056",
+   "note": "04 - Configs, Lua & Gameplay/UI Stack & CEF Architecture.md",
+   "claim": "v0.40 UI modding: ChangeState replaced by extensions.ui_router.navigate; onUiChangedState hook; v-bng-panel removed",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40",
+   "source_section": "UI Modding Improvements",
+   "evidence": "Fact the note omits: v0.40 makes extensions.ui_router.navigate the replacement for guihooks.trigger('ChangeState'); game no longer sends ChangeState; use onUiChangedState; v-bng-panel directive removed (breaking); createVueApp deprecated.",
+   "correction": "Add these breaking UI changes to UI note and migration guide.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-057",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "Bright orange NO MATERIAL on mesh = mapTo mismatch or materials.json syntax error",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/common_issues",
+   "source_section": "No Material",
+   "evidence": "Common Material Issues: orange 'NO MATERIAL' surface; console '[NO-TEXTURE] Unable to find material mapping to: <material> in unknown'; causes: missing material/mapTo typo, materials.json syntax error, or conflicting material files.",
+   "correction": "Add the real console string and the conflicting-files cause.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-058",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "Console error 'Flexbody mesh not found' for invisible flexbody",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/common_issues",
+   "source_section": null,
+   "evidence": "Docs list the real messages: 'Failed to get render mesh <MeshName>' (missing/misnamed mesh) and 'FLEXBODY ERROR on mesh <MeshName>: VY node not found' (too few/collinear nodes). 'Flexbody mesh not found' is not listed.",
+   "correction": "Use 'Failed to get render mesh <name>' and 'FLEXBODY ERROR on mesh <name>: VY node not found'.",
+   "install_check": "grep game log after spawning a mod with a misnamed flexbody."
+  },
+  {
+   "id": "E-versions-ui-gameplay-059",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "Spaghetti stretched vertices: enclose mesh with >=4 non-coplanar nodes",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/common_issues",
+   "source_section": null,
+   "evidence": "Docs: VY node error caused by too few nodes (at least 3), collinear or flat node placement, or poor coverage. No '>=4' threshold.",
+   "correction": "At least 3 non-collinear nodes (docs); 4 non-coplanar is a rule of thumb.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-060",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "Test with Beam Stress debug (Ctrl+B)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/input/default-keyboard-bindings/",
+   "source_section": null,
+   "evidence": "Ctrl+B = Cycle Physics Skeleton (debugmode_skeleton_fwd); beam stress is one of the cycled modes, not a direct binding.",
+   "correction": "Ctrl+B cycles physics skeleton modes (one is beam stress).",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-061",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "Console errors exist for zero-length beams",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/vehicle/jbeam/stage2.lua (log W 'zero size beam between nodes', log E 'beam has same node at both ends')",
+   "evidence": "Two console messages exist for zero-length or same-node beams.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-062",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "Missing textures / non-power-of-two cause errors",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/common_issues",
+   "source_section": null,
+   "evidence": "Docs messages: \"Failed to load 'diffuse' map '<path>' for state 0 of material '<name>'\", 'Missing source texture <path>', 'Error on texture[<path>] : Unable to load compressed texture with non pow2 size'. (Fact the index omits.)",
+   "correction": "Add these three real strings to the symptom index.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-063",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "items.level.json fails if wrapped in [...] or multi-line; subfolder SimGroup requires matching name in parent",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
+   "source_section": null,
+   "evidence": "Docs: line-delimited JSON, one object per line, avoid wrapping in array; invalid line is skipped/logged (not the 'entire file fails'). SimGroup name must match folder name. Docs don't say multi-line objects break the whole file.",
+   "correction": "An invalid line is skipped and logged; don't claim the entire file fails.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-064",
+   "note": "06 - Repair, Migration & Troubleshooting/Console Error & Symptom Index.md",
+   "claim": "Mod not appearing: extra wrapper folder in ZIP or placed in deprecated 0.36 folder; install to .../BeamNG/BeamNG.drive/current/mods/",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/announce/user-folder-migration-changes",
+   "source_section": null,
+   "evidence": "Path change confirmed (0.37). Wrapper-folder rule not checked here (other agent).",
+   "correction": "Wrapper folder cause is right, but the fix is too narrow: any valid top-level folder (vehicles, levels, art, assets, lua, scripts, ui, gameplay, settings, trackEditor, vehicleGroups) may sit at the zip root, not only vehicles/ or levels/. Source: https://documentation.beamng.com/modding/mod-support/mod_packing/",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-065",
+   "note": "06 - Repair, Migration & Troubleshooting/Performance & Optimization Checklist.md",
+   "claim": "Grayscale *.data.png / *.dataR.png cook to BC4; RGB *.data.png cooks to BC7",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": null,
+   "evidence": "Texture Cooker: grayscale .data.png -> BC4, RGB/RGBA .data.png -> BC7; .dataR.png always BC4 (red channel); .color.png -> BC7 sRGB; .normal.png -> BC5 (OpenGL Y+).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-066",
+   "note": "06 - Repair, Migration & Troubleshooting/Performance & Optimization Checklist.md",
+   "claim": "RGB data.png -> BC7 is a 4x VRAM penalty",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle-art/optimization/materials-and-meshes/",
+   "source_section": null,
+   "evidence": "The official docs give two figures. The Texture Cooker page says an RGB-saved single-channel map costs four times the memory of BC4; the Material and Mesh Optimization page says RGB maps use about twice the memory of single-channel maps (its size table: ~21 MB vs ~11 MB at 4096x4096).",
+   "correction": "State it as 2x to 4x and cite both pages; the fix (save grayscale or use *.dataR.png) is the same either way.",
+   "install_check": "Compare file sizes of a cooked BC7 .dds and a BC4 .dds of the same resolution in a vanilla vehicle zip."
+  },
+  {
+   "id": "E-versions-ui-gameplay-067",
+   "note": "06 - Repair, Migration & Troubleshooting/Performance & Optimization Checklist.md",
+   "claim": "Power-of-two, >=16x16; each resolution step multiplies VRAM by 4x; avoid unnecessary 4K",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": null,
+   "evidence": "Texture Cooker: minimum 16x16 (smaller rejected), power-of-two. Optimization page: data size scales x4 per step (2K->4K); avoid 4K unless visible.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-068",
+   "note": "06 - Repair, Migration & Troubleshooting/Performance & Optimization Checklist.md",
+   "claim": "Bundle cooked .dds in release ZIP while materials reference .png",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": null,
+   "evidence": "Texture Cooker: ship only the converted DDS files, not the original PNGs; materials should still reference the PNG; uncooked textures get cooked on every user's machine into Userfolder/current/temp.",
+   "correction": "Ship DDS instead of (not alongside) the PNGs.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-069",
+   "note": "06 - Repair, Migration & Troubleshooting/Performance & Optimization Checklist.md",
+   "claim": "TSStatic uses collisionType 'Collision Mesh' (not 'Visible Mesh')",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
+   "source_section": null,
+   "evidence": "TSStatic options: None, Bounds, Collision Mesh, Visible Mesh, Visible Mesh Final; Collision Mesh 'recommended'. Colmesh-1 naming not stated on the page.",
+   "correction": "Colmesh-1 naming needs a separate source.",
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-070",
+   "note": "06 - Repair, Migration & Troubleshooting/Performance & Optimization Checklist.md",
+   "claim": "Non-animated TSStatic with playAmbient false is batched by the Static Shape Manager",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
+   "source_section": null,
+   "evidence": "TSStatic page: TSStatic objects without animation can be rendered through the static shape manager (batching). playAmbient plays an 'ambient' sequence if present; page doesn't tie batching to playAmbient explicitly.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "E-versions-ui-gameplay-071",
+   "note": "06 - Repair, Migration & Troubleshooting/Performance & Optimization Checklist.md",
+   "claim": "LODs named _a400, _a200, _a50 inside the .dae",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "content/levels/*.zip: node names in 4,855 .dae files",
+   "evidence": "7,360 node names end in _a<N> (e.g. _a1000, _a400, _a180, _a90). The same files also have start01, detail<N> and nulldetail nodes.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "E-versions-ui-gameplay-072",
+   "note": "06 - Repair, Migration & Troubleshooting/Performance & Optimization Checklist.md",
+   "claim": "Physics runs at 2000 Hz",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "none",
+   "source_url": null,
+   "source_section": null,
+   "evidence": "Not checked in this task (other agent area).",
+   "correction": "Official Virtual Machines page (https://documentation.beamng.com/modding/programming/virtualmachines/, Update rates) says vehicle Lua physics steps at 2000 Hz via onPhysicsStep (see B-powertrain-lua-056, J-lua-mods-021). The rate of a controller's updateFixedStep is only stated in a forum post (B-powertrain-lua-053).",
+   "install_check": null
+  }
+ ],
+ "missing_topics": [
+  "v0.40 UI breaking changes: extensions.ui_router.navigate replaces guihooks.trigger('ChangeState'); onUiChangedState hook; v-bng-panel removed; createVueApp deprecated; mockdata/snapshot.json for HUD apps.",
+  "ui/ui-vue/mods/README.md (v0.39) and index.js onLoad/onUnload entry points for Vue UI mods; Runtime UI mode.",
+  "triggers2: 'common:' inputAction prefix (VehicleCommonActionMap), isInverted (v0.38), alphaOnUsed, color, translationOffset; mesh must be unique per vehicle.",
+  "*.interaction.json: fileversion 2, onChange with VALUE, isCentered; deprecated ctx values ui/ts/slua.",
+  "Occupants: occupantSystem vs occupantSlots distinction, seat_occupant slot + occupant_generic part, $isDriver LHD/RHD, $occupant_attachnodeRigifier.",
+  "Real console strings from Common Jbeam Issues and Common Material Issues pages (unable to decode JSON, Duplicate part found, link target not found ... DATA DISCARDED, duplicated beam, [NO-TEXTURE] Unable to find material mapping, non pow2 size).",
+  "v0.38 modding items: pressureLimit/pressureLimitPSI for pressured beams, Material Editor texture validation, Vue loading screen.",
+  "v0.37: paint libraries (vehicles/common/paintLibraries/common.paintLibrary.json, libraryPaints in info.json); UI apps should request only needed streams.",
+  "v0.39: license plates moved to Skia (most plate mods need conversion); custom config name stored in info.json; Launcher Safe Mode DX11 fallback (0.39.3).",
+  "v0.40: 'dash' camera renamed to 'driver' (affects camera refs in mods); scenario-like mission state names (Loading, Intro, Gameplay, Reset Fade, Outro)."
+ ],
+ "notes": "VERSION TIMELINE (official beamng.com patch notes; dates from English pages, CN version-index pages agree except v0.38 listed Dec 9):\n- v0.37 2025-09-16 https://beamng.com/game/news/patch/beamng-drive-v0-37/ (user folder -> AppData/Local/BeamNG/BeamNG.drive/current; announcement https://beamng.com/game/news/announce/user-folder-migration-changes); hotfixes 0.37.1 09-16, 0.37.2 09-17, 0.37.3/0.37.4 09-18, 0.37.5 09-24, 0.37.6 2025-10-09\n- v0.38 2025-12-10 https://beamng.com/game/news/patch/beamng-drive-v0-38 (pressureLimit, triggers2 isInverted, Vue loading screen, texture validation); 0.38.1 12-10, 0.38.2 12-15, 0.38.3 2025-12-16, 0.38.4 2026-02-16, 0.38.5 2026-04-08, 0.38.6 2026-05-18\n- v0.39 2026-07-29 https://beamng.com/game/news/patch/beamng-drive-v0-39 (physically based lighting/nits, D3D12 default, HDR, Vue primary UI + ui/ui-vue/mods/README.md, Skia plates); 0.39.1 07-30, 0.39.2 07-31, 0.39.3 & 0.39.4 2026-08-07 https://beamng.com/game/news/patch/beamng-drive-v0-39-3 (Intel D3D12 VRAM known issue, Safe Mode DX11 fallback <=4GB)\n- v0.40 2026-10-19 https://beamng.com/game/news/patch/beamng-drive-v0-40 (physical occupants, split screen, mesh triggers, 3D rally countdown clocks, UI router changes, broken-mods button removed); 0.40.1 10-20; 0.40.2 10-22; 0.40.3 10-22; 0.40.4 10-29 https://beamng.com/game/news/patch/beamng-drive-v0-40-4 (occupant system moved to frames/body, plate sRGB, UI layer); 0.40.5 11-06 https://beamng.com/game/news/patch/beamng-drive-v0-40-5 (plate normal strength, Percheron fuel config fix); 0.40.6 2026-11-19 https://beamng.com/game/news/patch/beamng-drive-v0-40-6 (3 minor fixes, nothing modding).\n- LATEST as of 2026-12-12: v0.40.6. No v0.40.7/v0.41 found. All versions the vault cites exist.\nVERSION-TAG FINDINGS: Real and confirmed: v0.37 user folder; v0.39 PBL/nits; v0.39.3 Intel D3D12 OOM (as known issue + workaround); v0.40 rally 3D countdown clocks; v0.40 broken-mods button removal; v0.40.4 occupant system to frames/body; v0.40.4 plate sRGB; v0.40.5 plate normal strength. Partly: v0.40.5 '$fuel > fuelCapacity' is only a Cherrier Percheron config fix, not an engine rule; v0.40 'generic triggers' only parking brake was global; v0.40.4 UI layer is a VR-section item. NOT FOUND in any notes: 'v0.39 Camera Rings' (no ring feature or Ctrl+C binding; default bindings page has none), v0.39 CEF welcome screens/screen dimming, v0.38 'file dependency ... depreciated soon' warning and 'explicit VFS paths v0.38+', v0.38 deflated-tire rim support beams, v0.40 scalable HUD layout metrics, BeamNG.drive.ini userFolder key.\n'Nov 30, 2026 paint docs': the Materials (*.materials.json) file-format page does show Last modified 2026-11-30 (instanceDiffuse claim itself not checked here). 'October-November 2026 docs' is only true for a subset of pages; UI index (2021), flowgraph (2021), app creation (2025) are old.\nSYSTEMIC: Docs-site nav links to 'Patch Notes 0.40.2.0' even on pages modified later; docs pages never show 0.40.6. Steam news API blocked (robots); forum announcements not needed since beamng.com patch pages were reachable. v0.39 patch page was truncated at 100k chars on some queries; second half was read for key terms. Several vault claims attribute real engine features to the wrong version or invent detail (key names like 'ignoreExposure' should be 'emissiveIgnoreExposure'; 'Flexbody mesh not found' is not a real log string). lint_mod.py rules about occupantSlots placement and $fuel should be revisited: occupantSlots belongs only in occupant_generic files."
+}

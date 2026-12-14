@@ -1,0 +1,241 @@
+{
+  "nodes": [
+    {
+      "id": "lg_art",
+      "type": "group",
+      "x": -780,
+      "y": -280,
+      "width": 360,
+      "height": 420,
+      "color": "1",
+      "label": "01 \u2014 3D Assets (.dae)"
+    },
+    {
+      "id": "ln_blend",
+      "type": "file",
+      "file": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+      "x": -750,
+      "y": -235,
+      "width": 300,
+      "height": 145
+    },
+    {
+      "id": "ln_collada",
+      "type": "file",
+      "file": "01 - 3D & Collada Pipeline/blender5-collada Workflow.md",
+      "x": -750,
+      "y": -45,
+      "width": 300,
+      "height": 155
+    },
+    {
+      "id": "lg_level",
+      "type": "group",
+      "x": -340,
+      "y": -280,
+      "width": 1060,
+      "height": 440,
+      "color": "2",
+      "label": "05 \u2014 Level Scene, Roads, AI & Audio"
+    },
+    {
+      "id": "ln_items",
+      "type": "file",
+      "file": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+      "x": -315,
+      "y": -235,
+      "width": 315,
+      "height": 150
+    },
+    {
+      "id": "ln_static",
+      "type": "file",
+      "file": "05 - Levels & World Editor/TSStatic & Forest System.md",
+      "x": -315,
+      "y": -35,
+      "width": 315,
+      "height": 155
+    },
+    {
+      "id": "ln_terrain",
+      "type": "file",
+      "file": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+      "x": 35,
+      "y": -235,
+      "width": 315,
+      "height": 150
+    },
+    {
+      "id": "ln_roads",
+      "type": "file",
+      "file": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+      "x": 35,
+      "y": -35,
+      "width": 315,
+      "height": 155
+    },
+    {
+      "id": "ln_mapjson",
+      "type": "file",
+      "file": "05 - Levels & World Editor/Navigation Map (map.json).md",
+      "x": 385,
+      "y": -235,
+      "width": 310,
+      "height": 150
+    },
+    {
+      "id": "ln_audio",
+      "type": "file",
+      "file": "05 - Levels & World Editor/Level Audio (SFX & Audio Ribbons).md",
+      "x": 385,
+      "y": -35,
+      "width": 310,
+      "height": 155
+    },
+    {
+      "id": "lg_mat",
+      "type": "group",
+      "x": -340,
+      "y": 240,
+      "width": 720,
+      "height": 225,
+      "color": "5",
+      "label": "03 \u2014 Materials & Textures"
+    },
+    {
+      "id": "ln_mat",
+      "type": "file",
+      "file": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+      "x": -315,
+      "y": 285,
+      "width": 315,
+      "height": 150
+    },
+    {
+      "id": "ln_tex",
+      "type": "file",
+      "file": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+      "x": 35,
+      "y": 285,
+      "width": 315,
+      "height": 150
+    },
+    {
+      "id": "lg_phys",
+      "type": "group",
+      "x": 460,
+      "y": 240,
+      "width": 340,
+      "height": 225,
+      "color": "4",
+      "label": "02 \u2014 Tire Contact"
+    },
+    {
+      "id": "ln_wheels",
+      "type": "file",
+      "file": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+      "x": 480,
+      "y": 285,
+      "width": 300,
+      "height": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "le1",
+      "fromNode": "ln_blend",
+      "fromSide": "bottom",
+      "toNode": "ln_collada",
+      "toSide": "top",
+      "label": "Colmesh-1 & LODs"
+    },
+    {
+      "id": "le2",
+      "fromNode": "ln_collada",
+      "fromSide": "right",
+      "toNode": "ln_static",
+      "toSide": "left",
+      "label": "shapeName / shapeFile"
+    },
+    {
+      "id": "le3",
+      "fromNode": "ln_items",
+      "fromSide": "bottom",
+      "toNode": "ln_static",
+      "toSide": "top",
+      "label": "TSStatic / theForest"
+    },
+    {
+      "id": "le4",
+      "fromNode": "ln_items",
+      "fromSide": "right",
+      "toNode": "ln_terrain",
+      "toSide": "left",
+      "label": "TerrainBlock (.ter)"
+    },
+    {
+      "id": "le5",
+      "fromNode": "ln_items",
+      "fromSide": "bottom",
+      "toNode": "ln_roads",
+      "toSide": "left",
+      "label": "DecalRoad / MeshRoad"
+    },
+    {
+      "id": "le6",
+      "fromNode": "ln_roads",
+      "fromSide": "right",
+      "toNode": "ln_mapjson",
+      "toSide": "bottom",
+      "label": "drivability > 0"
+    },
+    {
+      "id": "le7",
+      "fromNode": "ln_items",
+      "fromSide": "right",
+      "toNode": "ln_audio",
+      "toSide": "top",
+      "label": "SFXEmitter / Ribbon"
+    },
+    {
+      "id": "le8",
+      "fromNode": "ln_terrain",
+      "fromSide": "bottom",
+      "toNode": "ln_wheels",
+      "toSide": "top",
+      "label": "groundmodelName"
+    },
+    {
+      "id": "le9",
+      "fromNode": "ln_static",
+      "fromSide": "bottom",
+      "toNode": "ln_mat",
+      "toSide": "top",
+      "label": "mapTo"
+    },
+    {
+      "id": "le10",
+      "fromNode": "ln_roads",
+      "fromSide": "bottom",
+      "toNode": "ln_mat",
+      "toSide": "top",
+      "label": "Road Materials"
+    },
+    {
+      "id": "le11",
+      "fromNode": "ln_mat",
+      "fromSide": "right",
+      "toNode": "ln_tex",
+      "toSide": "left",
+      "label": ".png -> .dds"
+    },
+    {
+      "id": "le12",
+      "fromNode": "ln_terrain",
+      "fromSide": "bottom",
+      "toNode": "ln_tex",
+      "toSide": "top",
+      "label": "Base / Macro / Detail"
+    }
+  ]
+}

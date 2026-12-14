@@ -1,0 +1,1192 @@
+{
+ "agent": "B-powertrain-lua",
+ "fetched_on": "2026-12-12",
+ "pages_consulted": [
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/energystorage/",
+   "title": "Energy Storage",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "title": "Engine Sound Tuning",
+   "page_updated": "2026-06-08",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/",
+   "title": "Sounds",
+   "page_updated": "2026-06-08",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/",
+   "title": "JBeam file sections",
+   "page_updated": "2026-06-08",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/",
+   "title": "Vehicle Systems",
+   "page_updated": "2026-04-09",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/powertrain",
+   "title": "Powertrain (stub: TODO only)",
+   "page_updated": "2021-07-26",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/",
+   "title": "Controller",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/driversafetyelectronics/",
+   "title": "Driver Safety and Electronics",
+   "page_updated": "2021-12-02",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/",
+   "title": "Vehicle Controller",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/shiftlogic-automaticgearbox",
+   "title": "Shift Logic - Automatic Gearbox",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/shiftlogic-electricmotor",
+   "title": "Shift Logic - Electric Motor",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/powertraincontrols/4wd/",
+   "title": "4WD controller",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/",
+   "title": "Electrics (vehicle system)",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/electrics/",
+   "title": "Electrics (JBeam section)",
+   "page_updated": "2025-04-02",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/programming/",
+   "title": "Programming",
+   "page_updated": "2024-10-04",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/programming/virtualmachines/",
+   "title": "Virtual Machines",
+   "page_updated": "2024-09-09",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/programming/extensions/",
+   "title": "Extensions",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/tutorials/configs/",
+   "title": "Configs tutorial",
+   "page_updated": "2023-08-17",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_paints/",
+   "title": "Vehicle Paint System",
+   "page_updated": "2026-04-09",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_paints/paint_definition",
+   "title": "Vehicle paint definition",
+   "page_updated": "2025-09-05",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/thrusters/",
+   "title": "Thrusters",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/rotators/",
+   "title": "Rotators",
+   "page_updated": "2026-08-25",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/triangles/",
+   "title": "Triangles",
+   "page_updated": "2026-10-19",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "title": "Beams",
+   "page_updated": "2026-10-21",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/",
+   "title": "Nodes",
+   "page_updated": "2026-10-21",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/fire/",
+   "title": "Nodes - Fire Simulation",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/game/news/blog/first-vehicle-lua-mod",
+   "title": "First Vehicle Lua Mod (official blog)",
+   "page_updated": "2014-01-16",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40/",
+   "title": "BeamNG.drive v0.40 release notes",
+   "page_updated": "2026-10-19",
+   "game_version_shown": "0.40"
+  },
+  {
+   "url": "https://beamng.com/game/news/announce/beamng-drive-v0-40-hotfixes/",
+   "title": "Hotfixes for BeamNG.drive v0.40",
+   "page_updated": "2026-11-06",
+   "game_version_shown": "0.40.1-0.40.6"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-5",
+   "title": "BeamNG.drive v0.40.5 release notes",
+   "page_updated": "2026-11-06",
+   "game_version_shown": "0.40.5"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-6",
+   "title": "BeamNG.drive v0.40.6 release notes",
+   "page_updated": "2026-11-19",
+   "game_version_shown": "0.40.6"
+  },
+  {
+   "url": "https://www.beamng.com/posts/533966",
+   "title": "Forum: Problem with Powertrain - clutchRatio (staff reply Diamondback)",
+   "page_updated": "2017-02-02",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://www.beamng.com/goto/post?id=1437593",
+   "title": "Forum: Powertrain won't put power to wheels (staff Agent_Y)",
+   "page_updated": "2022-04-08",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://www.beamng.com/threads/torsen-differential.52065",
+   "title": "Forum: Torsen differential",
+   "page_updated": "2018-01-29",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/posts/1694896",
+   "title": "Forum: DSE Traction System",
+   "page_updated": "2024-03-09",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://www.beamng.com/threads/turbo-jbeam-options.107882",
+   "title": "Forum: turbo jbeam options",
+   "page_updated": "2025-12-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://www.beamng.com/goto/post?id=1107989",
+   "title": "Forum: Anything called more often than updateGfx (staff Diamondback)",
+   "page_updated": "2020-01-17",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/posts/1877765",
+   "title": "Forum: onPhysicsStep not firing",
+   "page_updated": "2025-09-15",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://www.beamng.com/goto/post?id=535501",
+   "title": "Forum: engine jbeam snippets",
+   "page_updated": "2017-02-03",
+   "game_version_shown": null
+  }
+ ],
+ "claims": [
+  {
+   "id": "B-powertrain-lua-001",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "powertrain table header is [\"type\",\"name\",\"inputName\",\"inputIndex\"]",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "staff-forum",
+   "source_url": "https://www.beamng.com/goto/post?id=1437593",
+   "source_section": null,
+   "evidence": "Forum posts use exactly this header; BeamNG staff (Agent_Y) inspected one such powertrain and said it was fine. Official Powertrain docs page is only a 'TODO' stub.",
+   "correction": null,
+   "install_check": "grep -h '\"powertrain\"' -A2 in vehicles/*/*.jbeam of any vanilla zip (e.g. vehicles/pickup)"
+  },
+  {
+   "id": "B-powertrain-lua-002",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "Root engine row is [\"combustionEngine\",\"mainEngine\",\"dummy\",0]",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "staff-forum",
+   "source_url": "https://www.beamng.com/posts/533966",
+   "source_section": null,
+   "evidence": "Forum examples declare the engine with inputName dummy and inputIndex 0; Diamondback (BeamNG Vehicle Systems Lead) said the engine must be named mainEngine when the default vehicleController is used.",
+   "correction": "Add the hard rule: with the default vehicleController the engine device must be named 'mainEngine'.",
+   "install_check": "grep combustionEngine in vanilla engine jbeams (e.g. vehicles/etk800/*engine*.jbeam)"
+  },
+  {
+   "id": "B-powertrain-lua-003",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "Differential outputs are inputIndex 1 and 2; half-shafts use {\"connectedWheel\":\"RL\"/\"RR\"} matching pressureWheel names",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "staff-forum",
+   "source_url": "https://www.beamng.com/goto/post?id=1437593",
+   "source_section": null,
+   "evidence": "Posted powertrain uses shafts on transaxle outputs 1 and 2 with connectedWheel FL/FR; staff confirmed powertrain was fine. No official doc page explains inputIndex semantics.",
+   "correction": null,
+   "install_check": "grep connectedWheel in vanilla *_differential*.jbeam / *_halfshafts*.jbeam"
+  },
+  {
+   "id": "B-powertrain-lua-004",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "Device types frictionClutch, torqueConverter, manualGearbox, automaticGearbox, shaft, differential exist",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "staff-forum",
+   "source_url": "https://www.beamng.com/goto/post?id=1437593",
+   "source_section": null,
+   "evidence": "Forum powertrains use frictionClutch, torqueConverter, automaticGearbox, shaft, differential; manualGearbox/dctGearbox/cvtGearbox/sequentialGearbox implied by official shift-logic sub-pages (Manual, DCT, CVT, Sequential gearbox).",
+   "correction": null,
+   "install_check": "ls lua/vehicle/powertrain/*.lua in the game install (filenames = device type names)"
+  },
+  {
+   "id": "B-powertrain-lua-005",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "Device types dctGearbox, sequentialGearbox, cvtGearbox, transferCase, rangeBox and electricMotor exist",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/",
+   "source_section": "Shift Logic subpages",
+   "evidence": "Docs have shift logics for DCT, CVT, Sequential gearbox and electricMotor; 4WD controller refers to a rangeBox device. No official source found for a 'transferCase' type name.",
+   "correction": "Keep gearbox/electricMotor/rangeBox names. transferCase does not exist: the 31 modules in lua/vehicle/powertrain/ of game 0.40.6.0 include no transferCase device (G-install-016, F-install-008).",
+   "install_check": "ls lua/vehicle/powertrain/ for transferCase.lua / rangeBox.lua / splitShaft.lua"
+  },
+  {
+   "id": "B-powertrain-lua-006",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "Powertrain devices are Lua modules in lua/vehicle/powertrain/",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/vehicle/powertrain/ listed: 31 .lua device modules (combustionEngine, manualGearbox, supercharger, turbocharger, etc.)",
+   "evidence": "Folder exists with 31 device modules.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "B-powertrain-lua-007",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "diffType values: open, lsd, locked, viscous",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "community",
+   "source_url": "https://www.beamng.com/threads/torsen-differential.52065",
+   "source_section": null,
+   "evidence": "Only 'lsd' found in forum/staff-discussed examples; no official list of diffType values (Powertrain doc is a TODO stub).",
+   "correction": "Mark open/locked/viscous as unverified until checked in vanilla jbeam/lua.",
+   "install_check": "grep -oh '\"diffType\" *: *\"[a-zA-Z]*\"' across vehicles/*/*.jbeam; read lua/vehicle/powertrain/differential.lua"
+  },
+  {
+   "id": "B-powertrain-lua-008",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "LSD keys lsdPreload, lsdLockCoef, lsdRevLockCoef, gearRatio, diffTorqueSplit",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "community",
+   "source_url": "https://www.beamng.com/threads/torsen-differential.52065",
+   "source_section": null,
+   "evidence": "lsdPreload, lsdLockCoef, lsdRevLockCoef and gearRatio appear in forum examples (staff Goosah discussed lockCoef). diffTorqueSplit not found in any source checked.",
+   "correction": "diffTorqueSplit unverified",
+   "install_check": "grep diffTorqueSplit in vanilla jbeams / lua/vehicle/powertrain/differential.lua"
+  },
+  {
+   "id": "B-powertrain-lua-009",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "shaft supports \"breakTriggerBeam\" and \"electricsName\"",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/vehicle/powertrain/shaft.lua, lua/vehicle/powertrain.lua; content/vehicles/*.zip shaft rows in powertrain sections",
+   "evidence": "shaft.lua reads jbeamData.breakTriggerBeam and electricsName; powertrain.lua maps break beams to devices and writes the visual shaft angle to electrics under electricsName. Official shaft rows: breakTriggerBeam 622x/45 vehicles, electricsName 198x/41.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "B-powertrain-lua-010",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "mainEngine references \"energyStorage\": \"mainTank\"",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "community",
+   "source_url": "https://www.beamng.com/goto/post?id=535501",
+   "source_section": null,
+   "evidence": "Community-posted engine jbeams (2017) contain \"energyStorage\": \"mainTank\" inside mainEngine; official energyStorage page shows the mainTank name in its example.",
+   "correction": null,
+   "install_check": "grep '\"energyStorage\"' in vanilla engine jbeams"
+  },
+  {
+   "id": "B-powertrain-lua-011",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "EVs reference \"mainBattery\" from the motor",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "content/vehicles/*.zip: electricMotor device config blocks, energyStorage values; lua/vehicle/powertrain/electricMotor.lua",
+   "evidence": "All 10 official electricMotor blocks (3 vehicles) set energyStorage to mainBattery. electricMotor.lua looks storage up by that name, so it is a naming convention matching the electricBattery device.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "B-powertrain-lua-012",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "Powertrain publishes rpm, gear, gearIndex, wheelspeed, turboBoost and fluid temps to electrics.values",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/",
+   "source_section": null,
+   "evidence": "Official electrics list has gear, gearIndex, wheelspeed, rpmTacho, rpmspin, boost, boostMax, oil (0/1 warning above 130C). No rpm, turboBoost, oiltemp or watertemp entries.",
+   "correction": "Use documented names: rpmTacho, boost, oil (flag). Verify rpm/watertemp/oiltemp in-game with dump(electrics).",
+   "install_check": "In console: dump(electrics.values) on a turbo vanilla car; grep 'electrics.values.' in lua/vehicle/powertrain/*.lua"
+  },
+  {
+   "id": "B-powertrain-lua-013",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "\"DSE\" means \"Driving & Safety Electronics\" and is the drivingDynamics/driveModes system",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/",
+   "source_section": "Driver Safety and Electronics",
+   "evidence": "Official controller docs use DSE as short name for 'Driver Safety & Electronics'; that category lists Post Crash Brake and Power Steering. drivingDynamics/CMU/driveModes are not mentioned in docs.",
+   "correction": "DSE = Driver Safety & Electronics (official controller category). Treat drivingDynamics/CMU/driveModes as separate, undocumented controllers.",
+   "install_check": "ls lua/vehicle/controller/ and lua/vehicle/controller/drivingDynamics/"
+  },
+  {
+   "id": "B-powertrain-lua-014",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "Controller \"drivingDynamics/CMU\" and \"driveModes\" files exist",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "community",
+   "source_url": "https://beamng.com/posts/1694896",
+   "source_section": null,
+   "evidence": "A forum reply references controller drivingDynamics/actuators/electronicDiffLock, so a drivingDynamics folder exists; CMU and driveModes not confirmed by any source fetched.",
+   "correction": null,
+   "install_check": "ls lua/vehicle/controller/drivingDynamics/ ; grep -l driveModes vehicles/*/*.jbeam"
+  },
+  {
+   "id": "B-powertrain-lua-015",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "Automatic shift logic activates automatically when an automaticGearbox is present",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/shiftlogic-automaticgearbox",
+   "source_section": null,
+   "evidence": "Page says the automatic-gearbox shift logic is called automatically if the vehicle has an automatic transmission; vehicleController shiftLogicName defaults to gearbox type.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-016",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "vehicleController keys automaticModes, defaultAutomaticMode, defaultAutomaticForwardMode, torqueConverterLockupRPM/Range/MinGear, throttleCoefWhileShifting, autoDownShiftInM",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/shiftlogic-automaticgearbox",
+   "source_section": null,
+   "evidence": "All keys listed. Defaults: automaticModes PRNDS21M, defaultAutomaticMode N, defaultAutomaticForwardMode D, lockupRPM 0, lockupMinGear 0, autoDownShiftInM true, throttleCoefWhileShifting 1.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-017",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "Controller table header [\"fileName\"] with [\"vehicleController\", {}]",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/",
+   "source_section": null,
+   "evidence": "Vehicle Controller example uses fileName header then [\"vehicleController\", {}].",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-018",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "Controllers live in /lua/vehicle/controller/",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/vehicle/controller/ listed (46 entries, 113 .lua files incl. subfolders)",
+   "evidence": "Stock controllers are in lua/vehicle/controller/; the staff post's '/lua/controller/' path does not exist as such.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "B-powertrain-lua-019",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "Turbo linked via mainEngine {\"turbocharger\":\"turbocharger\"} and turbo keys wastegateStart, wastegateLimit, maxExhaustPower, backPressureCoef, frictionCoef, inertia, pressureRatePSI, damageThresholdTemperature, pressurePSI, engineDef, bovSoundFileName, hissLoopEvent, whineLoopEvent",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "community",
+   "source_url": "https://www.beamng.com/threads/turbo-jbeam-options.107882",
+   "source_section": null,
+   "evidence": "Community post lists all these keys and the mainEngine link (value is a block name you choose). Also lists turboSizeCoef, bovSoundVolumeCoef, hissVolumePerPSI, whineVolumePer10kRPM, whinePitchPer10kRPM. No official doc page for turbocharger.",
+   "correction": null,
+   "install_check": "grep -A40 '\"turbocharger\" *:' in vanilla *_turbo*.jbeam (e.g. vehicles/covet)"
+  },
+  {
+   "id": "B-powertrain-lua-020",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "pressurePSI and engineDef tables have header rows [\"turbineRPM\",\"pressure\"] / [\"rpm\",\"efficiency\",\"exhaustFactor\"]",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "community",
+   "source_url": "https://www.beamng.com/threads/turbo-jbeam-options.107882",
+   "source_section": null,
+   "evidence": "Community example has numeric-only rows; column labels (turbineRPM, pressure PSI; engineRPM, efficiency, exhaustFactor) are // comments, not string header rows.",
+   "correction": "Show headers as comments; a string header row may not be valid in these tables (verify).",
+   "install_check": "Inspect pressurePSI/engineDef in a vanilla turbo jbeam"
+  },
+  {
+   "id": "B-powertrain-lua-021",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "wastegateLimit = PSI of peak regulated boost",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "community",
+   "source_url": "https://www.beamng.com/threads/turbo-jbeam-options.107882",
+   "source_section": null,
+   "evidence": "Community post: wastegateStart = PSI where wastegate starts opening, wastegateLimit = PSI where it is fully open.",
+   "correction": "wastegateLimit is the PSI at which the wastegate is fully open.",
+   "install_check": "read lua/vehicle/powertrain/turbocharger.lua"
+  },
+  {
+   "id": "B-powertrain-lua-022",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "Supercharger whine scales linearly with engine RPM and load",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/vehicle/powertrain/supercharger.lua (whine volume/pitch code and jbeam keys)",
+   "evidence": "Pitch is proportional to blower speed; volume is max(boost pressure x whineVolumePerPSI, blower RPM x whineVolumePer10kRPM), capped. No direct engine-load term.",
+   "correction": "Supercharger whine pitch scales linearly with blower speed (whinePitchPer10kRPM); volume is the larger of boost pressure and blower RPM terms (whineVolumePerPSI, whineVolumePer10kRPM). It follows RPM and boost, not load directly.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "B-powertrain-lua-023",
+   "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+   "claim": "rotators are for propellers, cooling fans, PTO shafts, helicopter rotors, flywheels without tire physics",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/rotators/",
+   "source_section": null,
+   "evidence": "Rotators are like pressureWheels without tire/wheel generation; listed uses: propellers, paddle wheels, train wheels, track sprockets, spinners, rollers. Referenced from powertrain by rotator 'name'.",
+   "correction": "Use the official use list; fans/PTO/helicopter/flywheel are not stated.",
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-024",
+   "note": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+   "claim": "energyStorage header [\"type\",\"name\"] with types fuelTank, n2oTank, electricBattery, pressureTank",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/energystorage/",
+   "source_section": null,
+   "evidence": "Examples use [\"type\",\"name\"]; text lists fuelTank, n2oTank, electricBattery; pressureTank documented in its own section.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-025",
+   "note": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+   "claim": "fuelTank keys energyType (gasoline/diesel/kerosene), fuelCapacity (L), startingFuelCapacity, fuel node dict, breakTriggerBeam; custom fuels need energyDensity (J/kg) and fuelLiquidDensity (kg/L)",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/energystorage/",
+   "source_section": "Fuel tank",
+   "evidence": "All keys and units match; startingFuelCapacity defaults to fuelCapacity and is usually a variable ($fuel). breakTriggerBeam causes a fast leak.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-026",
+   "note": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+   "claim": "n2oTank capacity is in litres (L), default energyDensity 41500000/5 J/kg",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/energystorage/",
+   "source_section": "N2O tank",
+   "evidence": "energyDensity default 41,500,000/5 (1:5 ratio) is right, but capacity and startingCapacity are in kg (10 lb bottle example = 4.54).",
+   "correction": "n2oTank capacity/startingCapacity are kilograms.",
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-027",
+   "note": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+   "claim": "electricBattery uses energyType \"electricEnergy\", batteryCapacity (kWh), startingCapacity",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/energystorage/",
+   "source_section": "Electric battery",
+   "evidence": "batteryCapacity kWh, startingCapacity kWh default batteryCapacity; example sets energyType electricEnergy and startingCapacity \"$fuel\".",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-028",
+   "note": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+   "claim": "pressureTank startingPressure/maxPressure in Pa; ambient (~100 kPa, ~80 kPa on mountain maps) added internally; keep startingPressure+ambient < maxPressure",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/energystorage/",
+   "source_section": "Pressure tank",
+   "evidence": "Matches. Also documents capacity (m3), maxPressure default 1,000,000 Pa, isPrimarySupply, showOnDebugGraph, gasMolarMass.",
+   "correction": "Add capacity (m3), isPrimarySupply, showOnDebugGraph.",
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-029",
+   "note": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+   "claim": "Fire enabled per node via flashPoint; props smokePoint, baseTemp ('thermals'), burnRate, conductionRadius (m), selfIgnitionCoef, chemEnergy (J), specHeat (J/kg/C), vaporPoint",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/fire/",
+   "source_section": null,
+   "evidence": "All properties documented with those units; flashPoint required to enable fire; baseTemp 'thermals' ties to engine temp.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-030",
+   "note": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+   "claim": "Fire heats wheel brakes and can burst tires",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/fire/",
+   "source_section": null,
+   "evidence": "Wheel nodes are in the fire system; heat warms brakes and can blow tires.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-031",
+   "note": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+   "claim": "containerBeam on nodes+beam causes spill/vaporization; ignoreContainerBeamBreakMessage suppresses tank rupture UI message (jerry cans)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/fire/",
+   "source_section": null,
+   "evidence": "Documented exactly, including jerry-can suggestion.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-032",
+   "note": "02 - JBeam & Physics/Engine & Exhaust Audio (soundConfig).md",
+   "claim": "soundConfig = engine-bay/induction layer; soundConfigExhaust = exhaust outlet layer",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "source_section": null,
+   "evidence": "Page describes the two layers this way.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-033",
+   "note": "02 - JBeam & Physics/Engine & Exhaust Audio (soundConfig).md",
+   "claim": "Engine audio uses FMOD",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "content/art_sound.zip: 30 .bank files under art/sound/fmod/desktop/; Bin64: fmodGain.dll, fmodDistanceFilter.dll, logi_fmod.dll, BeamNGBlendLayerDSP.dll",
+   "evidence": "FMOD Studio bank files and FMOD plugin DLLs ship with the game; no separate fmod.dll, so the core is likely linked into the engine binary.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "B-powertrain-lua-034",
+   "note": "02 - JBeam & Physics/Engine & Exhaust Audio (soundConfig).md",
+   "claim": "\"Verified mixing order (official)\": sample+cyl count, mainGain, load shaping, muffling before EQ, forced induction, isExhaust",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "source_section": "tuning order",
+   "evidence": "Official order: 1 sampleName+fundamentalFrequencyCylinderCount, 2 mainGain balance, 3 onLoad/offLoad/maxLoadMix/minLoadMix, 4 muffling before heavy EQ, 5 EQ, 6 check exterior/hood/interior cameras. FI-after-base is said elsewhere on the page; isExhaust is not a step.",
+   "correction": "Replace steps 5-6 with: EQ, then check exterior/hood/interior cameras; keep FI and isExhaust as separate notes.",
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-035",
+   "note": "02 - JBeam & Physics/Engine & Exhaust Audio (soundConfig).md",
+   "claim": "Keys sampleName, fundamentalFrequencyCylinderCount, mainGain (dB), onLoadGain, offLoadGain, maxLoadMix, minLoadMix, intakeMuffling (lower=more open), exhaustAudioMufflingBaseCoef, eqFundamentalGain",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "source_section": null,
+   "evidence": "All names present; mainGain in dB; lower intakeMuffling makes engine layer more open.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-036",
+   "note": "02 - JBeam & Physics/Engine & Exhaust Audio (soundConfig).md",
+   "claim": "Start from a vanilla engine matching cylinders/layout and leave mainGain headroom; tune base before forced induction",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "source_section": null,
+   "evidence": "Page advises starting from a similar vanilla vehicle, leaving headroom for starter/afterfire/turbo, and tuning engine+exhaust before bringing FI forward.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-037",
+   "note": "02 - JBeam & Physics/Engine & Exhaust Audio (soundConfig).md",
+   "claim": "Live-tune in World Editor (F11) > Audio > Engine Audio Debug",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "source_section": null,
+   "evidence": "Engine Audio Debug tool is under the World Editor Audio tab and can copy values back to JBeam. F11 not mentioned on the page.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-038",
+   "note": "02 - JBeam & Physics/Engine & Exhaust Audio (soundConfig).md",
+   "claim": "\"isExhaust\" goes on beams forming the exhaust path; damage moves where exhaust sound and smoke emit",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "source_section": null,
+   "evidence": "isExhaust is on beams; breaks can move sound and effects to the break point. Smoke is not specifically mentioned.",
+   "correction": null,
+   "install_check": "grep isExhaust in vanilla *_exhaust*.jbeam"
+  },
+  {
+   "id": "B-powertrain-lua-039",
+   "note": "02 - JBeam & Physics/Engine & Exhaust Audio (soundConfig).md",
+   "claim": "Per-outlet node modifiers exhaustAudioMufflingCoef, exhaustAudioGainChange, afterFireAudioCoef, afterFireVolumeCoef, afterFireMufflingCoef, afterFireVisualCoef",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "source_section": null,
+   "evidence": "All listed; outlet audio/afterfire modifiers go on the final outlet nodes.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-040",
+   "note": "02 - JBeam & Physics/Aerodynamics, Buoyancy & Thrusters.md",
+   "claim": "beamType SUPPORT/ANISOTROPIC/BOUNDED(CPU-heavy)/LBEAM(3 nodes)/PRESSURED(inverse to length) semantics",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": null,
+   "evidence": "Docs match each description, incl. BOUNDED 'computationally expensive' and PRESSURED force inversely proportional to length.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-041",
+   "note": "02 - JBeam & Physics/Aerodynamics, Buoyancy & Thrusters.md",
+   "claim": "beamSpring 0 damping beams avoid duplicate-beam console warning",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": null,
+   "evidence": "Docs say beamSpring 0 beams are not reported as duplicates.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-042",
+   "note": "02 - JBeam & Physics/Aerodynamics, Buoyancy & Thrusters.md",
+   "claim": "Triangle dragCoef ~10 for panels, liftCoef 80-120 spoilers, stallAngle default 0.58 rad, skinDragCoef",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triangles/",
+   "source_section": null,
+   "evidence": "All values stated; dragCoef default 100, liftCoef defaults to dragCoef.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-043",
+   "note": "02 - JBeam & Physics/Aerodynamics, Buoyancy & Thrusters.md",
+   "claim": "pressure (Pa, no ambient) vs pressurePSI (adds fixed 101325 Pa); pressureGroup for flotation",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triangles/",
+   "source_section": null,
+   "evidence": "Matches.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-044",
+   "note": "02 - JBeam & Physics/Aerodynamics, Buoyancy & Thrusters.md",
+   "claim": "groundModel lowercase; spike_strip deflates tires; triangleType NONCOLLIDABLE",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triangles/",
+   "source_section": null,
+   "evidence": "Matches; default groundModel asphalt; NORMALTYPE default.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-045",
+   "note": "02 - JBeam & Physics/Aerodynamics, Buoyancy & Thrusters.md",
+   "claim": "breakGroup array on triangles works but unsupported in beam debug visualization",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triangles/",
+   "source_section": null,
+   "evidence": "Matches.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-046",
+   "note": "02 - JBeam & Physics/Aerodynamics, Buoyancy & Thrusters.md",
+   "claim": "thrusters header [\"id1:\",\"id2:\",\"factor\",\"thrustLimit\",\"control\"], force on id2 toward id1, control = electrics name or \"auto\"",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/thrusters/",
+   "source_section": null,
+   "evidence": "Matches; 'auto' bases control on current velocity.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-047",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+   "claim": "JBeam electrics section with customValues and smoothers, since v0.34",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/electrics/",
+   "source_section": null,
+   "evidence": "Supported 0.34 to latest; headers [electricsName, electricsFunction, electricsDefault] and [electricsName, smootherType, params].",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-048",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+   "claim": "smootherType values exponential, temporal, temporalNonLinear",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/electrics/",
+   "source_section": null,
+   "evidence": "Exactly these three.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-049",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+   "claim": "Inspect electrics with dump(electrics) in console",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/",
+   "source_section": null,
+   "evidence": "Select the vehicle in console and run dump(electrics).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-050",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+   "claim": "Any .lua under /vehicles/<name>/lua/ auto-loads for that vehicle",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://beamng.com/game/news/blog/first-vehicle-lua-mod",
+   "source_section": null,
+   "evidence": "Official 2014 blog: create a lua folder in the vehicle folder; the game loads any .lua there. Old source; not restated in current docs.",
+   "correction": null,
+   "install_check": "check a vanilla vehicle folder for lua/*.lua and how lua/vehicle/main.lua loads them"
+  },
+  {
+   "id": "B-powertrain-lua-051",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+   "claim": "Vehicle-folder lua uses callbacks M.onInit / M.onReset / M.updateGFX",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://beamng.com/game/news/blog/first-vehicle-lua-mod",
+   "source_section": null,
+   "evidence": "Official blog names init, reset and updateGFX(dt) as auto-called functions (M.init, M.updateGFX). onInit/onReset not documented for these modules; extensions docs list onExtensionLoaded, onUpdate, onGuiUpdate.",
+   "correction": "Sources disagree: the Vehicle-Specific Bindings docs list M.onInit(), M.onReset(), M.updateGFX(dt) for vehicles/<v>/lua/*.lua (https://documentation.beamng.com/modding/input/vehicle-specific-bindings/); the blog example uses init/reset/updateGFX (https://beamng.com/game/news/blog/first-vehicle-lua-mod); controllerTemplate.lua exports init/reset/updateGFX. Check a stock vehicle's lua folder.",
+   "install_check": "grep -n 'reset\\|onReset' lua/vehicle/main.lua and lua/vehicle/extensions/*.lua"
+  },
+  {
+   "id": "B-powertrain-lua-052",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+   "claim": "Always export M.onReset so R clears state (linter warns if missing)",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "contradicted",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/vehicle/controller.lua reset/resetSecondStage; lua/vehicle/controller/**/*.lua: 90 of 113 export M.reset, 0 export M.onReset; lua/vehicle/extensions/*.lua: 12 export M.onReset; lua/vehicle/main.lua hooks onReset",
+   "evidence": "Controllers use M.reset (init is re-run if missing); onReset is the extension hook. A linter demanding M.onReset on controllers is wrong.",
+   "correction": "Controllers export M.reset (if absent, init is called again on reset). Vehicle extensions use the onReset hook. Neither is mandatory.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "B-powertrain-lua-053",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+   "claim": "updateFixedStep(dtSim) runs at 2000 Hz",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "contradicted",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/vehicle/controller.lua: fixedStepTime = 1/100, updateWithFixedStep; lua/vehicle/main.lua onPhysicsStep calls controller.update",
+   "evidence": "lua/vehicle/controller.lua 0.40.6.0: fixedStepTime = 1/100; cacheControllerFunctions adds controller.update to the per-step list and controller.updateFixedStep to the 100 Hz list.",
+   "correction": "updateFixedStep runs at 100 Hz (controller.lua: fixedStepTime = 1/100). The controller function called on every 2000 Hz physics step is `update(dt)`: cacheControllerFunctions registers controller.update for the physics step; 'updatePhysicsStep' is only its profiler label.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "B-powertrain-lua-054",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+   "claim": "Put most logic in updateGFX(dt), which runs per graphics frame",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "staff-forum",
+   "source_url": "https://www.beamng.com/goto/post?id=1107989",
+   "source_section": null,
+   "evidence": "Staff warned that running code each 2000 Hz physics step easily causes performance issues; updateGFX runs once per graphics frame (graphics >= 20 Hz per official VM page).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-055",
+   "note": "04 - Configs, Lua & Gameplay/Virtual Machines (VLUA, GELUA & UI).md",
+   "claim": "Three VM types VLUA (/lua/vehicle/, one per vehicle, own thread), GELUA (/lua/ge/, main thread), UI (/ui/, separate process each); /lua/common shared",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/programming/virtualmachines/",
+   "source_section": null,
+   "evidence": "Matches; page adds /lua/common is not a data-passing mechanism and a legacy TS VM exists.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-056",
+   "note": "04 - Configs, Lua & Gameplay/Virtual Machines (VLUA, GELUA & UI).md",
+   "claim": "VLUA 2000 Hz via onPhysicsStep and onGraphicsStep; GELUA update and onGuiUpdate",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/programming/virtualmachines/",
+   "source_section": null,
+   "evidence": "Matches; graphics at least 20 Hz guaranteed.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-057",
+   "note": "04 - Configs, Lua & Gameplay/Virtual Machines (VLUA, GELUA & UI).md",
+   "claim": "Reload hotkeys Ctrl+R (active vehicle), Ctrl+Shift+R (all), Ctrl+L (GELUA), F5 (UI)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/programming/virtualmachines/",
+   "source_section": null,
+   "evidence": "Matches; select vehicle with Tab before Ctrl-R.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-058",
+   "note": "04 - Configs, Lua & Gameplay/Virtual Machines (VLUA, GELUA & UI).md",
+   "claim": "Cross-VM calls: obj:queueGameEngineLua, be:getPlayerVehicle(0):queueLuaCommand, be:queueAllObjectLua, BeamEngine:queueAllObjectLua, bngApi.engineLua",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/programming/virtualmachines/",
+   "source_section": "Communication",
+   "evidence": "All function names match the official table. Also: BeamEngine:queueAllObjectLuaExcept, guihooks.trigger to UI.",
+   "correction": "Add guihooks.trigger (Lua->UI) and queueAllObjectLuaExcept.",
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-059",
+   "note": "04 - Configs, Lua & Gameplay/Virtual Machines (VLUA, GELUA & UI).md",
+   "claim": "Use VLUA mailboxes for high-frequency telemetry (gauges, external bridges)",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/programming/virtualmachines/",
+   "source_section": "Mailboxes",
+   "evidence": "Mailboxes: GELUA writes be:sendToMailbox(addr,data), VLUA reads obj:getLastMailbox(addr); data-only, polled, faster than queues. Only GELUA->VLUA direction documented, so not for sending telemetry out of a vehicle.",
+   "correction": "Mailboxes are GELUA->VLUA only. For HUD apps use streams or guihooks; since v0.39 guihooks.trigger reaches only the main UI, not vehicle HTML textures (https://beamng.com/game/news/patch/beamng-drive-v0-39/), so dashboard screens get data from their JBeam controller.",
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-060",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": ".pc file has \"format\": 2, model, parts, vars, paints",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/configs/",
+   "source_section": null,
+   "evidence": "Docs list format and model ('leave as is', value not given), parts, vars, paints (3 slots) and licenseName. Says to remove paints and licenseName from mod configs.",
+   "correction": "Mention licenseName; for mods remove paints/licenseName and use defaultPaintName1-3 in info file.",
+   "install_check": "open any vanilla vehicles/*/*.pc and check 'format' value"
+  },
+  {
+   "id": "B-powertrain-lua-061",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": "paints entries have baseColor RGBA, metallic, roughness, clearcoat, clearcoatRoughness; up to 3",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_paints/paint_definition",
+   "source_section": null,
+   "evidence": "Keys correct and paints array is three objects. But baseColor alpha is a legacy chrominess value not supported by PBR, so 1.2 alpha in example is meaningless.",
+   "correction": "Use alpha 1 (legacy); prefer named paints via defaultPaintName1-3 for mods.",
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-062",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": "Paints multiply onto R/G/B channels of colorPaletteMap",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_paints/paint_materials_intro/",
+   "source_section": null,
+   "evidence": "Paint materials intro: red, green, blue of the color palette map select palette 1, 2, 3; the user's palette color is multiplied by the material properties; transparent means not colorable.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "B-powertrain-lua-063",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": "Saved via Parts Configurator (Ctrl+W) > Save & Load",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/configs/",
+   "source_section": null,
+   "evidence": "Docs: parts selector > Save&Load; no hotkey given.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-064",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": "info.json fields Name, Brand, Country, Body Style, Type",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/configs/",
+   "source_section": null,
+   "evidence": "Docs mention name, brand, default_pc, defaultPaintName and paints; other fields used for filters, not named.",
+   "correction": "Add default_pc and paints. Install check (game 0.40.6.0, What Official Content Uses): Type is in all 125 vehicle info.json files, Country in 42 and Body Style in 32, so the keys are real; the docs do not describe what they do.",
+   "install_check": "open vehicles/<vanilla>/info.json"
+  },
+  {
+   "id": "B-powertrain-lua-065",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": "info_<config>.json fields Configuration, Description, Transmission, Value, default_color",
+   "also_in": [],
+   "status": "outdated",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_paints/paint_definition",
+   "source_section": null,
+   "evidence": "Configuration, Description, Value, Transmission documented; default paint fields are defaultPaintName1/2/3 (paint system since 0.37). No default_color.",
+   "correction": "Replace default_color with defaultPaintName1..3.",
+   "install_check": "open vanilla info_*.json"
+  },
+  {
+   "id": "B-powertrain-lua-066",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": "Thumbnail: 16:9 .png named like config",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/configs/",
+   "source_section": null,
+   "evidence": "Docs: thumbnails in same folder as configs; defaults are very large so resize and convert to JPG. No aspect ratio given.",
+   "correction": "Allow .jpg; aspect ratio unverified.",
+   "install_check": "ls vehicles/<vanilla>/*.jpg *.png"
+  },
+  {
+   "id": "B-powertrain-lua-067",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": "Thumbnail Generator fixed and updated in v0.40",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40/",
+   "source_section": null,
+   "evidence": "0.40 notes: thumbnail generator fixed and improved after breaking in 0.39; new Thumbnail Generator Showroom level.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "B-powertrain-lua-068",
+   "note": "agent-pack/AGENTS.md",
+   "claim": "Config Sanity (v0.40.5): .pc $fuel must never exceed mainTank.fuelCapacity",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-5",
+   "source_section": "Vehicles: Cherrier Percheron",
+   "evidence": "0.40.5 only fixed some vanilla Percheron configs whose PC fuel variables exceeded tank capacity (and mislabeled left/right tank vars). No new rule or validation. $fuel may also drive electricBattery startingCapacity (kWh) per docs.",
+   "correction": "State as advice: keep startingFuelCapacity variables <= capacity; $fuel may feed batteries (kWh) or other tank names, so compare to the tank it actually feeds.",
+   "install_check": "grep '\\$fuel' in vehicles/*/*.jbeam to see which storages use it"
+  },
+  {
+   "id": "B-powertrain-lua-069",
+   "note": "agent-pack/AGENTS.md",
+   "claim": "Every JBeam part declares a non-empty slotType",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "content/vehicles/*.zip: 21,336 parts in 5,294 jbeam files; lua/common/jbeam/io.lua",
+   "evidence": "Every official part has slotType (142 as a list, none empty). The loader logs 'part does not have a slot type' and ignores parts whose slotType is not a string or table.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  }
+ ],
+ "missing_topics": [
+  "EV setups must set vehicleController shiftLogicName 'electricMotor' (official shift-logic doc).",
+  "Default vehicleController requires the engine device to be named mainEngine (staff forum).",
+  "pressureTank keys capacity (m3), isPrimarySupply, showOnDebugGraph, gasMolarMass.",
+  "JBeam electrics customValues/smoothers table headers.",
+  "guihooks.trigger and BeamEngine:queueAllObjectLuaExcept for cross-VM messaging; mailbox API be:sendToMailbox / obj:getLastMailbox.",
+  ".pc licenseName and advice to strip paints/licenseName from mod configs; info_*.json defaultPaintName1-3, Drivetrain, Fuel Type, Induction Type, Power, Torque, Weight fields.",
+  "Engine audio step: check exterior, hood and interior cameras; Engine Audio Debug can copy values back to JBeam.",
+  "0.40.5 raised modded engine/exhaust volume; 0.40 clamped combustion engine gains to max 0 (check impact on mainGain).",
+  "Rotator required fields (name, group, node1, node2, nodeS, nodeArm, wheelDir) and torque reaction keys."
+ ],
+ "notes": "Official Powertrain JBeam page is only a 'TODO' stub (2021), and wiki.beamng.com now redirects to docs; the archive mirror is blocked, so powertrain device details rest on staff-reviewed forum posts. Official turbocharger docs do not exist; turbo keys rest on one community post. No fetched page shows game version 0.40.6; docs pages show 0.40.2.0 nav and dates up to 2026-10-21. 0.40.6 notes have no modding-relevant items. updateFixedStep and onReset lack official sources; the linter's literal 'M.onReset' check and the $fuel>fuelCapacity error should be softened."
+}

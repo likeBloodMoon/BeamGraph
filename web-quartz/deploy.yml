@@ -1,0 +1,54 @@
+name: Deploy BeamGraph (Quartz 4) to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Quartz dependencies
+        run: npm ci
+      - name: Sync vault into Quartz content/
+        run: |
+          rm -rf content
+          mkdir -p content
+          cp "00 - Start Here/index.md" content/index.md
+          for dir in "00 - Start Here" "01 - 3D & Collada Pipeline" "02 - JBeam & Physics" "03 - Materials & Textures" "04 - Configs, Lua & Gameplay" "05 - Levels & World Editor" "06 - Repair, Migration & Troubleshooting" "07 - Golden Starters" "10 - Script Mods & Protocols" "11 - UI & HUD Apps" "12 - Publishing & Support" "99 - Templates & Canvases"; do
+            cp -r "$dir" content/
+          done
+      - name: Build static site
+        run: npx quartz build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

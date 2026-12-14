@@ -1,0 +1,5 @@
+{
+  "myhandle.mymod.title": "My Mod",
+  "myhandle.mymod.description": "Short description shown in the UI.",
+  "myhandle.mymod.lapTime": "Lap time: {{time}}"
+}

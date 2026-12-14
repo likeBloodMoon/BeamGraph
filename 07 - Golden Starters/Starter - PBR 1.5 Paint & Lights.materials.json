@@ -1,0 +1,79 @@
+{
+  "my_car_main": {
+    "name": "my_car_main",
+    "mapTo": "my_car_main",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/my_car/my_car_main_b.color.png",
+        "normalMap": "/vehicles/my_car/my_car_main_nm.normal.png",
+        "ambientOcclusionMap": "/vehicles/my_car/my_car_main_ao.data.png",
+        "roughnessMap": "/vehicles/my_car/my_car_main_r.data.png",
+        "metallicMap": "/vehicles/my_car/my_car_main_m.data.png",
+        "colorPaletteMap": "/vehicles/my_car/my_car_main_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.05
+      },
+      {
+        "baseColorMap": "/vehicles/my_car/my_car_details_b.color.png",
+        "normalMap": "/vehicles/my_car/my_car_details_nm.normal.png",
+        "opacityMap": "/vehicles/my_car/my_car_details_o.data.png",
+        "roughnessMap": "/vehicles/my_car/my_car_details_r.data.png",
+        "metallicMap": "/vehicles/my_car/my_car_details_m.data.png"
+      },
+      {},
+      {}
+    ]
+  },
+  "my_car_lights": {
+    "name": "my_car_lights",
+    "mapTo": "my_car_lights",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/my_car/my_car_lights_b.color.png",
+        "normalMap": "/vehicles/my_car/my_car_lights_nm.normal.png",
+        "roughnessMap": "/vehicles/my_car/my_car_lights_r.data.png",
+        "metallicMap": "/vehicles/my_car/my_car_lights_m.data.png",
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "my_car_lights_on": {
+    "name": "my_car_lights_on",
+    "mapTo": "my_car_lights_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/my_car/my_car_lights_b.color.png",
+        "normalMap": "/vehicles/my_car/my_car_lights_nm.normal.png",
+        "roughnessMap": "/vehicles/my_car/my_car_lights_r.data.png",
+        "metallicMap": "/vehicles/my_car/my_car_lights_m.data.png",
+        "emissiveMap": "/vehicles/my_car/my_car_lights_e.data.png",
+        "emissiveFactor": [1, 1, 1],
+        "emissiveIntensityNits": 3500,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ]
+  }
+}

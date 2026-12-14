@@ -1,0 +1,1431 @@
+{
+  "title": "BeamNG.drive Engineering Guardrails (BeamGraph v1.5.0-beta)",
+  "intro": "Rules for AI agents editing BeamNG.drive vehicles, materials, Lua scripts and levels. They were checked against official docs and patch notes up to v0.40.6 and against a 0.40.6.0 install. Follow them, and never assume Unity, Unreal or DirectX conventions.",
+  "sections": [
+    {
+      "id": "install",
+      "number": 0,
+      "title": "Ground yourself on the user's install first"
+    },
+    {
+      "id": "vfs",
+      "number": 1,
+      "title": "Coordinate system and packaging (VFS)"
+    },
+    {
+      "id": "jbeam",
+      "number": 2,
+      "title": "JBeam (`*.jbeam`)"
+    },
+    {
+      "id": "materials",
+      "number": 3,
+      "title": "Materials, textures and v0.39+ lighting (`main.materials.json`)"
+    },
+    {
+      "id": "lua",
+      "number": 4,
+      "title": "Lua virtual machines (`VLUA` / `GELUA` / `UI`)"
+    },
+    {
+      "id": "levels",
+      "number": 5,
+      "title": "Levels (`items.level.json`, `*.forest4.json`, `map.json`)"
+    },
+    {
+      "id": "extras",
+      "number": null,
+      "title": "Plates, decals, sky, UI and configs"
+    },
+    {
+      "id": "verify",
+      "number": 6,
+      "title": "Spec first, then verify before delivery"
+    },
+    {
+      "id": "script-mods",
+      "number": 7,
+      "title": "Script mods, input and protocols (details: `10 - Script Mods & Protocols/`)"
+    },
+    {
+      "id": "ui",
+      "number": 8,
+      "title": "HUD apps, Vue UI mods and translations (details: `11 - UI & HUD Apps/`)"
+    },
+    {
+      "id": "gameplay",
+      "number": 9,
+      "title": "Gameplay content (details: `04 - Configs, Lua & Gameplay/`)"
+    },
+    {
+      "id": "publishing",
+      "number": 10,
+      "title": "Packing and publishing (details: `12 - Publishing & Support/`)"
+    }
+  ],
+  "retired_ids": [],
+  "rules": [
+    {
+      "id": "BG-INSTALL-001",
+      "section": "install",
+      "strength": "must",
+      "text": "BeamGraph ships no game data. Before relying on any part name, slot type, powertrain device or value for an official vehicle, look it up in the user's own install.",
+      "policy": true
+    },
+    {
+      "id": "BG-INSTALL-002",
+      "section": "install",
+      "strength": "should",
+      "text": "`python scripts/beamgraph.py extract` builds a local, git-ignored index in `_ref/`. Re-run it when `_ref/manifest.json` `game_version` no longer matches the game. Ask the user for the game path if auto-detection fails.",
+      "policy": true
+    },
+    {
+      "id": "BG-INSTALL-003",
+      "section": "install",
+      "strength": "advice",
+      "text": "`python scripts/beamgraph.py query <model>` / `query <model> powertrain` / `query find --slot-type <type>` return the real values with their source file.",
+      "policy": true
+    },
+    {
+      "id": "BG-INSTALL-004",
+      "section": "install",
+      "strength": "must",
+      "text": "The game folder and user folder are **read-only**: never write, move or delete there.",
+      "policy": true
+    },
+    {
+      "id": "BG-INSTALL-005",
+      "section": "install",
+      "strength": "must",
+      "text": "Never copy official files wholesale into a mod or repo, and never commit `_ref/`.",
+      "policy": true
+    },
+    {
+      "id": "BG-INSTALL-006",
+      "section": "install",
+      "strength": "must",
+      "text": "When a rule below and the local index disagree, the index wins. Report the conflict and run `python scripts/beamgraph.py verify-rules`.",
+      "policy": true
+    },
+    {
+      "id": "BG-VFS-001",
+      "section": "vfs",
+      "strength": "must",
+      "text": "Vehicle axes: `-Y` = forward, `+Y` = backward, `+X` = left, `-X` = right, `+Z` = up. Forward is **NOT** `+X`.",
+      "claims": [
+        "A-jbeam-structure-024",
+        "C-materials-pipeline-059"
+      ]
+    },
+    {
+      "id": "BG-VFS-002",
+      "section": "vfs",
+      "strength": "must",
+      "text": "User folder (v0.37+): Windows `%LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\`, Linux `~/.local/share/BeamNG/BeamNG.drive/current/`.",
+      "claims": [
+        "C-materials-pipeline-076",
+        "E-versions-ui-gameplay-003",
+        "E-versions-ui-gameplay-004",
+        "L-publishing-060"
+      ]
+    },
+    {
+      "id": "BG-VFS-003",
+      "section": "vfs",
+      "strength": "must",
+      "text": "Packed mods MUST place the game's root folders (`vehicles/`, `levels/`, `art/`, `ui/`, `lua/`, `scripts/`, ...) directly at ZIP root, never inside an extra wrapper folder.",
+      "claims": [
+        "L-publishing-001",
+        "L-publishing-003",
+        "L-publishing-006",
+        "J-lua-mods-004",
+        "K-ui-apps-051",
+        "H-levels-019"
+      ],
+      "corrections": [
+        "C-materials-pipeline-079"
+      ]
+    },
+    {
+      "id": "BG-VFS-004",
+      "section": "vfs",
+      "strength": "advice",
+      "text": "Best practice: write full virtual paths (`/vehicles/<name>/...` or `/levels/<name>/...`).",
+      "claims": [
+        "C-materials-pipeline-081",
+        "E-versions-ui-gameplay-007"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-001",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "A vehicle with a combustion engine or a gearbox MUST declare `[\"vehicleController\", {}]` in `\"controller\"` (in any loaded part, not necessarily `main`): every such official vehicle in game 0.40.6.0 does.",
+      "claims": [
+        "A-jbeam-structure-033",
+        "B-powertrain-lua-017",
+        "F-install-018"
+      ],
+      "corrections": [
+        "F-install-019",
+        "A-jbeam-structure-008"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-002",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Declare `vehicleController` on other drivable vehicles too; the install gives no counter-example, and the docs ask every vehicle or prop for `vehicleController` or `dummy`.",
+      "claims": [
+        "A-jbeam-structure-033"
+      ],
+      "corrections": [
+        "F-install-019"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-003",
+      "section": "jbeam",
+      "strength": "advice",
+      "text": "When no controller is declared the game adds `dummy` by itself, which is what 81 official props and trailers rely on.",
+      "claims": [],
+      "corrections": [
+        "G-install-015",
+        "F-install-019"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-004",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Only one part per vehicle may be `\"slotType\": \"main\"`.",
+      "claims": [],
+      "corrections": [
+        "A-jbeam-structure-008"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-005",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "Any `{\"key\": val}` scope modifier row in `nodes`/`beams`/`triangles`/`hydros` leaks to every row below it.",
+      "claims": [
+        "A-jbeam-structure-002"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-006",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Reset `group`, `breakGroup`, `breakGroupType`, `deformGroup` and `deformationTriggerRatio` at block end.",
+      "claims": [
+        "A-jbeam-structure-002"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-007",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "Physics runs at `2000 Hz` (0.5 ms step).",
+      "claims": [
+        "A-jbeam-structure-093",
+        "B-powertrain-lua-056",
+        "J-lua-mods-021",
+        "E-versions-ui-gameplay-072"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-008",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Avoid zero-length beams: the loader warns `zero size beam between nodes` when both nodes share a position, and it errors and disables a beam that has the same node at both ends.",
+      "claims": [
+        "A-jbeam-structure-095",
+        "E-versions-ui-gameplay-061"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-009",
+      "section": "jbeam",
+      "strength": "advice",
+      "text": "If a node jitters or explodes, raise `nodeWeight` or lower `beamSpring`/`beamDamp`.",
+      "claims": [],
+      "corrections": [
+        "A-jbeam-structure-094"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-010",
+      "section": "jbeam",
+      "strength": "advice",
+      "text": "There is no numeric stiffness limit: official content routinely exceeds `beamSpring / nodeWeight` of `1.5e6`, so any such threshold is only a heuristic, and `sqrt(sum k / m)` is in rad/s, not Hz.",
+      "claims": [],
+      "corrections": [
+        "F-install-007",
+        "A-jbeam-structure-094"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-011",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Reset `deformationTriggerRatio` right after the target beams so it does not leak: continuous deformation checks are CPU-expensive (a performance cost, not an error).",
+      "claims": [
+        "A-jbeam-structure-053"
+      ],
+      "corrections": [
+        "F-install-023"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-012",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "Torsionbars and rails are NOT broken directly by `breakGroup`. They break when a breakable beam between 2 consecutive nodes breaks (slidenodes cannot be broken by a group).",
+      "claims": [
+        "A-jbeam-structure-040",
+        "A-jbeam-structure-050"
+      ],
+      "corrections": [
+        "A-jbeam-structure-048"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-013",
+      "section": "jbeam",
+      "strength": "advice",
+      "text": "A community technique (not in the docs) for breaking torsionbars and rails is a zero-spring dummy beam (`breakGroupType: 1`, `disableMeshBreaking: true`, `disableTriangleBreaking: true`) in the `breakGroup`.",
+      "claims": [
+        "A-jbeam-structure-051"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-014",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Keep torsionbar lever angles close to `90°`.",
+      "claims": [
+        "A-jbeam-structure-045"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-015",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Pressure wheels: `numRays` on the assembled wheel should be an **even integer** (docs; `10` to `20` recommended, `16` in most official wheel parts).",
+      "claims": [
+        "A-jbeam-structure-056"
+      ],
+      "corrections": [
+        "F-install-005",
+        "G-install-013"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-016",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Official hub and brake parts also carry odd `numRays` values (`3`, `5`) that the wheel part replaces, so do not \"fix\" those.",
+      "claims": [],
+      "corrections": [
+        "F-install-005",
+        "G-install-013"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-017",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Don't set `hubcapWidth` (center node rigidifier) to `0` (`0.06` is common).",
+      "claims": [
+        "F-install-006"
+      ],
+      "corrections": [
+        "A-jbeam-structure-060"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-018",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Keep hub beam damping `< 10`.",
+      "claims": [
+        "A-jbeam-structure-059"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-019",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "Every `powertrain` `connectedWheel` must match a wheel `name`.",
+      "claims": [
+        "B-powertrain-lua-003"
+      ],
+      "corrections": [
+        "A-jbeam-structure-068"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-020",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "The `slots2` header is `[\"name\", \"allowTypes\", \"denyTypes\", \"default\", \"description\"]`.",
+      "claims": [
+        "A-jbeam-structure-006"
+      ],
+      "corrections": [
+        "F-install-003"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-021",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "`denyTypes` only checks parts whose `slotType` is a table.",
+      "claims": [
+        "A-jbeam-structure-009"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-022",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "`nodeOffset` requires explicit `pos` on flexbodies.",
+      "claims": [
+        "A-jbeam-structure-010"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-023",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Avoid gimbal lock by putting only ONE axis per `nodeRotate1`/`nodeRotate2`.",
+      "claims": [
+        "A-jbeam-structure-011"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-024",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "v0.40 occupants: never write `occupantSlots` (it is internal to `occupant_generic`).",
+      "claims": [
+        "F-install-004"
+      ],
+      "corrections": [
+        "A-jbeam-structure-070",
+        "E-versions-ui-gameplay-020"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-025",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "Add a `slots2` row per seat with `allowTypes` `[\"seat_occupant\"]` and default `\"occupant_generic\"`, plus `\"occupantSystem\": {\"enabled\": true, \"version\": 1}` (vanilla puts it in frame/body JBeam since v0.40.4).",
+      "claims": [
+        "F-install-004",
+        "G-install-020",
+        "E-versions-ui-gameplay-019"
+      ],
+      "corrections": [
+        "A-jbeam-structure-071",
+        "A-jbeam-structure-074",
+        "E-versions-ui-gameplay-020"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-026",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "Pass the seat variables (`$seatID`, `$TriggerHighlightMesh`, 7 `$occupant_attachnode*` nodes) and set `$isDriver` (`\"LHD\"`/`\"RHD\"`) on the driver seat: without `$isDriver` every seat is a passenger seat and the vehicle cannot be driven.",
+      "claims": [
+        "A-jbeam-structure-073",
+        "G-install-020"
+      ],
+      "corrections": [
+        "A-jbeam-structure-075",
+        "E-versions-ui-gameplay-021",
+        "E-versions-ui-gameplay-020"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-027",
+      "section": "jbeam",
+      "strength": "advice",
+      "text": "Reusing one seat part in the driver and passenger slots of a `.pc` config is normal in official configs. Duplicate `$seatID` values log `Duplicate occupant slot id` and drop the second slot (spawn instability from duplicate seats is unconfirmed).",
+      "claims": [
+        "A-jbeam-structure-080"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-028",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "`triggers2` supports unique `\"mesh\"` highlighting, `*.interaction.json` and `actionsEnabled`.",
+      "claims": [
+        "E-versions-ui-gameplay-034",
+        "E-versions-ui-gameplay-038",
+        "E-versions-ui-gameplay-039",
+        "F-install-017"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-029",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Couplers: `couplerLock: true` blocks manual detach (L key) but keeps discovery; `couplerWeld: true` blocks reattach and excludes the coupler from discovery.",
+      "claims": [
+        "A-jbeam-structure-084",
+        "A-jbeam-structure-085",
+        "G-install-024"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-030",
+      "section": "jbeam",
+      "strength": "should",
+      "text": "Career freight `cargoStorage` parts should include `\"cargo_load_\"` in their JBeam part name (this sets the shop purchase category).",
+      "claims": [
+        "G-install-024"
+      ],
+      "corrections": [
+        "A-jbeam-structure-088"
+      ]
+    },
+    {
+      "id": "BG-JBEAM-031",
+      "section": "jbeam",
+      "strength": "must",
+      "text": "Never mix `\"passenger\"` (`[seatId]Occupant`, 89 kg default) with freight types in `cargoStorage`.",
+      "claims": [
+        "A-jbeam-structure-089",
+        "A-jbeam-structure-078",
+        "A-jbeam-structure-091"
+      ]
+    },
+    {
+      "id": "BG-MAT-001",
+      "section": "materials",
+      "strength": "must",
+      "text": "Normal maps are OpenGL (`Y+`, `R=X, G=Y`), NOT DirectX (`Y-`).",
+      "claims": [
+        "C-materials-pipeline-023"
+      ]
+    },
+    {
+      "id": "BG-MAT-002",
+      "section": "materials",
+      "strength": "must",
+      "text": "Single-channel maps (roughness, metallic, AO, opacity, clearcoat, height) MUST be **8-bit grayscale `*.data.png`** or **`*.dataR.png`** (cooks to BC4).",
+      "claims": [
+        "C-materials-pipeline-024",
+        "C-materials-pipeline-025",
+        "E-versions-ui-gameplay-065"
+      ]
+    },
+    {
+      "id": "BG-MAT-003",
+      "section": "materials",
+      "strength": "should",
+      "text": "An RGB `*.data.png` cooks to BC7 and uses 2 to 4× the VRAM.",
+      "claims": [
+        "C-materials-pipeline-024",
+        "E-versions-ui-gameplay-065"
+      ],
+      "corrections": [
+        "E-versions-ui-gameplay-066"
+      ]
+    },
+    {
+      "id": "BG-MAT-004",
+      "section": "materials",
+      "strength": "must",
+      "text": "Texture minimum size is `16×16`, power of two only.",
+      "claims": [
+        "C-materials-pipeline-028",
+        "C-materials-pipeline-029",
+        "E-versions-ui-gameplay-067"
+      ]
+    },
+    {
+      "id": "BG-MAT-005",
+      "section": "materials",
+      "strength": "must",
+      "text": "Always reference `.png` in JSON, never `.dds`.",
+      "claims": [
+        "C-materials-pipeline-010"
+      ]
+    },
+    {
+      "id": "BG-MAT-006",
+      "section": "materials",
+      "strength": "should",
+      "text": "`persistentId` is optional in vehicle materials (official ones almost all omit it). Do not strip it from level or terrain files, where it is a live object ID.",
+      "claims": [],
+      "corrections": [
+        "C-materials-pipeline-011"
+      ]
+    },
+    {
+      "id": "BG-MAT-007",
+      "section": "materials",
+      "strength": "must",
+      "text": "Paintable stages MUST set `\"metallicFactor\": 1` and `\"clearCoatFactor\": 1`.",
+      "claims": [
+        "C-materials-pipeline-006"
+      ]
+    },
+    {
+      "id": "BG-MAT-008",
+      "section": "materials",
+      "strength": "should",
+      "text": "With a `colorPaletteMap` the paint comes from the palette. Instance colour is optional on palette stages (game 0.40.6.0: 520 of 831 set it, 311 do not) and needed on palette-less instance-coloured layers.",
+      "claims": [
+        "C-materials-pipeline-007"
+      ],
+      "corrections": [
+        "F-install-011",
+        "C-materials-pipeline-004"
+      ]
+    },
+    {
+      "id": "BG-MAT-009",
+      "section": "materials",
+      "strength": "should",
+      "text": "Use the key `instanceDiffuse`: `instanceBaseColor` appears in newer docs examples but in no official vehicle material or Lua file.",
+      "claims": [
+        "G-install-018"
+      ],
+      "corrections": [
+        "F-install-011"
+      ]
+    },
+    {
+      "id": "BG-MAT-010",
+      "section": "materials",
+      "strength": "should",
+      "text": "Keep Layer 1 as unmasked paint and Layer 2 as alpha-masked details.",
+      "claims": [
+        "C-materials-pipeline-008"
+      ]
+    },
+    {
+      "id": "BG-MAT-011",
+      "section": "materials",
+      "strength": "should",
+      "text": "Glass uses `translucent: true`, `translucentBlendOp: \"PreMulAlpha\"`, `castShadows: false`.",
+      "claims": [
+        "C-materials-pipeline-013"
+      ]
+    },
+    {
+      "id": "BG-MAT-012",
+      "section": "materials",
+      "strength": "advice",
+      "text": "For decals with `translucentZWrite: true`, `\"LerpAlpha\"` is recommended (not required).",
+      "claims": [],
+      "corrections": [
+        "C-materials-pipeline-014"
+      ]
+    },
+    {
+      "id": "BG-MAT-013",
+      "section": "materials",
+      "strength": "should",
+      "text": "Foliage subsurface scattering requires BOTH Double Sided and Invert Backface Normals (JSON key casing unconfirmed).",
+      "claims": [],
+      "corrections": [
+        "C-materials-pipeline-015"
+      ]
+    },
+    {
+      "id": "BG-MAT-014",
+      "section": "materials",
+      "strength": "must",
+      "text": "v0.39+ emissive lights: keep emissive textures in SDR range and drive brightness with **`emissiveIntensityNits`**.",
+      "claims": [
+        "C-materials-pipeline-016",
+        "E-versions-ui-gameplay-009",
+        "E-versions-ui-gameplay-010"
+      ]
+    },
+    {
+      "id": "BG-MAT-015",
+      "section": "materials",
+      "strength": "should",
+      "text": "Leave `emissiveIgnoreExposure` **OFF** on vehicle lights. The key is real (per layer; `ignoreExposure` is not a key), but no official vehicle or level material sets it.",
+      "claims": [
+        "G-install-018"
+      ],
+      "corrections": [
+        "C-materials-pipeline-017",
+        "E-versions-ui-gameplay-011",
+        "F-install-012"
+      ]
+    },
+    {
+      "id": "BG-MAT-016",
+      "section": "materials",
+      "strength": "should",
+      "text": "A `glowMap` key material needs no `materials.json` entry (it is generated per vehicle), but materials in the common folder still need dummy materials, so do not remove dummies wholesale.",
+      "claims": [
+        "C-materials-pipeline-012"
+      ],
+      "corrections": [
+        "E-versions-ui-gameplay-016"
+      ]
+    },
+    {
+      "id": "BG-MAT-017",
+      "section": "materials",
+      "strength": "should",
+      "text": "`glowMap` thresholds: `<= 0.0001` = `off`, `> 0.0001 and < 0.5` = `on`, `>= 0.5` = `on_intense`.",
+      "claims": [
+        "C-materials-pipeline-035"
+      ]
+    },
+    {
+      "id": "BG-MAT-018",
+      "section": "materials",
+      "strength": "must",
+      "text": "For `materialEmissiveScaling`, `\"on\"` must match `\"off\"` visually except for emissive.",
+      "claims": [
+        "C-materials-pipeline-040"
+      ]
+    },
+    {
+      "id": "BG-LUA-001",
+      "section": "lua",
+      "strength": "should",
+      "text": "Put 99% of vehicle logic in `updateGFX(dt)`.",
+      "claims": [
+        "B-powertrain-lua-054"
+      ]
+    },
+    {
+      "id": "BG-LUA-002",
+      "section": "lua",
+      "strength": "should",
+      "text": "Reserve per-physics-step code for direct physics or torque overrides, with zero table allocations inside it.",
+      "claims": [
+        "B-powertrain-lua-054"
+      ]
+    },
+    {
+      "id": "BG-LUA-003",
+      "section": "lua",
+      "strength": "should",
+      "text": "The official 2000 Hz step is `onPhysicsStep` in `lua/vehicle/main.lua`.",
+      "claims": [
+        "B-powertrain-lua-056",
+        "J-lua-mods-021"
+      ]
+    },
+    {
+      "id": "BG-LUA-004",
+      "section": "lua",
+      "strength": "should",
+      "text": "A controller's `updateFixedStep(dt)` runs at 100 Hz. The per-physics-step (2000 Hz) controller hook is `update(dt)`; `updatePhysicsStep` is only a profiler label, not a function the game calls.",
+      "claims": [],
+      "corrections": [
+        "B-powertrain-lua-053"
+      ]
+    },
+    {
+      "id": "BG-LUA-005",
+      "section": "lua",
+      "strength": "should",
+      "text": "Reset hooks: controllers export `M.reset` (when it is absent the game runs `init` again on reset), and vehicle extensions use the `onReset` hook. Neither is mandatory; use the one that fits the module to clear state on `R`.",
+      "claims": [
+        "J-lua-mods-022"
+      ],
+      "corrections": [
+        "B-powertrain-lua-052",
+        "B-powertrain-lua-051"
+      ]
+    },
+    {
+      "id": "BG-LUA-006",
+      "section": "lua",
+      "strength": "must",
+      "text": "Cross-VM calls must use async queues (`obj:queueGameEngineLua`, `be:getPlayerVehicle(0):queueLuaCommand`, `bngApi.engineLua`) or VLUA mailboxes.",
+      "claims": [
+        "B-powertrain-lua-058",
+        "J-lua-mods-028",
+        "J-lua-mods-029",
+        "J-lua-mods-033",
+        "E-versions-ui-gameplay-054"
+      ]
+    },
+    {
+      "id": "BG-LUA-007",
+      "section": "lua",
+      "strength": "should",
+      "text": "Mailboxes are GELUA → VLUA only; for VLUA → UI telemetry use guihooks/streams.",
+      "claims": [
+        "J-lua-mods-032",
+        "J-lua-mods-031"
+      ],
+      "corrections": [
+        "B-powertrain-lua-059"
+      ]
+    },
+    {
+      "id": "BG-LUA-008",
+      "section": "lua",
+      "strength": "should",
+      "text": "The game has three isolated VMs: `VLUA` (`/lua/vehicle/`, one per vehicle, own thread), `GELUA` (`/lua/ge/`, main thread) and `UI` (`/ui/`, separate process). `/lua/common/` holds shared libraries and is not a message channel.",
+      "claims": [
+        "B-powertrain-lua-055",
+        "J-lua-mods-002"
+      ]
+    },
+    {
+      "id": "BG-LUA-009",
+      "section": "lua",
+      "strength": "must",
+      "text": "VMs share no memory: never attempt direct cross-VM memory access.",
+      "claims": [
+        "J-lua-mods-033"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-001",
+      "section": "levels",
+      "strength": "must",
+      "text": "`items.level.json` and `*.forest4.json` are line-delimited JSON only. NEVER wrap them in `[...]`. Write exactly one compact JSON object per line, with no trailing commas.",
+      "claims": [
+        "D-levels-001",
+        "D-levels-009",
+        "H-levels-003",
+        "H-levels-076",
+        "G-install-001",
+        "G-install-004"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-002",
+      "section": "levels",
+      "strength": "must",
+      "text": "`MeshRoad` uses 8-value nodes: `[x, y, z, width, depth, nx, ny, nz]` (NOT the 4-value `DecalRoad` nodes).",
+      "claims": [
+        "D-levels-022",
+        "D-levels-023",
+        "H-levels-047"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-003",
+      "section": "levels",
+      "strength": "should",
+      "text": "Normalize the `MeshRoad` node normal `(nx, ny, nz)` and supply `topMaterial`, `bottomMaterial` and `sideMaterial`.",
+      "claims": [
+        "D-levels-024",
+        "D-levels-025",
+        "H-levels-054"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-004",
+      "section": "levels",
+      "strength": "must",
+      "text": "Put level groundmodel overrides in `levels/<levelname>/groundModels/*.json` and never edit `gameengine.zip`.",
+      "claims": [
+        "D-levels-056",
+        "D-levels-059",
+        "H-levels-021"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-005",
+      "section": "levels",
+      "strength": "should",
+      "text": "Use the groundmodel keys `hydrodynamicFriction` and `flowBehaviorIndex` (not the old misspelled keys).",
+      "claims": [
+        "D-levels-058"
+      ],
+      "corrections": [
+        "G-install-008"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-006",
+      "section": "levels",
+      "strength": "should",
+      "text": "For overpasses and tunnels, set `\"autoJunction\": false` on the `DecalRoad` (what official levels do) or on the `map.json` segment (documented).",
+      "claims": [
+        "D-levels-037",
+        "H-levels-051"
+      ],
+      "corrections": [
+        "G-install-005"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-007",
+      "section": "levels",
+      "strength": "should",
+      "text": "`TSStatic` collides through `Colmesh-1` by default. Official levels only ever write `collisionType` as `\"Visible Mesh Final\"` or `\"None\"`, so omit the field unless you need one of those.",
+      "claims": [
+        "D-levels-018",
+        "C-materials-pipeline-072"
+      ],
+      "corrections": [
+        "G-install-003"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-008",
+      "section": "levels",
+      "strength": "should",
+      "text": "`GroundCover` scatters grass and clutter procedurally; set `reflectScale: 0` and `shapesCastShadows: false` to protect FPS.",
+      "claims": [
+        "D-levels-068",
+        "D-levels-070",
+        "G-install-010"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-012",
+      "section": "levels",
+      "strength": "must",
+      "text": "A level subfolder's `items.level.json` is loaded only when the parent `items.level.json` has a `{\"class\":\"SimGroup\",\"name\":\"<FolderName>\"}` line; the names must match exactly.",
+      "claims": [
+        "D-levels-003",
+        "H-levels-004"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-013",
+      "section": "levels",
+      "strength": "should",
+      "text": "Forest instances in `*.forest4.json` use item types defined by `internalName` in `art/forest/managedItemData.json`. Do not write the deprecated `*.forest` or `*.forest.json` formats.",
+      "claims": [
+        "H-levels-075",
+        "D-levels-012",
+        "D-levels-014",
+        "H-levels-077"
+      ]
+    },
+    {
+      "id": "BG-PLATE-001",
+      "section": "extras",
+      "strength": "must",
+      "text": "Skia license plates (`version: 3`): author modern plates as `*.sktemplate.json` (`\"version\": 3`, `\"type\": \"licenseplate\"`, formats `30-15` `512x256` / `52-11` `1024x196`), wired with `\"slotType\": \"licenseplate_design_2_1\"` and `\"licenseplate_path\"`.",
+      "claims": [
+        "C-materials-pipeline-046",
+        "C-materials-pipeline-047",
+        "C-materials-pipeline-048",
+        "F-install-014"
+      ]
+    },
+    {
+      "id": "BG-PLATE-002",
+      "section": "extras",
+      "strength": "must",
+      "text": "Never use legacy HTML license plate generators.",
+      "claims": [
+        "C-materials-pipeline-050"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-009",
+      "section": "extras",
+      "strength": "must",
+      "text": "Level decals (`v0.39+`): decal datablocks live in `art/decals/managedDecalData.json` (atlas frames `<= 16`) and instances in `*.decals.json` (delete legacy binary `.decals`).",
+      "claims": [
+        "D-levels-050",
+        "D-levels-051",
+        "D-levels-052",
+        "D-levels-054",
+        "G-install-011"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-010",
+      "section": "extras",
+      "strength": "should",
+      "text": "Outdoor skies (`v0.39+`) use one `TimeOfDay` and one `ScatterSky`. The sky profile comes from `TimeOfDay.celestialProfile` first, then from a `celestial.json` in the level folder (no official level uses either).",
+      "claims": [
+        "D-levels-081",
+        "D-levels-085",
+        "D-levels-086",
+        "G-install-007"
+      ]
+    },
+    {
+      "id": "BG-LEVEL-011",
+      "section": "extras",
+      "strength": "should",
+      "text": "Calibrate sky exposure before EV offsets.",
+      "claims": [],
+      "corrections": [
+        "D-levels-087"
+      ]
+    },
+    {
+      "id": "BG-UI-001",
+      "section": "extras",
+      "strength": "should",
+      "text": "UI stack (CEF): prefer Vue SFCs with DOM/CSS or Canvas 2D over legacy AngularJS or WebGL.",
+      "claims": [
+        "K-ui-apps-007",
+        "K-ui-apps-010"
+      ],
+      "corrections": [
+        "E-versions-ui-gameplay-047",
+        "E-versions-ui-gameplay-052",
+        "K-ui-apps-072"
+      ]
+    },
+    {
+      "id": "BG-UI-002",
+      "section": "extras",
+      "strength": "should",
+      "text": "Vue has been the primary UI framework since v0.39; start from `ui/ui-vue/mods/README.md`.",
+      "claims": [
+        "K-ui-apps-007",
+        "K-ui-apps-008"
+      ],
+      "corrections": [
+        "E-versions-ui-gameplay-047"
+      ]
+    },
+    {
+      "id": "BG-UI-003",
+      "section": "extras",
+      "strength": "should",
+      "text": "`createVueApp` is deprecated in v0.40.",
+      "claims": [
+        "K-ui-apps-009"
+      ]
+    },
+    {
+      "id": "BG-UI-004",
+      "section": "extras",
+      "strength": "advice",
+      "text": "An install check of 0.40.6 found `\"vue\": true` in 41 of 108 official `app.json` files and `app.vue` in 59 of them.",
+      "claims": [
+        "M-install-ui-008",
+        "M-install-ui-009"
+      ]
+    },
+    {
+      "id": "BG-UI-005",
+      "section": "extras",
+      "strength": "should",
+      "text": "Bundle all UI assets locally (external resources are blocked by an allow-list, per community reports).",
+      "claims": [],
+      "corrections": [
+        "E-versions-ui-gameplay-051"
+      ]
+    },
+    {
+      "id": "BG-UI-006",
+      "section": "extras",
+      "strength": "advice",
+      "text": "Use Dear ImGui (`ui_imgui`) for heavy telemetry panels.",
+      "claims": [],
+      "corrections": [
+        "E-versions-ui-gameplay-053"
+      ]
+    },
+    {
+      "id": "BG-CFG-001",
+      "section": "extras",
+      "strength": "advice",
+      "text": "Config sanity (advice; `v0.40.5` fixed some vanilla Percheron configs, no new rule): keep `.pc` starting-fuel variables such as `$fuel` at or below the capacity of the storage they actually feed (`$fuel` may feed other tank names or an `electricBattery` in kWh).",
+      "claims": [],
+      "corrections": [
+        "B-powertrain-lua-068",
+        "E-versions-ui-gameplay-025"
+      ]
+    },
+    {
+      "id": "BG-CFG-002",
+      "section": "extras",
+      "strength": "must",
+      "text": "Every JBeam part must declare a non-empty `slotType`: the loader logs `part does not have a slot type` and ignores a part without one (no official part lacks it).",
+      "claims": [
+        "F-install-002",
+        "B-powertrain-lua-069"
+      ]
+    },
+    {
+      "id": "BG-INPUT-001",
+      "section": "extras",
+      "strength": "advice",
+      "text": "Cameras: `C` cycles cameras. There is no camera ring feature, and Ctrl+C has no in-game camera function in 0.40.6.0.",
+      "claims": [],
+      "corrections": [
+        "C-materials-pipeline-084",
+        "E-versions-ui-gameplay-015"
+      ]
+    },
+    {
+      "id": "BG-QA-001",
+      "section": "verify",
+      "strength": "should",
+      "text": "Before editing files, write a compact task spec listing target files, BeamNG constraints and pass criteria. Avoid dumping entire vaults into a single prompt.",
+      "policy": true
+    },
+    {
+      "id": "BG-QA-002",
+      "section": "verify",
+      "strength": "must",
+      "text": "Always run `python scripts/lint_mod.py <mod_folder_or_zip>` before claiming a mod is complete. It checks VFS layout and packing, HUD apps, Vue UI mods, level and mission `info.json`, translations, files that replace game files, JBeam cross-references, Collada `.dae` mesh/material bindings, PBR 1.5 rules, PNG BC4 grayscale/power-of-two headers, and physics stability ratios.",
+      "policy": true
+    },
+    {
+      "id": "BG-SCRIPT-001",
+      "section": "script-mods",
+      "strength": "must",
+      "text": "GE extensions go in `lua/ge/extensions/<author>/<name>.lua` (loaded as `<author>_<name>`), vehicle ones in `lua/vehicle/extensions/`.",
+      "claims": [
+        "J-lua-mods-001",
+        "J-lua-mods-009"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-002",
+      "section": "script-mods",
+      "strength": "must",
+      "text": "Every extension module is `local M = {}` ... `return M` with hooks exported on `M`.",
+      "claims": [
+        "J-lua-mods-006"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-003",
+      "section": "script-mods",
+      "strength": "should",
+      "text": "Prefix extension and event names with a unique author or mod id.",
+      "claims": [
+        "K-ui-apps-041"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-004",
+      "section": "script-mods",
+      "strength": "must",
+      "text": "Load extensions explicitly: the game does not load them by itself.",
+      "claims": [
+        "J-lua-mods-009"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-005",
+      "section": "script-mods",
+      "strength": "should",
+      "text": "To load an extension at startup, put `setExtensionUnloadMode(\"<name>\", \"manual\")` and then `extensions.load(\"<name>\")` in `scripts/<mod>/modScript.lua`; without the first call the game logs a warning.",
+      "claims": [
+        "M-install-ui-018",
+        "M-install-ui-020",
+        "J-lua-mods-014",
+        "J-lua-mods-015"
+      ],
+      "corrections": [
+        "J-lua-mods-016"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-006",
+      "section": "script-mods",
+      "strength": "advice",
+      "text": "The game marks the modScript route as deprecated in a code comment, so check `core/modmanager.lua` on newer versions.",
+      "claims": [
+        "M-install-ui-019"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-007",
+      "section": "script-mods",
+      "strength": "should",
+      "text": "Use only hooks you can find in the install's `lua/` folder.",
+      "claims": [
+        "J-lua-mods-019"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-008",
+      "section": "script-mods",
+      "strength": "must",
+      "text": "Cross-VM calls are asynchronous Lua strings: GE to vehicle `:queueLuaCommand`, vehicle to GE `obj:queueGameEngineLua`, Lua to UI `guihooks.trigger`, UI to GE `bngApi.engineLua`.",
+      "claims": [
+        "J-lua-mods-028",
+        "J-lua-mods-029",
+        "J-lua-mods-031",
+        "J-lua-mods-033",
+        "K-ui-apps-045"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-009",
+      "section": "script-mods",
+      "strength": "must",
+      "text": "Never send cross-VM calls every frame.",
+      "claims": [
+        "J-lua-mods-037"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-010",
+      "section": "script-mods",
+      "strength": "must",
+      "text": "For new key bindings, add your own JSON file of actions and never edit stock input files.",
+      "claims": [
+        "J-lua-mods-041",
+        "J-lua-mods-058"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-011",
+      "section": "script-mods",
+      "strength": "must",
+      "text": "Custom action maps start inactive and must be pushed.",
+      "claims": [
+        "J-lua-mods-053"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-012",
+      "section": "script-mods",
+      "strength": "should",
+      "text": "The official docs give no default OutGauge/MotionSim port; ask the user what is set under Options, Other, Protocols. Vendor guides commonly use `127.0.0.1` port `4444`, and SimHub uses `63392` (community reports).",
+      "claims": [
+        "J-lua-mods-060",
+        "J-lua-mods-071",
+        "J-lua-mods-072"
+      ]
+    },
+    {
+      "id": "BG-SCRIPT-013",
+      "section": "script-mods",
+      "strength": "should",
+      "text": "Reload `lua/ge` with Ctrl+L, vehicle Lua with Ctrl+R, the UI with F5.",
+      "claims": [
+        "J-lua-mods-073",
+        "B-powertrain-lua-057"
+      ]
+    },
+    {
+      "id": "BG-UI-007",
+      "section": "ui",
+      "strength": "must",
+      "text": "HUD apps live in `ui/modules/apps/<AppName>/` with `app.json` (strict JSON; official ones always have `domElement`, `name`, `directive`, `category`, `css`, `author`, `version`), `app.vue` or the legacy AngularJS `app.js`, and `app.png`.",
+      "claims": [
+        "K-ui-apps-012",
+        "K-ui-apps-013",
+        "K-ui-apps-015",
+        "M-install-ui-008",
+        "M-install-ui-009"
+      ]
+    },
+    {
+      "id": "BG-UI-008",
+      "section": "ui",
+      "strength": "must",
+      "text": "Menu changes are Vue UI mods in `ui/ui-vue/mods/<mod>/`.",
+      "claims": [
+        "M-install-ui-001"
+      ],
+      "corrections": [
+        "E-versions-ui-gameplay-047"
+      ]
+    },
+    {
+      "id": "BG-UI-009",
+      "section": "ui",
+      "strength": "should",
+      "text": "Read `ui/ui-vue/mods/README.md` and `ui/ui-vue/src/services/uiMods/slots.js` in the user's install before writing a Vue UI mod.",
+      "claims": [
+        "K-ui-apps-008",
+        "M-install-ui-003",
+        "M-install-ui-004"
+      ]
+    },
+    {
+      "id": "BG-UI-010",
+      "section": "ui",
+      "strength": "should",
+      "text": "Put `modInfo` in a plain `<script>` block and undo every registration in `onUnload`.",
+      "claims": [
+        "M-install-ui-002",
+        "M-install-ui-005"
+      ]
+    },
+    {
+      "id": "BG-UI-011",
+      "section": "ui",
+      "strength": "should",
+      "text": "Do not invent stream keys; check them in DevTools (`-cefdev`, then Ctrl+U) or in the install.",
+      "claims": [
+        "K-ui-apps-035",
+        "K-ui-apps-022",
+        "K-ui-apps-023"
+      ]
+    },
+    {
+      "id": "BG-UI-012",
+      "section": "ui",
+      "strength": "should",
+      "text": "Pair every stream add with a remove.",
+      "claims": [
+        "K-ui-apps-031"
+      ]
+    },
+    {
+      "id": "BG-UI-013",
+      "section": "ui",
+      "strength": "should",
+      "text": "Since 0.39 `guihooks.trigger` reaches only the main UI, not in-car screens.",
+      "claims": [
+        "K-ui-apps-043"
+      ]
+    },
+    {
+      "id": "BG-UI-014",
+      "section": "ui",
+      "strength": "must",
+      "text": "Translations go in `locales/translations/<lang>/<modid>.translation.json`, with the same file name in every language folder and `en-US` present.",
+      "claims": [
+        "K-ui-apps-057",
+        "K-ui-apps-058",
+        "M-install-ui-014",
+        "M-install-ui-015"
+      ],
+      "corrections": [
+        "K-ui-apps-059"
+      ]
+    },
+    {
+      "id": "BG-UI-015",
+      "section": "ui",
+      "strength": "should",
+      "text": "The game ignores files in the translation folders whose names do not end in `.translation.json` or `.translations.json`.",
+      "claims": [
+        "M-install-ui-014"
+      ],
+      "corrections": [
+        "K-ui-apps-059"
+      ]
+    },
+    {
+      "id": "BG-UI-016",
+      "section": "ui",
+      "strength": "must",
+      "text": "Never ship a whole `locales/<lang>.json`.",
+      "claims": [
+        "K-ui-apps-057",
+        "M-install-ui-014"
+      ],
+      "corrections": [
+        "K-ui-apps-062"
+      ]
+    },
+    {
+      "id": "BG-GAME-001",
+      "section": "gameplay",
+      "strength": "must",
+      "text": "Missions go in `gameplay/missions/<level>/<missionType>/<id>/info.json` with `.flow.json` next to it.",
+      "claims": [
+        "I-gameplay-automation-003",
+        "I-gameplay-automation-004",
+        "H-levels-022",
+        "E-versions-ui-gameplay-045"
+      ]
+    },
+    {
+      "id": "BG-GAME-002",
+      "section": "gameplay",
+      "strength": "should",
+      "text": "Copy mission `info.json` keys from an official mission in the user's install (all 544 official ones share 16 keys).",
+      "claims": [
+        "M-install-ui-012",
+        "I-gameplay-automation-013"
+      ]
+    },
+    {
+      "id": "BG-GAME-003",
+      "section": "gameplay",
+      "strength": "should",
+      "text": "Scenarios under `levels/<level>/scenarios/` are legacy.",
+      "claims": [
+        "I-gameplay-automation-014",
+        "I-gameplay-automation-015"
+      ]
+    },
+    {
+      "id": "BG-PUB-001",
+      "section": "publishing",
+      "strength": "must",
+      "text": "Zip names use letters, digits, `_` and `-` only, and carry no version number.",
+      "claims": [
+        "L-publishing-038"
+      ]
+    },
+    {
+      "id": "BG-PUB-002",
+      "section": "publishing",
+      "strength": "must",
+      "text": "Zip names must be unique (add your username) and stay the same for every update.",
+      "claims": [
+        "L-publishing-027",
+        "L-publishing-045",
+        "L-publishing-046"
+      ]
+    },
+    {
+      "id": "BG-PUB-003",
+      "section": "publishing",
+      "strength": "must",
+      "text": "Never ship a file at the same path as a game file unless replacing it is the point of the mod; rename copied parts, meshes and materials.",
+      "claims": [
+        "L-publishing-018",
+        "L-publishing-019",
+        "L-publishing-020",
+        "L-publishing-021",
+        "L-publishing-022",
+        "L-publishing-024"
+      ]
+    },
+    {
+      "id": "BG-PUB-004",
+      "section": "publishing",
+      "strength": "advice",
+      "text": "`lint_mod.py` reports `[OVERWRITE]` for files that replace game files when the index exists.",
+      "policy": true
+    },
+    {
+      "id": "BG-PUB-005",
+      "section": "publishing",
+      "strength": "should",
+      "text": "No readme or unused files in a repository zip.",
+      "claims": [
+        "L-publishing-040"
+      ]
+    },
+    {
+      "id": "BG-PUB-006",
+      "section": "publishing",
+      "strength": "should",
+      "text": "Credit every third-party asset and only ship assets you may share.",
+      "claims": [
+        "L-publishing-037",
+        "L-publishing-054",
+        "L-publishing-096"
+      ]
+    },
+    {
+      "id": "BG-PUB-007",
+      "section": "publishing",
+      "strength": "should",
+      "text": "Read `<userfolder>/beamng.log` for errors and \"duplicate files found\" before calling a mod ready.",
+      "claims": [
+        "L-publishing-026",
+        "L-publishing-041",
+        "L-publishing-078"
+      ]
+    }
+  ]
+}

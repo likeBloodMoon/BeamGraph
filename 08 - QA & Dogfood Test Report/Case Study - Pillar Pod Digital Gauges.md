@@ -1,0 +1,88 @@
+---
+type: report
+system: qa
+file: "github.com/likeBloodMoon/Pillar-Pod-Digital-Gauges"
+connects_from:
+  - "[[index]]"
+  - "[[Dogfood Mod Audit & Rating]]"
+connects_to:
+  - "[[Local Vehicle Data (beamgraph CLI)]]"
+  - "[[How the Game Loads JBeam]]"
+---
+
+# Case Study: Linting a Published Add-On Mod
+
+BeamGraph's linter was first written against a self-contained example kart. This is its first run on a real, published add-on mod: Pillar Pod Digital Gauges by likeBloodMoon (commit `cc94e11`, 2026-12-13), checked against the index of game 0.40.6.0.
+
+## The mod
+
+| | |
+| :--- | :--- |
+| Type | Add-on parts for two official cars (`vehicles/covet/`, `vehicles/bx/`) with shared assets in `vehicles/common/pillar_pod_gauges/` |
+| JBeam | 55 parts, 754 flexbody rows, no nodes or beams of its own |
+| Uses from the base cars | Node groups, reference nodes for `triggers2`, slot types, two interior meshes |
+| Also ships | 3 vehicle controllers (Lua), HTML screens, materials, an interaction map, a UI app |
+
+A mod like this defines almost nothing it refers to, which the old linter could not handle.
+
+## Result
+
+| Run | Errors | Warnings |
+| :--- | ---: | ---: |
+| With the index (`_ref/` built from the install) | 0 | 2 |
+| Without the index | 0 | 20, including one line saying that 288 references could not be verified |
+
+The two warnings with the index:
+
+1. No pre-cooked `.dds` files. BeamNG's own note asks mods to ship the cooked DDS files.
+2. Two mesh names are not in the mod's `.dae` (`covet_grp_dash_instrumentpanel` and its right-hand-drive twin). They are the base car's own meshes, which the linter cannot see yet.
+
+Apart from these, the mod is clean: every slot type it targets is offered by the base cars, every node and node group it uses exists there, no part name collides with an official part, and every controller, HTML file, material and variable it names exists.
+
+## Would it have caught mistakes?
+
+A clean result is only useful if the linter also notices faults. Sixteen single faults were injected into a copy of the mod, one at a time:
+
+| Injected fault | Result |
+| :--- | :--- |
+| Misspelt reference node in `triggers2` | Error |
+| `slotType` that no slot accepts | Error |
+| Slot default part that does not exist | Error |
+| Controller file that does not exist | Error |
+| `htmlPath` to a missing file | Error |
+| Part named like an official part | Error |
+| Broken JBeam syntax | Error |
+| `triggerEventLinks2` pointing at a missing trigger | Error |
+| Misspelt node group in a flexbody | Warning |
+| Misspelt mesh name in a flexbody | Warning (counted in the mesh summary) |
+| Screen material that does not exist | Warning |
+| Use of an undefined `$variable` | Warning |
+| `actionsEnabled` naming an action that does not exist | Warning |
+| Material texture path to a missing file | Warning |
+| Misspelt electrics name (the exact injected spelling is not in this report; `turboBoost`, named here before, is a real electrics value) | Missed |
+| Lua syntax error in a controller | Missed |
+
+The linter noticed 14 of the 16: 8 as errors and 6 as warnings. The two misses are outside what a static JBeam check can see today.
+
+## What the linter learned from this mod
+
+None of these checks existed before this run. Each was added because this mod needed it:
+
+- Meshes, materials, parts and variables shared between folders of the same mod
+- `slotType` must be accepted by a slot of the base vehicle, `vehicles/common` or the mod
+- A part must not reuse the name of an official part
+- Slot default parts must exist
+- `controller` rows must name a module the game or the mod ships
+- `local://local/...` paths must point to a file in the mod
+- `@material` names must exist
+- `$variables` must be defined
+- `actionsEnabled` ids are compared with the mod's interaction maps
+
+Re-running all 125 official vehicle folders with the new checks gives 12 errors in 7 folders. Six are unresolved node references, and six are official parts that list a controller file the game does not ship.
+
+## Limits
+
+- Static only. Nothing here says the gauges display correctly or the screens work in game.
+- Electrics names, Lua code and HTML are not checked.
+- Base-vehicle mesh names are not in the index, so a misspelt mesh is only a warning.
+- One mod is one data point. Mods with their own nodes and beams exercise other checks.

@@ -1,0 +1,15 @@
+---
+description: BeamNG line-delimited items.level.json, MeshRoad, Forest, and map.json rules
+globs: **/items.level.json, **/*.forest4.json, **/map.json, **/managedItemData.json, **/*.sites.json, **/signals.json, **/managedDecalData.json, **/*.decals.json, **/celestial.json
+alwaysApply: false
+---
+
+- `items.level.json` and `*.forest4.json` are STRICT line-delimited JSON: exactly one compact JSON object per line, with NO outer `[...]` array and NO trailing commas.
+- Recursive level subfolders require a matching `{"class":"SimGroup","name":"FolderName"}` entry in the parent `items.level.json`.
+- `MeshRoad` nodes MUST be 8-value arrays `[x, y, z, width, depth, nx, ny, nz]` with normalized normals and `topMaterial`/`bottomMaterial`/`sideMaterial` (never 4-value `DecalRoad` nodes).
+- `TSStatic` props collide through `Colmesh-1` in the `.dae` by default (omit `collisionType`). Official levels only ever write `"Visible Mesh Final"` or `"None"`; use `"None"` for decoration. The docs warn that visible-mesh collision on detailed props is costly.
+- Forest instances in `*.forest4.json` must match `internalName` in `art/forest/managedItemData.json`. Do not emit deprecated `*.forest` or `*.forest.json` files.
+- Set `"autoJunction": false` on the `DecalRoad` (official levels) or the `map.json` segment (docs) for bridges, overpasses, and tunnels so AI navigation graphs do not merge vertically overlapping roads.
+- `GroundCover` (procedural foliage): keep `reflectScale: 0` and `shapesCastShadows: false` unless strictly needed, and align `billboardUVs`, `layer`, `probability`, `sizeMin`, and `sizeMax` array lengths.
+- Level decals use `art/decals/managedDecalData.json` (atlas frames <= 16) and `*.decals.json`; never emit deprecated binary `.decals` files.
+- Outdoor skies (`v0.39+`) use one `TimeOfDay` and one `ScatterSky`; the profile comes from `TimeOfDay.celestialProfile` first, then a level-local `celestial.json`. Tune exposure before EV offsets.

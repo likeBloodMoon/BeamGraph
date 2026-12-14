@@ -1,0 +1,10 @@
+---
+description: Core BeamNG.drive coordinate axes, VFS paths, and v0.40 packaging guardrails
+alwaysApply: true
+---
+
+- Vehicle axes are `-Y` forward, `+Y` backward, `+X` left, `-X` right, `+Z` up. Never assume `+X` is forward.
+- Packed mod ZIPs must place the game's root folders (`vehicles/`, `levels/`, `art/`, `ui/`, `lua/`, ...) directly at ZIP root, never inside a wrapper folder.
+- Best practice: write full VFS paths (`/vehicles/<name>/...` or `/levels/<name>/...`) and not bare filenames.
+- The default BeamNG v0.37+ user folder is `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\` (Windows) or `~/.local/share/BeamNG/BeamNG.drive/current/` (Linux).
+- Check `AGENTS.md` and the BeamGraph vault notes before inventing BeamNG schemas or APIs.

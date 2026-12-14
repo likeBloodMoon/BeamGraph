@@ -1,0 +1,15 @@
+---
+description: BeamNG PBR 1.5 main.materials.json, Texture Cooker suffixes, glass/SSS, and v0.39+ nits lighting rules
+globs: **/main.materials.json, **/*.materials.json, **/*.sktemplate.json
+alwaysApply: false
+---
+
+- Normal maps (`*.normal.png`) must use OpenGL tangent space (`Y+`, `R=X, G=Y`), never DirectX (`Y-`).
+- Single-channel data maps (roughness, metallic, AO, opacity, clearcoat, height) must be 8-bit grayscale `*.data.png` or `*.dataR.png` (BC4). RGB `*.data.png` cooks to BC7 and uses 2 to 4x the VRAM (the official docs give both figures). Minimum size `16x16`, power-of-two.
+- Always reference `.png` in JSON, never `.dds` (full VFS paths are best practice). `persistentId` is optional in vehicle materials; do not strip it from level or terrain files, where it is a live object ID.
+- Paintable stages MUST set `"metallicFactor": 1` and `"clearCoatFactor": 1`; paint comes from the palette. Instance colour is optional on palette stages and needed on palette-less instance-coloured layers; use the key `instanceDiffuse` (`instanceBaseColor` occurs in no official 0.40.6.0 vehicle material).
+- Keep Layer 1 as unmasked base paint and Layer 2 as alpha-masked trim/details to avoid white mip-bleed seams.
+- Glass: `translucent: true`, `translucentBlendOp: "PreMulAlpha"`, `castShadows: false`. Decals with `translucentZWrite: true`: `"LerpAlpha"` recommended (not required). Foliage Subsurface Scattering requires BOTH Double Sided and Invert Backface Normals (JSON key casing unconfirmed).
+- v0.39+ emissive lights: keep emissive texture colors SDR, control brightness with `emissiveIntensityNits`, and keep `emissiveIgnoreExposure` OFF (`ignoreExposure` is not a key; no official material sets it). A `glowMap` key material needs no `materials.json` entry, but common-folder materials still need dummy materials.
+- For smooth `glowMap` fading (`materialEmissiveScaling`), `"on"` materials must match `"off"` visually except emissive.
+- Skia license plate templates (`*.sktemplate.json`) must set `version: 3`, `type: "licenseplate"` and use the standard `30-15` (`512x256`) or `52-11` (`1024x196`) formats.

@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "pt_main",
+      "type": "file",
+      "file": "02 - JBeam & Physics/Powertrain Architecture.md",
+      "x": -180,
+      "y": -40,
+      "width": 330,
+      "height": 170
+    },
+    {
+      "id": "pt_fi",
+      "type": "file",
+      "file": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
+      "x": -620,
+      "y": -160,
+      "width": 320,
+      "height": 165
+    },
+    {
+      "id": "pt_ctrl",
+      "type": "file",
+      "file": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+      "x": -620,
+      "y": 80,
+      "width": 320,
+      "height": 160
+    },
+    {
+      "id": "pt_energy",
+      "type": "file",
+      "file": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+      "x": -180,
+      "y": -280,
+      "width": 330,
+      "height": 150
+    },
+    {
+      "id": "pt_wheels",
+      "type": "file",
+      "file": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+      "x": 280,
+      "y": -160,
+      "width": 320,
+      "height": 160
+    },
+    {
+      "id": "pt_audio",
+      "type": "file",
+      "file": "02 - JBeam & Physics/Engine & Exhaust Audio (soundConfig).md",
+      "x": 280,
+      "y": 80,
+      "width": 320,
+      "height": 165
+    }
+  ],
+  "edges": [
+    {
+      "id": "pte1",
+      "fromNode": "pt_energy",
+      "fromSide": "bottom",
+      "toNode": "pt_main",
+      "toSide": "top",
+      "label": "energyStorage (fuel / battery)"
+    },
+    {
+      "id": "pte2",
+      "fromNode": "pt_fi",
+      "fromSide": "right",
+      "toNode": "pt_main",
+      "toSide": "left",
+      "label": "turbocharger / supercharger / DSE"
+    },
+    {
+      "id": "pte3",
+      "fromNode": "pt_ctrl",
+      "fromSide": "right",
+      "toNode": "pt_main",
+      "toSide": "left",
+      "label": "vehicleController / shiftLogic"
+    },
+    {
+      "id": "pte4",
+      "fromNode": "pt_main",
+      "fromSide": "right",
+      "toNode": "pt_wheels",
+      "toSide": "left",
+      "label": "connectedWheel / rotators"
+    },
+    {
+      "id": "pte5",
+      "fromNode": "pt_main",
+      "fromSide": "right",
+      "toNode": "pt_audio",
+      "toSide": "left",
+      "label": "soundConfig + isExhaust"
+    },
+    {
+      "id": "pte6",
+      "fromNode": "pt_fi",
+      "fromSide": "bottom",
+      "toNode": "pt_audio",
+      "toSide": "left",
+      "label": "Spool / BOV / Whine under mix"
+    }
+  ]
+}

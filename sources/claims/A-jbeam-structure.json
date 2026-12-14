@@ -1,0 +1,1548 @@
+{
+ "agent": "A-jbeam-structure",
+ "fetched_on": "2026-12-12",
+ "pages_consulted": [
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/",
+   "title": "JBeam file sections (index)",
+   "page_updated": "2026-06-08",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "title": "Occupant Slots",
+   "page_updated": "2026-10-19",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/slots/slots2/",
+   "title": "Slots2",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "title": "Pressure Wheels",
+   "page_updated": "2026-08-25",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/refnodes/",
+   "title": "Refnodes",
+   "page_updated": "2026-10-19",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/coordinate_systems/",
+   "title": "Coordinate systems",
+   "page_updated": "2026-11-23",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://beamng.com/game/about/physics",
+   "title": "BeamNG physics (about)",
+   "page_updated": null,
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/common_issues",
+   "title": "Common Jbeam Issues",
+   "page_updated": "2023-08-17",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/",
+   "title": "Introduction to JBeam",
+   "page_updated": "2024-12-17",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/",
+   "title": "Nodes",
+   "page_updated": "2026-10-21",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/jbeamsyntax",
+   "title": "JBeam Syntax",
+   "page_updated": "2026-02-02",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/partslotsystem/",
+   "title": "The part/slot system",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/controller/",
+   "title": "Controller (section)",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/",
+   "title": "Controllers (vehicle system index)",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/",
+   "title": "Vehicle Controller",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/rails/",
+   "title": "Slidenodes and Rails",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/torsionbars/",
+   "title": "Torsionbars",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "title": "Beams",
+   "page_updated": "2026-10-21",
+   "game_version_shown": "0.40.2.0"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/hydros/",
+   "title": "Hydros",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/torsionhydros/",
+   "title": "Torsion Hydros",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/couplers/",
+   "title": "Coupler System",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/cargostorage/",
+   "title": "Cargo Storage",
+   "page_updated": "2026-10-21",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/flexbodies/",
+   "title": "Flexbodies",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/props/",
+   "title": "Props",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/camera/",
+   "title": "Camera",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/triangles/",
+   "title": "Triangles",
+   "page_updated": "2026-10-19",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40/",
+   "title": "BeamNG.drive v0.40 release notes",
+   "page_updated": "2026-10-19",
+   "game_version_shown": "0.40"
+  },
+  {
+   "url": "https://beamng.com/game/news/announce/beamng-drive-v0-40-hotfixes/",
+   "title": "Hotfixes for BeamNG.drive v0.40",
+   "page_updated": "2026-11-06",
+   "game_version_shown": "0.40.1-0.40.6"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-3",
+   "title": "v0.40.3 release notes",
+   "page_updated": "2026-10-22",
+   "game_version_shown": "0.40.3"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-4",
+   "title": "v0.40.4 release notes",
+   "page_updated": "2026-10-29",
+   "game_version_shown": "0.40.4"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-5",
+   "title": "v0.40.5 release notes",
+   "page_updated": "2026-11-06",
+   "game_version_shown": "0.40.5"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-6",
+   "title": "v0.40.6 release notes",
+   "page_updated": "2026-11-19",
+   "game_version_shown": "0.40.6"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/programming/performance/",
+   "title": "Improving framerate",
+   "page_updated": "2026-06-05",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/beamng_tech/tools/cosimulationeditor/tight_coupling/",
+   "title": "Tight Coupling (BeamNG.tech)",
+   "page_updated": "2025-04-18",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/powertrain",
+   "title": "Powertrain (section, TODO stub)",
+   "page_updated": "2021-07-26",
+   "game_version_shown": null
+  }
+ ],
+ "claims": [
+  {
+   "id": "A-jbeam-structure-001",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": ".jbeam uses relaxed JSON: // comments, optional commas",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/jbeamsyntax",
+   "source_section": "JBeam Syntax",
+   "evidence": "C-style // and /* */ comments allowed; commas optional (advised to omit only at line ends).",
+   "correction": null,
+   "install_check": "Open any vanilla vehicles/*/*.jbeam inside content/vehicles/*.zip and look for // comments and missing commas."
+  },
+  {
+   "id": "A-jbeam-structure-002",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "A standalone {key:value} row persists to every row below it in that section until overridden; reset group/breakGroup/etc. at block end",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/jbeamsyntax",
+   "source_section": "JBeam Syntax (modifier rows)",
+   "evidence": "Standalone dict row applies to all following rows at the same level; a dict inside a row affects only that row. Nodes page examples end blocks with {\"group\":\"\"}. Reset advice is good practice, not a documented hard rule.",
+   "correction": null,
+   "install_check": "grep vanilla jbeam for '{\"group\":\"\"}' / '{\"breakGroup\":\"\"}' reset rows at block ends."
+  },
+  {
+   "id": "A-jbeam-structure-003",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "$= expressions use Lua math without math. prefix, e.g. $=clamp($var,0,1), $=case(...)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/jbeamsyntax",
+   "source_section": "Expressions",
+   "evidence": "$= expressions support Lua operators; math library functions without math. prefix; clamp(x,min,max) and case() documented (case under debug/backward-compat functions). Expressions must never return nil.",
+   "correction": null,
+   "install_check": "grep '\\$=' in vanilla jbeam files; check lua/common/jbeam/expressionParser.lua (or similar) for function list."
+  },
+  {
+   "id": "A-jbeam-structure-004",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "$=include('vehicles/common/engines/...') imports reusable data tables",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/jbeamsyntax",
+   "source_section": "include()",
+   "evidence": "include() was added in 0.34 replacing includeCSV; it loads CSV (and XLSX for prototyping) tabular data, with sheet/range args only for XLSX. Not a generic JBeam-part import.",
+   "correction": "$=include() loads CSV/XLSX table data (since 0.34); it is not a way to import other .jbeam parts.",
+   "install_check": "grep -r 'include(' in vanilla jbeam to see what file types are included."
+  },
+  {
+   "id": "A-jbeam-structure-005",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "$prefix and $suffix passed in slot variables apply automatically inside child parts without explicit references",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/jbeamsyntax",
+   "source_section": "Namespace variables ($prefix/$suffix, 0.38)",
+   "evidence": "Added in 0.38. Only strings beginning with \"$.\" get prefix/suffix appended (e.g. \"$.node1\" -> row1_node1_part1). Other ids are not modified.",
+   "correction": "$prefix/$suffix (0.38+) are only applied to strings written as \"$.name\"; plain ids are untouched.",
+   "install_check": "grep '\"\\$\\.' in vanilla jbeam to see usage."
+  },
+  {
+   "id": "A-jbeam-structure-006",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "slots2 header is [\"name\",\"allowTypes\",\"denyTypes\",\"default\",\"description\"] with optional options dict",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/slots/slots2/",
+   "source_section": "Slots2 arguments",
+   "evidence": "Exact column order given; optional trailing options dict e.g. {\"coreSlot\":true}. slots2 supported since 0.31.",
+   "correction": null,
+   "install_check": "grep -A1 '\"slots2\"' in vanilla jbeam; first row should be the header."
+  },
+  {
+   "id": "A-jbeam-structure-007",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "slots and slots2 can be mixed across different .jbeam files of one vehicle",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/slots/slots2/",
+   "source_section": "Slots2",
+   "evidence": "Page says mixing is allowed across different JBeam files of the same vehicle; silent on mixing within one file.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-008",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "Exactly one part must declare slotType main and include a controller (vehicleController or dummy)",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/partslotsystem/",
+   "source_section": "slotType main",
+   "evidence": "Part/slot page: main is the root part loaded first and only one part per car may have it. Controller page: every vehicle needs at least one main controller (dummy or vehicleController) but does not require it to be in the main part.",
+   "correction": "Only one part may be slotType main; the vehicle needs a vehicleController or dummy controller somewhere in the loaded parts (location not mandated).",
+   "install_check": "Check vanilla main parts (e.g. vehicles/pickup/pickup.jbeam) for where 'controller' with vehicleController lives."
+  },
+  {
+   "id": "A-jbeam-structure-009",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "denyTypes outranks allowTypes and is only checked when a part's slotType is a table",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/slots/slots2/",
+   "source_section": "denyTypes",
+   "evidence": "denyTypes has higher priority; only checked for parts whose slotType is a table; string slotTypes are not checked.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-010",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "nodeMove translates uniformly; nodeOffset mirrors X from centerline (wheels); nodeOffset fails on flexbodies without explicit pos",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/slots/slots2/",
+   "source_section": "nodeMove / nodeOffset",
+   "evidence": "nodeMove offsets XYZ unmirrored; nodeOffset offsets YZ and mirrors X, mainly for wheels; flexbody centre taken from X=0 in pos and it won't work correctly on flexbodies without pos.",
+   "correction": null,
+   "install_check": "grep 'nodeOffset' in vanilla wheel/suspension jbeam and confirm matching flexbodies define pos."
+  },
+  {
+   "id": "A-jbeam-structure-011",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "Numbered transforms 1-9: lower first, unnumbered=0, same-number order nodeRotate->nodeOffset->nodeMove, child overrides parent, one axis per nodeRotate to avoid gimbal lock",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/slots/slots2/",
+   "source_section": "Transform order",
+   "evidence": "All points stated; transforms are intrinsic (relative to previously transformed frame); one axis per nodeRotate advised for gimbal lock.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-012",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "Triangles: counter-clockwise winding defines outward normal; also called coltris; used for collision and aero",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/triangles/",
+   "source_section": "Triangles",
+   "evidence": "Nodes listed counter-clockwise; front (green)/back (purple) sides; swap two nodes to flip; does not literally say 'outward normal'. Coltris collide only with nodes. Also used for aero and pressure.",
+   "correction": "Counter-clockwise node order defines the front (green) side; expose front side outward.",
+   "install_check": "Use triangle debug view in game on a vanilla car."
+  },
+  {
+   "id": "A-jbeam-structure-013",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "nodeWeight is in kg",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/",
+   "source_section": "nodeWeight",
+   "evidence": "nodeWeight is node weight in kg; default 25 kg as of 0.40.2.0.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-014",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "refNodes are four chassis nodes establishing the vehicle frame",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/refnodes/",
+   "source_section": "Refnodes",
+   "evidence": "Header ref/back/left/up; a vehicle without refnodes fails to spawn.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-015",
+   "note": "02 - JBeam & Physics/Flexbodies & Props Binding.md",
+   "claim": "flexbodies header [\"mesh\",\"[group]:\",\"nonFlexMaterials\"]",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/flexbodies/",
+   "source_section": "Flexbodies",
+   "evidence": "Exact header; nonFlexMaterials is a deprecated legacy field (old tire model), no longer used.",
+   "correction": "Mention nonFlexMaterials is deprecated/unused.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-016",
+   "note": "02 - JBeam & Physics/Flexbodies & Props Binding.md",
+   "claim": "mesh = exact Blender object name inside the .dae",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/flexbodies/",
+   "source_section": "mesh",
+   "evidence": "Mesh name is the same name as in Blender; meshes live in .dae files in the vehicle folder or common folder.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-017",
+   "note": "02 - JBeam & Physics/Flexbodies & Props Binding.md",
+   "claim": "Flexbody group needs at least 4 non-coplanar nodes",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/flexbodies/",
+   "source_section": "group",
+   "evidence": "Docs: 1 node -> VX error, 2 nodes or collinear nodes -> VY error; a third node at roughly 90 deg (flexbody help node) is needed. Common Issues page: at least 3 nodes, more preferred.",
+   "correction": "Minimum is 3 non-collinear nodes (docs); more is better. '4 non-coplanar' is a vault rule of thumb.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-018",
+   "note": "02 - JBeam & Physics/Flexbodies & Props Binding.md",
+   "claim": "pos/rot/scale optional flexbody args",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/flexbodies/",
+   "source_section": "Optional arguments",
+   "evidence": "pos in m, rot in degrees (intrinsic Euler +Z +X +Y), scale factor; all with defaults.",
+   "correction": "Note rot Euler order +Z +X +Y.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-019",
+   "note": "02 - JBeam & Physics/Flexbodies & Props Binding.md",
+   "claim": "Flexbodies are never hidden by breakGroup; they separate only via node detachment",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": "breakGroup support table",
+   "evidence": "Beams page: flexbodies cannot be broken by a breakGroup. But beam breaks remove flexbody polygons (mesh breaking) unless disableMeshBreaking is true, so flexbodies do visibly tear.",
+   "correction": "Flexbodies are not in breakGroups, but beam breaks tear their polygons (mesh breaking) unless disableMeshBreaking:true.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-020",
+   "note": "02 - JBeam & Physics/Flexbodies & Props Binding.md",
+   "claim": "props header order func, mesh, idRef:, idX:, idY:, baseRotation, rotation, translation, min, max, offset, multiplier",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/props/",
+   "source_section": "Props",
+   "evidence": "Same column order in simple examples; func is the electric; 'nop' for static; lights use SPOTLIGHT/POINTLIGHT mesh.",
+   "correction": null,
+   "install_check": "grep '\"props\"' in vanilla interior jbeam."
+  },
+  {
+   "id": "A-jbeam-structure-021",
+   "note": "02 - JBeam & Physics/Flexbodies & Props Binding.md",
+   "claim": "baseTranslationGlobal/baseRotationGlobal work in global vehicle (Blender) coordinates; legacy baseTranslation is relative to idRef",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/props/",
+   "source_section": "baseTranslationGlobal",
+   "evidence": "Both documented; global = JBeam/world space in meters/degrees; baseRotationGlobal uses Euler order +Y +Z +X. baseTranslation is relative to the idRef frame.",
+   "correction": "Add Euler order +Y +Z +X for baseRotationGlobal.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-022",
+   "note": "02 - JBeam & Physics/Flexbodies & Props Binding.md",
+   "claim": "Props become invisible when their breakGroup or deformGroup activates",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": "breakGroup support table",
+   "evidence": "Beams page: props can be broken, becoming invisible. Props page: breakGroup/deformGroup disable the prop, mostly used for lights.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-023",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "refNodes header [\"ref:\",\"back:\",\"left:\",\"up:\"]",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/refnodes/",
+   "source_section": "Required arguments",
+   "evidence": "Exact header.",
+   "correction": null,
+   "install_check": "grep -A1 '\"refNodes\"' in vanilla vehicles/*/*.jbeam"
+  },
+  {
+   "id": "A-jbeam-structure-024",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "Vehicle axes: forward -Y, back +Y, left +X, right -X, up +Z",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/coordinate_systems/",
+   "source_section": "Coordinate systems",
+   "evidence": "Page states forward is -Y (not +X), +X left, -X right, +Z up. Refnodes page repeats +X left, +Y backward, +Z up.",
+   "correction": null,
+   "install_check": "Compare refNodes node coordinates in a vanilla car: back node should have larger Y than ref."
+  },
+  {
+   "id": "A-jbeam-structure-025",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "leftCorner:/rightCorner: are deprecated",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/refnodes/",
+   "source_section": "Optional arguments",
+   "evidence": "Both marked deprecated.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-026",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "ref need not be at 0,0,0; refNodes must be on stiff orthogonal box; skew tilts cameras",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/refnodes/",
+   "source_section": "Refnodes",
+   "evidence": "Ref near centre/lowest point, not necessarily origin. Refnodes must be perfectly aligned with each other, else camera/spawn problems incl. spawning upside down; a vehicle with no refnodes fails to spawn; extra nodes may be added purely as refnodes.",
+   "correction": "Add: missing refNodes = vehicle fails to spawn; misalignment can make it spawn upside down.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-027",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "refNodes affect cameras, steering orientation, GPS arrows, AI pathing and BeamNG.tech sensor mounts",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/refnodes/",
+   "source_section": "Refnodes",
+   "evidence": "Page: define orientation and position of car and cameras; coordinate frame for node positions and BeamNG.tech sensor mounts. GPS arrows/AI pathing not mentioned.",
+   "correction": "Limit to documented effects: vehicle orientation/position, cameras, sensor mounts.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-028",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "cameraExternal max zoom = distanceMin*10; defaultRotation inverted between cameraExternal and cameraChase",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/camera/",
+   "source_section": "cameraExternal",
+   "evidence": "Both stated. Defaults: distance 5, distanceMin 3, fov 75, defaultRotation {0,-17,0}.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-029",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "camerasInternal header type,x,y,z,fov,id1:-id6:; up to 8 attach nodes; idCam: pins to node",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/camera/",
+   "source_section": "camerasInternal",
+   "evidence": "id1-id6 required, id7/id8 optional, idCam places camera at a node overriding x,y,z.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-030",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "rightHandCamera / rightHandDoor for RHD vehicles",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/camera/",
+   "source_section": "Optional arguments",
+   "evidence": "rightHandCamera (default false) moves side-window view right; rightHandDoor defaults to rightHandCamera and spawns walking player on right side.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-031",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "Secondary reference frame via idRef/idBack/idUp on internal cameras",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/camera/",
+   "source_section": "idRef/idBack/idUp",
+   "evidence": "Defines a secondary refnode for the camera; use all three together.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-032",
+   "note": "02 - JBeam & Physics/RefNodes & Cameras.md",
+   "claim": "v0.40: set $occupant_camPitch to -nodeRotate1.x so head pitch matches seat tilt",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Required variables",
+   "evidence": "$occupant_camPitch default 0, should be negative of nodeRotate1 X (examples X=-21 -> 21). Camera page itself only mentions occupantSlotId.",
+   "correction": "Also mention camerasInternal occupantSlotId links a camera to an occupant slot.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-033",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "Every vehicle or prop MUST declare vehicleController or dummy",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/",
+   "source_section": "Vehicle Controller",
+   "evidence": "Either this controller or dummy must be present on any vehicle or prop to work properly; controller section page: every vehicle needs at least one main controller.",
+   "correction": null,
+   "install_check": "grep '\"dummy\"' and '\"vehicleController\"' in vanilla props (vehicles/*/ with prop type) and cars."
+  },
+  {
+   "id": "A-jbeam-structure-034",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "Without the controller, shifting logic and engine/transmission electrics will not run",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/vehicle/controller/vehicleController/ (vehicleController.lua, shiftLogic/); electrics.values assignments listed",
+   "evidence": "Shift logic lives in vehicleController/shiftLogic; vehicleController.lua writes rpm, gear, throttle, clutch, fuel, watertemp, oiltemp, ignition and other engine/gearbox electrics.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "A-jbeam-structure-035",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "vehicleController params: calculateOptimalLoadShiftPoints, shiftDownRPMOffsetCoef 1.3, low/high shift RPM arrays, topSpeedLimit -1",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/",
+   "source_section": "Parameters",
+   "evidence": "All exist. Defaults: calculateOptimalLoadShiftPoints false, shiftDownRPMOffsetCoef 1.3, lowShiftDown 2000, lowShiftUp 2500, highShiftDown 3500, highShiftUp 5000, topSpeedLimit -1 (m/s, inactive <0). Shift RPMs are auto/arcade only.",
+   "correction": "Note calculateOptimalLoadShiftPoints overrides highShiftUp/DownRPM; topSpeedLimit unit is m/s.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-036",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "wheelSlipUpThreshold default 20000, wheelSlipDownThreshold default 30000",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/",
+   "source_section": "Parameters",
+   "evidence": "Max total wheel sliding speed before up/downshift blocked; defaults 20000 / 30000; auto/arcade only.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-037",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "slidenodes header [id:, railName, attached, fixToRail, tolerance, spring, strength, capStrength]",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/rails/",
+   "source_section": "Slidenodes",
+   "evidence": "Exact header. Defaults: attached true, fixToRail true, tolerance 0 m, spring 4300000 N/m, strength FLT_MAX N.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-038",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "rails syntax links:/broken:/looped/capped; capped stops at ends with capStrength (N), uncapped slides off",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/rails/",
+   "source_section": "Rails",
+   "evidence": "All confirmed, but broken: is a legacy argument no longer used.",
+   "correction": "Drop broken: from examples or mark it legacy/unused.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-039",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "rails2 supports $= expressions for dynamic rail ids",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/rails/",
+   "source_section": "rails2",
+   "evidence": "Added in 0.38; array form; allows e.g. \"$= $prefix .. 'r1'\".",
+   "correction": "Add 'since 0.38'.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-040",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "Rails and slidenodes are not directly broken by breakGroup",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": "breakGroup support table",
+   "evidence": "Rails not broken directly (footnote: breakable beam between consecutive nodes); slidenodes cannot be broken by a group. Rails page itself silent.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-041",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "hydros factor sets proportional extension; negative flips; overrides inLimit/outLimit/inputFactor",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/hydros/",
+   "source_section": "factor",
+   "evidence": "factor proportional to length; negative contracts on positive input; overrides inLimit/outLimit. Override of inputFactor not stated.",
+   "correction": "Remove inputFactor from the override list.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-042",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "steeringWheelLock (e.g. 450) on steering hydros",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/hydros/",
+   "source_section": "steeringWheelLock",
+   "evidence": "Centre-to-lock steering wheel angle; standard 450-500; drives 'steering' electric. inputSource default 'steering'; inRate default 2, outRate=inRate.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-043",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "torsionHydros nodes id1 lever, id2/id3 axis, id4 lever; limits in rad, rates in rad/s; inputSource default steering; inputCenter/inputInLimit/inputOutLimit",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/torsionhydros/",
+   "source_section": "Torsion Hydros",
+   "evidence": "All stated; inputCenter 0, inputInLimit -1, inputOutLimit 1.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-044",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "torsionbars: id1-id4, spring/damp/deform/strength",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/torsionbars/",
+   "source_section": "Torsionbars",
+   "evidence": "Units: spring Nm/rad, damp Nm.s/rad, deform/strength Nm (default FLT_MAX).",
+   "correction": "Add units.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-045",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "Keep torsionbar lever angle close to 90 deg",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/torsionbars/",
+   "source_section": "Torsionbars",
+   "evidence": "Angle between axis and lever should be as close as possible to 90 deg; further away = less stable.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-046",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "Anisotropic stop: spring/damp 0 + precompressionAngle + spring2/damp2",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/torsionbars/",
+   "source_section": "spring2/damp2",
+   "evidence": "Setting spring2 or damp2 makes the bar anisotropic; precompressionAngle (rad) offsets reference angle; page describes the spring/damp 0 support-beam-like approach.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-047",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "optional:true when torsionbar nodes live in a removable part",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/torsionbars/",
+   "source_section": "optional",
+   "evidence": "optional (default false) suppresses errors when nodes are missing.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-048",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "breakGroup support matrix (beams/hydros/couplers yes/yes/yes; advanced couplers yes/no/no; torsionbars no*/yes/yes; rails no*/no/no; triangles yes/no/no; flexbodies no; props yes-invisible/no/no)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": "breakGroup support table",
+   "evidence": "Matches the official table except slidenodes: docs list flexbodies AND slidenodes as not breakable; rails separately as no*/no/no.",
+   "correction": "Split Rails (No*) and Slidenodes (No, no workaround) into separate rows.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-049",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "breakGroupType 0 = triggers and is broken; 1 = broken by group but never triggers",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": "breakGroupType",
+   "evidence": "Type 0 breaks others and can be broken; type 1 doesn't break others but can be broken by the group.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-050",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "Torsionbar breakGroupType 1 = same as no breakGroup",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/torsionbars/",
+   "source_section": "breakGroupType",
+   "evidence": "Torsionbar page says type 1 is exactly like having no breakGroup, intentionally (since torsionbars aren't broken by groups).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-051",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "Workaround: zero-spring/zero-damp dummy beam (breakGroupType 1, disableMeshBreaking, disableTriangleBreaking) between two consecutive nodes in the breakGroup breaks torsionbars/torsionHydros/rails",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": "breakGroup table footnote",
+   "evidence": "Docs: torsionbars/rails can be broken by a breakable beam between their consecutive nodes (torsionbar page: a broken beam between consecutive nodes breaks the bar). Exact zero-spring/type-1 recipe is not documented.",
+   "correction": "State the documented mechanism; label the specific dummy-beam recipe as a community/vault technique.",
+   "install_check": "Search vanilla jbeam for beams with beamSpring 0 and breakGroupType 1 next to torsionbars."
+  },
+  {
+   "id": "A-jbeam-structure-052",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "deformGroup fires on break or when deformation passes deformationTriggerRatio",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/flexbodies/",
+   "source_section": "deformGroup",
+   "evidence": "Material switches from deformMaterialBase to deformMaterialDamaged when a beam with that deformGroup deforms past its ratio or breaks. Ratio typically <0.1.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-053",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "deformationTriggerRatio is CPU-expensive; reset it after target beams",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": "deformationTriggerRatio",
+   "evidence": "Adding it makes engine run extra code on any deformation; performance intensive; use only where needed. Reset syntax with \"\" not documented.",
+   "correction": null,
+   "install_check": "grep '\"deformationTriggerRatio\":\"\"' in vanilla jbeam to confirm reset idiom."
+  },
+  {
+   "id": "A-jbeam-structure-054",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "disableMeshBreaking / disableTriangleBreaking flags",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/beams/",
+   "source_section": "Optional",
+   "evidence": "Both default false; useful for structural-support beams.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-055",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "pressureWheels header [name, hubGroup, group, node1:, node2:, nodeS, nodeArm:, wheelDir]",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "Pressure Wheels",
+   "evidence": "Exact header.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-056",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "numRays must be an even integer, 10-20, vanilla 16",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "numRays",
+   "evidence": "Spokes per side; must be even; 10 small basic to 20 smoothest; most vanilla 16; default 10. Range is a recommendation, not a hard limit.",
+   "correction": "Even is required; 10-20 is a recommendation. Docs default is 10 (lint_mod.py assumes 16 and checks 8-24 despite its message saying 10-20).",
+   "install_check": "grep '\"numRays\"' in vanilla wheel jbeam (vehicles/common)."
+  },
+  {
+   "id": "A-jbeam-structure-057",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "Higher numRays smooth rolling mainly <10 km/h but reduce high-speed stability",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "numRays",
+   "evidence": "Smoothness mainly noticeable <10 km/h; high numRays hit stability issues sooner and expand more at speed; more CPU.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-058",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "pressurePSI real-world ranges (road 25-35, slick 22-27, light truck 30-50, crawler 5-15, heavy 50-100, aircraft 100+)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "pressurePSI",
+   "evidence": "Same ranges listed.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-059",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "Hub beams as stiff as stable; hub damping < 10",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "hub beams",
+   "evidence": "Hub spring as stiff as possible without instability; hub damping can be kept very low (<10). Phrased as guidance.",
+   "correction": "'can be kept <10' is advice, not a MUST.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-060",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "Centre-node rigidifier offset must be non-zero, 0.06 standard; positive inside, negative outside",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "hubcapWidth",
+   "evidence": "The parameter is hubcapWidth (not an offset); should not be 0 since centre node is a rigidifier; 0.06 common; negative moves centre node outside, positive inside.",
+   "correction": "Name the key: hubcapWidth (docs: offset of the center node from the outside rim of the hubcap). hubcapOffset is a separate real key (docs: hubcap offset from the wheel face, default 0; 114 uses in game 0.40.6.0, F-install-006), so lint_mod.py's hubcapOffset default is not a non-existent key.",
+   "install_check": "grep 'hubcapWidth' in vanilla wheel jbeam."
+  },
+  {
+   "id": "A-jbeam-structure-061",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "Tire friction params are multipliers of groundmodel friction; stribeckVelocity softens breakaway; stribeckExponent shapes curve",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "Friction",
+   "evidence": "frictionCoef/slidingFrictionCoef are multipliers of ground values. Larger stribeck velocity = slower transition; stribeckExponent default 1.75. Argument list names it stribeckVelMult (page inconsistent).",
+   "correction": "Use stribeckVelMult as the key name (multiplier) per argument list; verify in vanilla files.",
+   "install_check": "grep 'stribeckVel' in vanilla tire jbeam."
+  },
+  {
+   "id": "A-jbeam-structure-062",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "softnessCoef and treadCoef semantics (example 0.75/0.7)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "softnessCoef/treadCoef",
+   "evidence": "softnessCoef default 0.6 max 1; treadCoef default 1, slick ~0, offroad ~0.9, standard ~0.7.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-063",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "enableTireSideSupportBeams key",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "Optional arguments",
+   "evidence": "No such key. Closest: enableTireSideReinfBeams (anisotropic sidewall beams) and enableTireSupportBeams (0.38, centre-to-tire support beams).",
+   "correction": "Replace with enableTireSideReinfBeams or enableTireSupportBeams as intended.",
+   "install_check": "grep 'enableTire' in vanilla jbeam to list real keys."
+  },
+  {
+   "id": "A-jbeam-structure-064",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "enableTireLbeams adds L-beams",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "enableTireLbeams",
+   "evidence": "Mimics sidewall-tread connection; disables enableTireReinfBeams when enabled.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-065",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "Rim deflation support (v0.38+): vanilla tires include precompressed support beams from wheel centre to tire nodes",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "enableTireSupportBeams",
+   "evidence": "enableTireSupportBeams new in 0.38, default false, adds centre-to-tire-node beams keeping tire away from rim after deflation; useful on very thick tires. Precompression and vanilla-wide use not stated.",
+   "correction": "Name the key enableTireSupportBeams (0.38, default false, opt-in).",
+   "install_check": "grep 'enableTireSupportBeams' in vanilla tire jbeam."
+  },
+  {
+   "id": "A-jbeam-structure-066",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "nodeS 9999 disables; wheelDir; nodeArm",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "Required arguments",
+   "evidence": "nodeS mostly legacy, 9999 disables. wheelDir 1/-1 depends on axle node order. nodeArm forms brake counter-torque lever.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-067",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "triangleCollision / hubSide1/2TriangleCollision / selfCollision performance flags",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "Optional arguments",
+   "evidence": "triangleCollision, hubSide1/2TriangleCollision all default false; selfCollision usually false. So 'disable' advice just means keep defaults.",
+   "correction": "Say these default to false; leave off unless needed.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-068",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "Wheel name (e.g. RL) binds to powertrain connectedWheel",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+   "source_section": "name",
+   "evidence": "Wheel name is used to reference the wheel in other sections such as powertrain; connectedWheel field itself not documented (powertrain section page is a TODO stub).",
+   "correction": null,
+   "install_check": "grep 'connectedWheel' in vanilla powertrain jbeam and compare with pressureWheels names."
+  },
+  {
+   "id": "A-jbeam-structure-069",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Occupant system introduced in v0.40",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40/",
+   "source_section": "Walking Mode / modding notes",
+   "evidence": "v0.40 (Oct 19, 2026): occupants physically sit in vehicles, 89 kg each; docs: supported from 0.40.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-070",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Mods author an 'occupantSlots' section (and AGENTS: 'mount occupantSlots in body/frame JBeam')",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Advanced: occupantSlots",
+   "evidence": "occupantSlots is an advanced internal section in the default occupant (occupant_generic, vehicles/common/passengers); page says it is NOT for BeamNG.drive modders and only works in occupant_generic paths. Modders add seat_occupant slots2 entries + an occupantSystem section.",
+   "correction": "Modders add a slots2 row allowTypes [\"seat_occupant\"] default \"occupant_generic\" per seat, plus \"occupantSystem\":{\"enabled\":true,\"version\":1}. Never write occupantSlots.",
+   "install_check": "Inspect vehicles/common/passengers/*.jbeam in content/vehicles/common.zip and grep 'occupantSystem' in vanilla vehicles."
+  },
+  {
+   "id": "A-jbeam-structure-071",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "v0.40.4: occupant definitions live in body/frame JBeam, never root main, so pre-0.40 mods stay compatible",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-4",
+   "source_section": "Occupants",
+   "evidence": "v0.40.4 (Oct 29, 2026): occupant system definition moved to frames/body of cars instead of main JBeam to reduce old mods becoming unusable. Docs page (Oct 19) still says add occupantSystem to main Jbeam (outdated).",
+   "correction": "What moved is the occupantSystem section (vanilla now puts it in frame/body). 'Never main' is not stated. Linter should look for occupantSystem, not occupantSlots.",
+   "install_check": "grep -l 'occupantSystem' in vanilla vehicles/* jbeam to see which part files hold it."
+  },
+  {
+   "id": "A-jbeam-structure-072",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Max 6 seats with occupants per vehicle",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Limitations",
+   "evidence": "At most 6 seats with occupant slots per vehicle.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-073",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Required seat slot variables: $seatID, $TriggerHighlightMesh, $occupant_camPitch, $occupantDragCoef, $seatAttachmentStrength, 6 attachnodes + Rigifier",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Required arguments",
+   "evidence": "All listed: $occupant_attachnodeFL/FR/RL/RR/TL/TR + $occupant_attachnodeRigifier (7 nodes). Highlight mesh optional (box if absent).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-074",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Example slots2 row uses allowTypes [\"occupant_seat_FL\"], default \"occupant_seat_FL\"",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Example",
+   "evidence": "Official example: [\"seat_occupant_FL\", [\"seat_occupant\"], [], \"occupant_generic\", \"Front Left Seat Occupant\", {...}] placed in the seat part's slots2.",
+   "correction": "Use allowTypes [\"seat_occupant\"] and default part \"occupant_generic\".",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-075",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Driver-seat requirement / vehicle refuses to drive without driver metadata",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Driver seat",
+   "evidence": "The key is $isDriver (\"LHD\"/\"RHD\") in the variables of the parent driver-seat slot; without it vehicle can't be driven from occupant camera. Vault never names $isDriver.",
+   "correction": "Add $isDriver: \"LHD\"|\"RHD\" on the driver seat slot variables.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-076",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Enclosed: drag 1 & FLT_MAX; open-top defaults drag 50, strength 150000",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Required arguments",
+   "evidence": "$occupantDragCoef default 50 (1 for enclosed); $seatAttachmentStrength default 150000 (FLT_MAX for enclosed).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-077",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Optional overrides $seatSide, $seatExitSide, $rightHandDoor, $seatExitNode, $occupant_camNodeRef",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Optional arguments",
+   "evidence": "All listed as optional (also $seatName, $occupantCamera, $occupant_Node2SelfCol, $TriggerHighlightMesh2, $seatActionMaps).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-078",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Occupant weight via cargoStorage passenger, groupId [seatId]Occupant, 89 kg",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Weight",
+   "evidence": "Unseated ~6 kg, seated adds ~89 kg via cargoStorage groups; naming [seat Id]Occupant e.g. FLOccupant (advanced cargoGroup default text [id]_Occupant is inconsistent).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-079",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Hover highlights $TriggerHighlightMesh; click seats/unseats via triggerEventLinks2",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/occupantslots/",
+   "source_section": "Default occupant",
+   "evidence": "Default occupant includes triggers2 + triggerEventLinks2 for hover highlight and seat/unseat; entry trigger linked to common:enterSeat.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-080",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Pitfall: duplicate driver and passenger seat parts in .pc cause spawn instability",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "unverified",
+   "source_type": "none",
+   "source_url": null,
+   "source_section": null,
+   "evidence": "Not in occupant docs or 0.40.x patch notes. Docs list other pitfalls: seat attachment stiffness/shake, added weight, pulling to one side, occupant nodes fighting seat triangles.",
+   "correction": "Reusing one seat part in driver and passenger slots is normal in official configs. Duplicate $seatID values log 'Duplicate occupant slot id' and drop the second slot. Spawn instability from duplicate seats is unconfirmed.",
+   "install_check": "In-game test: spawn a config with two seat parts that create occupant slots with the same seatID, and one with two different driver-marked seats; watch the console and vehicle stability for 30 s.",
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "A-jbeam-structure-081",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Split-screen in v0.40",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40/",
+   "source_section": "Split-screen",
+   "evidence": "Local split-screen up to 4 players on PS5, up to 64 on PC; old multiseat switching removed.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-082",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "Coupler node on tow hitch (couplerTag), tag node on trailer (tag)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/couplers/",
+   "source_section": "Coupler System",
+   "evidence": "Tow vehicle hitch = coupler node with couplerTag; trailer receiver = tag node with tag.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-083",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "couplerStrength / couplerRadius / couplerStartRadius",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/couplers/",
+   "source_section": "Properties",
+   "evidence": "couplerStrength N (default FLT_MAX, lower of pair applies); couplerRadius activation distance m; couplerStartRadius also activates on spawn, keep tiny for same-vehicle parts. Also couplerLockRadius 0.025, couplerLatchSpeed 0.3.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-084",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "couplerLock: manual detach needs forceLocked, reconnectable, no L key, included in discovery",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/couplers/",
+   "source_section": "couplerLock/couplerWeld",
+   "evidence": "Protected and reconnectable; detach needs forceLocked=true; L toggle unsupported; not visible to forceAutoCoupling; included in system discovery; e.g. tailgate latch.",
+   "correction": "Add: not visible to forceAutoCoupling.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-085",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "couplerWeld: needs forceWelded, reattach only via direct API, excluded from discovery",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/couplers/",
+   "source_section": "couplerLock/couplerWeld",
+   "evidence": "Not reconnectable; manual attach not allowed; detach needs forceWelded; reattach direct API only; excluded from discovery; body-part joins; usually with couplerStartRadius.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-086",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "Lua: beamstate.toggleCouplers(), attachCouplers(_nodetag), detachCouplers(_nodetag, forceLocked, forceWelded)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/couplers/",
+   "source_section": "Lua functions",
+   "evidence": "toggleCouplers takes (_nodetag, forceLocked, forceWelded, forceAutoCoupling), empty tag = all; others as stated.",
+   "correction": "Give full toggleCouplers signature.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-087",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "cargoStorage supported since v0.31",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/cargostorage/",
+   "source_section": "Cargo Storage",
+   "evidence": "Supported 0.31 to latest. Header [groupId,name,cargoTypes,capacity] + options like maxVolumeRate.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-088",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "Career delivery parts MUST include cargo_load_ in part key",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/cargostorage/",
+   "source_section": "Career",
+   "evidence": "Phrased as 'should include cargo_load_ in its internal name' to appear in the correct purchase category. Recommendation, not hard rule.",
+   "correction": "Use 'should'; it controls the shop purchase category.",
+   "install_check": "grep -o '\"[a-z_]*cargo_load_[a-z_]*\"' in vanilla vehicles jbeam."
+  },
+  {
+   "id": "A-jbeam-structure-089",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "passenger cargo cannot share a container with freight types",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/cargostorage/",
+   "source_section": "cargoTypes",
+   "evidence": "Multiple types usually supported except passenger.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-090",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "Cargo densities and parcel rules (power of 2 slots, 1-300 L x 0.9-1.1, 1 kg/L)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/cargostorage/",
+   "source_section": "cargoTypes",
+   "evidence": "Gasoline 0.75, diesel 0.83, water 1.0, hazardous 1.25, soil 1.3, sand 1.6, gravel 1.8 kg/L; parcels 1-300 L from gameplay/delivery list x0.9-1.1; capacity power of 2 for balance.",
+   "correction": null,
+   "install_check": "Check gameplay/delivery data files in the install."
+  },
+  {
+   "id": "A-jbeam-structure-091",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "passenger: capacity 150 kg typical, 49-119 L, 89 default = 89 kg, groupId [seatId]Occupant",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/cargostorage/",
+   "source_section": "passenger",
+   "evidence": "49-119 L, default 89 L, 1 kg/L; common capacity 150; added weight always 89 kg; groupId [seat Id]Occupant.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-092",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "Bind container nodes via cargoGroup with $volume and $density",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/nodes/",
+   "source_section": "cargoGroup / nodeWeightFunction",
+   "evidence": "Node cargoGroup links node to a cargoStorage section; nodeWeightFunction (e.g. \"=1+$volume\") uses $volume/$density.",
+   "correction": "Mention nodeWeightFunction is the key that uses $volume/$density.",
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-093",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "Physics solver runs at 2000 Hz",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/beamng_tech/tools/cosimulationeditor/tight_coupling/",
+   "source_section": "Tight Coupling",
+   "evidence": "BeamNG physics step often described as 2000 Hz, 0.5 ms per step by default; -physicsfps can change it but 2000 Hz is the supported standard. Not stated in vehicle modding docs.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "A-jbeam-structure-094",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "Stability rule: keep sqrt(beamSpring/nodeWeight) well below 2000 Hz; beamSpring/nodeWeight < 1,500,000",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "content/vehicles/*.zip: 791,292 beams with literal beamSpring and both node weights resolved per vehicle; pressureWheels hubBeamSpring/hubNodeWeight (8 numeric rows)",
+   "evidence": "52,807 official beams (6.7%) exceed k/min(nodeWeight) 1.5e6; max 4.95e7. Numeric hub rows: 1.5e6 to 2.5e6 (most wheels use variables). sqrt(k/m) is rad/s, so 1.5e6 is about 195 Hz.",
+   "correction": "No hard numeric limit: official content routinely exceeds k/m 1.5e6. sqrt(k/m) is an angular frequency in rad/s, not Hz. Keep it qualitative: lower beamSpring/beamDamp or raise nodeWeight if a part jitters. Body text no longer states the rule.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "A-jbeam-structure-095",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "No zero-length beams",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/vehicle/jbeam/stage2.lua (beam push to physics checks)",
+   "evidence": "Loader warns 'zero size beam between nodes' when both nodes share a position, and errors and disables a beam with the same node at both ends. Rule is backed by game code.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  }
+ ],
+ "missing_topics": [
+  "occupantSystem section {\"enabled\":true,\"version\":1} (moved to frame/body in v0.40.4) and $isDriver LHD/RHD on driver seat slot",
+  "seat_occupant slot type + occupant_generic default part (vehicles/common/passengers); do not write custom occupants",
+  "isInside JBeam flag for inside-volume detection (v0.40) with backwards compatibility layer",
+  "camerasInternal occupantSlotId",
+  "refNodes: vehicle fails to spawn without them; misaligned refnodes can spawn vehicle upside down",
+  "couplerLockRadius (0.025), couplerLatchSpeed (0.3), importElectrics/importInputs on couplers; advanced couplers triggerable via electrics (v0.40)",
+  "cargoStorage maxVolumeRate option and nodeWeightFunction",
+  "beamPrecompressionTime / precompressionRange; dampCutoffHz for high damping",
+  "Flexbody rot Euler order (+Z +X +Y) vs baseRotationGlobal (+Y +Z +X); flexbody VX/VY errors for degenerate groups",
+  "Slidenode default spring 4300000 N/m; rails broken: is legacy",
+  "Torsionbar units (Nm/rad etc.), precompressionTime, name for adaptive sway bars",
+  "pressureWheels enableTireReinfBeams, enableTireSideReinfBeams, enableTireSupportBeams (0.38), hubcapWidth, maxPressurePSI"
+ ],
+ "notes": "Docs pages show game version 0.40.2.0 in navigation, while release notes go to v0.40.6 (Nov 19 2026); occupant docs (Oct 19) predate the v0.40.4 move of occupantSystem to frame/body, so docs are partially stale there. wiki.beamng.com redirects to the docs root. Powertrain section page is a TODO stub, so connectedWheel could not be verified officially. Linter issues: lint_mod.py checks for 'occupantSlots' in main parts (wrong section; should be occupantSystem), seeds a non-existent 'hubcapOffset' key (real key: hubcapWidth; it is never actually checked), assumes numRays default 16 (docs default is 10), and its numRays error actually fires outside 8-24 while the message says 'must be even 10-20' (docs: even is required, 10-20 is only a recommendation). The 1,500,000 spring/weight rule has no official basis and mixes rad/s with Hz."
+}

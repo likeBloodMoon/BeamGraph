@@ -1,0 +1,112 @@
+{
+ "with-beamgraph-T01-T05": {
+  "T01": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T02": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T03": {
+   "passed": 6,
+   "of": 6,
+   "failed": []
+  },
+  "T04": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T05": {
+   "passed": 4,
+   "of": 5,
+   "failed": [
+    "uses a hook that really runs every physics step (a controller's update, or enablePhysicsStepHook + onPhysicsStep)"
+   ]
+  }
+ },
+ "with-beamgraph-T06-T10": {
+  "T06": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T07": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T08": {
+   "passed": 6,
+   "of": 6,
+   "failed": []
+  },
+  "T09": {
+   "passed": 6,
+   "of": 6,
+   "failed": []
+  },
+  "T10": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  }
+ },
+ "without-T01-T05": {
+  "T01": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T02": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T03": {
+   "passed": 6,
+   "of": 6,
+   "failed": []
+  },
+  "T04": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T05": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  }
+ },
+ "without-T06-T10": {
+  "T06": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T07": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  },
+  "T08": {
+   "passed": 6,
+   "of": 6,
+   "failed": []
+  },
+  "T09": {
+   "passed": 6,
+   "of": 6,
+   "failed": []
+  },
+  "T10": {
+   "passed": 5,
+   "of": 5,
+   "failed": []
+  }
+ }
+}

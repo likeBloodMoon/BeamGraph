@@ -1,0 +1,11 @@
+{
+  "my_custom_plate_2_1": {
+    "information": {
+      "authors": "YourName",
+      "name": "My Custom License Plate",
+      "value": 50
+    },
+    "slotType": "licenseplate_design_2_1",
+    "licenseplate_path": "vehicles/common/licenseplates/my_custom_plate/my_custom_plate.sktemplate.json"
+  }
+}

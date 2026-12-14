@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""
+BeamGraph Source Ledger Builder
+
+Reads the claim-by-claim verification records in `sources/claims/*.json` and:
+  1. writes `09 - Sources & Verification/Verification Ledger.md` (every checked claim, its status and source)
+  2. writes `09 - Sources & Verification/Install Cross-Check List.md` (claims to test against a real install)
+  3. injects a "Sources & verification status" block at the end of each vault note that has checked claims
+
+Re-run after editing the JSON records:
+    python scripts/build_sources.py
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CLAIMS_DIR = ROOT / "sources" / "claims"
+OUT_DIR = ROOT / "09 - Sources & Verification"
+START, END = "<!-- beamgraph:sources:start -->", "<!-- beamgraph:sources:end -->"
+
+STATUS_ORDER = ["contradicted", "outdated", "partly", "unverified", "advice", "confirmed"]
+STATUS_LABEL = {
+    "confirmed": "Confirmed",
+    "partly": "Partly right",
+    "contradicted": "Contradicted",
+    "outdated": "Outdated",
+    "unverified": "No source found",
+    "advice": "Advice (a recommendation, not a checkable fact)",
+}
+SOURCE_LABEL = {
+    "official-docs": "official docs", "patch-notes": "patch notes", "staff-forum": "BeamNG staff (forum)",
+    "community": "community", "official-github": "official GitHub repo", "none": "", None: "",
+}
+
+
+def esc(text) -> str:
+    """Make free text safe inside a Markdown table cell and stop it creating wikilinks."""
+    s = "" if text is None else str(text)
+    s = s.replace("\n", " ").replace("|", "\\|").replace("[[", "[ [").replace("]]", "] ]")
+    return s.strip()
+
+
+def load_claims() -> tuple[list[dict], list[dict], list[str]]:
+    claims, pages, missing = [], [], []
+    for f in sorted(CLAIMS_DIR.glob("*.json")):
+        data = json.loads(f.read_text(encoding="utf-8"))
+        for c in data.get("claims", []):
+            c = dict(c)
+            c["fetched_on"] = data.get("fetched_on")
+            c["status"] = c.get("status") if c.get("status") in STATUS_LABEL else "unverified"
+            claims.append(c)
+        pages += data.get("pages_consulted", [])
+        missing += [f"{m}" for m in data.get("missing_topics", [])]
+    return claims, pages, missing
+
+
+def source_cell(c: dict) -> str:
+    url = c.get("source_url")
+    label = SOURCE_LABEL.get(c.get("source_type"), c.get("source_type") or "")
+    if c.get("source_type") == "install":
+        return f"game install: {esc(c.get('source_section') or 'content/vehicles')}"
+    if not url:
+        return "no link"
+    sec = f" § {esc(c['source_section'])}" if c.get("source_section") else ""
+    return f"[{label or 'source'}]({url}){sec}"
+
+
+def note_block(claims: list[dict]) -> str:
+    counts = Counter(c["status"] for c in claims)
+    checked = claims[0].get("fetched_on") or "unknown date"
+    summary = ", ".join(f"{counts[s]} {STATUS_LABEL[s].lower()}" for s in STATUS_ORDER if counts[s])
+    lines = [START, "", "---", "", "## Sources & verification status", "",
+             f"Checked claim by claim on {checked}: {summary}. "
+             "Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].", ""]
+    for status in STATUS_ORDER:
+        group = [c for c in claims if c["status"] == status]
+        if not group:
+            continue
+        lines.append(f"**{STATUS_LABEL[status]}**")
+        lines.append("")
+        for c in group:
+            line = f"- {esc(c.get('claim'))}"
+            if c.get("source_url") or c.get("source_type") == "install":
+                line += f" ({source_cell(c)})"
+            if c.get("source_type") == "install" and c.get("evidence"):
+                line += f". Measured: {esc(c['evidence'])}"
+            if status != "confirmed" and c.get("correction"):
+                line += f". **Correction:** {esc(c['correction'])}"
+            elif status == "unverified" and c.get("install_check"):
+                line += f". Check in your install: {esc(c['install_check'])}"
+            lines.append(line)
+        lines.append("")
+    lines.append(END)
+    return "\n".join(lines)
+
+
+def inject(note_path: Path, block: str) -> None:
+    text = note_path.read_text(encoding="utf-8")
+    pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
+    if pattern.search(text):
+        text = pattern.sub(lambda _m: block, text)
+    else:
+        text = text.rstrip("\n") + "\n\n" + block + "\n"
+    note_path.write_text(text, encoding="utf-8")
+
+
+def main() -> None:
+    claims, pages, missing = load_claims()
+    if not claims:
+        print("[!] No claim records in sources/claims/")
+        sys.exit(1)
+    OUT_DIR.mkdir(exist_ok=True)
+    by_note: dict[str, list[dict]] = defaultdict(list)
+    for c in claims:
+        by_note[c.get("note") or "(no note)"].append(c)
+    totals = Counter(c["status"] for c in claims)
+    dates = sorted({c.get("fetched_on") for c in claims if c.get("fetched_on")})
+
+    # 1. Ledger
+    out = ["---", "type: reference", "system: qa", 'file: "sources/claims/*.json"', "connects_from:",
+           '  - "[[index]]"', "connects_to:", '  - "[[Install Cross-Check List]]"', "---", "",
+           "# Verification Ledger", "",
+           f"Every claim below was checked against a primary source on {', '.join(dates) or 'unknown'}. "
+           "The machine-readable records are in `sources/claims/`; this page and the block at the end of each "
+           "note are generated from them by `scripts/build_sources.py`.", "",
+           "| Status | Meaning | Claims |", "| :--- | :--- | ---: |",
+           f"| Confirmed | A primary source states it | {totals['confirmed']} |",
+           f"| Partly right | Right idea, wrong detail; see correction | {totals['partly']} |",
+           f"| Contradicted | The source says otherwise | {totals['contradicted']} |",
+           f"| Outdated | Was true for an older game version | {totals['outdated']} |",
+           f"| No source found | Could not be confirmed online; test against an install | {totals['unverified']} |",
+           f"| **Total** | | **{len(claims)}** |", ""]
+    for note in sorted(by_note):
+        group = sorted(by_note[note], key=lambda c: STATUS_ORDER.index(c["status"]))
+        stem = Path(note).stem
+        title = f"[[{stem}]]" if (ROOT / note).exists() and note.endswith(".md") and stem not in ("README", "CHANGELOG", "AGENTS") else f"`{note}`"
+        out += [f"## {title}", "", "| Claim | Status | Source | What the source says / correction |",
+                "| :--- | :--- | :--- | :--- |"]
+        for c in group:
+            detail = esc(c.get("evidence"))
+            if c["status"] != "confirmed" and c.get("correction"):
+                detail += f" **Correction:** {esc(c['correction'])}"
+            out.append(f"| {esc(c.get('claim'))} | {STATUS_LABEL[c['status']]} | {source_cell(c)} | {detail} |")
+        out.append("")
+    if pages:
+        out += ["## Pages consulted", "", "| Page | Last updated | Game version shown |", "| :--- | :--- | :--- |"]
+        seen = set()
+        for p in sorted(pages, key=lambda p: str(p.get("url"))):
+            if not p.get("url") or p["url"] in seen:
+                continue
+            seen.add(p["url"])
+            out.append(f"| [{esc(p.get('title') or p['url'])}]({p['url']}) | {esc(p.get('page_updated') or '—')} | "
+                       f"{esc(p.get('game_version_shown') or '—')} |")
+        out.append("")
+    if missing:
+        out += ["## Topics the official docs cover that the vault does not yet", ""]
+        out += [f"- {esc(m)}" for m in missing]
+        out.append("")
+    (OUT_DIR / "Verification Ledger.md").write_text("\n".join(out), encoding="utf-8")
+
+    # 2. Install cross-check list
+    need = [c for c in claims if c.get("install_check")]
+    need.sort(key=lambda c: (STATUS_ORDER.index(c["status"]), c.get("note") or ""))
+    out = ["---", "type: checklist", "system: qa", 'file: "_ref/rule-check.json"', "connects_from:",
+           '  - "[[Verification Ledger]]"', "connects_to:", '  - "[[Local Vehicle Data (beamgraph CLI)]]"', "---", "",
+           "# Install Cross-Check List", "",
+           "Claims that can be settled by reading the files of a real BeamNG.drive install. Online sources come "
+           "first in this list when they disagreed with the vault or said nothing. Run "
+           "`python scripts/beamgraph.py extract` then `verify-rules` for the automated subset "
+           "(see [[Local Vehicle Data (beamgraph CLI)]]); the rest are manual look-ups.", "",
+           "| # | Online status | Claim | How to check in the install | Note |", "| ---: | :--- | :--- | :--- | :--- |"]
+        # noqa
+    for i, c in enumerate(need, 1):
+        stem = Path(c.get("note") or "").stem
+        out.append(f"| {i} | {STATUS_LABEL[c['status']]} | {esc(c.get('claim'))} | {esc(c.get('install_check'))} | {esc(stem)} |")
+    out.append("")
+    (OUT_DIR / "Install Cross-Check List.md").write_text("\n".join(out), encoding="utf-8")
+
+    # 3. Per-note blocks
+    injected = 0
+    for note, group in by_note.items():
+        path = ROOT / note
+        if path.exists() and path.suffix == ".md" and path.parent != ROOT and "agent-pack" not in path.parts:
+            inject(path, note_block(group))
+            injected += 1
+    print(f"[OK] {len(claims)} claims -> ledger, {len(need)} install checks, {injected} notes annotated. "
+          + ", ".join(f"{STATUS_LABEL[s]}: {totals[s]}" for s in STATUS_ORDER))
+
+
+if __name__ == "__main__":
+    main()

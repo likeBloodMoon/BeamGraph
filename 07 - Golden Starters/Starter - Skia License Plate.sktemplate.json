@@ -1,0 +1,49 @@
+{
+  "name": "my_custom_plate",
+  "version": 3,
+  "type": "licenseplate",
+  "vars": {
+    "plate": {
+      "default": "AAA-{d}{d}{d}{d}"
+    },
+    "stickerColor": {
+      "preset": [
+        "#2b6cff",
+        "#24a148",
+        "#f1c21b"
+      ]
+    }
+  },
+  "format": {
+    "30-15": {
+      "size": [
+        512,
+        256
+      ],
+      "background": "vehicles/common/licenseplates/my_custom_plate/my_custom_plate_bg_d.png",
+      "finish": {
+        "metallic": 0.15,
+        "fgRoughness": 0.35
+      },
+      "root": {
+        "style": {
+          "flexDirection": "column",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "width": "100%",
+          "height": "100%"
+        },
+        "children": [
+          {
+            "type": "text",
+            "text": "{plate}",
+            "font": "plate",
+            "style": {
+              "color": "#1c2430"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

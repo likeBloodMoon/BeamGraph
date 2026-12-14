@@ -1,0 +1,46 @@
+# Local index built from your own BeamNG.drive install. Derived from game content: never commit or publish.
+_ref/
+
+# Obsidian: per-user state, installed plugins and themes, trash
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+.obsidian/plugins/
+.obsidian/themes/
+.obsidian/snippets/
+.obsidian/hotkeys.json
+.obsidian/bookmarks.json
+.obsidian/types.json
+.trash/
+
+# Website build (Quartz) and Node
+node_modules/
+public/
+.quartz-cache/
+quartz-build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Local files that never belong in the repo
+*.log
+.env
+.env.*
+/*.zip
+/*.tgz
+/*.bundle
+mods/
+*.bak
+*.tmp
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

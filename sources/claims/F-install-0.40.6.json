@@ -1,0 +1,343 @@
+{
+ "agent": "F-install",
+ "fetched_on": "2026-12-12",
+ "game_version": "0.40.6.0",
+ "method": "Read-only scan of content/vehicles/*.zip (127 archives, 5,294 .jbeam files, 21,336 parts, 1,767 .pc, 358 materials files) on a Windows Steam install. Counts only; no game data stored. A second pass ran the BeamGraph extractor (125 vehicle folders indexed, 0 parse errors) and linter (6 unresolved references and no other errors across all official vehicles; 1,872 warnings) on the same install.",
+ "pages_consulted": [],
+ "claims": [
+  {
+   "id": "F-install-001",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "Official .jbeam files are relaxed JSON and cannot be read by a strict JSON parser",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "content/vehicles/*.zip, all 5,294 .jbeam files",
+   "evidence": "5,282 of 5,294 official .jbeam files fail strict JSON parsing; all 5,294 parse with a tolerant parser (comments, optional commas).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-002",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "Every JBeam part declares a slotType",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "all 21,336 parts in content/vehicles",
+   "evidence": "0 of 21,336 official parts lack slotType.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-003",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "slots2 header is [name, allowTypes, denyTypes, default, description]",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "6,119 slots2 tables",
+   "evidence": "6,113 tables use exactly this header; 6 use 'type' as the first column name. 2,084 parts still use the legacy slots table [type, default, description].",
+   "correction": "Say the first column is normally 'name'; legacy slots tables remain common in official content.",
+   "install_check": null
+  },
+  {
+   "id": "F-install-004",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Mods do not author occupantSlots; vehicles declare occupantSystem",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "vehicles/common/passengers/occupant_generic.jbeam",
+   "evidence": "occupantSlots appears in exactly 1 official part (occupant_generic in common.zip); occupantSystem appears in 98 parts.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-005",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "numRays must be an even integer",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "pressureWheels tables incl. modifier rows (2,025 numRays settings)",
+   "evidence": "Most settings are even (16: 1,611; 10: 156; 20: 106; 18, 12, 14, 8, 24, 0 also occur) but odd values exist in official hub and brake parts (5: 65 settings, 3: 2 settings), and 21 settings are $= expressions. These per-part values are merged with wheel and tire parts when the vehicle is assembled.",
+   "correction": "Apply the even rule to the final assembled wheel, not to every part; do not flag hub/brake parts for an odd numRays.",
+   "install_check": null
+  },
+  {
+   "id": "F-install-006",
+   "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
+   "claim": "Wheel keys: enableTireSideSupportBeams does not exist; hubcapWidth vs hubcapOffset",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "pressureWheels tables",
+   "evidence": "enableTireSideSupportBeams: 0 uses. enableTireSideReinfBeams: 1,366; enableTireLbeams: 1,510; enableTireSupportBeams: 4; stribeckVelMult: 305; stribeckExponent: 438. hubcapOffset and hubcapWidth both occur (114 each), so hubcapOffset is a real key.",
+   "correction": "Keep both hubcapWidth and hubcapOffset as valid keys.",
+   "install_check": null
+  },
+  {
+   "id": "F-install-007",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "beamSpring / nodeWeight below 1,500,000 is a safe stability limit",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "contradicted",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "538,528 beams whose two nodes and literal values are in the same part",
+   "evidence": "Median ratio 666,722; 90th percentile 1,250,000; 99th 2,004,004; 99.9th 3,890,000; maximum 49,545,455. 27,145 official beams (5.0%) exceed 1,500,000.",
+   "correction": "Not a limit. Official content exceeds it routinely; treat only ratios far above the 99.9th percentile (about 3.9 million) as worth a look.",
+   "install_check": null
+  },
+  {
+   "id": "F-install-008",
+   "note": "02 - JBeam & Physics/Powertrain Architecture.md",
+   "claim": "powertrain header is [type, name, inputName, inputIndex]; device type names",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "1,184 powertrain tables",
+   "evidence": "All 1,184 tables use this header. Device types in use: shaft, differential, torsionReactor, combustionEngine, frictionClutch, manualGearbox, torqueConverter, automaticGearbox, electricMotor, rangeBox, hydraulicPump, sequentialGearbox, splitShaft, linearActuator, dctGearbox, cvtGearbox, compressor, centrifugalClutch, hydrodynamicRetarder, multiShaft, hydraulicAccumulator, electricServo.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-009",
+   "note": "02 - JBeam & Physics/Energy Storage & Fire Simulation.md",
+   "claim": "energyStorage types fuelTank, n2oTank, electricBattery, pressureTank",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "energyStorage tables",
+   "evidence": "fuelTank 147, n2oTank 58, pressureTank 28, electricBattery 10; no other types.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-010",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "breakGroupType values 0 and 1",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "beams tables",
+   "evidence": "breakGroupType 0 on 49,080 beams, 1 on 9,320, empty string on 151.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-011",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "instanceDiffuse is required on colorPaletteMap stages",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "contradicted",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "358 *materials.json files, 831 stages with colorPaletteMap",
+   "evidence": "520 palette stages set instanceDiffuse and 311 do not. instanceBaseColor is not used in any official vehicle material in this version. metallicFactor is 1 on 710 of the 831 and clearCoatFactor is 1 on 597.",
+   "correction": "Optional: both patterns ship in official content. Use the key instanceDiffuse (instanceBaseColor does not occur in 0.40.6.0 vehicle files).",
+   "install_check": null
+  },
+  {
+   "id": "F-install-012",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Exposure key emissiveIgnoreExposure (or ignoreExposure) on emissive stages",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "vehicle and level materials.json (keys counted); shaders/common/material/shadergen/*.hlsl; lua/ge/extensions/editor/materialEditor.lua",
+   "evidence": "emissiveIgnoreExposure is a real per-layer field (Material Editor 'Ignore Exposure' checkbox, shader flag) but no official vehicle or level material sets it. 'ignoreExposure' exists nowhere.",
+   "correction": "The key is emissiveIgnoreExposure only (per layer). ignoreExposure is not a key. Official emissive stages do not use it.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "F-install-013",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Materials declare version 1.5",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "3,652 materials",
+   "evidence": "3,200 materials have version 1.5; 452 have no version key. persistentId appears on 11 materials.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-014",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Skia plate templates: *.sktemplate.json, version 3, type licenseplate, format 30-15",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "vehicles/common/licenseplates/*/licensePlate-default.sktemplate.json",
+   "evidence": "19 .sktemplate.json files; the sampled one has version 3, type 'licenseplate', format ['30-15'] and top-level keys format, name, preview, type, vars, version. licenseplate_path occurs as a part key in 10 parts.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-015",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": ".pc files use format 2 with parts and vars",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "1,767 .pc files",
+   "evidence": "1,760 have format 2 (7 have no format key). Top-level keys: parts (1,760), model (1,474), vars (1,400), mainPartName (1,062), mainPartPath (345), coupledNodes (73), licenseName (25). No partsTree key occurs.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-016",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": "info.json uses defaultPaintName1-3 and default_pc",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "125 vehicles/<model>/info.json files",
+   "evidence": "Name, Author, Type on all 125; default_pc on 88; defaultPaintName1 on 53, defaultPaintName2 on 12, defaultPaintName3 on 8; default_color does not occur.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-017",
+   "note": "04 - Configs, Lua & Gameplay/Triggers2 & Interaction Maps.md",
+   "claim": "triggers2, triggerEventLinks2, actionsEnabled sections and *.interaction.json files exist in official vehicles",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "content/vehicles",
+   "evidence": "triggers2 in 909 parts, triggerEventLinks2 in 910, actionsEnabled in 825; 35 .interaction.json files.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-018",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "Controllers in use",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "controller tables",
+   "evidence": "vehicleController is listed in 108 parts; the most frequent controllers are advancedCouplerControl (686), lightbar (142), vehicleController (108), propAnimation/hPattern (90), gauges/analogOdometer (80), driveModes (63).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-019",
+   "note": "02 - JBeam & Physics/Slidenodes, Rails & Controllers.md",
+   "claim": "Every vehicle or prop MUST declare vehicleController or dummy",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "default config of all 125 vehicle folders",
+   "evidence": "81 official vehicles declare neither (66 props, 14 trailers, 1 debug object). Every official vehicle whose default config has a combustion engine or a gearbox declares vehicleController.",
+   "correction": "Require vehicleController for drivable vehicles only.",
+   "install_check": null
+  },
+  {
+   "id": "F-install-020",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "Node ids can be built when the vehicle loads",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "vehicles/common and trailer/cargo parts",
+   "evidence": "Official parts define nodes with ids such as \"$='seatGeneric1l_'..$seatID\" and \"$.03\", where the game puts a prefix in place of \"$.\" (other parts then refer to them as e.g. log1_03). A static check must accept these shapes.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-021",
+   "note": "02 - JBeam & Physics/JBeam Anatomy & Slots.md",
+   "claim": "Parts may reference nodes defined in other parts, in vehicles/common or in another vehicle folder; {\"optional\":true} marks beams whose nodes may be absent",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lint-vanilla over all 125 vehicle folders",
+   "evidence": "Checked part by part, the four vehicles sampled first produced 6,822 'missing node' findings. Resolving against the whole vehicle folder plus vehicles/common, honouring optional and dynamic ids, leaves 6 unresolved references in 3 vehicles (e.g. a misspelt 'cg4;' in the ATV roll cage); a further set resolve only against another official vehicle folder.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "F-install-022",
+   "note": "02 - JBeam & Physics/Couplers & Cargo Storage.md",
+   "claim": "A JBeam section named 'couplers' exists",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "all 21,336 parts",
+   "evidence": "No official part has a section named couplers; coupling is declared through node properties and controllers (advancedCouplerControl is listed in 686 parts).",
+   "correction": "Describe couplers as node properties plus a controller, not as a section.",
+   "install_check": null
+  },
+  {
+   "id": "F-install-023",
+   "note": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+   "claim": "Leaving deformationTriggerRatio set at the end of a beams table is an error",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "beams tables",
+   "evidence": "116 official parts end their beams table with deformationTriggerRatio still set.",
+   "correction": "Treat as a performance warning, not an error.",
+   "install_check": null
+  }
+ ],
+ "missing_topics": [],
+ "notes": "The install ships NOTE_FOR_MODDERS.md in its root: a first-party list of modding rules (never edit the game folder, unique names, work from real game files, texture suffixes, ship DDS and reference PNG)."
+}

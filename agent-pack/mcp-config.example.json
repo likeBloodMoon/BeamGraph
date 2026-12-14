@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "beamgraph": {
+      "command": "python",
+      "args": [
+        "/ABSOLUTE/PATH/TO/BeamGraph/scripts/beamgraph_mcp.py"
+      ]
+    },
+    "beamgraph-vault": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@bitbonsai/mcpvault@latest",
+        "/ABSOLUTE/PATH/TO/BeamGraph"
+      ]
+    }
+  }
+}

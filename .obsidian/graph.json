@@ -1,0 +1,121 @@
+{
+  "collapse-filter": true,
+  "search": "-path:\"_ref\" -path:\"dist\" -path:\"agent-pack\" -path:\"web-quartz\" -file:\"Verification Ledger\" -file:\"Install Cross-Check List\" -file:\"Note Template\"",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": false,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:\"00 - Start Here\"",
+      "color": {
+        "a": 1,
+        "rgb": 15461362
+      }
+    },
+    {
+      "query": "path:\"01 - 3D & Collada Pipeline\"",
+      "color": {
+        "a": 1,
+        "rgb": 16424545
+      }
+    },
+    {
+      "query": "path:\"02 - JBeam & Physics\"",
+      "color": {
+        "a": 1,
+        "rgb": 16083819
+      }
+    },
+    {
+      "query": "path:\"03 - Materials & Textures\"",
+      "color": {
+        "a": 1,
+        "rgb": 16436316
+      }
+    },
+    {
+      "query": "path:\"04 - Configs, Lua & Gameplay\"",
+      "color": {
+        "a": 1,
+        "rgb": 9227379
+      }
+    },
+    {
+      "query": "path:\"05 - Levels & World Editor\"",
+      "color": {
+        "a": 1,
+        "rgb": 6080440
+      }
+    },
+    {
+      "query": "path:\"06 - Repair, Migration & Troubleshooting\"",
+      "color": {
+        "a": 1,
+        "rgb": 13408619
+      }
+    },
+    {
+      "query": "path:\"07 - Golden Starters\"",
+      "color": {
+        "a": 1,
+        "rgb": 11711165
+      }
+    },
+    {
+      "query": "path:\"08 - QA & Dogfood Test Report\"",
+      "color": {
+        "a": 1,
+        "rgb": 11711165
+      }
+    },
+    {
+      "query": "path:\"09 - Sources & Verification\"",
+      "color": {
+        "a": 1,
+        "rgb": 10395309
+      }
+    },
+    {
+      "query": "path:\"10 - Script Mods & Protocols\"",
+      "color": {
+        "a": 1,
+        "rgb": 7577338
+      }
+    },
+    {
+      "query": "path:\"11 - UI & HUD Apps\"",
+      "color": {
+        "a": 1,
+        "rgb": 11699706
+      }
+    },
+    {
+      "query": "path:\"12 - Publishing & Support\"",
+      "color": {
+        "a": 1,
+        "rgb": 16413618
+      }
+    },
+    {
+      "query": "path:\"99 - Templates & Canvases\"",
+      "color": {
+        "a": 1,
+        "rgb": 10395309
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": -0.6,
+  "nodeSizeMultiplier": 1.3,
+  "lineSizeMultiplier": 0.8,
+  "collapse-forces": true,
+  "centerStrength": 0.45,
+  "repelStrength": 14,
+  "linkStrength": 0.6,
+  "linkDistance": 140,
+  "scale": 1,
+  "close": true
+}

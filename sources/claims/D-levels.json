@@ -1,0 +1,1514 @@
+{
+ "agent": "D-levels",
+ "fetched_on": "2026-12-12",
+ "pages_consulted": [
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
+   "title": "Level Object Files (items.level.json)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/forest/",
+   "title": "Forest Data (.forest4.json and managedItemData.json)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/decals/",
+   "title": "Decal Data (managedDecalData.json and .decals.json)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "title": "Navigation Map (map.json)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/groundmodels/",
+   "title": "Ground Models (groundmodels.json)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/sites/",
+   "title": "Sites (.sites.json)",
+   "page_updated": "2026-05-28",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/signals/",
+   "title": "Traffic Signals (signals.json)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/terrain/",
+   "title": "Terrain Files (.ter and .terrain.json)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/info/",
+   "title": "Level Metadata (info.json)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/meshroad/",
+   "title": "MeshRoad",
+   "page_updated": "2026-06-24",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/decalorad/",
+   "title": "DecalRoad",
+   "page_updated": "2026-06-24",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
+   "title": "TSStatic",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/groundcover/",
+   "title": "GroundCover",
+   "page_updated": "2026-07-08",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/forest/",
+   "title": "Forest",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/sound/",
+   "title": "SFXSpace and SFXEmitter",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/tod/",
+   "title": "TimeOfDay",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/skyweather/",
+   "title": "Sky and Weather (ScatterSky)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/lighting/sky/",
+   "title": "Sky, Atmosphere, and Night Sky",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/overview/",
+   "title": "Audio Ribbon Editor - Overview",
+   "page_updated": "2025-12-03",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/interface/",
+   "title": "Audio Ribbon Editor - Interface",
+   "page_updated": "2025-12-03",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/world_editor/tools/terrain_editor",
+   "title": "Terrain Editor",
+   "page_updated": "2025-01-24",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://docs.beamng.com/modding/levels/level_creation/section2/",
+   "title": "Level creation: Terrain, heightmaps, materials, and water",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/export_dae/",
+   "title": "Exporting DAE objects",
+   "page_updated": "2025-01-24",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/world_editor/tools/biome_tool/",
+   "title": "Biome Tool",
+   "page_updated": "2025-04-02",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/world_editor/tools/decal_editor/",
+   "title": "Decal Editor",
+   "page_updated": "2025-01-24",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "title": "Materials (*.materials.json)",
+   "page_updated": "2026-11-30",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/",
+   "title": "Levels (index)",
+   "page_updated": "2025-01-23",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_formats/",
+   "title": "Level File Formats (index)",
+   "page_updated": "2026-06-24",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/",
+   "title": "Level Object Classes (index)",
+   "page_updated": "2026-07-08",
+   "game_version_shown": "0.40.2.0 (site nav 'Patch Notes' link only, not page-specific)"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-39",
+   "title": "BeamNG.drive v0.39 patch notes (released 2026-07-29)",
+   "page_updated": null,
+   "game_version_shown": "0.39"
+  },
+  {
+   "url": "https://www.beamng.com/goto/post?id=1365536",
+   "title": "Forum thread: PBR terrain texture format?",
+   "page_updated": null,
+   "game_version_shown": null
+  }
+ ],
+ "claims": [
+  {
+   "id": "D-levels-001",
+   "note": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+   "claim": "items.level.json is line-delimited JSON: one standalone JSON object per line, never wrapped in [...], no trailing commas",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py",
+    "Starter - Level Snippets.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
+   "source_section": "Format",
+   "evidence": "Docs state the file is line-delimited JSON, each line one complete object; do not wrap in [ ]; avoid trailing commas; each line needs a valid class.",
+   "correction": null,
+   "install_check": "Open any vanilla levels/*/main/items.level.json inside content/levels/<map>.zip; confirm first char is '{' and each line parses alone."
+  },
+  {
+   "id": "D-levels-002",
+   "note": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+   "claim": "Each line must have a \"class\" field",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
+   "source_section": "Required fields",
+   "evidence": "Docs list class and name as required for 'most objects'; class must be valid. Transform fields only when applicable.",
+   "correction": "Each object needs a valid \"class\" and (for most objects) a \"name\".",
+   "install_check": "grep -c '\"class\"' vs line count in a vanilla items.level.json"
+  },
+  {
+   "id": "D-levels-003",
+   "note": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+   "claim": "Root scene lives in main/items.level.json; a SimGroup line named X causes <dir>/X/items.level.json to be loaded recursively",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
+   "source_section": "SimGroup / folder loading",
+   "evidence": "Loader starts at levels/<level>/main/, loads items.level.json recursively; for each SimGroup it checks for a same-named folder and loads its items.level.json; parent must contain the SimGroup line and names must match exactly.",
+   "correction": null,
+   "install_check": "In a vanilla level zip, compare SimGroup names in main/items.level.json with subfolders under main/."
+  },
+  {
+   "id": "D-levels-004",
+   "note": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+   "claim": "Malformed JSON lines are logged in the console and skipped",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
+   "source_section": "Error handling",
+   "evidence": "Invalid lines are skipped and logged; one bad line can stop that object loading; check console/log if objects vanish.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-005",
+   "note": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+   "claim": "Transform keys: position [x,y,z], rotationMatrix 9 values, scale [x,y,z]",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
+   "source_section": "Transform fields",
+   "evidence": "position is 3-value array, rotationMatrix a 9-value 3x3 matrix, scale 3-value array; invalid values may fall back to defaults.",
+   "correction": null,
+   "install_check": "Inspect TSStatic lines in a vanilla items.level.json."
+  },
+  {
+   "id": "D-levels-006",
+   "note": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+   "claim": "info.json holds title, description, previews, size, and spawnPoints pointing to SpawnSphere names",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/info/",
+   "source_section": "Common fields / spawnPoints",
+   "evidence": "info.json has title, description, previews, size [w,h], spawnPoints[] with objectname that should match a level object, usually a SpawnSphere; also defaultSpawnPointName, roadRules, supportsTraffic etc.",
+   "correction": "Also mention defaultSpawnPointName (must equal a spawnPoints[].objectname), roadRules.rightHandDrive/turnOnRed, isAuxiliary (replaces deprecated hidden).",
+   "install_check": "Read levels/<map>/info.json in a vanilla level zip."
+  },
+  {
+   "id": "D-levels-007",
+   "note": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+   "claim": "Terrain is stored as <name>.ter + <name>.terrain.json (heightmap + painted material layers)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/terrain/",
+   "source_section": ".ter / .terrain.json",
+   "evidence": "Binary .ter (version 9) stores heightmap, u8 layer map and material names; .terrain.json is a descriptive companion for tools, engine loads actual data from the .ter.",
+   "correction": "The .ter holds heightmap, layer map and material names; .terrain.json is metadata only (engine reads the .ter). TerrainBlock.terrainFile points at the .ter.",
+   "install_check": "Open levels/<map>/*.terrain.json in a vanilla zip and check it only has metadata keys."
+  },
+  {
+   "id": "D-levels-008",
+   "note": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+   "claim": "map.json is an optional manual AI navigation graph file at level root",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Overview",
+   "evidence": "map.json has a single top-level 'segments' object adding manual segments to the navgraph built from waypoints and DecalRoads.",
+   "correction": null,
+   "install_check": "Check which vanilla levels ship levels/<map>/map.json."
+  },
+  {
+   "id": "D-levels-009",
+   "note": "05 - Levels & World Editor/Level Structure & items.level.json.md",
+   "claim": "forest/*.forest4.json holds line-delimited placed vegetation instances",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/forest/",
+   "source_section": ".forest4.json",
+   "evidence": "Instances live in levels/<level>/forest/*.forest4.json, line-delimited, not wrapped in [ ].",
+   "correction": null,
+   "install_check": "List levels/<map>/forest/ in a vanilla level zip."
+  },
+  {
+   "id": "D-levels-010",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "*.forest4.json instance lines use keys type, pos, rotationMatrix (9), scale (single uniform number)",
+   "also_in": [
+    "Starter - Level Snippets.md",
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/forest/",
+   "source_section": ".forest4.json fields",
+   "evidence": "Per-instance fields are type, pos [x,y,z], rotationMatrix (9 numbers) and scale as a single uniform number; no other fields listed.",
+   "correction": null,
+   "install_check": "head -2 of any vanilla levels/<map>/forest/*.forest4.json"
+  },
+  {
+   "id": "D-levels-011",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "Forest Editor saves one .forest4.json per ForestItemData internalName",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/forest/",
+   "source_section": "Saving",
+   "evidence": "Forest class page: on save items are grouped by ForestItemData internal name, one .forest4.json per type. But the Forest Data format page shows example files (trees.forest4.json) mixing several types, i.e. the loader accepts any grouping.",
+   "correction": "Editor writes one file per item type on save; the loader accepts any file name/grouping under forest/.",
+   "install_check": "Check whether vanilla forest/*.forest4.json filenames match single item names and each file has one 'type'."
+  },
+  {
+   "id": "D-levels-012",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "managedItemData.json lives at levels/<map>/art/forest/managedItemData.json, keyed by item name, class ForestItemData",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/forest/",
+   "source_section": "managedItemData.json",
+   "evidence": "Object keyed by item name; class ForestItemData or TSForestItemData; internalName and shapeFile essential; engine falls back to managedItemData.cs if JSON missing.",
+   "correction": null,
+   "install_check": "Read levels/<map>/art/forest/managedItemData.json in a vanilla zip."
+  },
+  {
+   "id": "D-levels-013",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "ForestItemData example includes field \"radius\": 2.5 alongside mass, rigidity, windScale, trunkBendScale, branchAmp, detailAmp, detailFreq",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/forest/",
+   "source_section": "managedItemData fields table",
+   "evidence": "Documented fields: class, internalName, shapeFile, mass, rigidity, tightnessCoefficient, dampingCoefficient, windScale, trunkBendScale, branchAmp, detailAmp, detailFreq. No 'radius' field listed.",
+   "correction": "The forest format page does not list 'radius' for ForestItemData, but the Forest Editor page (https://documentation.beamng.com/world_editor/tools/forest_editor/, Meshes section) lists it as 'Radius used during placement to ensure items are not crowded'. Keep it as an editor placement field; add tightnessCoefficient/dampingCoefficient.",
+   "install_check": "grep -o '\"radius\"' in vanilla art/forest/managedItemData.json files."
+  },
+  {
+   "id": "D-levels-014",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "Deprecated *.forest and *.forest.json formats log deprecation warnings; resave and delete",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/forest/",
+   "source_section": "Deprecated formats",
+   "evidence": "*.forest and *.forest.json are deprecated; engine logs warnings asking authors to resave and remove the old files.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-015",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "Usually one Forest object named theForest; its transform does not move forest items",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/forest/",
+   "source_section": "Forest object",
+   "evidence": "Typical level has one Forest, usually theForest; Forest Editor creates it if missing; moving the Forest object is not how items move. No hard one-per-level limit stated.",
+   "correction": null,
+   "install_check": "grep '\"class\":\"Forest\"' in vanilla main/items.level.json."
+  },
+  {
+   "id": "D-levels-016",
+   "note": "07 - Golden Starters/Starter - Level Snippets.md",
+   "claim": "Forest object line uses lodReflectScalar (example value 2)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/forest/",
+   "source_section": "Fields",
+   "evidence": "lodReflectScalar sets forest LOD in reflection passes, higher improves performance; example uses 2. dataFile is legacy/hidden.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-017",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "TSStatic collisionType should be \"Collision Mesh\"; \"Visible Mesh\" on high-poly props is expensive",
+   "also_in": [
+    "AGENTS.md",
+    "Starter - Level Snippets.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
+   "source_section": "collisionType",
+   "evidence": "Valid values None, Bounds, Collision Mesh (recommended), Visible Mesh (expensive), Visible Mesh Final. Docs also recommend None for decorative objects.",
+   "correction": "'Always' is too strong: use \"None\" for purely decorative props with no collision.",
+   "install_check": "grep -o '\"collisionType\":\"[^\"]*\"' across vanilla items.level.json files to see value distribution."
+  },
+  {
+   "id": "D-levels-018",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "Collision mesh inside the .dae must be named Colmesh-1",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/export_dae/",
+   "source_section": "Collision mesh",
+   "evidence": "Export guide says the collision mesh must be called 'Colmesh-1', objects parented to start01 which is parented to base00. (Page marked 'Needs cleanup', 2025-01-24; TSStatic page does not name it.)",
+   "correction": "Also state the start01 -> base00 hierarchy requirement.",
+   "install_check": "Open a vanilla level .dae (or .cdae node names) and search for Colmesh-1."
+  },
+  {
+   "id": "D-levels-019",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "shapeName is full VFS path to the .dae",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
+   "source_section": "shapeName",
+   "evidence": "shapeName is the model path; .dae, .cdae and .dts are supported; levels usually reference the source path; missing shape logs error and may substitute an error mesh.",
+   "correction": "Mention .cdae/.dts are also accepted.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-020",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "playAmbient: true plays a Collada 'ambient' animation; animated TSStatics cannot be merged into static batches",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
+   "source_section": "playAmbient / static rendering",
+   "evidence": "playAmbient plays a sequence named 'ambient' if present; object becomes process-enabled and leaves the static shape manager's batched path. Page does not discuss mesh merging.",
+   "correction": "Say: animated statics leave the batched static shape manager path (not 'merged').",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-021",
+   "note": "05 - Levels & World Editor/TSStatic & Forest System.md",
+   "claim": "Biome tools scatter by terrain material, slope, elevation and grayscale density masks",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/tools/biome_tool/",
+   "source_section": "Parameters",
+   "evidence": "Biome Tool places by terrain material (Layer Material), custom mask images (Layer Mask), slope influence/range; no elevation control; masks not stated to be grayscale.",
+   "correction": "Remove 'elevation' and 'grayscale'; list Layer Material, Layer Mask, Slope Influence/Range, border brushes.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-022",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "MeshRoad nodes have 8 values [x,y,z,width,depth,nx,ny,nz]",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py",
+    "Starter - Level Snippets.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/meshroad/",
+   "source_section": "Nodes",
+   "evidence": "Each node is [x, y, z, width, depth, normalX, normalY, normalZ].",
+   "correction": null,
+   "install_check": "grep '\"class\":\"MeshRoad\"' in vanilla items.level.json and count node values."
+  },
+  {
+   "id": "D-levels-023",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "DecalRoad nodes have 4 values [x,y,z,width]",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/decalorad/",
+   "source_section": "Nodes",
+   "evidence": "Each node is [x,y,z,width]; width interpolated; without overObjects Z is snapped to terrain on regeneration.",
+   "correction": null,
+   "install_check": "Inspect DecalRoad lines in vanilla items.level.json."
+  },
+  {
+   "id": "D-levels-024",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "MeshRoad has topMaterial, bottomMaterial, sideMaterial and textureLength",
+   "also_in": [
+    "AGENTS.md",
+    "Starter - Level Snippets.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/meshroad/",
+   "source_section": "Materials",
+   "evidence": "topMaterial upper surface, bottomMaterial underside, sideMaterial side/front/back faces; textureLength meters before repeat.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-025",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "Normalize MeshRoad node normals to prevent twisted banking",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/meshroad/",
+   "source_section": "Normals",
+   "evidence": "Normalize node normals where possible; inconsistent normals twist the road and cause banking/side-face artifacts.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-026",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "Tune breakAngle + widthSubdivisions; MeshRoad ignores object scale",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/meshroad/",
+   "source_section": "breakAngle / widthSubdivisions / Scale",
+   "evidence": "breakAngle sets slice threshold (lower=smoother, more verts/collision); top uses 2+widthSubdivisions verts per slice; MeshRoad ignores normal scale edits.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-027",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "MeshRoad has full 3D collision; produces no AI data (use DecalRoad or map.json)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/meshroad/",
+   "source_section": "AI / collision",
+   "evidence": "Page recommends DecalRoad for AI path data and says navigation data is added separately; it does not document MeshRoad collision specifics, only advises testing collision in game.",
+   "correction": "AI part confirmed. The MeshRoad class page does not describe collision, but level guide §3.4 ('Ensure collision is continuous across spans') and §12.2 ('bumps/gaps on bridges' from 'discontinuous MeshRoad collision') show MeshRoad has collision (https://documentation.beamng.com/modding/levels/level_creation/section3/, /section12/). 'Full 3D' is still not documented; verify in game.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-028",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "DecalRoad has no collision; tires ride on terrain/TSStatic",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/decalorad/",
+   "source_section": "Overview",
+   "evidence": "Docs describe DecalRoad as a projected strip decal, 'not road geometry'; collision not explicitly discussed.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-029",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "DecalRoad renderPriority: lower numbers draw on top",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/tools/decalroad_editor",
+   "source_section": "Decal Road Editor page, renderPriority; plus install count of DecalRoad renderPriority by material in content/levels/*.zip",
+   "evidence": "Editor docs: higher priority renders on top and lower values mean higher priority. The class page's example values (asphalt 10, line 20) conflict. Official map values overlap and do not settle it alone.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "D-levels-030",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "drivability > 0 adds road to AI graph; 1 = paved, ~0.5 gravel/dirt, -1 = ignored by AI",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/decalorad/",
+   "source_section": "drivability",
+   "evidence": "-1 not used for AI, 1 normal road, 0.5 less preferred (dirt), 0 very poor route; AI uses roads above 0.",
+   "correction": "Add that 0 means 'very poor route, generally avoided'.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-031",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "overObjects projects decal road onto static meshes",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/decalorad/",
+   "source_section": "overObjects",
+   "evidence": "overObjects true projects onto static meshes as well as terrain; required where no terrain exists. decalType on TSStatic controls which mesh data receives decals (TSStatic page).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-032",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "improvedSpline / smoothness / decalBias smooth curves and prevent Z-fighting",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/decalorad/",
+   "source_section": "improvedSpline / smoothness / decalBias",
+   "evidence": "improvedSpline true = Catmull-Rom (default false/legacy when absent); smoothness 0..1; decalBias small offset like 0.001 prevents z-fighting.",
+   "correction": "Add: improvedSpline defaults to false when absent; breakAngle only used by legacy splines.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-033",
+   "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
+   "claim": "MeshRoad is a 3D generated Catmull-Rom mesh",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/meshroad/",
+   "source_section": null,
+   "evidence": "MeshRoad class page: generates real mesh geometry from nodes; 'The smoothing algorithm is Catmull-Rom interpolation' and it builds a CatmullRom<MeshRoadSplineNode> spline.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "D-levels-034",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "Navgraph is merged from DecalRoads with drivability>0, BeamNGWaypoints (unless excludeFromMap), and map.json segments",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Graph sources",
+   "evidence": "Graph built from BeamNGWaypoint objects, DecalRoads with drivability > 0 and manual map.json segments; excludeFromMap waypoints not auto-added.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-035",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "map.json has top-level 'segments' object keyed by segment name; each has nodes array",
+   "also_in": [
+    "Starter - Level Snippets.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Structure",
+   "evidence": "Single top-level key segments; each key is a segment name; nodes required, either a list or range shorthand like \"tunnel_A_1-tunnel_A_10\".",
+   "correction": "Mention range-string shorthand for nodes.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-036",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "map.json nodes reference existing BeamNGWaypoint or DecalRoad node names",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Node references",
+   "evidence": "Nodes must exist: BeamNGWaypoint names, nodes generated from DecalRoads, or other nav nodes; a missing node stops the segment.",
+   "correction": "Map format page also allows 'other existing navigation nodes' besides BeamNGWaypoint names and DecalRoad-generated nodes (https://documentation.beamng.com/modding/levels/level_formats/map/).",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-037",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "autoJunction: false prevents welding overpass/tunnel nodes to roads beneath",
+   "also_in": [
+    "AGENTS.md",
+    "Starter - Level Snippets.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "autoJunction",
+   "evidence": "autoJunction defaults true; false prevents automatic merging at that segment's nodes (noMerge); suggested for bridges/overpasses, tunnel ramps, close parallel roads.",
+   "correction": "Rule is a recommendation, not mandatory ('Essential' overstates).",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-038",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "oneWay/flipDirection: direction follows nodes order; flipDirection reverses",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Segment fields",
+   "evidence": "oneWay default false, direction follows nodes order; flipDirection reverses logical direction.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-039",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "lanesLeft is a segment field",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Segment fields",
+   "evidence": "lanesLeft/lanesRight only used when autoLanes is false (autoLanes defaults true).",
+   "correction": "Example with lanesLeft must also set \"autoLanes\": false, otherwise lanesLeft is ignored.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-040",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "rightHandDrive is a map.json option adjusting lane-side interpretation",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "rightHandDrive",
+   "evidence": "rightHandDrive is not a segment field; it lives in info.json under roadRules.",
+   "correction": "Move to info.json: \"roadRules\": {\"rightHandDrive\": true}.",
+   "install_check": "grep rightHandDrive in vanilla levels/*/info.json"
+  },
+  {
+   "id": "D-levels-041",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "drivability in map.json segment",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Segment fields",
+   "evidence": "drivability default 1, pathing cost multiplier; lower is less preferred.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-042",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "Debug via navigation graph debug drawing and SVG export",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Debugging",
+   "evidence": "Tools include navgraph debug drawing, graph hash logging, path queries and SVG export; views show junctions, widths, lane directions, drivability colours. Exact menu label 'Navigation Graph Debug' not confirmed.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-043",
+   "note": "05 - Levels & World Editor/Navigation Map (map.json).md",
+   "claim": "Missing segment fields not covered: speedLimit, autoLanes, type/gatedRoad/hiddenInNavi",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Segment fields",
+   "evidence": "Docs also document speedLimit (m/s, <=0 = estimated), autoLanes, type (e.g. private), gatedRoad, hiddenInNavi.",
+   "correction": "Add these fields to the schema list.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-044",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "Sites edited via World Editor -> Gameplay -> Sites Editor",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/sites/",
+   "source_section": "Editor",
+   "evidence": "Docs give World Editor > Gameplay > Sites Editor with tabs for locations, zones, parking spots and tags.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-045",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "Standard sites files: city.sites.json, facilities.sites.json, garages.sites.json, mission bounds.sites.json",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/sites/",
+   "source_section": "Standard paths",
+   "evidence": "city.sites.json auto-loaded default; facilities.sites.json for facilities; garages.sites.json for garage zones; bounds.sites.json for older-format mission boundaries; /gameplay/*.sites.json shared.",
+   "correction": "Note bounds.sites.json is for older mission formats.",
+   "install_check": "List *.sites.json in vanilla level zips."
+  },
+  {
+   "id": "D-levels-046",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "Zones have priority for overlap; parking spots have street and nightTime flags",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/sites/",
+   "source_section": "Zones / parking tags",
+   "evidence": "priority is a numeric custom field (highest wins); parking tags: banned, forwards/backwards, perfect, street, nightTime/dayTime, plus custom field probability.",
+   "correction": "priority is a custom field, and street/nightTime are tags; list the other tags.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-047",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "Keep zone/parking names stable once missions, facilities, buslines or vehGroup files reference them",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/sites/",
+   "source_section": "Stable names",
+   "evidence": "Docs advise stable names for missions/facilities/career; facilities reference zoneNames and parkingSpotNames. Buslines/vehGroup references not mentioned on page.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-048",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "signals.json at levels/<map>/signals.json defines controllers, phase sequences and links to traffic light props",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/signals/",
+   "source_section": "Structure",
+   "evidence": "Top-level arrays instances, controllers, sequences (phases); props are TSStatics with dynamic field signalInstance matching instance name; edited in World Editor > Gameplay > Traffic Signals Editor.",
+   "correction": "Name the actual keys (instances/controllers/sequences, signalInstance field); there is no separate 'intersection controllers' array.",
+   "install_check": "Read levels/west_coast_usa/signals.json in vanilla."
+  },
+  {
+   "id": "D-levels-049",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "Always reload/re-save signals in Traffic Signals tool after editing map.json or roads",
+   "also_in": [],
+   "status": "advice",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/ge/extensions/core/trafficSignals.lua (onNavgraphReloaded, map.findClosestRoad), editor/trafficSignalsEditor.lua (Check Signal Errors)",
+   "evidence": "Signals reload on navgraph reload and bind to the closest road at runtime; re-saving is not required by code. Checking errors after edits is good practice.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "D-levels-050",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "DecalData datablocks in art/decals/managedDecalData.json with material, atlas grid, clippingAngle, renderPriority, fadeStartPixelSize/fadeEndPixelSize",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/decals/",
+   "source_section": "managedDecalData.json",
+   "evidence": "Top-level keys are datablock names, class DecalData, fields material, size, renderPriority, clippingAngle, fadeStart/EndPixelSize, frame, randomize, texRows/texCols, textureCoordCount, textureCoords.",
+   "correction": null,
+   "install_check": "Read art/decals/managedDecalData.json in a vanilla level zip."
+  },
+  {
+   "id": "D-levels-051",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "*.decals.json (commonly main.decals.json) stores instances grouped by DecalData name with position, normal, tangent, size, frame, UID",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/decals/",
+   "source_section": ".decals.json",
+   "evidence": "header + instances object keyed by datablock; v3.0 arrays have 15 values: rectIdx, size, renderPriority, pos xyz, normal xyz, tangent xyz, uid, tiling xy (v2.0: 13, no tiling).",
+   "correction": "Document the positional 15-value array order and header.version 3.0.",
+   "install_check": "Inspect levels/<map>/main.decals.json header.version and array length."
+  },
+  {
+   "id": "D-levels-052",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "Atlas frame count <= 16",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/decals/",
+   "source_section": "Atlases",
+   "evidence": "Docs state atlases support up to 16 texture frames.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-053",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "Above fadeStartPixelSize fully visible, below fadeEndPixelSize hidden",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/decals/",
+   "source_section": "Fade",
+   "evidence": "Fully visible above start, hidden below end; negative start disables LOD fading.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-054",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "Legacy binary .decals deprecated; resave to *.decals.json and delete binary",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/decals/",
+   "source_section": "Legacy binary .decals",
+   "evidence": "Binary TDDF .decals are deprecated and should be resaved; engine converts on load and marks data dirty. Deleting the old file is implied, not stated.",
+   "correction": null,
+   "install_check": "Search vanilla level zips for *.decals (should be none)."
+  },
+  {
+   "id": "D-levels-055",
+   "note": "05 - Levels & World Editor/Sites, Signals & Level Decals.md",
+   "claim": "Combine decal variations into an atlas rather than separate materials",
+   "also_in": [],
+   "status": "advice",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/decals/",
+   "source_section": null,
+   "evidence": "Decal data page best practices: 'Use atlases for decal variations instead of many separate materials' and keep atlas frame count at or below 16. No performance reason given.",
+   "correction": "Official best practice (decal data page): use atlases for decal variations instead of many separate materials; no performance reason stated.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "D-levels-056",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Level groundmodel overrides go in levels/<levelname>/groundModels/*.json and merge into the global set (same name overrides)",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/groundmodels/",
+   "source_section": "File locations / merging",
+   "evidence": "Common file /art/groundmodels.json; level files in levels/<level>/groundModels/*.json (that casing) merged at load; same name replaces common definition.",
+   "correction": null,
+   "install_check": "Look for groundModels/ folders in vanilla level zips."
+  },
+  {
+   "id": "D-levels-057",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Names/aliases uppercased internally",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/groundmodels/",
+   "source_section": "Names",
+   "evidence": "Names converted to uppercase on load; aliases registered as separate uppercase names; names >31 chars truncated.",
+   "correction": "Add 31-character name limit.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-058",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Old misspelled keys hydrodnamicFriction -> hydrodynamicFriction and flowBehaviourIndex -> flowBehaviorIndex",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/groundmodels/",
+   "source_section": "Legacy misspellings",
+   "evidence": "Loader logs errors for hydrodnamicFriction and flowBehaviourIndex and may still read them; correct keys hydrodynamicFriction, flowBehaviorIndex; no other legacy misspellings listed.",
+   "correction": null,
+   "install_check": "grep -l 'hydrodnamicFriction\\|flowBehaviourIndex' in gameengine.zip art/groundmodels.json and level groundModels/*.json."
+  },
+  {
+   "id": "D-levels-059",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Common groundmodels in gameengine.zip/art/groundmodels.json; never edit it",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/tools/terrain_editor",
+   "source_section": "Ground models",
+   "evidence": "Terrain Editor page points to BeamNG.drive/gameengine.zip/art/groundmodels.json and says not to modify it; groundmodels format page gives VFS path /art/groundmodels.json.",
+   "correction": null,
+   "install_check": "Open gameengine.zip and list art/groundmodels.json top-level keys."
+  },
+  {
+   "id": "D-levels-060",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Vanilla groundmodels include ASPHALT, ASPHALT_WET, GRAVEL, DIRT, MUD, SAND, ICE, SNOW, GRASS, ROCK",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/tools/terrain_editor",
+   "source_section": "Ground models",
+   "evidence": "Only ASPHALT_WET (with aliases asphalt_wet2/3) and GRASS confirmed on docs pages; full list not documented.",
+   "correction": null,
+   "install_check": "jq 'keys' gameengine.zip:/art/groundmodels.json and compare to list."
+  },
+  {
+   "id": "D-levels-061",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Keep staticFrictionCoefficient > slidingFrictionCoefficient",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/groundmodels/",
+   "source_section": "Best practices",
+   "evidence": "Docs: sliding is 'usually' lower than static; keep static higher 'in most cases' (defaults 1 and 0.7). Not a hard rule.",
+   "correction": "Soften to a guideline.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-062",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Soft surfaces use defaultDepth + fluid parameters",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/groundmodels/",
+   "source_section": "Keys",
+   "evidence": "Documented keys include defaultDepth, fluidDensity, flowConsistencyIndex, flowBehaviorIndex, dragAnisotropy, shearStrength, stribeckVelocity, roughnessCoefficient, collisiontype, skidMarks, aliases.",
+   "correction": "Add full key list with defaults.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-063",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "TerrainMaterial uses 5 texture groups (baseColor, normal, roughness, ao, height) x 3 scales (Base, Macro, Detail)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://docs.beamng.com/modding/levels/level_creation/section2/",
+   "source_section": "Terrain materials",
+   "evidence": "Level creation guide: base colour, normal, roughness, AO and height each have Base, Macro and Detail settings.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-064",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Typical scales: Base = full map (e.g. 2048 m), Macro ~30-80 m, Detail ~1-4 m",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://docs.beamng.com/modding/levels/level_creation/section2/",
+   "source_section": "Scales",
+   "evidence": "Base = world size (often full terrain width); Macro 30-120, typically 60-80; Detail about 2-8 m as a starting point. Detail near strength ~0.2-0.3, far 0.",
+   "correction": "Macro 30-120 m (typical 60-80); Detail ~2-8 m.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-065",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "TerrainMaterial JSON field names baseColorBaseTex, baseColorBaseTexSize, baseColorMacroTex(Size), baseColorDetailTex(Size), normalDetailTex, roughnessDetailTex",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "content/levels/*.zip art/terrains/*materials.json, 191 TerrainMaterial entries (earlier measurement in What Official Content Uses)",
+   "evidence": "baseColorBaseTex 189, baseColorBaseTexSize 186, baseColorMacroTex 189 / Size 143, baseColorDetailTex 189 / Size 47, normalDetailTex 189, roughnessDetailTex 189.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "D-levels-066",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Terrain materials file is art/terrains/main.materials.json with class TerrainMaterial; groundmodelName binds to a groundmodel",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/terrain/",
+   "source_section": "main.materials.json / groundmodelName",
+   "evidence": "v1.5 materials and TerrainMaterialTextureSet stored in levels/<level>/art/terrains/main.materials.json (older art/terrains/materials.json deprecated); groundmodelName links painted area to a groundmodel. Terrain Editor page alternatively mentions naming material after groundmodel name/alias.",
+   "correction": "Mention TerrainMaterialTextureSet and TerrainBlock.materialTextureSet enabling v1.5.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-067",
+   "note": "05 - Levels & World Editor/Terrain Materials & Groundmodels.md",
+   "claim": "Inspect surfaces in World Editor -> Window -> Debug -> GroundModel Debug",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/ge/extensions/editor/groundModelDebugHelper.lua; editor/mainMenu.lua Window menu",
+   "evidence": "Menu item 'GroundModel Debug' registered in World Editor Window menu, Debug group.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "D-levels-068",
+   "note": "05 - Levels & World Editor/GroundCover & Foliage Scatter.md",
+   "claim": "GroundCover fields material, radius, dissolveRadius, gridSize, maxElements, zOffset, seed, reflectScale, shapesCastShadows exist",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/groundcover/",
+   "source_section": "Top-level fields",
+   "evidence": "All listed as documented fields; dissolveRadius should be <= radius; gridSize is cells per axis.",
+   "correction": null,
+   "install_check": "grep '\"class\":\"GroundCover\"' in vanilla items.level.json."
+  },
+  {
+   "id": "D-levels-069",
+   "note": "05 - Levels & World Editor/GroundCover & Foliage Scatter.md",
+   "claim": "Per-type arrays billboardUVs, layer, probability, sizeMin, sizeMax, sizeExponent, shapeFilename align by index",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/groundcover/",
+   "source_section": "Per-type fields",
+   "evidence": "Docs: index 0 = type 0 etc.; billboardUVs are [u,v,w,h]; layer is terrain material internal name; also invertLayer, maxSlope, min/maxElevation, windScale, clump fields, useWorldRandomYaw.",
+   "correction": "Docs show top-level parallel arrays, but install 0.40.6.0 (What Official Content Uses, GroundCover fields) shows all 229 official GroundCover objects carry a 'Types' field and none has these keys at top level. Official saves store per-type data under Types; whether the top-level form loads is unconfirmed.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-070",
+   "note": "05 - Levels & World Editor/GroundCover & Foliage Scatter.md",
+   "claim": "Set reflectScale 0 and shapesCastShadows false to protect FPS",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/groundcover/",
+   "source_section": "Performance",
+   "evidence": "reflectScale scales reflection culling radius, 0 skips groundcover in reflections, recommended 0 or small; leave shapesCastShadows off unless needed (billboards never cast shadows).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-071",
+   "note": "05 - Levels & World Editor/GroundCover & Foliage Scatter.md",
+   "claim": "layer constrains to painted terrain layer names",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/groundcover/",
+   "source_section": "layer",
+   "evidence": "layer = terrain material internal name; empty = any layer; invertLayer excludes.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-072",
+   "note": "05 - Levels & World Editor/GroundCover & Foliage Scatter.md",
+   "claim": "Use shapeFilename + shapeCullRadius for sparse shapes; Forest for trees",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/groundcover/",
+   "source_section": "shapeFilename / shapeCullRadius",
+   "evidence": "shapeFilename makes a type render as instanced shapes; shapeCullRadius culls them. Forest for repeated big assets is advised on TSStatic page; groundcover page doesn't state the split.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-073",
+   "note": "05 - Levels & World Editor/GroundCover & Foliage Scatter.md",
+   "claim": "GroundCover queries lightmap color from terrain",
+   "also_in": [],
+   "status": "unverified",
+   "source_type": "none",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/groundcover/",
+   "source_section": null,
+   "evidence": "Not mentioned on GroundCover page.",
+   "correction": null,
+   "install_check": "Official docs or staff statement, or an in-game test: paint GroundCover across a terrain area with strong baked shadow and compare billboard colour with and without the shadow caster.",
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "D-levels-074",
+   "note": "05 - Levels & World Editor/Level Audio (SFX & Audio Ribbons).md",
+   "claim": "SFXEmitter plays a sound at a fixed world position",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/sound/",
+   "source_section": "SFXEmitter",
+   "evidence": "Invisible 3D object playing positional or non-positional sound; source via track (precedence) or fileName; is3D, referenceDistance, maxDistance, isLooping, volume, pitch etc.",
+   "correction": "Add the real fields (track/fileName/is3D/referenceDistance/maxDistance).",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-075",
+   "note": "05 - Levels & World Editor/Level Audio (SFX & Audio Ribbons).md",
+   "claim": "SFXSpace defines reverb/filter spaces that process vehicle and ambient audio",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/sound/",
+   "source_section": "SFXSpace",
+   "evidence": "SFXSpace is a box volume assigning a soundAmbience to a zone; no reverb field documented and nothing about vehicle audio.",
+   "correction": "Describe as an ambience zone via soundAmbience; reverb/vehicle processing unverified.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-076",
+   "note": "05 - Levels & World Editor/Level Audio (SFX & Audio Ribbons).md",
+   "claim": "Audio Ribbon moves emitter each frame to closest spline point to listener",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/overview/",
+   "source_section": "Overview",
+   "evidence": "Tracks closest point on spline to listener every frame.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-077",
+   "note": "05 - Levels & World Editor/Level Audio (SFX & Audio Ribbons).md",
+   "claim": "Single Emitter = 1 FMOD event; Quad = 4 events Front/Rear/Left/Right oriented relative to listener",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/overview/",
+   "source_section": "Modes",
+   "evidence": "Quad uses four FMOD events Front, Rear, Left, Right positioned relative to listener orientation.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-078",
+   "note": "05 - Levels & World Editor/Level Audio (SFX & Audio Ribbons).md",
+   "claim": "Pitch driven by Speed; volume = Speed x Width x Depth",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/overview/",
+   "source_section": "Pitch/volume",
+   "evidence": "Speed slider controls pitch; final volume product of Speed x Width x Depth.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-079",
+   "note": "05 - Levels & World Editor/Level Audio (SFX & Audio Ribbons).md",
+   "claim": "Surface Conformity snaps to terrain, rivers or WaterPlane with Top/Bottom underwater emission",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/interface/",
+   "source_section": "General controls",
+   "evidence": "Conform to Surface snaps nodes to highest of Terrain, River Objects, Water Planes. Top/bottom face emission is a separate Surface-mode choice (Up/Down toggle), not part of conformity; also Surface vs Volume mode.",
+   "correction": "Split: conformity snapping vs Up/Down orientation vs Surface/Volume mode.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-080",
+   "note": "05 - Levels & World Editor/Level Audio (SFX & Audio Ribbons).md",
+   "claim": "Width and Distance Attenuation passed to FMOD parameters for real-time EQ filtering",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/overview/",
+   "source_section": "FMOD parameters",
+   "evidence": "Width goes to FMOD parameter 'Color', Distance Attenuation to 'Texture'. EQ filtering not stated.",
+   "correction": "Name the parameters Color and Texture; drop 'EQ filtering'.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-081",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "Modern sky/lighting model (TimeOfDay + ScatterSky + celestial profiles) starts with v0.39",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39",
+   "source_section": "Graphics / Sky",
+   "evidence": "v0.39 (2026-07-29) added multiple-scattering sky, physically based night sky, volumetric clouds, auto exposure; docs say modern authoring model starts with 0.39.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-082",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "TimeOfDay holds time, latitude, longitude, date, UTC offset and optional celestialProfile",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tod/",
+   "source_section": "Fields",
+   "evidence": "Fields startTime/time, play, dayLength, axisTilt, latitude, longitude, year/month/day, utcOffset, dstRule, celestialProfile.",
+   "correction": "Use exact keys: time/startTime, year/month/day, utcOffset, dstRule (TimeOfDay docs). Install 0.40.6.0: utcOffset on 13 of 19 official TimeOfDay objects, day on 4, year/month on none.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-083",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "ScatterSky renders scattering, sky ambient, celestial bodies, night sky, debug overlays",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/skyweather/",
+   "source_section": "ScatterSky",
+   "evidence": "Covers atmosphere, celestial bodies, moon, stars/Milky Way, constellations, meteors and debug overlays; SH ambient.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-084",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "Only azimuth and elevation are networked ScatterSky fields",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/skyweather/",
+   "source_section": "Networked fields",
+   "evidence": "Only azimuth and elevation are networked; others need editor apply or reload.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-085",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "celestialProfile bare name -> /art/skies/profiles/<name>.json; direct path; or level-local celestial.json beside mission file",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/lighting/sky/",
+   "source_section": "Profile resolution",
+   "evidence": "Order: TimeOfDay.celestialProfile, then celestial.json beside mission file, else built-in Earth defaults; bare name resolves to /art/skies/profiles/<name>.json.",
+   "correction": "Note the precedence order and Earth fallback.",
+   "install_check": "List art/skies/profiles/ in game content."
+  },
+  {
+   "id": "D-levels-086",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "Use one primary TimeOfDay and one primary ScatterSky per outdoor level",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/skyweather/",
+   "source_section": "Recommended setup",
+   "evidence": "Docs recommend one TimeOfDay and one ScatterSky; lighting/sky page adds one CloudLayer and one LevelInfo.",
+   "correction": "Add CloudLayer and LevelInfo to the recommended set.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-087",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "Tune exposure first; large EV offsets break calibrated balance with vehicle emissiveIntensityNits headlights",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/lighting/sky/",
+   "source_section": "Exposure",
+   "evidence": "Tune exposure before judging sky/moon/stars; use EV offsets sparingly since they break the calibrated relation between sky elements. No mention of emissiveIntensityNits/headlights.",
+   "correction": "Drop the headlight emissiveIntensityNits link (unsourced).",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-088",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "Validate clouds/fog at Low, Normal, High cloud quality",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/skyweather/",
+   "source_section": "Cloud quality",
+   "evidence": "Validate at Low, Normal and High cloud quality (presets not defined).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-089",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "Judge sun shadow penumbra at Lighting Quality Ultra",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/skyweather/",
+   "source_section": "Lighting quality",
+   "evidence": "Use Lighting Quality Ultra when judging sun penumbra softness.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-090",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "Keep constellation debug overlays off before release",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/lighting/sky/",
+   "source_section": "Overlays",
+   "evidence": "Keep constellation overlays off unless needed and debug overlays disabled for normal gameplay content.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-091",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "Sky profiles loaded by core_celestial",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tod/",
+   "source_section": "Relationship to ScatterSky",
+   "evidence": "core_celestial reads TimeOfDay before render and pushes sun/moon/stars/profile data into ScatterSky.",
+   "correction": "Docs: 'Most levels can omit celestialProfile and use the built-in Earth defaults'. Install 0.40.6.0: no official level sets celestialProfile or ships celestial.json.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-092",
+   "note": "05 - Levels & World Editor/Sky, Atmosphere & Lighting (v0.39+).md",
+   "claim": "Legacy pre-0.39 day-sky fields may appear in old levels; author against modern fields",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/skyweather/",
+   "source_section": "Legacy fields",
+   "evidence": "Older ScatterSky day-sky fields and old CloudLayer fields may persist in saves but are not the current authoring model. v0.39 also removed deprecated fog density offset and environment color ramps.",
+   "correction": "Older ScatterSky fields are not limited to old saves: in game 0.40.6.0 all 19 official ScatterSky objects carry mieScattering and ambientScale and none writes an atmo* field (install, What Official Content Uses (game 0.40.6.0)). Docs (https://documentation.beamng.com/modding/levels/level_classes/skyweather/) still name the atmo* fields as the current authoring controls.",
+   "install_check": null
+  },
+  {
+   "id": "D-levels-093",
+   "note": "07 - Golden Starters/Starter - Level Snippets.md",
+   "claim": "Starter MeshRoad line keys topMaterial/bottomMaterial/sideMaterial/textureLength/breakAngle/widthSubdivisions/nodes(8)",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/meshroad/",
+   "source_section": "Fields",
+   "evidence": "All keys documented on MeshRoad page.",
+   "correction": null,
+   "install_check": "Compare with a vanilla MeshRoad line."
+  },
+  {
+   "id": "D-levels-094",
+   "note": "07 - Golden Starters/Starter - Level Snippets.md",
+   "claim": "Starter map.json segment with drivability 1 and autoJunction false",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
+   "source_section": "Segment fields",
+   "evidence": "Valid documented keys.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "D-levels-095",
+   "note": "07 - Golden Starters/Starter - Level Snippets.md",
+   "claim": "Starter SpawnSphere / TSStatic lines include rotationMatrix, collisionType 'Collision Mesh'",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
+   "source_section": "Examples",
+   "evidence": "Docs examples include SpawnSphere and TSStatic lines with transform fields; collisionType value is valid per TSStatic page.",
+   "correction": "The starter snippets no longer set collisionType. Official levels never write 'Collision Mesh'; TSStatic collides through Colmesh-1 by default and only 'Visible Mesh Final' or 'None' appear (install 0.40.6.0, G-install-003).",
+   "install_check": null
+  }
+ ],
+ "missing_topics": [
+  "DecalRoad/map.json fields autoLanes, lanesRight, speedLimit, type/gatedRoad, hiddenInNavi, useSubdivisions",
+  "info.json details: defaultSpawnPointName, roadRules (rightHandDrive, turnOnRed), localUnits, supportsTraffic, supportsTimeOfDay, defaultDate, isAuxiliary (replaces hidden)",
+  ".decals.json v3.0 positional 15-value instance layout and header.version",
+  "signals.json structure (instances/controllers/sequences) and TSStatic dynamic field signalInstance",
+  "TerrainMaterialTextureSet + TerrainBlock.materialTextureSet enabling v1.5; deprecated art/terrains/materials.json",
+  "Other level format files: facilities.json, buslines.json, datablocks.json, forestbrushes4.json, prefabs (.prefab/.prefab.json), crawls, dragstrips, driftSpots",
+  "GroundCover extra per-type fields: invertLayer, maxSlope, min/maxElevation, windScale, clump fields, useWorldRandomYaw",
+  "TimeOfDay exact keys (startTime, dstRule, utcOffset, year/month/day, axisTilt) and time value convention (0 = noon)",
+  "CloudLayer and LevelInfo as part of recommended sky setup",
+  "Groundmodel full key list with defaults; 31-char name limit",
+  "Level Validator window, Night Lighting page, Traffic Gated Roads editor (v0.39)",
+  "Collada hierarchy start01 -> base00 alongside Colmesh-1"
+ ],
+ "notes": "Pages are mostly fetched stored copies; level doc pages show 'last modified' dates Jun-Jul 2026 and only a site-wide 'Patch Notes 0.40.2.0' nav link, not v0.40.6. No page found dated Oct-Nov 2026 matching the vault's claimed citations. Docs are internally inconsistent about forest4 file grouping (Forest class page: one file per type on save; Forest Data format page example mixes types). DecalRoad renderPriority direction is not stated by docs and conflicts with the vault's 'lower draws on top'. TerrainMaterial exact JSON key names could not be found in any official page - check against a vanilla main.materials.json. Many vault phrases closely mirror the official doc pages (sky, groundcover, map.json), so overall accuracy is high; main errors are a misplaced key (rightHandDrive), invented fields (ForestItemData radius), and overstated 'always/essential' rules."
+}

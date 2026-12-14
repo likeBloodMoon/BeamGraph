@@ -1,0 +1,94 @@
+# Changelog
+
+## v1.5.0-beta (2026-12-14, first public release)
+
+### Verification
+- The 55 claims that had no source were researched against the game's Lua, UI and archives (0.40.6.0) and against the docs. 51 are settled; 4 remain and say what would settle them. A new status, "advice", marks recommendations that cannot be true or false.
+- Corrections that came out of it: a controller's `updateFixedStep` runs at 100 Hz and its per-step hook is `update(dt)`; controllers reset through `M.reset`, vehicle extensions through `onReset`; a vehicle extension gets the physics step with `enablePhysicsStepHook()` and `onPhysicsStep`; there are no camera rings on Ctrl+C; `persistentId` is still used in level and terrain materials; a seat without `$isDriver` cannot be driven; `emissiveIgnoreExposure` exists but no official material sets it.
+
+### Tools
+- `extract` now also indexes mesh names, level statistics, electrics names and each part's nodes with positions. New queries: `meshes`, `levels`, `find --class`, `electrics`, `nodes`. New MCP tools for the same data.
+- New `scaffold` command: a minimal add-on part for a slot type taken from the index.
+- Linter: checks a mod's mesh names, powertrain inputs and electrics names against the index; `modScript.lua` load order; accepts `locales/` as a top-level folder. The warnings on official content were reviewed kind by kind (`Linter Findings on Official Content`): 1,521 warning lines remain on 0.40.6.0, down from 4,517, each kind documented.
+- Rulebook: `agent-pack/AGENTS.md` is generated from `sources/rules.json` (127 rules with stable IDs and evidence tags) by `scripts/build_rules.py`, which fails when a `must` rule has no confirmed claim.
+- Example kart: the seat uses a `seat_occupant` slot with `occupant_generic` plus `occupantSystem`. Not yet spawned in game.
+
+### Evaluation
+- First agent evaluation (`eval/`, `Agent Evaluation (2026-12-14)`): ten tasks, with and without BeamGraph. 52 of 53 checks with it, 53 of 53 without. The one miss came from a wrong hook name in BeamGraph, now corrected. A fresh agent also added a bolt-on part to an official car using only the repo and the index; it passes the linter and is not yet loaded in game.
+
+### Beyond vehicles
+- 23 new notes in three new folders and two existing ones: levels (folder anatomy, terrain and heightmap import, roads and AI traffic data, World Editor basics), gameplay (missions, Flowgraph files, bus routes), `10 - Script Mods & Protocols` (Lua extensions, cross-VM messaging, key bindings, OutGauge/MotionSim, debugging), `11 - UI & HUD Apps` (HUD apps, data flow, a worked gauge app, Vue UI mods, in-car screens, translations) and `12 - Publishing & Support` (packing, overwrites, repository rules, user folder and troubleshooting, licensing).
+- 385 new claims with sources (`sources/claims/H-*` to `L-*`), plus 24 install findings from game 0.40.6.0 (`M-install-ui-0.40.6.json`). Older notes that overlapped with the new ones were reconciled. Where the two disagreed, the source or the install decided, and the older claims were re-rated.
+- Install findings that changed advice: the game loads translation files only when their names end in `.translation.json` or `.translations.json` (`core/locales.lua`), so `<mod>.json` is ignored. 59 of 108 official HUD apps are Vue (`app.vue`). The Vue UI mod slot list is in `src/services/uiMods/slots.js`, not at the path the game's README gives. All 544 official missions share 16 `info.json` keys.
+
+### For agents
+- Seven task recipes in `agent-pack/skills/`: `add-vehicle-config`, `add-bolt-on-part`, `build-hud-app`, `write-lua-extension`, `start-level-from-heightmap`, `repair-mod-after-update`, `prepare-mod-release`.
+- `AGENTS.md` sections 7 to 10: script mods, HUD apps and Vue UI mods, gameplay content, packing and publishing.
+- New starters: `Starter - Vue HUD App/` (uses `useStreams`, the pattern official Vue apps use), `Starter - Vue UI Mod.vue`, `Starter - GE Lua Extension.lua`, `Starter - Translation en-US.json`, `Starter - modScript.lua`. The test suite lints all of them. All five were loaded in game 0.40.6.0: the HUD app shows live speed and gear, the menu button appears and counts clicks, the extension and modScript load, and the translation file loads without errors.
+
+### Linter
+- New `scripts/lint_content.py`, run by `lint_mod.py`. It checks the wrapper folder and loose files in the zip, HUD app `app.json` keys, category and preview, Vue UI mod slot names and `modInfo` placement, level `info.json` keys and preview files, mission `info.json` location and keys, translation file names and pre-0.39 language files, strict JSON in `ui/` and `gameplay/`, and `[OVERWRITE]` for files with the same path as a game file.
+- Before release the rules were run over the official HUD apps, missions and translations of game 0.40.6.0. Rules that fired on official content were removed or weakened (Vue apps without `app.vue`, mission type folders, the old language-file check).
+- `beamgraph.py extract` now also writes `official_paths.json.gz` (names of the game's own files, local and git-ignored) for the overwrite check.
+
+### Earlier work in this release (towards v1.5)
+- Added `ROADMAP.md` (v1.5 to v2.0) and `CONTRIBUTING.md`, an issue form for wrong claims, and a CI workflow (Windows + Linux).
+- New MCP server `scripts/beamgraph_mcp.py` (standard library only): 10 tools over the local index for Claude Code, Cursor and other MCP clients.
+- New `beamgraph.py doctor` command.
+- First run on a published add-on mod (Pillar Pod Digital Gauges): 0 errors and 2 warnings with the index. Nine checks were added for add-on parts: slot type accepted by the base vehicle, no override of official part names, slot defaults, controller files, `local://` files, `@materials`, `$variables`, `actionsEnabled`, and assets shared across folders of one mod. In a fault-injection test the linter noticed 14 of 16 single faults. The write-up is in `08 - QA & Dogfood Test Report/Case Study - Pillar Pod Digital Gauges.md`.
+- Vault checked against the game files (0.40.6.0): every identifier the notes and rulebook use was searched for in the official vehicles, levels, `gameengine.zip` and the `lua/` folder. 24 further findings were recorded (`sources/claims/G-install-files-0.40.6.json`). Corrected `TSStatic` `collisionType`, `autoJunction` placement, the `transferCase` device, `brake_filament`, `default_color`, the controller fallback and the `numRays` rule. Marked `celestialProfile`, `MeshRoad`, level `groundModels/` and Audio Ribbon storage as documented but not demonstrated by official content.
+- New notes: `What Official Content Uses (game 0.40.6.0)` (names and counts for sections, keys, classes and files), `How the Game Loads JBeam` (from the game's own Lua), `BeamNG's Own Rules for Modders` (summary of the note shipped in the game folder).
+- Linter reworked against a real install (game 0.40.6.0). It now reads JBeam with the tolerant parser (5,282 of 5,294 official files are not strict JSON); resolves references across the whole vehicle folder, `vehicles/common` and, for add-on mods, the base vehicle from the index; honours `{"optional": true}` and load-time node ids; accepts `.dds` for `.png` references case-insensitively; reads every `*materials.json`; skips heavy binaries when unpacking a zip; and caps repeated findings per part. On official content it went from 9,516 errors on four vehicles to 12 errors on all 125 (118 error-free; six are unresolved nodes and six are official parts naming a controller file the game does not ship). A whole install takes about a minute.
+- Add-on mods are supported. A part that bolts onto an existing vehicle is checked against that vehicle when the index exists (`python scripts/beamgraph.py extract`), and gets warnings instead of false errors when it does not.
+- Rules changed by the install check: `vehicleController` is required only for vehicles with a combustion engine or gearbox. Odd `numRays` in one part, leaked `deformationTriggerRatio`, unresolved node groups, rails and materials are now warnings. The spring/mass stiffness rule is gone from the rulebook. Unsourced warnings were removed (`persistentId`, palette `metallicFactor`/`clearCoatFactor`, `M.onReset`, duplicate seats).
+- Extractor: the index now stores node ids, node groups and material names per vehicle, plus `all_nodes.json`. `query` shows wheel settings per part and marks drivetrain branches that are not connected in the chosen config.
+- First install check (game 0.40.6.0, read-only): measured findings recorded with source type `install` in `sources/claims/F-install-0.40.6.json` (23 records). They changed three linter rules: odd `numRays` in a single part is a warning (official hub/brake parts have odd values), the stiff-beam warning now triggers at the 99.9th percentile of official beams (5% of official beams exceeded the old threshold), and `hubcapOffset` is accepted as a real key.
+- New notes for people: `New to BeamNG Modding` and `Glossary`. New agent setup note: `Using BeamGraph with AI Agents`.
+- The single-file bundle no longer includes the generated ledger tables (each note keeps its own sources block).
+
+## v1.4.0: source verification, corrections and local vehicle data extractor
+- Source check of 423 claims against official docs, patch notes and staff posts (2026-12-12): 271 confirmed, 99 partly right, 10 contradicted, 1 outdated, 42 without a source. Records are in `sources/claims/*.json`. `scripts/build_sources.py` generates `09 - Sources & Verification/Verification Ledger.md`, `Install Cross-Check List.md` and a sources block at the end of each note.
+- Corrections applied to notes, AGENTS.md, Cursor rules, skills and starters. The main ones: occupants use a `slots2` `seat_occupant` row plus `occupantSystem` (mods do not author `occupantSlots`); `instanceDiffuse` is not required on palette stages; the exposure key is `emissiveIgnoreExposure`; DSE means Driver Safety & Electronics; `$fuel > fuelCapacity` is not a game rule; the spring/mass stability figure is a heuristic; `rightHandDrive` belongs in `info.json` `roadRules`; Skia plate template keys; several version-tagged features that appear in no patch notes are now marked unconfirmed. Unsupported "Verified" labels were removed.
+- Earlier changelog entries below are kept as written. Where they call something verified or a rule, the ledger is authoritative.
+- Linter (`lint_mod.py`): removed the `instanceDiffuse` error. The `occupantSlots` check now warns when a mod authors the section. Odd `numRays` stays an error and the 10 to 20 range is a warning. `$fuel`, stiff-beam, zero-length-beam and duplicate-seat findings are warnings. It accepts `M.reset`, checks `emissiveIgnoreExposure`, and accepts more valid archive root folders.
+- New `scripts/beamgraph.py`: read-only extractor and query CLI for the user's own install (tolerant JBeam parser, Steam library detection, slot-tree and config resolution, powertrain tree with parameters, provenance on every value, cross-vehicle statistics, `verify-rules`, `lint-vanilla`). Not yet run against a real install.
+- Agent pack: new §0 "ground yourself on the user's install" in `AGENTS.md` and new skill `ground-on-local-install`.
+- QA report: removed the self-awarded score, fixed the chassis mass figure (287.4 kg), and listed the kart's known gaps.
+
+## v1.3.1: linter crash fixes and defensive type checks
+- Fixed `NameError` in `scripts/lint_mod.py` (lines 311, 319, 321): replaced the undefined `fname` with `jf.name` in the `occupantSlots` root-`main` check and the `cargoStorage` checks.
+- Fixed the crash on an invalid `main.materials.json` (line 187+): added a root `isinstance(..., dict)` check, a per-material object check and `Stages` list validation, so malformed materials report clean linter errors instead of raising `AttributeError` / `TypeError`.
+- Added type checks throughout `scripts/lint_mod.py`: `info.json`, `.jbeam` roots, null or non-list JBeam tables, `$=` expression node coordinates, negative `beamSpring`, `rails`/`glowMap`, `.pc`, `.sktemplate.json`, `.interaction.json` and `items.level.json` lines.
+- Added a crash-resistance regression suite (`test_linter_crash_resistance`) to `scripts/test_beamgraph.py`.
+
+## v1.3.0: forced induction/DSE, Skia plates, CEF UI, level sites/decals/sky and full test suite
+- Bug fix: restored the full `README.md` (accidentally truncated to 0 bytes during the `v1.2.0` write) and added zero-byte file protection to `scripts/validate_vault.py` and `scripts/lint_mod.py`.
+- 5 new verified guides: `Forced Induction, Rotators & DSE.md`, `Skins, Dynamic Decals & License Plates.md` (`version: 3` Skia templates), `UI Stack & CEF Architecture.md`, `Sites, Signals & Level Decals.md` (`*.sites.json`, `signals.json`, `managedDecalData.json`), and `Sky, Atmosphere & Lighting (v0.39+).md` (`TimeOfDay`/`ScatterSky`/`celestialProfile`).
+- Audited `Engine & Exhaust Audio (soundConfig).md` with the verified June 2026 forced-induction mixing order and the `isExhaust` beam tagging rules.
+- 5th interactive canvas: `99 - Templates & Canvases/Powertrain, Audio & DSE Flow.canvas`.
+- 2 new golden starters and 2 new agent skills: `Starter - Skia License Plate.sktemplate.json`, `Starter - License Plate Part.jbeam`, `skills/add-v040-occupants/SKILL.md` and `skills/create-skia-license-plate/SKILL.md`.
+- QA checks: `validate_vault.py` gained a 0-byte check, a YAML frontmatter schema and a `dist/` freshness check; `lint_mod.py` gained a 0-byte check, missing `slotType`, `v0.40.5` `$fuel > fuelCapacity`, a Skia `version: 3` validator and level JSON checks; `build_refs.py` gained Skia plate and `occupantSlots` indexers; and the automated regression suite `scripts/test_beamgraph.py` was added.
+
+## v1.2.0: v0.40 occupants, couplers/cargo, aero, GroundCover and tooling fixes
+- Added 5 new verified guides: `Blender Tooling Matrix.md`, `Occupant Slots & Split-Screen.md`, `Couplers & Cargo Storage.md`, `Aerodynamics, Buoyancy & Thrusters.md` and `GroundCover & Foliage Scatter.md`.
+- Added a 4th Obsidian canvas: `99 - Templates & Canvases/Occupants, Triggers & Cargo Flow.canvas`.
+- Updated `Hotkeys & Debug Overlays.md`, `RefNodes & Cameras.md`, `Texture Suffixes & DDS Cooking.md`, `Flowgraph & Missions.md`, `Console Error & Symptom Index.md` and `Mod Migration Guide (v0.37 to v0.40).md` with `v0.39` Camera Rings, the `v0.39.3` Intel D3D12 OOM fallback, `v0.40` Rally 3D Countdown Clocks, `v0.40.4` body/frame `occupantSlots`, and the `v0.40.5` license plate normal strength fixes.
+- `scripts/build_refs.py`: fixed inline `//` comment stripping and added `*.interaction.json` and `soundConfig` `sampleName` indexers. `scripts/lint_mod.py`: added `v0.40.4` occupant placement, duplicate seat detection, the Career `cargo_load_` prefix check and a `.dds` release readiness check. `scripts/validate_vault.py` now rejects leaked `__pycache__`/`.pyc` artifacts.
+- Updated `examples/beamgraph_kart.zip` with a `v0.40.4` body-mounted `occupantSlots` driver seat setup and verified it against `lint_mod.py`.
+
+## v1.1.0: deep verification, static mod linter and dogfood mod audit
+- Cross-verified all guides against October to November 2026 official BeamNG.drive v0.40.6 documentation.
+- Fixed critical AI-agent traps: mandatory `instanceDiffuse: true` on paintable PBR 1.5 stages, mandatory `vehicleController`/`dummy`, the `nodeOffset` flexbody `pos` rule, `triggers2` `baseTranslationGlobal`, glass/decal/SSS rules, `levels/<name>/groundModels/*.json` overrides, and JBeam v0.34+ `electrics` smoothers.
+- Added `Slidenodes, Rails & Controllers.md`, `Triggers2 & Interaction Maps.md`, `Dogfood Mod Audit & Rating.md` and `scripts/lint_mod.py`.
+- Built, audited and bundled `examples/beamgraph_kart.zip` (0 errors, 0 warnings, 8.6/10 honest rating).
+
+## v1.0.0: full release (BeamNG v0.40 verified)
+- Renamed the vault and tooling to BeamGraph.
+- Verified technical specifications against BeamNG.drive v0.37 to v0.40.6 documentation and patch notes.
+- Added in-depth guides for `refNodes`/cameras, `energyStorage`/fire simulation, `soundConfig` engine and exhaust audio, Virtual Machines (`VLUA`/`GELUA`/`UI`), Flowgraph and `triggers2`, Navigation Maps (`map.json`), and Level Audio (`SFXEmitter` + Audio Ribbons).
+- Added `06 - Repair, Migration & Troubleshooting` (symptom and console error lookup, v0.37 to v0.40 Mod Migration Guide, Performance Checklist).
+- Added `07 - Golden Starters` (copy-paste JBeam, PBR 1.5 materials, vlua electrics, `.pc` config and level JSON snippets).
+- Added `agent-pack/` (`AGENTS.md`, `CLAUDE.md`, 5 glob-scoped `.cursor/rules/*.mdc` rules, 3 portable `SKILL.md` skills, and MCP server config).
+- Added `web-quartz/` (Quartz 4 configuration and a GitHub Actions workflow for GitHub Pages mirroring).
+- `scripts/build_refs.py` gained Steam auto-detection, a `slots2` bulb scanner, `groundmodels.json` and `vlua`/`powertrain` indexing. Added `scripts/build_bundle.py` and `scripts/validate_vault.py`.
+- Added a 3rd Obsidian canvas (`Lighting & Electrics Flow.canvas`) and a pre-built `dist/BeamGraph-v1.0.0-SingleFile.md`.

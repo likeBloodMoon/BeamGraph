@@ -1,0 +1,38 @@
+{
+  "format": 2,
+  "model": "my_car",
+  "parts": {
+    "my_car_body": "my_car_body",
+    "my_car_hood": "my_car_hood_std",
+    "my_car_engine": "my_car_engine_i4",
+    "my_car_transmission": "my_car_transmission_5M"
+  },
+  "vars": {
+    "$fuel": 45,
+    "$tirepressure_F": 220000,
+    "$tirepressure_R": 220000
+  },
+  "paints": [
+    {
+      "baseColor": [0.12, 0.24, 0.48, 1.0],
+      "metallic": 0.75,
+      "roughness": 0.16,
+      "clearcoat": 1.0,
+      "clearcoatRoughness": 0.05
+    },
+    {
+      "baseColor": [0.15, 0.15, 0.15, 1.0],
+      "metallic": 0.2,
+      "roughness": 0.45,
+      "clearcoat": 0.2,
+      "clearcoatRoughness": 0.2
+    },
+    {
+      "baseColor": [0.85, 0.85, 0.85, 1.0],
+      "metallic": 0.9,
+      "roughness": 0.2,
+      "clearcoat": 1.0,
+      "clearcoatRoughness": 0.08
+    }
+  ]
+}

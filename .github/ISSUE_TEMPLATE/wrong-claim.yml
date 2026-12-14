@@ -1,0 +1,31 @@
+name: A statement in BeamGraph is wrong or outdated
+description: Report a rule, key name, value or version claim that does not match the game or the official docs
+labels: ["claim"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: Note name and the sentence, or the rule in agent-pack/AGENTS.md, or the linter message
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: >
+        A link to documentation.beamng.com, official patch notes or a BeamNG staff post; or the file path inside
+        your install (for example content/vehicles/covet.zip -> vehicles/covet/covet_engine.jbeam) and the game
+        version. Quote only the few lines needed. Do not attach game files.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Game version

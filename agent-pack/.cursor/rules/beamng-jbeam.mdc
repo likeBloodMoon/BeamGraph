@@ -1,0 +1,19 @@
+---
+description: JBeam physics, controller, slots2, pressureWheels, rails, torsionbars, triggers2, and breakGroup guardrails
+globs: **/*.jbeam
+alwaysApply: false
+---
+
+- A vehicle with a combustion engine or a gearbox MUST declare `["vehicleController", {}]` inside `"controller"` (in any loaded part); every such official vehicle does. Declare it on other drivable vehicles too. Props and trailers may use `["dummy", {}]` or none: the game adds `dummy` by itself (81 official ones have neither). Only one part may be `slotType` `main`.
+- Scope modifiers (`{"key": val}`) in `nodes`, `beams`, `triangles`, and `hydros` leak to every row below them. Reset `group`, `breakGroup`, `breakGroupType`, `deformGroup`, and `deformationTriggerRatio` at block end.
+- Avoid zero-length beams: the loader warns about a beam whose nodes share a position and disables a beam with the same node at both ends. If nodes jitter, raise `nodeWeight` or lower `beamSpring`/`beamDamp` (there is no numeric `beamSpring / nodeWeight` limit; official content exceeds `1.5e6`).
+- Reset `deformationTriggerRatio` right after the target beams so it does not leak; it has a heavy CPU cost (a performance issue, not an error).
+- `torsionbars` and `rails` are NOT directly broken by `breakGroup`. They break when a breakable beam between 2 consecutive nodes breaks (community technique: a zero-spring dummy beam with `breakGroupType: 1`, `disableMeshBreaking: true`, `disableTriangleBreaking: true`). Slidenodes cannot be broken by a group. Keep torsionbar angles near 90 degrees.
+- `pressureWheels`: `numRays` is even on the assembled wheel (`10` to `20` recommended, `16` in most official wheel parts; official hub/brake parts carry odd placeholders). `hubcapWidth` (center node rigidifier) is non-zero (`0.06` common). Keep hub beam damping `< 10`. `powertrain` `connectedWheel` must match the wheel `name`.
+- `slots2` header: `["name", "allowTypes", "denyTypes", "default", "description"]`. `nodeOffset` requires explicit `pos` on flexbodies. Put one axis per `nodeRotate1`/`nodeRotate2` to avoid gimbal lock.
+- `glowMap` thresholds: `<= 0.0001` off, `> 0.0001 and < 0.5` on, `>= 0.5` on_intense.
+- v0.40.4+: vanilla puts `occupantSystem` in body/frame JBeam (moved from `main`). `triggers2` supports `"mesh"` highlighting and `*.interaction.json`.
+- v0.40 occupants: never write `occupantSlots`; add a `slots2` row per seat (`allowTypes` `["seat_occupant"]`, default `"occupant_generic"`) plus `"occupantSystem": {"enabled": true, "version": 1}`. Include the seat variables (`$seatID`, 7 `$occupant_attachnode*`) and `$isDriver` (`"LHD"`/`"RHD"`) on the driver seat: without `$isDriver` every seat is a passenger seat and the vehicle cannot be driven. Reusing one seat part in several seat slots of a `.pc` is normal; duplicate `$seatID` values drop the second slot.
+- `cargoStorage`: freight parts for Career Mode should include `cargo_load_` in the part name (it sets the shop purchase category). Never mix `passenger` (`[seatId]Occupant`) with freight types.
+- Every part must declare a non-empty `slotType`; the loader ignores a part without one.
+- `couplerLock` disables L-key detach; `couplerWeld` disables reattach and discovery.

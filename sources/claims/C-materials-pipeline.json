@@ -1,0 +1,1624 @@
+{
+ "agent": "C-materials-pipeline",
+ "fetched_on": "2026-12-12",
+ "pages_consulted": [
+  {
+   "url": "https://documentation.beamng.com/modding/materials/",
+   "title": "Materials (index)",
+   "page_updated": "2026-06-07",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+   "title": "Materials v1.5",
+   "page_updated": "2026-07-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "title": "Materials (*.materials.json) file format",
+   "page_updated": "2026-11-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
+   "title": "Material Examples",
+   "page_updated": "2026-11-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "title": "Texture Cooker",
+   "page_updated": "2026-10-16",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/legacy_normals/",
+   "title": "Legacy Normal Maps",
+   "page_updated": "2026-04-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/texture_streaming/",
+   "title": "Texture Streaming, Texture Quality and Performance",
+   "page_updated": "2026-10-16",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/vehicle/",
+   "title": "Vehicle Materials (index shell)",
+   "page_updated": "2022-02-12",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/vehicle/skinsystem/",
+   "title": "Skin System",
+   "page_updated": "2023-08-17",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/materials/vehicle/common_issues/",
+   "title": "Common Material Issues",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_paints/paint_materials_intro/",
+   "title": "Introduction to paint materials",
+   "page_updated": "2026-11-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_paints/paint_tutorial/",
+   "title": "Tutorial - Updating mods to new paints",
+   "page_updated": "2025-09-05",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_paints/",
+   "title": "Vehicle Paint System (index; applies to 0.37+)",
+   "page_updated": "2026-04-09",
+   "game_version_shown": "0.37+"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/lighting/",
+   "title": "Lighting (index)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/lighting/vehicle_lights/",
+   "title": "Vehicle Light Bulbs",
+   "page_updated": "2026-07-23",
+   "game_version_shown": "0.39"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/smooth_lighting/",
+   "title": "Smooth lighting emissive materials and light props",
+   "page_updated": "2026-07-30",
+   "game_version_shown": "0.34 / 0.39"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/glowmaps/",
+   "title": "Glowmaps (JBeam section)",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://docs.beamng.com/modding/vehicle/sections/electrics/",
+   "title": "Electrics (JBeam section)",
+   "page_updated": "2025-04-02",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/",
+   "title": "License Plate Tutorial",
+   "page_updated": "2026-07-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/creating-your-first-plate/",
+   "title": "Creating Your First License Plate",
+   "page_updated": "2026-07-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/",
+   "title": "Skia Template Reference",
+   "page_updated": "2026-07-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/generating-plate-text/",
+   "title": "Generating Plate Text",
+   "page_updated": "2026-07-30",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle_modeling/",
+   "title": "Vehicle Modeling Guidelines",
+   "page_updated": "2026-04-09",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle-art/",
+   "title": "Vehicle Art Manual (index)",
+   "page_updated": "2026-06-08",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle-art/texturing/texture-setup/",
+   "title": "Vehicle Texture Setup",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/vehicle-art/texturing/glow-and-emissive-textures/",
+   "title": "Glow and Emissive Textures for Lights",
+   "page_updated": "2026-08-11",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/coordinate_systems/",
+   "title": "Coordinate systems",
+   "page_updated": "2026-11-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/jbeamtips",
+   "title": "Jbeam Tips and Tricks",
+   "page_updated": "2026-02-02",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/export_dae",
+   "title": "Exporting DAE objects (Needs cleanup)",
+   "page_updated": "2025-01-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://docs.beamng.com/modding/levels/level_creation/section11/",
+   "title": "Asset pipeline (Blender -> DAE)",
+   "page_updated": "2026-06-24",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
+   "title": "TSStatic",
+   "page_updated": "2026-07-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/mod-support/",
+   "title": "Mod Support (index)",
+   "page_updated": "2026-04-23",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/mod-support/mod_packing/",
+   "title": "Correctly packing mods",
+   "page_updated": "2026-04-22",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/support/userfolder/",
+   "title": "User folder (docs)",
+   "page_updated": "2026-07-17",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/game/support/portal/user-files/userfolder/",
+   "title": "User Files - userfolder (support portal)",
+   "page_updated": "2025-09-18",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/game/news/announce/user-folder-migration-changes",
+   "title": "User Folder and Migration Changes (announcement)",
+   "page_updated": "2025-09-16",
+   "game_version_shown": "0.37"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-38",
+   "title": "BeamNG.drive v0.38 release notes",
+   "page_updated": "2025-12-10",
+   "game_version_shown": "0.38"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-39",
+   "title": "BeamNG.drive v0.39 release notes",
+   "page_updated": "2026-07-29",
+   "game_version_shown": "0.39"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-4",
+   "title": "BeamNG.drive v0.40.4 release notes",
+   "page_updated": "2026-10-29",
+   "game_version_shown": "0.40.4"
+  },
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-5",
+   "title": "BeamNG.drive v0.40.5 release notes",
+   "page_updated": "2026-11-06",
+   "game_version_shown": "0.40.5"
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/input/default-keyboard-bindings/",
+   "title": "Default keyboard bindings",
+   "page_updated": "2026-06-08",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/world_editor/overview",
+   "title": "World Editor overview",
+   "page_updated": "2021-12-07",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/debugtools",
+   "title": "Debug Tools (JBeam intro)",
+   "page_updated": "2026-07-29",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "title": "Engine Sound Tuning",
+   "page_updated": "2026-06-08",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://documentation.beamng.com/modding/vehicle/tutorials/configs/",
+   "title": "Making configurations and info files",
+   "page_updated": "2023-08-17",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://www.beamng.com/threads/106367/",
+   "title": "OFFICIAL New Asset Management System (staff forum)",
+   "page_updated": null,
+   "game_version_shown": null
+  },
+  {
+   "url": "https://beamng.com/posts/1309668/",
+   "title": "0.22 missing textures thread (staff reply Nadeox1)",
+   "page_updated": "2021-04-17",
+   "game_version_shown": "0.22"
+  },
+  {
+   "url": "https://www.beamng.com/posts/1366085/",
+   "title": "persistentId uniqueness thread (staff reply Agent_Y)",
+   "page_updated": "2021-09-14",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://github.com/Grille/Blender_BeamNG_CDAE",
+   "title": "Grille/Blender_BeamNG_CDAE (GitHub README)",
+   "page_updated": null,
+   "game_version_shown": null
+  },
+  {
+   "url": "https://github.com/BeamNG/Blender-JBeam-Editor",
+   "title": "BeamNG/Blender-JBeam-Editor (GitHub README)",
+   "page_updated": null,
+   "game_version_shown": null
+  },
+  {
+   "url": "https://github.com/likeBloodMoon/blender5-collada",
+   "title": "likeBloodMoon/blender5-collada (GitHub)",
+   "page_updated": null,
+   "game_version_shown": null
+  },
+  {
+   "url": "https://digitalproduction.com/2025/06/09/blender-4-5-beta-nodes-get-nifty-collada-gets-the-boot",
+   "title": "Digital Production: Blender 4.5 beta - Collada gets the boot",
+   "page_updated": "2025-06-09",
+   "game_version_shown": null
+  },
+  {
+   "url": "https://developer.blender.org/docs/release_notes/5.0/core/",
+   "title": "Blender 5.0 core release notes (no Collada mention)",
+   "page_updated": null,
+   "game_version_shown": null
+  }
+ ],
+ "claims": [
+  {
+   "id": "C-materials-pipeline-001",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Material format is called 'PBR 1.5' with \"version\": 1.5",
+   "also_in": [
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+   "source_section": "Materials v1.5",
+   "evidence": "Docs call it 'Materials v1.5' (introduced 0.23, default since 0.39); \"version\": 1.5 key is confirmed in file-format page and examples. The phrase 'PBR 1.5' is not used by BeamNG.",
+   "correction": "Call it 'Materials v1.5' (\"version\": 1.5); 'PBR 1.5' is vault shorthand, not an official name.",
+   "install_check": "grep -h '\"version\"' in vehicles/*/*.materials.json inside content/vehicles/*.zip"
+  },
+  {
+   "id": "C-materials-pipeline-002",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Stage key names baseColorMap, normalMap, roughnessMap, metallicMap, ambientOcclusionMap, opacityMap, colorPaletteMap, colorPaletteMapUseUV, metallicFactor, roughnessFactor, clearCoatFactor exist",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
+   "source_section": "Main paint (ardente_main) / palette example",
+   "evidence": "Official examples use these exact keys inside Stages, incl. colorPaletteMapUseUV 1, metallicFactor/roughnessFactor/clearCoatFactor, opacityMap, ambientOcclusionMap, metallicMap.",
+   "correction": null,
+   "install_check": "Open content/vehicles/vivace.zip -> vehicles/vivace/**/main.materials.json and grep the keys"
+  },
+  {
+   "id": "C-materials-pipeline-003",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "clearCoatRoughnessFactor is a valid stage key",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "none",
+   "source_url": null,
+   "source_section": null,
+   "evidence": "Not seen in the file-format field table or examples fetched (clearCoatMap and paletteClearCoatRoughness appear instead).",
+   "correction": "Install check (game 0.40.6.0, What Official Content Uses): clearCoatRoughnessFactor occurs 1,754 times in official vehicle materials files.",
+   "install_check": "grep -r clearCoatRoughnessFactor in vanilla vehicles/*/main.materials.json"
+  },
+  {
+   "id": "C-materials-pipeline-004",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "\"instanceDiffuse\": true is REQUIRED on paintable stages, else the paint selector will not colorize",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+   "source_section": "Instance BaseColor",
+   "evidence": "v1.5 page: Instance BaseColor multiplies base color by instance colour and is used when the layer has NO Color Palette map. Official ardente_main paint stage has colorPaletteMap and no instanceDiffuse/instanceBaseColor. paint_materials_intro says instanceDiffuse marks a material colourable but not that it is required.",
+   "correction": "With colorPaletteMap, paint comes from the palette (R/G/B -> paints 1-3) plus metallicFactor/clearCoatFactor = 1, and instanceDiffuse is optional there: game 0.40.6.0 ships 520 palette stages with it and 311 without (F-install-011). Palette-less instance-coloured layers need it. Remove lint error 'colorPaletteMap without instanceDiffuse'.",
+   "install_check": "Count stages in vanilla main.materials.json that have colorPaletteMap but no instanceDiffuse/instanceBaseColor"
+  },
+  {
+   "id": "C-materials-pipeline-005",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "v1.5 key for instance colour is instanceDiffuse",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
+   "source_section": "Dynamic texture (skin) example",
+   "evidence": "Newest examples (Nov 2026) use instanceBaseColor (UI label 'Instance BaseColor'); instanceDiffuse appears only in older pages (Skin System 2023, paint_materials_intro).",
+   "correction": "Install beats docs: in game 0.40.6.0 instanceDiffuse is set on 520 of 831 palette stages and instanceBaseColor occurs in no official vehicle material or Lua file (F-install-011, G-install-018). Use instanceDiffuse; instanceBaseColor appears only in newer docs examples.",
+   "install_check": "grep -c instanceBaseColor vs instanceDiffuse across vanilla vehicles/*.materials.json"
+  },
+  {
+   "id": "C-materials-pipeline-006",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "metallicFactor and clearCoatFactor default to 0 and must be 1 on paintable layers",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+   "source_section": "Palette Metallic / Palette Clear Coat",
+   "evidence": "Both default to 0; docs say set metallicFactor and clearCoatFactor to 1 for palette metallic/clearcoat. Paint intro page repeats this.",
+   "correction": null,
+   "install_check": "Check vanilla paint stages have metallicFactor 1 and clearCoatFactor 1"
+  },
+  {
+   "id": "C-materials-pipeline-007",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "paletteBaseColor, paletteMetallic, paletteRoughness, paletteClearCoat, paletteClearCoatRoughness all default true",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "source_section": "field table",
+   "evidence": "All five listed as array[bool], default true, multiplying their property by palette blend.",
+   "correction": null,
+   "install_check": "grep palette* keys in vanilla materials"
+  },
+  {
+   "id": "C-materials-pipeline-008",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Layer 1 unmasked paint, Layer 2 alpha-masked details; masking base paint causes white/bright seams at lower Texture Quality mips",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
+   "source_section": "Main paint example",
+   "evidence": "Examples page: masking base paint layer can cause bright edges/seams due to filtering and mipmaps, most visible at lower Texture Quality. Texture Setup page also says avoid masking Layer 1.",
+   "correction": null,
+   "install_check": "Inspect vanilla *_main materials: Stage 0 has no opacityMap, Stage 1 has opacityMap"
+  },
+  {
+   "id": "C-materials-pipeline-009",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "activeLayers: 2 and dynamicCubemap: true used on 2-layer vehicle materials",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
+   "source_section": "Main paint example",
+   "evidence": "ardente_main example: activeLayers 2, dynamicCubemap true, version 1.5, plus materialTag0/1.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-010",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Always reference .png (never .dds) in materials; game loads cooked .dds automatically",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "Material references",
+   "evidence": "Texture Cooker: always reference the .png; do not reference .color.dds/.normal.dds etc.; cooked DDS used automatically if present.",
+   "correction": null,
+   "install_check": "Confirm vanilla materials reference .png while zip contains *.color.dds etc."
+  },
+  {
+   "id": "C-materials-pipeline-011",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "persistentId fields are no longer used by the engine and should be removed",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "contradicted",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "vehicle *materials.json (3,652 materials), level non-terrain materials.json (479 files), art/terrains materials (191); lua/ge/extensions/editor/api/material.lua, terrainMaterialsEditor.lua",
+   "evidence": "persistentId: 11 vehicle materials, ~1,682 entries in level materials, 191/191 terrain materials, tens of thousands of level objects. Editor Lua treats it as the SimObject persistent ID and sets/reads it.",
+   "correction": "persistentId is a live object ID field. It is optional in vehicle materials (official ones almost all omit it) but should not be stripped from level files.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "C-materials-pipeline-012",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Dummy (empty) materials for glowMap are no longer needed",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
+   "source_section": "Dummy",
+   "evidence": "Examples page shows a Stages [{},{},{},{}] dummy and says dummy materials no longer need to be included.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-013",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Glass: translucent true, translucentBlendOp PreMulAlpha, castShadows false, translucentRecvShadows true, opacityMap",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
+   "source_section": "Transparent glass",
+   "evidence": "Glass example uses exactly these keys/values plus metallicFactor 0.75, roughnessFactor 0.",
+   "correction": null,
+   "install_check": "grep translucentBlendOp in vanilla glass materials"
+  },
+  {
+   "id": "C-materials-pipeline-014",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Decals with translucentZWrite: true should use LerpAlpha",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+   "source_section": "Alpha Blend Mode / Z-Write",
+   "evidence": "v1.5 page lists blend modes None/PreMulAlpha/Add/AddAlpha/LerpAlpha/Mul/Sub and recommends LerpAlpha with Z-Write; but the official decal example has translucentZWrite true with no translucentBlendOp.",
+   "correction": "LerpAlpha is recommended (not required) with Z-Write; official decal example omits the blend op.",
+   "install_check": "grep -B2 -A2 translucentZWrite in vanilla materials"
+  },
+  {
+   "id": "C-materials-pipeline-015",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Subsurface scattering requires doubleSided: true and invertBackFaceNormals: true",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+   "source_section": "Subsurface Scattering",
+   "evidence": "Rule confirmed by UI labels ('Requires Double Sided and Invert Backface Normals'); the JSON key spellings doubleSided/invertBackFaceNormals did not appear in fetched JSON examples.",
+   "correction": "Rule is right; verify exact JSON key casing against vanilla files.",
+   "install_check": "grep -ri 'invertBackFaceNormals\\|doubleSided' levels/*/art/**/main.materials.json"
+  },
+  {
+   "id": "C-materials-pipeline-016",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "v0.39+ emissive: keep textures SDR, set brightness via emissiveIntensityNits",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
+   "source_section": "Emissive (lights)",
+   "evidence": "Example uses emissiveIntensityNits 15000; page says keep emissive colours in SDR, no overbright. v0.39 notes: vehicle light materials moved to realistic nits.",
+   "correction": null,
+   "install_check": "grep emissiveIntensityNits in vanilla vehicles"
+  },
+  {
+   "id": "C-materials-pipeline-017",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Leave 'ignoreExposure' OFF for vehicle lights; it makes brightness display-relative (1 ~ white) for UI markers",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "source_section": "emissiveIgnoreExposure",
+   "evidence": "Behaviour confirmed (display-relative, 1 about white, for UI labels/markers, off for lights) but the JSON key is emissiveIgnoreExposure, not ignoreExposure.",
+   "correction": "Use key name emissiveIgnoreExposure; fix lint_mod.py which checks st.get('ignoreExposure').",
+   "install_check": "grep -r emissiveIgnoreExposure vs ignoreExposure in vanilla files"
+  },
+  {
+   "id": "C-materials-pipeline-018",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "retroreflectivity 0-1 with optional retroreflectiveColor",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+   "source_section": "Retro Reflectivity",
+   "evidence": "0 = off, 1 = full; colour black/unset = all base colours. Examples page notes retroreflective materials don't support translucency.",
+   "correction": "Add: retroreflective materials do not support translucency.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-019",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "Dynamic skin tokens @DynamicTextureBaseColor, @DynamicTextureColorPalette, @DynamicTextureMetallic, @DynamicTextureRoughness",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
+   "source_section": "Dynamic texture (skin) / common references",
+   "evidence": "All four tokens listed; BaseColor and ColorPalette shown assigned to baseColorMap/colorPaletteMap in stage 2 with instanceBaseColor true.",
+   "correction": null,
+   "install_check": "grep -r @DynamicTexture vehicles/*/*.materials.json"
+  },
+  {
+   "id": "C-materials-pipeline-020",
+   "note": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+   "claim": "mapTo must match the exact mesh material slot name",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/common_issues/",
+   "source_section": "NO MATERIAL",
+   "evidence": "Common issues: missing material or a typo in mapTo produces orange NO MATERIAL and '[NO-TEXTURE] Unable to find material mapping to'.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-021",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": ".color.png -> sRGB BC7",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "suffix table",
+   "evidence": "Cooker table: .color.png RGB, sRGB, BC7 sRGB for Base Color/Detail Base Color.",
+   "correction": null,
+   "install_check": "Compare *.color.png vs cooked *.color.dds header (DXGI_FORMAT_BC7_UNORM_SRGB) in vanilla zips"
+  },
+  {
+   "id": "C-materials-pipeline-022",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Color Palette maps use *.color.png (sRGB BC7)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "suffix table",
+   "evidence": "Docs conflict: Texture Cooker table lists Color Palette under .data.png (RGB, linear, BC7), but official examples (ardente_main_p.color.png, nullcolormaskR.color.png) use .color.png.",
+   "correction": "Flag as docs-inconsistent; follow vanilla files (examples use .color.png).",
+   "install_check": "List vanilla *_p.* palette textures and their suffix in content/vehicles/*.zip"
+  },
+  {
+   "id": "C-materials-pipeline-023",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": ".normal.png -> linear BC5, OpenGL Y+ (R=X, G=Y)",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "suffix table / normal maps",
+   "evidence": "Cooker: .normal.png RGB linear -> BC5; normals are OpenGL tangent space (Y+). Legacy normals page: engine expects OpenGL (Y+), BC5 (RG).",
+   "correction": null,
+   "install_check": "Cooked *.normal.dds should be BC5"
+  },
+  {
+   "id": "C-materials-pipeline-024",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Grayscale .data.png -> BC4; RGB/RGBA .data.png -> BC7; mis-saved RGB single-channel maps cost 4x memory",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "Grayscale vs RGB .data.png",
+   "evidence": "Cooker says grayscale -> BC4, RGB/RGBA -> BC7; RGB-saved roughness/opacity uses four times the memory of BC4. v0.38 notes: majority of vanilla data textures converted to grayscale.",
+   "correction": null,
+   "install_check": "Check PNG colour type of vanilla *.data.png and DDS format of cooked *.data.dds"
+  },
+  {
+   "id": "C-materials-pipeline-025",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": ".dataR.png -> BC4 from red channel only",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "suffix table",
+   "evidence": "Always BC4, keeps only red, other channels dropped.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-026",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Emissive maps belong under RGB .data.png (BC7 linear)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "suffix table",
+   "evidence": "Cooker table lists Emissive under RGB .data.png, but the official emissive example uses example_lights_g.color.png.",
+   "correction": "Note the docs inconsistency; vanilla light materials appear to use .color.png emissive maps.",
+   "install_check": "List suffixes of emissiveMap values in vanilla materials"
+  },
+  {
+   "id": "C-materials-pipeline-027",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Legacy GFXFormat3Dc stores G,R (swap); GFXFormatDXT5nm stores A=X,G=Y (repack R=A); save as 8-bit RGB *.normal.png",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/legacy_normals/",
+   "source_section": "Legacy conversions",
+   "evidence": "Exactly as stated; flip green if lighting inverted; save RGB 8-bit *.normal.png and let cooker make BC5.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-028",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Minimum texture size 16x16",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "Minimum size",
+   "evidence": "Cooker rejects textures smaller than 16x16.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-029",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Power-of-two sizes only (128-4096)",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/vehicle/common_issues/",
+   "source_section": "NO TEXTURE",
+   "evidence": "Common issues: non-pow2 gives 'Unable to load compressed texture with non pow2 size'; cooker page recommends 128..4096.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-030",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "No indexed PNG-8, no spaces in filenames",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "Key points",
+   "evidence": "Avoid indexed/palette PNG and spaces in filenames.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-031",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Texture streaming requires Vulkan or Direct3D 12",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_streaming/",
+   "source_section": null,
+   "evidence": "Not supported on D3D11; D3D12 support added in 0.39.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-032",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Texture Quality Low = half res, Lowest = quarter res",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_streaming/",
+   "source_section": "Texture Quality",
+   "evidence": "Low drops one mip (half each dimension), Lowest drops two (quarter).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-033",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Ship cooked .dds files alongside .png references in release ZIPs",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": "Shipping cooked files",
+   "evidence": "Docs: when publishing, include only the converted DDS files, NOT the original PNGs; material JSON keeps .png paths.",
+   "correction": "Ship cooked .dds and omit source PNGs from release zips (JSON still references .png).",
+   "install_check": "Vanilla zips: check whether *.color.png exist next to *.color.dds"
+  },
+  {
+   "id": "C-materials-pipeline-034",
+   "note": "03 - Materials & Textures/Texture Suffixes & DDS Cooking.md",
+   "claim": "Texture Cooker relies on filename postfixes on 8-bit PNGs",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
+   "source_section": null,
+   "evidence": "All inputs 8-bit per channel; postfix decides colour space and BC format. Feature since 0.20.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-035",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "glowMap thresholds: <=0.0001 off, >0.0001 and <0.5 on, >=0.5 on_intense",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/glowmaps/",
+   "source_section": "Thresholds",
+   "evidence": "Table: off at 0.0001 or lower, on above that and below 0.5, on_intense at 0.5+. Prose says 'less than 0.0001' (minor inconsistency at exactly 0.0001).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-036",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "on_intense falls back to on if omitted",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/glowmaps/",
+   "source_section": "Fallback",
+   "evidence": "If on_intense not specified, 'on' is used.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-037",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "simpleFunction dict sums electrics*multiplier; negative multipliers and totals >1 valid",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/glowmaps/",
+   "source_section": "simpleFunction",
+   "evidence": "Complex form: sum of value*multiplier; negatives supported; total may exceed 1.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-038",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "advancedFunction triggers may be a dictionary whose keys are disregarded; cmd is a Lua expression",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/glowmaps/",
+   "source_section": "advancedFunction",
+   "evidence": "triggers list or dict (keys ignored, {\"\":\"gear\"} allowed); cmd wrapped in return, must give a number.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-039",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "materialEmissiveScaling {\"on_max\": 1}",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/glowmaps/",
+   "source_section": "materialEmissiveScaling",
+   "evidence": "Key and on_max confirmed; glowmaps page example uses on_max 0.49 (threshold where on material reaches max emissive), smooth lighting page says 'usually' on_max 1.",
+   "correction": "on_max value is the electrics threshold for full emissive; 1 is typical, 0.49 used for dual-intensity lamps.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-040",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "'on' material must equal 'off' except emissive map/intensity to avoid pop",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/smooth_lighting/",
+   "source_section": null,
+   "evidence": "On material should be identical to off except emissive map/value, else visible change when fading starts.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-041",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "Split faces of different light materials so they don't share vertices; don't Merge by Distance",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/smooth_lighting/",
+   "source_section": "Mesh advice",
+   "evidence": "Separate faces using different materials so they don't share vertices; avoid re-merging e.g. Merge by Distance.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-042",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "Filament electrics such as brake_filament, running, signal_right_input exist",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://docs.beamng.com/modding/vehicle/sections/electrics/",
+   "source_section": "light electrics",
+   "evidence": "_filament values are modder-defined via smoothers using function_filament naming; docs examples are brakelight_filament, lowhighbeam_filament, signal_R_filament etc. brake_filament, running, signal_right_input not found.",
+   "correction": "Use documented examples (brakelight_filament, lowhighbeam_filament) or state that the vehicle must define the filament electrics.",
+   "install_check": "grep -r '_filament' vehicles/common/**/*.jbeam / vehicle lua"
+  },
+  {
+   "id": "C-materials-pipeline-043",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "Vanilla bulbs headlightBulb_halogen_55W and incandescent_white_21W mounted via slots2 with coreSlot: true",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/lighting/vehicle_lights/",
+   "source_section": null,
+   "evidence": "Names confirmed (also incandescent_red_21W, incandescent_amber_21W); bulb slots use slots2 with coreSlot true; emitters isAuxiliary; shared emitters in vehicles/common/lightEmitters/ since 0.39.",
+   "correction": null,
+   "install_check": "ls vehicles/common/lightEmitters/ in content/vehicles/common.zip"
+  },
+  {
+   "id": "C-materials-pipeline-044",
+   "note": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+   "claim": "Bulb $variables $electric, $deformGroup, $breakGroup, $posX/Y/Z",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/lighting/vehicle_lights/",
+   "source_section": "Variables",
+   "evidence": "Mandatory vars: $electric, $nodeRef/$nodeX/$nodeY, $posX/Y/Z, $rotX/Y/Z. $deformGroup follows housing damage; $breakGroup optional string passed to spotlight prop. Note's example omits mandatory $nodeRef/$nodeX/$nodeY and $rot*.",
+   "correction": "Add the mandatory $nodeRef/$nodeX/$nodeY and $rotX/Y/Z vars; describe $breakGroup as optional.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-045",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "colorPaletteMapUseUV: 1 uses the second UV set (UV1) for skins/palette",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "source_section": "colorPaletteMapUseUV",
+   "evidence": "1 selects second UV set; paint intro says set 1 for paint materials.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-046",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Skia plate templates are *.sktemplate.json with \"version\": 3 and \"type\": \"licenseplate\"",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/creating-your-first-plate/",
+   "source_section": null,
+   "evidence": "Template my_license_plate.sktemplate.json; version 3 required; type licenseplate.",
+   "correction": null,
+   "install_check": "ls vehicles/common/licenseplates/**/*.sktemplate.json in common.zip"
+  },
+  {
+   "id": "C-materials-pipeline-047",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Formats 30-15 = 512x256 (US) and 52-11 = 1024x196 (EU)",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/creating-your-first-plate/",
+   "source_section": "Formats",
+   "evidence": "Exactly these sizes; page gives 196 height for 52-11.",
+   "correction": null,
+   "install_check": "Read format sizes in vanilla *.sktemplate.json"
+  },
+  {
+   "id": "C-materials-pipeline-048",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Plate part uses slotType licenseplate_design_2_1 and key licenseplate_path",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/creating-your-first-plate/",
+   "source_section": "JBeam part",
+   "evidence": "Part file my_license_plate-2-1.jbeam, slotType licenseplate_design_2_1, licenseplate_path points to the template.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-049",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Plate mods live under /vehicles/common/licenseplates/<plate_name>/",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/creating-your-first-plate/",
+   "source_section": "Folder",
+   "evidence": "Folder vehicles/common/licenseplates/my_license_plate/ inside the mod.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-050",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Legacy HTML/JSON plate generators deprecated",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39",
+   "source_section": "Modding",
+   "evidence": "0.39 moved plates to Skia; breaking change, most existing plate mods incompatible and need conversion.",
+   "correction": "Add 'since v0.39'.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-051",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "vars.plate uses a \"pattern\" key (e.g. AAA-0000)",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/generating-plate-text/",
+   "source_section": null,
+   "evidence": "No pattern key; the pattern goes in vars.plate.default (e.g. 'BNG-{d}{d}{d}') with charsets, formats, minLength, maxLength.",
+   "correction": "Use \"plate\": {\"default\": \"AAA-{d}{d}{d}{d}\", \"charsets\": {...}}.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-052",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Format block keys metallic and fgRoughness directly under the format",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/",
+   "source_section": "Per-format fields",
+   "evidence": "Per-format fields: size, background, normal, emboss, finish, maps, limit, limit2, segments, root; roughness/metallic/fgRoughness/fgMetallic belong inside 'finish'.",
+   "correction": "Move metallic/fgRoughness into \"finish\": {...}.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-053",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "stickerColor-like vars use \"preset\" list",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/generating-plate-text/",
+   "source_section": null,
+   "evidence": "preset picks one stable value from list based on plate text; example list identical.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-054",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Flexbox style supports flexDirection, justifyContent, width/height px or %, flexGrow, aspectRatio; colours #rrggbb/rgb()/named",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/",
+   "source_section": "Flexbox / Colour",
+   "evidence": "All listed plus alignItems, min/max sizes, flexShrink/Basis; colours #rgb/#rrggbb/#rrggbbaa/rgb()/rgba-like and a fixed named set.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-055",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Fonts: built-in 'plate', vector font file, or BMFont JSON (chars id,x,y,width,height,xoffset,yoffset,xadvance) with fontAtlas",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/",
+   "source_section": "Font options",
+   "evidence": "Three options exactly; BMFont chars fields match.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-056",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Optional \"logic\" Lua path",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/",
+   "source_section": "Top-level fields",
+   "evidence": "logic = optional Lua require path.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-057",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Custom format: material licenseplate-WIDTH-HEIGHT (cm) + /vehicles/common/licenseplates/default/licensePlate-default-%NEW_FORMAT%.sktemplate.json",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/",
+   "source_section": "Custom format naming",
+   "evidence": "Both confirmed; optional 1-2 letter country code allowed only when needed.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-058",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "v0.40.4 modded plates render with correct sRGB; v0.40.5 toned down plate normal strength",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-40-4",
+   "source_section": "Vehicles / Modding",
+   "evidence": "0.40.4: plates fixed to use sRGB profile; modded plates should render right colours. 0.40.5: plate normals strength reduced to fix lighting.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-059",
+   "note": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+   "claim": "Vehicle axes: -Y forward, +Y back, +X left, -X right, +Z up",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/coordinate_systems/",
+   "source_section": null,
+   "evidence": "Forward -Y (not +X), +X = driver's left on LHD car, +Z up, SI metres.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-060",
+   "note": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+   "claim": "Units metric, 1 Blender unit = 1 m",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://docs.beamng.com/modding/levels/level_creation/section11/",
+   "source_section": "Export settings",
+   "evidence": "Real-world metre scale, Z-up; coordinate page: SI metres.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-061",
+   "note": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+   "claim": "Apply All Transforms (Ctrl+A) before export; flexbody origin at 0,0,0",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_modeling/",
+   "source_section": "Part origins",
+   "evidence": "Flexbody origins must be 0,0,0; fix via Ctrl-A All transforms. Level pipeline: apply scale and rotation.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-062",
+   "note": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+   "claim": "Set rotation mode ZXY Euler to read rotations into JBeam flexbodies/props",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/jbeamtips",
+   "source_section": "Flexbody rotation setup in Blender",
+   "evidence": "Steps: set rotation system to 'ZXY Euler', rotate, copy values into JBeam.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-063",
+   "note": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+   "claim": "Wheels/props origin on rotation axis",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_modeling/",
+   "source_section": "Part origins",
+   "evidence": "Prop origins should sit on the rotation axis.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-064",
+   "note": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+   "claim": "Level TSStatic/Forest asset origin at bottom-center ground contact",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://docs.beamng.com/modding/levels/level_creation/section11/",
+   "source_section": "Origins",
+   "evidence": "Docs: place pivots where the object should rotate, snap or align; level export_dae page moves selection to world origin. Bottom-centre is a reasonable convention, not a stated rule.",
+   "correction": "Phrase as convention: pivot where it should snap/rotate (often ground contact).",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-065",
+   "note": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+   "claim": "UV Map 1 used for colorPaletteMap when colorPaletteMapUseUV: 1",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/file_formats/materials/",
+   "source_section": "colorPaletteMapUseUV",
+   "evidence": "1 uses the second UV set.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-066",
+   "note": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+   "claim": "Use Mark Sharp / weighted normals instead of Edge Split",
+   "also_in": [],
+   "status": "advice",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_modeling/",
+   "source_section": "Shading/Export",
+   "evidence": "Official modelling page only mentions Edge Split applied via Apply Modifiers (Render) and 45-60 deg auto-smooth; no Mark Sharp or weighted normals. Mark Sharp is a modern Blender workflow preference.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "C-materials-pipeline-067",
+   "note": "01 - 3D & Collada Pipeline/Blender Tooling Matrix.md",
+   "claim": "Blender 5.0 removed built-in OpenCOLLADA import/export",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "community",
+   "source_url": "https://digitalproduction.com/2025/06/09/blender-4-5-beta-nodes-get-nifty-collada-gets-the-boot",
+   "source_section": null,
+   "evidence": "Press report: Collada deprecated in Blender 4.5 and slated for removal in 5.0. Blender's 5.0 core release notes page did not mention it; pipeline notes page blocked to fetcher.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-068",
+   "note": "01 - 3D & Collada Pipeline/Blender Tooling Matrix.md",
+   "claim": "Grille/Blender_BeamNG_CDAE: .cdae import/export (meshes & animations) + .dae export only; PBR v1.5 materials, Matrix4x4, normals, 2 UV sets, Vec4 vertex colours",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "community",
+   "source_url": "https://github.com/Grille/Blender_BeamNG_CDAE",
+   "source_section": "README",
+   "evidence": "Repo exists (MIT). DAE export only (mesh+animation functional). CDAE is WIP: mesh import functional, mesh export partial, animation export planned. Full V1.5 material export, Matrix4x4, normals, 2 UV maps, Vec4 colours. Targets Blender 5.0, tested 4.4/4.5.",
+   "correction": "CDAE support is WIP (import works, export partial, no CDAE animation yet); animations are DAE-export only.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-069",
+   "note": "01 - 3D & Collada Pipeline/Blender Tooling Matrix.md",
+   "claim": "BeamNG/Blender-JBeam-Editor is official and imports/edits/exports JBeam in Blender",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "community",
+   "source_url": "https://github.com/BeamNG/Blender-JBeam-Editor",
+   "source_section": "README",
+   "evidence": "Repo owned by BeamNG org. Imports single JBeam files or whole vehicles from .pc, edit nodes/beams/tris/quads with Blender tools, exports to disk; 'create JBeam from scratch' on hold; use Blender version from Releases.",
+   "correction": "Add: create-from-scratch not supported; pin Blender version per release.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-070",
+   "note": "01 - 3D & Collada Pipeline/Blender Tooling Matrix.md",
+   "claim": "likeBloodMoon/blender5-collada exists",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "community",
+   "source_url": "https://github.com/likeBloodMoon/blender5-collada",
+   "source_section": null,
+   "evidence": "Public repo: COLLADA .dae import/export add-on for Blender 5.0+ that also imports .cdae. (Other claims not evaluated - maintainer's own project.)",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-071",
+   "note": "01 - 3D & Collada Pipeline/blender5-collada Workflow.md",
+   "claim": "LOD naming meshname_a400 etc. = screen pixel size switch",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/export_dae",
+   "source_section": "LOD naming",
+   "evidence": "Trailing number = pixel size where it switches LOD; must follow a letter (_a800 works, _800 fails). nulldetail# ends rendering.",
+   "correction": "Add the letter requirement and nulldetail/bb__autobillboard empties.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-072",
+   "note": "01 - 3D & Collada Pipeline/blender5-collada Workflow.md",
+   "claim": "Colmesh-1 collision; base00 -> start01 hierarchy",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/export_dae",
+   "source_section": "Hierarchy / Collision",
+   "evidence": "Objects parented to start01, start01 to base00; collision object named Colmesh-1.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-073",
+   "note": "01 - 3D & Collada Pipeline/blender5-collada Workflow.md",
+   "claim": "'ambient' animation plays on TSStatic with playAmbient true",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
+   "source_section": "playAmbient",
+   "evidence": "Plays sequence named 'ambient' if present; removes object from static-optimised path.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-074",
+   "note": "01 - 3D & Collada Pipeline/blender5-collada Workflow.md",
+   "claim": "Export settings: Selection Only, Apply Modifiers, Triangulate",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://docs.beamng.com/modding/levels/level_creation/section11/",
+   "source_section": "Export settings",
+   "evidence": "Level pipeline: selection only, triangulate on export, include normals/tangents; vehicle modeling: Apply Modifiers (Render); export_dae: Selection Only, untick Copy textures.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-075",
+   "note": "01 - 3D & Collada Pipeline/blender5-collada Workflow.md",
+   "claim": "Prefix material slots/object names uniquely to avoid vanilla collisions",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_modeling/",
+   "source_section": "Naming",
+   "evidence": "Give materials and parts a mod/username prefix to avoid overwriting common assets.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-076",
+   "note": "00 - Start Here/Mod Folder Anatomy & VFS.md",
+   "claim": "v0.37+ user folder %LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\ (Linux ~/.local/share/BeamNG/BeamNG.drive/current/)",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://beamng.com/game/news/announce/user-folder-migration-changes",
+   "source_section": null,
+   "evidence": "Announcement: v0.37 moved from appdata/local/BeamNG.drive/0.36/ to appdata/local/BeamNG/BeamNG.drive/current/; docs give Linux ~/.local/share/BeamNG/BeamNG.drive/current.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-077",
+   "note": "00 - Start Here/Mod Folder Anatomy & VFS.md",
+   "claim": "Custom path via BeamNG.drive.ini (userFolder = ...); registry no longer used",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://beamng.com/game/support/portal/user-files/userfolder/",
+   "source_section": null,
+   "evidence": "Support portal: edit BeamNG.drive.ini in %LOCALAPPDATA%/BeamNG and add userFolder = path. Announcement: Windows no longer uses registry.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-078",
+   "note": "00 - Start Here/Mod Folder Anatomy & VFS.md",
+   "claim": "After major updates caches cleared and mods disabled",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-38",
+   "source_section": "Game Engine",
+   "evidence": "0.37 announcement + 0.38 notes: after a major update mods are deactivated and a cache clean runs; unknown files moved to a dated backup next to current/.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-079",
+   "note": "00 - Start Here/Mod Folder Anatomy & VFS.md",
+   "claim": "ZIP root must be vehicles/ or levels/ directly, never a wrapper folder",
+   "also_in": [
+    "AGENTS.md",
+    "lint_mod.py"
+   ],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/mod-support/mod_packing/",
+   "source_section": null,
+   "evidence": "No-wrapper rule confirmed. But allowed top-level folders also include art, assets, lua, scripts, ui, gameplay, settings, trackEditor, vehicleGroups.",
+   "correction": "Top level must be the game's root folders; the official packing guide lists vehicles, levels, art, assets, lua, scripts, ui, gameplay, settings, trackEditor, vehicleGroups. Lint should not error on ui/ or lua/ only mods. Source: https://documentation.beamng.com/modding/mod-support/mod_packing/",
+   "install_check": "Compare to vanilla content zip roots"
+  },
+  {
+   "id": "C-materials-pipeline-080",
+   "note": "00 - Start Here/Mod Folder Anatomy & VFS.md",
+   "claim": "Unpacked dev mods at <UserFolder>/mods/unpacked/<mod_name>/",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/mod-support/mod_packing/",
+   "source_section": null,
+   "evidence": "Example path /mods/unpacked/my_new_config/vehicles/...",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-081",
+   "note": "00 - Start Here/Mod Folder Anatomy & VFS.md",
+   "claim": "v0.38+ explicit full VFS paths required instead of bare filenames",
+   "also_in": [
+    "AGENTS.md"
+   ],
+   "status": "unverified",
+   "source_type": "none",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-38",
+   "source_section": null,
+   "evidence": "v0.38 notes mention asset dedup (.link files) but no explicit-path rule. Full paths are good practice (all doc examples use /vehicles/... paths) but no version rule found.",
+   "correction": null,
+   "install_check": "In-game test on 0.40: a material with a bare texture filename vs a full /vehicles/... path, then check beamng.log for warnings or missing textures.",
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "C-materials-pipeline-082",
+   "note": "00 - Start Here/Mod Folder Anatomy & VFS.md",
+   "claim": "Config info file info_<config>.json and 16:9 thumbnail <config>.png",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/configs/",
+   "source_section": null,
+   "evidence": "info_configName.json confirmed; thumbnails go next to configs, recommended converted to JPG; no 16:9 rule stated.",
+   "correction": "Thumbnails can be .jpg (recommended smaller); aspect ratio not documented.",
+   "install_check": "ls vehicles/<car>/*.jpg in vanilla zips"
+  },
+  {
+   "id": "C-materials-pipeline-083",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "Ctrl+R reload vehicle; Ctrl+Shift+R reload all vehicles; Ctrl+L reload Lua; F5 reload UI; ~ console",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/input/default-keyboard-bindings/",
+   "source_section": null,
+   "evidence": "Bindings reload_vehicle, reload_all_vehicles, lua_reload, cefdev_reload_ui, toggleConsoleNG.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-084",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "C cycles cameras; Ctrl+C switches camera rings (v0.39+)",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "settings/inputmaps/keyboard.json (c, shift c bindings; no ctrl c), keyboard_editor.json (ctrl c = editorCopy), lua/ge/extensions/core/input/actions/camera.json action names",
+   "evidence": "C = switch_camera_next and Shift+C = toggleCamera exist; no Ctrl+C game binding and no camera ring action.",
+   "correction": "C cycles cameras. Ctrl+C has no in-game camera function in 0.40.6.0 (only editor copy); camera rings do not exist.",
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "C-materials-pipeline-085",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "Ctrl+E vehicle selector, Ctrl+W parts selector",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/input/default-keyboard-bindings/",
+   "source_section": null,
+   "evidence": "vehicle_selector, parts_selector.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-086",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "F11 toggles World Editor",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/world_editor/overview",
+   "source_section": null,
+   "evidence": "F11 opens editor; Ctrl+F11 safe mode.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-087",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "Ctrl+B / Ctrl+N node/beam overlays",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/debugtools",
+   "source_section": null,
+   "evidence": "Ctrl+B beam visualisation, Ctrl+N node text, Ctrl+M node visualisation, Ctrl+T collision triangles, Ctrl+G centre of gravity.",
+   "correction": "Add Ctrl+M, Ctrl+T, Ctrl+G.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-088",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "Collision triangles via Vehicle Configurator -> Debug",
+   "also_in": [],
+   "status": "partly",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/intro_jbeam/debugtools",
+   "source_section": null,
+   "evidence": "Collision triangle view is Ctrl+T in Debug UI; Debug Actions tab appears after enabling debug in Vehicle Config.",
+   "correction": "Use Ctrl+T.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-089",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "Engine Audio Debug in World Editor -> Audio, copies JBeam back",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+   "source_section": null,
+   "evidence": "Found under Audio tab of World Editor; adjust engine/exhaust live and copy JBeam back.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-090",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "GroundModel Debug at World Editor -> Window -> Debug -> GroundModel Debug",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/ge/extensions/editor/groundModelDebugHelper.lua (addWindowMenuItem 'GroundModel Debug', groupMenuName Debug); editor/mainMenu.lua Window menu",
+   "evidence": "Editor registers 'GroundModel Debug' in the Window menu under the Debug group.",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  },
+  {
+   "id": "C-materials-pipeline-091",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "Thumbnail Generator is a UI App",
+   "also_in": [],
+   "status": "contradicted",
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/configs/",
+   "source_section": null,
+   "evidence": "Thumbnail generator is a tool in the Showroom map (select vehicle, press green play).",
+   "correction": "Say: load the Showroom map and use its thumbnail generator.",
+   "install_check": null
+  },
+  {
+   "id": "C-materials-pipeline-092",
+   "note": "00 - Start Here/Hotkeys & Debug Overlays.md",
+   "claim": "Console switchable between GELUA and active VLUA",
+   "also_in": [],
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/ge/extensions/ui/console.lua (context combo and exec branches)",
+   "evidence": "Console context combo offers GE Lua, GE TorqueScript, CEF/UI JS, the current vehicle and every active vehicle (queueLuaCommand).",
+   "correction": null,
+   "install_check": null,
+   "rechecked_on": "2026-12-14"
+  }
+ ],
+ "missing_topics": [
+  "Materials v1.5 is default since 0.39 (introduced 0.23) - vault never says this",
+  "instanceBaseColor vs instanceDiffuse naming and that Instance BaseColor applies only to layers without a colour palette map",
+  "Full Alpha Blend Mode list (None, PreMulAlpha, Add, AddAlpha, LerpAlpha, Mul, Sub), alphaTest/alphaRef for damaged glass",
+  "emissiveFactor alongside emissiveIntensityNits; instanceEmissive",
+  "Detail maps (detailNormalMap, detailScale, normalDetailMapUseUV, detailNormalMapStrength) and orange-peel detail normal on UV1",
+  "Retroreflective materials do not support translucency",
+  "Material Debug Visualization and Bindless Rendering/Multi-Draw pages",
+  "Paint definition keys (paints: baseColor, metallic, roughness, clearcoat, clearcoatRoughness), libraryPaints, multiPaintSetups (0.37+ paint system)",
+  "Skin system naming: slotType paint_design / skin_*, globalSkin/skinName, material name materialName.skinType.skinName",
+  "Bulb mandatory vars $nodeRef/$nodeX/$nodeY and $rotX/Y/Z, lightIntensityCd, shared emitters in vehicles/common/lightEmitters/ (0.39)",
+  "Skia template extras: vars.plate default/charsets/minLength/maxLength, finish block, node types (group/box/text/image/svg/path)",
+  "LOD empties nulldetail# and bb__autobillboard; letter required before LOD number",
+  "Asset deduplication / .link files (0.38) and centralised assets/ folder",
+  "Debug hotkeys Ctrl+M, Ctrl+T, Ctrl+G, Ctrl+K and slow-motion Alt+Up"
+ ],
+ "notes": "Doc pages show 'Patch Notes 0.40.2.0' in site navigation only; no fetched page states it documents 0.40.6. Several BeamGraph rules use wrong key names: 'ignoreExposure' should be 'emissiveIgnoreExposure' (lint_mod.py line ~236 checks the wrong key); lint_mod.py errors on colorPaletteMap without instanceDiffuse, which would flag the official ardente_main example. lint ZIP-root check rejects valid top-level folders (ui, lua, art, ...). Official docs are internally inconsistent on colour palette / emissive texture suffix (.color.png in examples vs .data.png in Texture Cooker table) - verify against vanilla files. Sktemplate example in vault uses non-existent 'pattern' key and misplaces metallic/fgRoughness outside 'finish'. GitHub API access was not enabled for this session; repo checks done via public github.com pages (cached copies dated Oct-Dec 2026). developer.blender.org pipeline release notes page was blocked by robots."
+}

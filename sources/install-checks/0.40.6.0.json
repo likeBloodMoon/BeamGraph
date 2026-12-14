@@ -1,0 +1,89 @@
+{
+ "game_version": "0.40.6.0",
+ "checked_on": "2026-12-12",
+ "platform": "Windows, Steam",
+ "tool_version": "1.5.0-dev",
+ "extract": {
+  "archives": 126,
+  "vehicle_folders": 125,
+  "jbeam_files": 5294,
+  "parts": 21336,
+  "parse_errors": 0
+ },
+ "verify_rules": {
+  "hold": 26,
+  "total": 33,
+  "not_holding": [
+   "numRays even in every part (odd placeholders in hub/brake parts)",
+   "old beamSpring/nodeWeight < 1,500,000 rule (removed)",
+   "slots2 header (6 tables use 'type' as first column)",
+   "instanceBaseColor, emissiveIgnoreExposure, ignoreExposure not used by official vehicle materials"
+  ]
+ },
+ "lint_vanilla": {
+  "before_rework_4_vehicles": {
+   "errors": 9516,
+   "warnings": 6331
+  },
+  "after_rework_all_125": {
+   "errors": 12,
+   "warnings": 2425,
+   "error_free_vehicles": 118,
+   "seconds": 62
+  },
+  "remaining_errors": "6 unresolved node references (atv, nine, pickup) and 6 official parts that list a controller file the game does not ship (sbr, scintilla, sunburst2, vivace)",
+  "most_common_warnings": {
+   "flexbody uses a node group no part defines": 530,
+   "texture path without leading slash": 194,
+   "zero-length beam": 160,
+   "Collada material slot without mapTo in the vehicle folder": 137,
+   "deformationTriggerRatio left set": 116,
+   "material references .dds directly": 94,
+   "texture file not in the vehicle archive": 62
+  },
+  "after_warning_review_2026-12-14": {
+   "error_lines": 10,
+   "warning_lines": 1521,
+   "error_free_vehicles": 118,
+   "resolved_through_another_official_vehicle": 921,
+   "mesh_findings": 68,
+   "before_review_same_linter_generation": {
+    "error_lines": 12,
+    "warning_lines": 4517,
+    "of_which_overwrite_false_positives": 2092
+   }
+  }
+ },
+ "note": "Counts only. No game data is stored in this repository.",
+ "addon_mod_case_study": {
+  "mod": "likeBloodMoon/Pillar-Pod-Digital-Gauges",
+  "commit": "cc94e11",
+  "with_index": {
+   "errors": 0,
+   "warnings": 2
+  },
+  "fault_injection": {
+   "faults": 16,
+   "errors": 8,
+   "warnings": 6,
+   "missed": 2
+  }
+ },
+ "extract_2026-12-14": {
+  "vehicle_folders": 125,
+  "parse_errors": 0,
+  "mesh_names": 37217,
+  "dae_files_parsed": 373,
+  "cdae_only": 0,
+  "skipped_large": 0,
+  "unreadable": 0,
+  "mesh_scan_seconds": 23,
+  "levels": {
+   "archives": 21,
+   "items_level_json_files": 1275,
+   "object_lines": 152004,
+   "invalid_lines": 0
+  }
+ },
+ "tool_version_2026-12-14": "1.5.0-beta"
+}

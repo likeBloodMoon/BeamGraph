@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "id": "lt_lua",
+      "type": "file",
+      "file": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+      "x": -620,
+      "y": -140,
+      "width": 310,
+      "height": 160
+    },
+    {
+      "id": "lt_deform",
+      "type": "file",
+      "file": "02 - JBeam & Physics/Hydros, Torsionbars & Deformation.md",
+      "x": -620,
+      "y": 110,
+      "width": 310,
+      "height": 155
+    },
+    {
+      "id": "lt_glow",
+      "type": "file",
+      "file": "03 - Materials & Textures/GlowMaps & Vehicle Lighting.md",
+      "x": -180,
+      "y": -20,
+      "width": 330,
+      "height": 175
+    },
+    {
+      "id": "lt_mat",
+      "type": "file",
+      "file": "03 - Materials & Textures/main.materials.json (PBR 1.5).md",
+      "x": 280,
+      "y": -140,
+      "width": 320,
+      "height": 160
+    },
+    {
+      "id": "lt_blend",
+      "type": "file",
+      "file": "01 - 3D & Collada Pipeline/Blender Setup & Export Rules.md",
+      "x": 280,
+      "y": 110,
+      "width": 320,
+      "height": 155
+    },
+    {
+      "id": "lt_mig",
+      "type": "file",
+      "file": "06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md",
+      "x": -180,
+      "y": 240,
+      "width": 330,
+      "height": 145
+    }
+  ],
+  "edges": [
+    {
+      "id": "lte1",
+      "fromNode": "lt_lua",
+      "fromSide": "right",
+      "toNode": "lt_glow",
+      "toSide": "left",
+      "label": "*_filament smoothers"
+    },
+    {
+      "id": "lte2",
+      "fromNode": "lt_deform",
+      "fromSide": "right",
+      "toNode": "lt_glow",
+      "toSide": "left",
+      "label": "$deformGroup / $breakGroup"
+    },
+    {
+      "id": "lte3",
+      "fromNode": "lt_glow",
+      "fromSide": "right",
+      "toNode": "lt_mat",
+      "toSide": "left",
+      "label": "emissiveIntensityNits + scaling"
+    },
+    {
+      "id": "lte4",
+      "fromNode": "lt_blend",
+      "fromSide": "left",
+      "toNode": "lt_glow",
+      "toSide": "right",
+      "label": "Split light faces (no merge)"
+    },
+    {
+      "id": "lte5",
+      "fromNode": "lt_mig",
+      "fromSide": "top",
+      "toNode": "lt_glow",
+      "toSide": "bottom",
+      "label": "v0.39 SDR + slots2 bulbs"
+    }
+  ]
+}
