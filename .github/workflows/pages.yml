@@ -42,6 +42,8 @@ jobs:
           for dir in [0-9][0-9]\ -\ *; do cp -r "$dir" quartz-build/content/; done
           mv "quartz-build/content/00 - Start Here/index.md" quartz-build/content/index.md
           cp web-quartz/quartz.config.ts quartz-build/quartz.config.ts
+          cp web-quartz/quartz.layout.ts quartz-build/quartz.layout.ts
+          cp web-quartz/custom.scss quartz-build/quartz/styles/custom.scss
       - name: Build
         working-directory: quartz-build
         run: npx quartz build

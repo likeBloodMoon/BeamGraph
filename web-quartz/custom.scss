@@ -1,0 +1,192 @@
+@use "./base.scss";
+
+// BeamGraph site styles. One dark theme, flat surfaces, one accent colour.
+
+:root {
+  --panel: #151820;
+  --edge: #23262d;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+// Site name in the sidebar
+.page-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+
+  a {
+    color: var(--dark);
+  }
+}
+
+// Headings
+.article-title {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+article {
+  h1 {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    margin-top: 2.4rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+}
+
+// Links in notes
+article a.internal,
+article a.external {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 500;
+  color: var(--secondary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// Code
+article :not(pre) > code {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+}
+
+article pre {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+
+// Tables
+article table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--darkgray);
+    border-bottom: 1px solid var(--gray);
+  }
+
+  td,
+  th {
+    padding: 0.5rem 0.75rem;
+  }
+
+  tr + tr td {
+    border-top: 1px solid var(--edge);
+  }
+}
+
+// Search box and graph frame
+.search > .search-button,
+.graph > .graph-outer {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+
+// Home page: the whole vault as a large graph at the top
+body[data-slug="index"] {
+  // the note opens with its own heading
+  .article-title {
+    display: none;
+  }
+
+  .page-header .graph {
+    margin: 0 0 1.5rem;
+
+    h3 {
+      display: none;
+    }
+
+    & > .graph-outer {
+      height: min(56vh, 500px);
+      margin: 0;
+
+      & > .graph-container {
+        height: 100%;
+      }
+    }
+  }
+}
+
+// Sidebar
+.explorer {
+  .title-button h2,
+  h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray);
+  }
+
+  .folder-container {
+    .folder-title,
+    a,
+    button span {
+      font-family: var(--bodyFont);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--darkgray);
+    }
+  }
+
+  .folder-icon {
+    color: var(--gray);
+  }
+
+  li > a {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--tertiary);
+    opacity: 1;
+
+    &:hover,
+    &.active {
+      color: var(--dark);
+    }
+  }
+}
+
+// Table of contents and backlinks headings
+.toc .toc-header h3,
+.backlinks h3,
+.graph > h3 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gray);
+}
+
+footer {
+  border-top: 1px solid var(--edge);
+  padding-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--gray);
+  opacity: 1;
+}
