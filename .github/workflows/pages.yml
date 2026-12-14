@@ -1,0 +1,60 @@
+name: Website
+
+# Builds the vault into a static site with Quartz 4 and publishes it to GitHub Pages.
+# One-time setup: repository Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  QUARTZ_REF: d25a6ea  # Quartz v4.5.2; raise it on purpose, not by accident
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get Quartz
+        run: |
+          git clone https://github.com/jackyzha0/quartz.git quartz-build
+          git -C quartz-build checkout "$QUARTZ_REF"
+          npm ci --prefix quartz-build
+      - name: Copy the vault into Quartz
+        run: |
+          rm -rf quartz-build/content
+          mkdir quartz-build/content
+          for dir in [0-9][0-9]\ -\ *; do cp -r "$dir" quartz-build/content/; done
+          mv "quartz-build/content/00 - Start Here/index.md" quartz-build/content/index.md
+          cp web-quartz/quartz.config.ts quartz-build/quartz.config.ts
+      - name: Build
+        working-directory: quartz-build
+        run: npx quartz build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: quartz-build/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

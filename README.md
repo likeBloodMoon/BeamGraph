@@ -4,7 +4,7 @@ BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Ob
 
 ![The BeamGraph vault as a link graph, with notes coloured by folder](docs/images/graph.png)
 
-*The vault's 75 notes and their links, coloured by folder. Rendered from the notes themselves in the style of Obsidian's graph view.*
+*The vault's 79 notes and their links, coloured by folder. Rendered from the notes themselves in the style of Obsidian's graph view.*
 
 ## What it covers
 
@@ -21,19 +21,20 @@ BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Ob
 
 ## How much is checked
 
-| Status                                                           | Claims |
-| :--------------------------------------------------------------- | -----: |
-| Confirmed by a primary source or the install                     |    667 |
-| Partly right (corrected in the notes)                            |    139 |
-| Contradicted (corrected)                                         |     17 |
-| Outdated (corrected)                                             |      1 |
-| No source found (wording softened, waiting for an install check) |     55 |
+| Status                                                        | Claims |
+| :------------------------------------------------------------ | -----: |
+| Confirmed by a primary source or the install                  |    699 |
+| Partly right (corrected in the notes)                         |    151 |
+| Contradicted (corrected)                                      |     21 |
+| Outdated (corrected)                                          |      1 |
+| Advice (a recommendation, not something that is true or false) |      4 |
+| No source found (each says what would settle it)              |      4 |
 
-That is 879 claims, checked on 2026-12-12 and 2026-12-14. Each note ends with its own list of sources, and the full table is in `09 - Sources & Verification/Verification Ledger.md`.
+That is 880 claims, checked on 2026-12-12 and 2026-12-14. Each note ends with its own list of sources, and the full table is in `09 - Sources & Verification/Verification Ledger.md`. The rules for AI agents carry IDs and an evidence tag each; see `09 - Sources & Verification/Rule Index.md`.
 
-On game 0.40.6.0 the extractor reads all 125 official vehicle folders without a parse error. The linter reports 12 errors across all official vehicles, all of them leftovers in the official files; they are listed in `sources/install-checks/0.40.6.0.json`.
+On game 0.40.6.0 the extractor reads all 125 official vehicle folders without a parse error, including all 373 mesh files. The linter reports 10 error lines and 1,521 warning lines across the official vehicles. The errors are leftovers in the official files, and every kind of warning is explained in `09 - Sources & Verification/Linter Findings on Official Content (game 0.40.6.0).md`.
 
-This is a beta. The UI, script and translation starters were tested in game 0.40.6.0. Unless a note says otherwise, the rest has not been tested in game yet. If you find something wrong, open an issue with the "statement is wrong or outdated" form.
+This is a beta. The UI, script and translation starters were tested in game 0.40.6.0. Unless a note says otherwise, the rest has not been tested in game yet. A first evaluation with AI agents showed no gain from BeamGraph on ten small tasks (`08 - QA & Dogfood Test Report/Agent Evaluation (2026-12-14).md`). If you find something wrong, open an issue with the "statement is wrong or outdated" form.
 
 ## Ways to use it
 
@@ -67,16 +68,23 @@ BeamGraph ships no game data. `scripts/beamgraph.py` reads your installed copy w
 python scripts/beamgraph.py extract            # or: --game "<path to BeamNG.drive>"
 python scripts/beamgraph.py query covet
 python scripts/beamgraph.py query covet powertrain --verbose
+python scripts/beamgraph.py query covet nodes --part covet_body     # node positions, to find attachment points
+python scripts/beamgraph.py query covet meshes door                 # mesh names in the vehicle's .dae files
+python scripts/beamgraph.py query electrics signal                  # electrics value names the game sets
+python scripts/beamgraph.py query levels                            # what official levels contain, as counts
+python scripts/beamgraph.py scaffold covet covet_mod --name mymod   # a minimal add-on part for that slot
 python scripts/beamgraph.py verify-rules       # tests BeamGraph's rules against official content
-python scripts/beamgraph.py lint-vanilla       # linter false positives on official vehicles
+python scripts/beamgraph.py lint-vanilla       # what the linter reports on official vehicles
 python scripts/lint_mod.py path/to/your_mod    # checks add-on parts against their base vehicle
 ```
+
+With the index, the linter also checks a mod's mesh names, powertrain inputs and electrics names against the game, and reports files that would replace game files.
 
 `python scripts/build_refs.py` builds the older reference indexes in the same folder.
 
 ### Give it to an AI coding agent
 
-Copy `agent-pack/AGENTS.md`, `agent-pack/CLAUDE.md`, `agent-pack/.cursor/rules/*.mdc` and `agent-pack/skills/` into your mod project. Claude Code, Cursor, Codex or Copilot then work from the sourced rules and look up real values in your install. The skills folder has step lists for common jobs: add a config, add a bolt-on part, build a HUD app, write a Lua extension, start a level from a heightmap, repair a mod after an update, and prepare a release. You can also connect the vault over MCP (`agent-pack/mcp-config.example.json`, server `scripts/beamgraph_mcp.py`).
+Copy `agent-pack/AGENTS.md`, `agent-pack/CLAUDE.md`, `agent-pack/.cursor/rules/*.mdc` and `agent-pack/skills/` into your mod project. Claude Code, Cursor, Codex or Copilot then work from the sourced rules and look up real values in your install. `AGENTS.md` is generated from `sources/rules.json`, so each rule has an ID and shows whether it rests on the docs, on an install check or on a rule of thumb. The skills folder has step lists for common jobs: add a config, add a bolt-on part, build a HUD app, write a Lua extension, start a level from a heightmap, repair a mod after an update, and prepare a release. You can also connect the vault over MCP (`agent-pack/mcp-config.example.json`, server `scripts/beamgraph_mcp.py`).
 
 ## Where to start
 
@@ -86,7 +94,7 @@ Copy `agent-pack/AGENTS.md`, `agent-pack/CLAUDE.md`, `agent-pack/.cursor/rules/*
 
 ## Website
 
-`web-quartz/` has a Quartz 4 config and a GitHub Actions workflow for publishing the vault to GitHub Pages. See `web-quartz/README.md`.
+The vault is also built as a website with Quartz 4: search, backlinks and an interactive graph of the notes. `.github/workflows/pages.yml` builds and publishes it to GitHub Pages on every push. Setup is in `web-quartz/README.md`.
 
 ## License
 

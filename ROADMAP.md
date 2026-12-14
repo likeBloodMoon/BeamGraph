@@ -32,7 +32,7 @@ Goal: the extractor and the rules are checked against official content as well a
 - ✅ Install cross-check: the unverified claims were researched against the game's Lua, UI and archives and against the docs (2026-12-14). 51 of 55 were settled; the remaining 4 need an in-game test or have no source anywhere
 - ✅ Level statistics built into `extract` (`_ref/levels.json`, `query levels`, `query find --class`). On 0.40.6.0 the numbers match the published note: 21 archives, 1,275 files, 152,004 object lines, 0 invalid
 - ✅ `beamgraph.py doctor`: one command that says whether the install was found and whether the index exists and is current
-- 🟡 Continuous integration: the workflow (Windows + Linux) is in the repo; it has not run on GitHub yet because nothing has been pushed
+- 🟡 Continuous integration: the workflow (Windows + Linux) runs on every push; check the first run on GitHub
 - ✅ Linter checks for non-vehicle content (packing, HUD apps, Vue UI mods, levels, missions, translations, modScript, overwrites) run over the official HUD apps, missions and translations of 0.40.6.0; the rules that fired on official content were removed or weakened
 - 🟡 Example kart's seat rebuilt the documented way (`seat_occupant` slot with `occupant_generic`, plus `occupantSystem`); it lints with 0 errors against the real index. Spawning it in game is still open
 
@@ -62,7 +62,7 @@ Goal: someone who has never opened a `.jbeam` file can find their way.
 - ✅ `Glossary` of the terms used across the notes, each linked to its note and sources
 - ⬜ Three tested walkthroughs: first config (`.pc`), first bolt-on part, first skin. Each one is done in game before it is published
 - ⬜ "Why is it broken?" lookup rebuilt from real log messages collected from an install
-- 🟡 Website: Quartz config exists but the workflow does not work yet (it is not in `.github/workflows/` and assumes Quartz is in the repo); publish to GitHub Pages with search and an interactive graph, and show each note's verification status at the top
+- 🟡 Website: the workflow `.github/workflows/pages.yml` builds the vault with Quartz 4 (search, backlinks, interactive graph) and publishes it to GitHub Pages; a local test build passes. Still to do: turn Pages on, and show each note's verification status at the top
 - 🟡 Screenshots and diagrams for the five pipelines (own images only): the README has a link-graph picture of the vault, and the Obsidian graph view is set up to show only vault notes with a colour per folder; pipeline diagrams still to do
 - ✅ Plain-language pass over the notes and docs: shorter sentences, fewer stacked terms, no decoration (2026-12-14). Putting examples before rules was not part of this pass
 

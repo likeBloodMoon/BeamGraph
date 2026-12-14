@@ -4,7 +4,7 @@ import * as Plugin from "./quartz/plugins"
 const config: QuartzConfig = {
   configuration: {
     pageTitle: "BeamGraph",
-    pageTitleSuffix: " — BeamNG.drive Modding Knowledge Graph",
+    pageTitleSuffix: " | BeamNG.drive modding notes",
     enableSPA: true,
     enablePopovers: true,
     analytics: null,

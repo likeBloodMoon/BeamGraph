@@ -1,19 +1,38 @@
-# Publish BeamGraph free on GitHub Pages (Quartz 4)
+# The BeamGraph website
 
-Quartz 4 turns this Obsidian vault into a searchable public website with backlinks, hover previews, dark and light mode and an interactive graph view. GitHub Pages hosts it for free.
+The vault is published as a website with [Quartz 4](https://quartz.jzhao.xyz/): search, backlinks, hover previews, dark and light mode, and an interactive graph of the notes on every page. GitHub Pages hosts it for free.
 
-## Setup
+## How it is built
 
-1. Set up Quartz 4 next to your repo (or on a `web` branch):
-   ```bash
-   git clone https://github.com/jackyzha0/quartz.git beamgraph-web
-   cd beamgraph-web
-   npm install
-   ```
-2. Copy the BeamGraph content and config:
-   - Copy `web-quartz/quartz.config.ts` into the Quartz root.
-   - Copy `.github/workflows/deploy.yml` from `web-quartz/deploy.yml`.
-   - Copy the vault folders (`00 - Start Here/` through `12 - Publishing & Support/`, without `08` and `09`, plus `99 - Templates & Canvases/`) into Quartz's `content/` directory. Copy `00 - Start Here/index.md` to `content/index.md` as the site homepage. This is the same folder list `deploy.yml` copies. Many notes link into `09 - Sources & Verification/` (for example the Verification Ledger); those links have no page on the site unless you add `08` and `09` to the list in both places.
-3. Turn on GitHub Pages:
-   - Push to GitHub, then go to Settings → Pages → Build and deployment → Source and choose GitHub Actions.
-   - Every push then rebuilds and deploys the site.
+`.github/workflows/pages.yml` runs on every push to `main`. It downloads a fixed Quartz version, copies every numbered vault folder into it, uses `web-quartz/quartz.config.ts` as the site config, builds the site and publishes it. Quartz itself is not stored in this repository.
+
+## One-time setup
+
+1. On GitHub open the repository's Settings, then Pages.
+2. Under "Build and deployment" set Source to "GitHub Actions".
+3. Push to `main`, or run the "Website" workflow by hand from the Actions tab.
+
+The site then appears at `https://<user>.github.io/<repository>/`. If you fork the repository, change `baseUrl` in `web-quartz/quartz.config.ts` to your own address.
+
+## Build it on your own computer
+
+You need Node 22 or newer.
+
+```bash
+git clone https://github.com/jackyzha0/quartz.git quartz-build
+cd quartz-build
+git checkout d25a6ea
+npm ci
+rm -rf content && mkdir content
+cp -r ../[0-9][0-9]\ -\ * content/
+mv "content/00 - Start Here/index.md" content/index.md
+cp ../web-quartz/quartz.config.ts quartz.config.ts
+npx quartz build --serve
+```
+
+Then open `http://localhost:8080`. The `quartz-build` folder is ignored by git.
+
+## Limits
+
+- Obsidian `.canvas` diagrams are not shown on the website; open them in Obsidian.
+- The graph on the website is Quartz's own. It does not use the folder colours of the Obsidian graph view.
