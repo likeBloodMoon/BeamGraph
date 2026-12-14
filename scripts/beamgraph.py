@@ -2151,6 +2151,38 @@ def cmd_lint_vanilla(args) -> int:
     return 0
 
 
+_QUERY_FLAGS = {"--json", "--verbose", "-h", "--help"}
+
+
+def _positionals_first(argv: list[str]) -> list[str]:
+    """Put the positional arguments of `query` before its options. Python 3.10's argparse rejects an optional
+    positional that comes after an option (`query covet nodes --part x n1`); newer versions accept it."""
+    if "query" not in argv:
+        return argv
+    at = argv.index("query")
+    positionals, options, rest = [], [], argv[at + 1:]
+    i = 0
+    while i < len(rest):
+        tok = rest[i]
+        if tok.startswith("-") and not _is_number(tok):
+            options.append(tok)
+            if tok not in _QUERY_FLAGS and "=" not in tok and i + 1 < len(rest):
+                options.append(rest[i + 1])
+                i += 1
+        else:
+            positionals.append(tok)
+        i += 1
+    return argv[:at + 1] + positionals + options
+
+
+def _is_number(tok: str) -> bool:
+    try:
+        float(tok)
+        return True
+    except ValueError:
+        return False
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="beamgraph", description=__doc__.split("\n\n")[0])
     ap.add_argument("--ref", default=str(DEFAULT_REF), help="index folder (default: <vault>/_ref)")
@@ -2198,7 +2230,7 @@ def main(argv: list[str] | None = None) -> int:
     lv.add_argument("--game"), lv.add_argument("--vehicles")
     lv.set_defaults(fn=cmd_lint_vanilla)
 
-    args = ap.parse_args(argv)
+    args = ap.parse_args(_positionals_first(sys.argv[1:] if argv is None else list(argv)))
     return args.fn(args)
 
 

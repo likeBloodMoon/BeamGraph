@@ -4,7 +4,7 @@ BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Ob
 
 ![The BeamGraph vault as a link graph, with notes coloured by folder](docs/images/graph.png)
 
-*The vault's 79 notes and their links, coloured by folder. Rendered from the notes themselves in the style of Obsidian's graph view.*
+*The vault's 78 notes and their links, coloured by folder. Rendered from the notes themselves in the style of Obsidian's graph view.*
 
 ## What it covers
 

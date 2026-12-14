@@ -1,6 +1,6 @@
 {
   "collapse-filter": true,
-  "search": "-path:\"_ref\" -path:\"dist\" -path:\"agent-pack\" -path:\"web-quartz\" -file:\"Verification Ledger\" -file:\"Install Cross-Check List\" -file:\"Note Template\"",
+  "search": "-path:\"_ref\" -path:\"dist\" -path:\"eval\" -path:\"docs\" -path:\"agent-pack\" -path:\"web-quartz\" -file:\"Verification Ledger\" -file:\"Install Cross-Check List\" -file:\"Note Template\"",
   "showTags": false,
   "showAttachments": false,
   "hideUnresolved": true,
