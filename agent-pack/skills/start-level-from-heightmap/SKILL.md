@@ -5,6 +5,8 @@ description: Start a new BeamNG.drive map from a heightmap (including real-world
 
 # Skill: Start a level from a heightmap
 
+Paths: `python scripts/...` commands, `_ref/` and note paths such as `07 - Golden Starters/...` are relative to the BeamGraph checkout. From a mod repo, run them as `python "<BeamGraph>/scripts/..."` and read the notes from that folder; ask the user for its path once (`BG-INSTALL-007`).
+
 Read first: `05 - Levels & World Editor/Level Folder Anatomy & info.json.md`, `Terrain & Heightmap Import.md`, `Terrain Materials & Groundmodels.md` and `Roads, AI Navgraph & Traffic Data.md`.
 
 ## Steps

@@ -22,7 +22,7 @@ connects_to:
 
 - Incoming (`mapTo`): matches the exact Blender material slot name exported by [[blender5-collada Workflow]].
 - Outgoing (textures): always give full VFS `.png` paths (for example `/vehicles/my_car/my_car_main_b.color.png`). BeamNG loads the cooked `.dds` files on disk automatically ([[Texture Suffixes & DDS Cooking]]).
-- Outgoing (lighting): JBeam `glowMap` swaps in the emissive `"on"` and `"on_intense"` variants ([[GlowMaps & Vehicle Lighting]]). The old empty "dummy" materials are no longer needed.
+- Outgoing (lighting): JBeam `glowMap` swaps in the emissive `"on"` and `"on_intense"` variants ([[GlowMaps & Vehicle Lighting]]). Dummy materials are no longer needed for a vehicle's own glowMap key materials, which the game generates, but the glowMaps page says materials in the `common` folder still need them (the docs disagree; see [[Mod Migration Guide (v0.37 to v0.40)]]). In game 0.41.0.0 most official vehicles ship no material for their glowMap keys.
 - `persistentId`: optional in vehicle materials, but not dead. Measured on game 0.40.6.0: 11 of 3,652 official vehicle materials carry it, level `materials.json` files carry it about 1,700 times, and all 191 terrain materials have it. The world editor Lua treats it as the object's persistent ID and reads and sets it. Leaving it out of a vehicle material is fine; do not strip it from level files.
 
 ## 2-layer vehicle paint setup
@@ -84,7 +84,7 @@ Keep layer 1 unmasked (paint over the whole surface) and put the alpha-masked de
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 4 contradicted, 5 partly right, 15 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 4 contradicted, 6 partly right, 14 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Contradicted**
 
@@ -96,6 +96,7 @@ Checked claim by claim on 2026-12-12: 4 contradicted, 5 partly right, 15 confirm
 **Partly right**
 
 - Material format is called 'PBR 1.5' with "version": 1.5 ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Materials v1.5). **Correction:** Call it 'Materials v1.5' ("version": 1.5); 'PBR 1.5' is vault shorthand, not an official name.
+- Dummy (empty) materials for glowMap are no longer needed ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Dummy). **Correction:** Remove a dummy only when it is a vehicle-local glowMap key material that the game generates; keep dummy materials for anything in vehicles/common/. In game 0.41.0.0 most official vehicles no longer ship dummies for their glowMap keys.
 - Decals with translucentZWrite: true should use LerpAlpha ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Alpha Blend Mode / Z-Write). **Correction:** LerpAlpha is recommended (not required) with Z-Write; official decal example omits the blend op.
 - Subsurface scattering requires doubleSided: true and invertBackFaceNormals: true ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Subsurface Scattering). **Correction:** Rule is right; verify exact JSON key casing against vanilla files.
 - Leave 'ignoreExposure' OFF for vehicle lights; it makes brightness display-relative (1 ~ white) for UI markers ([official docs](https://documentation.beamng.com/modding/file_formats/materials/) § emissiveIgnoreExposure). **Correction:** Use key name emissiveIgnoreExposure; fix lint_mod.py which checks st.get('ignoreExposure').
@@ -110,7 +111,6 @@ Checked claim by claim on 2026-12-12: 4 contradicted, 5 partly right, 15 confirm
 - Layer 1 unmasked paint, Layer 2 alpha-masked details; masking base paint causes white/bright seams at lower Texture Quality mips ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Main paint example)
 - activeLayers: 2 and dynamicCubemap: true used on 2-layer vehicle materials ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Main paint example)
 - Always reference .png (never .dds) in materials; game loads cooked .dds automatically ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § Material references)
-- Dummy (empty) materials for glowMap are no longer needed ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Dummy)
 - Glass: translucent true, translucentBlendOp PreMulAlpha, castShadows false, translucentRecvShadows true, opacityMap ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Transparent glass)
 - v0.39+ emissive: keep textures SDR, set brightness via emissiveIntensityNits ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Emissive (lights))
 - retroreflectivity 0-1 with optional retroreflectiveColor ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Retro Reflectivity)

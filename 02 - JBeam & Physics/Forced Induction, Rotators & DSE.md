@@ -12,9 +12,9 @@ connects_to:
   - "[[Vehicle Lua (vlua) & Electrics]]"
 ---
 
-# Forced Induction, Rotators & Driver Safety Electronics (DSE)
+# Forced Induction, Rotators & Driver Safety & Electronics (DSE)
 
-Besides the base engine and tires, detailed vehicles also wire up forced induction (`turbocharger` / `supercharger`), automatic shift logic and drive modes (`vehicleController` / `driveModes`), Driver Safety & Electronics (DSE, the official controller category that covers for example Post Crash Brake and Power Steering), and `rotators` for driven parts that are not tires.
+Besides the base engine and tires, detailed vehicles also wire up forced induction (`turbocharger` / `supercharger`), automatic shift logic and drive modes (`vehicleController` / `driveModes`), driving and safety electronics (DSE: the ESC/TCS `drivingDynamics` stack in BeamNG's release notes, and also the name of an official controller category), and `rotators` for driven parts that are not tires.
 
 ## Forced induction (`turbocharger` and `supercharger`)
 
@@ -28,14 +28,14 @@ Mount intake and forced-induction parts through a child `slots2` intake slot, an
   "bovSoundFileName": "event:>Vehicle>Forced_Induction>Turbo_01>turbo_bov",
   "hissLoopEvent": "event:>Vehicle>Forced_Induction>Turbo_01>turbo_hiss",
   "whineLoopEvent": "event:>Vehicle>Forced_Induction>Turbo_01>turbo_spin",
-  "wastegateStart": 14.5,       // PSI where wastegate begins opening
-  "wastegateLimit": 16.5,       // PSI where wastegate is fully open
-  "maxExhaustPower": 14000,
-  "backPressureCoef": 0.000035,
-  "frictionCoef": 25.0,
-  "inertia": 1.2,
-  "pressureRatePSI": 45,
-  "damageThresholdTemperature": 650,
+  "wastegateStart": 14.5,       // PSI where the wastegate begins opening (number, or a per-gear table)
+  "wastegateLimit": 16.5,       // PSI where the wastegate is fully open
+  "maxExhaustPower": 14000,     // scales exhaust energy into the turbine (game default 1)
+  "backPressureCoef": 0.000035, // game default 0.0005
+  "frictionCoef": 25.0,         // game default 0.01
+  "inertia": 1.2,               // the game multiplies it by 100
+  "pressureRatePSI": 45,        // how fast boost may change, PSI per second (game default 30)
+  "damageThresholdTemperature": 650, // compared with exhaust + coolant + oil temperature (game default 1000)
   "pressurePSI": [
     // turbineRPM, pressure (PSI); labels as comments, a string header row may not be valid here
     [0, -2.5],
@@ -80,7 +80,7 @@ Vanilla controllers live under `lua/vehicle/controller/` in the game install. Yo
 ```
 
 - Automatic shift logic turns on by itself when an `automaticGearbox` is present in [[Powertrain Architecture]]. For a classic manual-valve racing automatic, you can try a mode string such as `automaticModes: "PRN123"` or manual-only modes. No source documents that particular string; the documented default is `"PRNDS21M"`.
-- `driveModes` and `drivingDynamics` are separate from DSE and undocumented. Both names are real: official parts in game 0.40.6.0 use `driveModes` in 63 controller rows and `drivingDynamics/CMU` in 9, but no docs page explains them. They reportedly coordinate selectable Sport/Comfort/Drift/Offroad presets that switch ESC/TCS thresholds, active differentials, exhaust valves and suspension damping at the same time.
+- In release notes BeamNG uses "DSE" / "Driving & Safety Electronics" for the `drivingDynamics` stack: ESC, TCS and related supervisors, added in v0.19 (the v0.25 notes have a "Driving & Safety Electronics" section about DSE, TCS and ESC). Drive modes (also v0.19+) replace the old ESC modes and switch those settings together with other systems; installed parts can enable them. The docs controller index separately lists a "Driver Safety & Electronics" category (Post Crash Brake, Power Steering). Neither `drivingDynamics` nor `driveModes` has its own docs page. Official parts in game 0.40.6.0 use `driveModes` in 63 controller rows and `drivingDynamics/CMU` in 9.
 
 ## `rotators` (driven parts that are not tires)
 
@@ -92,14 +92,11 @@ Use `rotators` instead of [[Pressure Wheels & Hubs]] when powertrain torque has 
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 5 partly right, 5 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
-
-**Contradicted**
-
-- "DSE" means "Driving & Safety Electronics" and is the drivingDynamics/driveModes system ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/) § Driver Safety and Electronics). **Correction:** DSE = Driver Safety & Electronics (official controller category). Treat drivingDynamics/CMU/driveModes as separate, undocumented controllers.
+Checked claim by claim on 2026-12-12: 6 partly right, 5 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Partly right**
 
+- "DSE" means "Driving & Safety Electronics" and is the drivingDynamics/driveModes system ([official docs](https://beamng.com/game/news/patch/beamng-drive-v0-25/) § Driving & Safety Electronics). **Correction:** BeamNG uses DSE both ways: release notes mean the drivingDynamics stack (ESC, TCS and related supervisors, v0.19+), switched together by drive modes; the docs controller index has a separate 'Driver Safety & Electronics' category. Neither drivingDynamics nor driveModes has its own docs page.
 - Controller "drivingDynamics/CMU" and "driveModes" files exist ([community](https://beamng.com/posts/1694896))
 - pressurePSI and engineDef tables have header rows ["turbineRPM","pressure"] / ["rpm","efficiency","exhaustFactor"] ([community](https://www.beamng.com/threads/turbo-jbeam-options.107882)). **Correction:** Show headers as comments; a string header row may not be valid in these tables (verify).
 - wastegateLimit = PSI of peak regulated boost ([community](https://www.beamng.com/threads/turbo-jbeam-options.107882)). **Correction:** wastegateLimit is the PSI at which the wastegate is fully open.
@@ -112,6 +109,6 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 5 partly right, 5 confirme
 - vehicleController keys automaticModes, defaultAutomaticMode, defaultAutomaticForwardMode, torqueConverterLockupRPM/Range/MinGear, throttleCoefWhileShifting, autoDownShiftInM ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/shiftlogic-automaticgearbox))
 - Controller table header ["fileName"] with ["vehicleController", {}] ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/))
 - Controllers live in /lua/vehicle/controller/ (game install: lua/vehicle/controller/ listed (46 entries, 113 .lua files incl. subfolders)). Measured: Stock controllers are in lua/vehicle/controller/; the staff post's '/lua/controller/' path does not exist as such.
-- Turbo linked via mainEngine {"turbocharger":"turbocharger"} and turbo keys wastegateStart, wastegateLimit, maxExhaustPower, backPressureCoef, frictionCoef, inertia, pressureRatePSI, damageThresholdTemperature, pressurePSI, engineDef, bovSoundFileName, hissLoopEvent, whineLoopEvent ([community](https://www.beamng.com/threads/turbo-jbeam-options.107882))
+- Turbo linked via mainEngine {"turbocharger":"turbocharger"} and turbo keys wastegateStart, wastegateLimit, maxExhaustPower, backPressureCoef, frictionCoef, inertia, pressureRatePSI, damageThresholdTemperature, pressurePSI, engineDef, bovSoundFileName, hissLoopEvent, whineLoopEvent (game install: lua/vehicle/powertrain/turbocharger.lua). Measured: Game 0.41.0.0 turbocharger.lua reads wastegateStart and wastegateLimit in PSI (a number or a per-gear table), pressurePSI (PSI by turbine RPM), engineDef, maxExhaustPower (default 1), backPressureCoef (0.0005), frictionCoef (0.01), inertia (multiplied by 100), pressureRatePSI (30), damageThresholdTemperature (default 1000, compared with exhaust plus coolant plus oil temperature), and bovSoundFileName, hissLoopEvent and whineLoopEvent (defaults event:>Vehicle>Forced_Induction>Turbo_01>turbo_bov, turbo_hiss and turbo_spin). The community post (thread 107882) lists the same keys.
 
 <!-- beamgraph:sources:end -->

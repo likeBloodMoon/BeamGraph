@@ -25,7 +25,7 @@ connects_to:
 
 ## Scope modifiers, `$=` expressions and namespace variables
 
-- Scope modifiers: a `{"key": value}` dictionary inside a table (`nodes`, `beams`, `triangles`, `hydros`, `torsionbars`) applies to every row below it in that section until something overrides it. Reset `group`, `breakGroup`, `breakGroupType`, `deformGroup`, `deformationTriggerRatio` and `beamPrecompression` at the end of each block.
+- Scope modifiers: a `{"key": value}` dictionary inside a table (`nodes`, `beams`, `triangles`, `hydros`, `torsionbars`) applies to every row below it, in the same level and below, until something overrides it. Per the docs, an un-reset scope modifier can leak into JBeam files loaded afterwards, which is why you reset it at the end of the block. Reset `group`, `breakGroup`, `breakGroupType`, `deformGroup`, `deformationTriggerRatio` and `beamPrecompression` at the end of each block.
 - Expressions (`$=`) take Lua-style math without the `math.` prefix, for example `"$=clamp($var, 0, 1)"` or `"$=case($var == nil, 0.25, $var)"`. `$=include(...)` (since v0.34, replacing `includeCSV`) loads table data from CSV (or XLSX for prototyping). It does not import other `.jbeam` parts.
 - Special namespace variables (v0.38+): when a slot's `variables` dictionary passes `$prefix` and `$suffix`, they are added only to strings written as `"$.name"` in child parts (for example `"$.node1"`). Plain ids stay as they are.
 
@@ -47,7 +47,7 @@ You can mix `slots` and `slots2` across different `.jbeam` files of the same veh
 ]
 ```
 
-- Root part: only one part per vehicle may declare `"slotType": "main"`. This root part loads first. The vehicle also needs a `controller` (`vehicleController` or `dummy`) somewhere in its loaded parts; the docs do not require it to be in the main part (see [[Slidenodes, Rails & Controllers]]).
+- Root part: only one part per vehicle may declare `"slotType": "main"`. This root part loads first. Drivable vehicles need a `vehicleController` in some loaded part; the docs do not require it to be in the main part. If no controller is declared at all, the game adds `dummy` by itself, which is what official props rely on (see [[Slidenodes, Rails & Controllers]]).
 - `denyTypes` outranks `allowTypes`, but the game checks it only when a part defines `slotType` as a table. If `slotType` is a plain string, `denyTypes` is ignored.
 - `nodeMove` and `nodeOffset`: `nodeMove` moves nodes the same amount in XYZ. `nodeOffset` mirrors X outward or inward from the centerline, which is how wheel track width is set. Watch out: `nodeOffset` finds a flexbody's center from `pos.x == 0`, so it does not work properly on flexbodies that have no explicit `pos` argument.
 - Ordered node transforms (`1` to `9`) and gimbal lock: you can add a digit from `1` to `9` to a transform (`nodeRotate1`, `nodeMove2`, `nodeOffset3`). Lower numbers run first, and an unnumbered transform counts as `0`. With the same number the order is `nodeRotate` → `nodeOffset` → `nodeMove`. On an identical suffix, the child slot overrides the parent slot. To avoid gimbal lock, rotate only one axis per `nodeRotate` entry (for example `nodeRotate1` on X, `nodeRotate2` on Y).

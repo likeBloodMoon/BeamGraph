@@ -567,7 +567,7 @@
    "source_url": "https://documentation.beamng.com/modding/vehicle/sections/refnodes/",
    "source_section": "Refnodes",
    "evidence": "Ref near centre/lowest point, not necessarily origin. Refnodes must be perfectly aligned with each other, else camera/spawn problems incl. spawning upside down; a vehicle with no refnodes fails to spawn; extra nodes may be added purely as refnodes.",
-   "correction": "Add: missing refNodes = vehicle fails to spawn; misalignment can make it spawn upside down.",
+   "correction": "Place back, left and up exactly on the Y, X and Z axes through ref (the docs ask for perfect alignment). Missing refNodes: the vehicle fails to spawn; misalignment can tilt cameras or make it spawn upside down.",
    "install_check": null
   },
   {
@@ -658,13 +658,14 @@
     "AGENTS.md",
     "lint_mod.py"
    ],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/",
    "source_section": "Vehicle Controller",
    "evidence": "Either this controller or dummy must be present on any vehicle or prop to work properly; controller section page: every vehicle needs at least one main controller.",
-   "correction": null,
-   "install_check": "grep '\"dummy\"' and '\"vehicleController\"' in vanilla props (vehicles/*/ with prop type) and cars."
+   "correction": "Drivable vehicles need vehicleController (BG-JBEAM-001/002). When no controller is declared at all, the game adds dummy by itself (BG-JBEAM-003), which official props and trailers rely on.",
+   "install_check": "grep '\"dummy\"' and '\"vehicleController\"' in vanilla props (vehicles/*/ with prop type) and cars.",
+   "install_result": "0.40.6.0: the game adds dummy when no controller is declared; 81 official props and trailers declare none (BG-JBEAM-003)."
   },
   {
    "id": "A-jbeam-structure-034",
@@ -973,25 +974,26 @@
     "AGENTS.md",
     "lint_mod.py"
    ],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
    "source_section": "numRays",
    "evidence": "Spokes per side; must be even; 10 small basic to 20 smoothest; most vanilla 16; default 10. Range is a recommendation, not a hard limit.",
-   "correction": "Even is required; 10-20 is a recommendation. Docs default is 10 (lint_mod.py assumes 16 and checks 8-24 despite its message saying 10-20).",
-   "install_check": "grep '\"numRays\"' in vanilla wheel jbeam (vehicles/common)."
+   "correction": "Even numRays is needed for hubcaps on the assembled wheel; 10-20 with 16 typical. Official hub and brake parts carry odd placeholder values (3, 5): leave those alone (BG-JBEAM-016).",
+   "install_check": "grep '\"numRays\"' in vanilla wheel jbeam (vehicles/common).",
+   "install_result": "0.41.0.0: 16 in 1,615 rows; 68 rows use 5 and 2 use 3, in hub or brake parts (BG-JBEAM-016). 0.40.6.0 gave the same picture."
   },
   {
    "id": "A-jbeam-structure-057",
    "note": "02 - JBeam & Physics/Pressure Wheels & Hubs.md",
    "claim": "Higher numRays smooth rolling mainly <10 km/h but reduce high-speed stability",
    "also_in": [],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
    "source_section": "numRays",
    "evidence": "Smoothness mainly noticeable <10 km/h; high numRays hit stability issues sooner and expand more at speed; more CPU.",
-   "correction": null,
+   "correction": "The docs say more rays smooth rolling (mostly below 10 km/h), cost CPU and can make the tire expand more at high speed. They state no stability limit.",
    "install_check": null
   },
   {

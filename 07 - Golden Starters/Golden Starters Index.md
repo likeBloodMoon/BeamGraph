@@ -21,8 +21,8 @@ Minimal starter files to copy into a new mod. The UI, script and translation sta
 
 - `Starter - Minimal Vehicle Part.jbeam`: `slots2`, `flexbodies`, and scoped `nodes`/`beams`/`triangles` with correct scope resets ([[JBeam Anatomy & Slots]]).
 - `Starter - PBR 1.5 Paint & Lights.materials.json`: 2-layer paint with an unmasked base, `metallicFactor: 1`/`clearCoatFactor: 1`, and a pair of v0.39+ light materials using `emissiveIntensityNits` ([[main.materials.json (PBR 1.5)]]).
-- `Starter - Vehicle Lua Electrics.lua`: a safe `vlua` module with `init`/`reset`/`updateGFX` that publishes custom `electrics.values` ([[Vehicle Lua (vlua) & Electrics]]).
-- `Starter - Vehicle Config.pc`: a Format 2 `.pc` configuration with `parts`, `$vars` and the 3-slot `paints` ([[Vehicle Configs (.pc & info.json)]]).
+- `Starter - Vehicle Lua Electrics.lua`: a safe `vlua` module with `onInit`/`onReset`/`updateGFX` (the hooks the game calls for files in `vehicles/<name>/lua/`) that publishes custom `electrics.values` ([[Vehicle Lua (vlua) & Electrics]]).
+- `Starter - Vehicle Config.pc`: a Format 2 `.pc` configuration with `parts`, `$vars` and the 3-slot `paints` ([[Vehicle Configs (.pc & info.json)]]). Its tire pressures (30) are psi: each `$var` must fall inside the range your vehicle's `variables` section defines.
 - `Starter - Skia License Plate.sktemplate.json` and `Starter - License Plate Part.jbeam`: a `version: 3` Skia plate template and its `licenseplate_design_2_1` part ([[Skins, Dynamic Decals & License Plates]]).
 
 ## UI, script and translation starters

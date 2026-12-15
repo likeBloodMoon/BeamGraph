@@ -103,7 +103,7 @@ Officially documented hook names [S1]:
 ## Vehicle-side script pieces (not physics)
 
 - A vehicle can carry its own Lua files at `vehicles/<vehicle>/lua/<file>.lua`. Input actions can call functions exported on `M` as `<file>.<function>(...)`, and the engine calls `M.onInit()`, `M.onReset()` and `M.updateGFX(dt)` [S11].
-- Sources disagree on the hook names. The Vehicle-Specific Bindings page uses `onInit` / `onReset` [S11]. The official blog example uses `init` / `reset` / `updateGFX` [S15], and the game's controller template uses `init`, `reset`, `updateGFX` (see [[Vehicle Lua (vlua) & Electrics]]). Check a stock vehicle's `lua/` folder in the install.
+- The game settles the hook names. `lua/vehicle/main.lua` (game 0.41.0.0) loads every file in the vehicle's `lua/` folder as a vehicle extension (the `controller/`, `powertrain/` and `energyStorage/` subfolders excepted), then calls the extension hooks `onInit`, `updateGFX` and `onReset` on them. `init` / `reset` are controller hooks (the game's controller template), so the 2014 blog example that uses `init` [S15] is outdated for these files (see [[Vehicle Lua (vlua) & Electrics]]).
 - Controllers are Lua sub-modules called from the JBeam `controller` section. Each entry starts with a controller name (`fileName` is the documented required argument) [S12][S13]. Vanilla controllers live in the install under `lua/vehicle/controller` [S13]. These pages do not document how to write a custom controller; see [[Vehicle Lua (vlua) & Electrics]].
 
 ## Common mistakes
@@ -121,7 +121,7 @@ Officially documented hook names [S1]:
 - Load with `extensions.load(name)`, unload with `extensions.unload(name)`, broadcast with `extensions.hook(evt)`.
 - Startup loading: `scripts/<modName>/modScript.lua` with `setExtensionUnloadMode("<name>", "manual")` before `extensions.load("<name>")`. The game supports this but marks it as deprecated in a code comment, so check `core/modmanager.lua` in the user's install on newer versions.
 - Before using any hook not in the table above, grep `lua/ge/main.lua` and `lua/common/extensions.lua` in the user's install for the name.
-- Vehicle-local Lua: `vehicles/<model>/lua/*.lua` with `updateGFX(dt)` plus `onInit` / `onReset` (Vehicle-Specific Bindings page) or `init` / `reset` (blog and the game's controller template). Confirm against a stock vehicle in the install.
+- Vehicle-local Lua: `vehicles/<model>/lua/*.lua` exports `updateGFX(dt)` plus `onInit` / `onReset` (Vehicle-Specific Bindings page; confirmed in `lua/vehicle/main.lua`, game 0.41.0.0). `init` / `reset` are only for controllers.
 
 ## Unconfirmed
 

@@ -44,7 +44,7 @@ Goal: an agent can be pointed at the repo and work correctly without a human exp
 
 - ✅ MCP server (`scripts/beamgraph_mcp.py`): the index as tools for Claude Code, Cursor and other MCP clients (list vehicles, summary, slot tree, powertrain, part, find, rule check)
 - ✅ One-page setup guide for agent users (`Using BeamGraph with AI Agents`)
-- ✅ Stable rule IDs: `sources/rules.json` holds 127 rules with IDs like `BG-JBEAM-003`; `scripts/build_rules.py` generates `AGENTS.md` and the `Rule Index` from it and from the claims, tags each rule with its evidence, and fails when a `must` rule has no confirmed claim
+- ✅ Stable rule IDs: `sources/rules.json` holds 128 rules with IDs like `BG-JBEAM-003`; `scripts/build_rules.py` generates `AGENTS.md` and the `Rule Index` from it and from the claims, tags each rule with its evidence, and fails when a `must` rule has no confirmed claim
 - ✅ Index-aware linting: `lint_mod.py` resolves an add-on mod's nodes, groups, materials, parts, slot types, controllers, variables, mesh names, powertrain inputs and electrics names against its base vehicle and the game through the index, and reports mod files that replace game files
 - ✅ `beamgraph.py scaffold <model> <slotType> --name <prefix>`: a minimal part for a slot type taken from the index; refuses unknown slot types, existing files and the game or user folder; its output passes the linter (not yet loaded in game)
 - ✅ Skills for the common jobs: add a config, add a bolt-on part, build a HUD app, write a Lua extension, start a level from a heightmap, repair a mod after a game update, prepare a release (not yet run end to end by a fresh agent)

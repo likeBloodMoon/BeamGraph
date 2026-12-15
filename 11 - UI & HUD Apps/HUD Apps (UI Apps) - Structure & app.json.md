@@ -23,7 +23,7 @@ For the overall UI stack (CEF, Vue, Angular, ImGui) see [[UI Stack & CEF Archite
 - In 0.39, "UI Apps" were renamed "HUD Apps" because they are part of the gameplay HUD, not interface-wide modules [S4].
 - In 0.39 the HUD app management screen and the layout editor were ported to Vue, with a controller-first flow for browsing, adding, positioning and configuring apps [S4]. The layout editor now lives in the Pause menu's System tab [S5].
 - Since 0.39 all UI layouts can be opened and edited at any time, not only a subset [S4].
-- Since 0.40 the layout editor shows thumbnails, and an app can ship sample data in `mockdata/snapshot.json`, which the layout editor displays [S6].
+- Since 0.40 the HUD apps list shows thumbnails, and an app can ship sample data in `mockdata/snapshot.json`, which the layout editor displays [S6].
 
 ## Angular vs Vue: what the sources say
 
@@ -31,7 +31,7 @@ For the overall UI stack (CEF, Vue, Angular, ImGui) see [[UI Stack & CEF Archite
 - The 0.39 release notes say Vue is now the primary UI framework, and that legacy Angular screens still run through an Angular host while they are migrated [S4].
 - The same notes tell modders to start from `ui/ui-vue/mods/README.md` in the game install. It covers folder setup, Vue single-file components, `index.js` load/unload hooks, Pause-menu tabs, rail buttons and routes [S4].
 - 0.40 deprecated `createVueApp` (it now logs a warning) in favour of `.vue` files, removed the `v-bng-panel` directive (breaking), and added the drag-and-drop directives `v-bng-drag-container` and `v-bng-drag-item` [S6].
-- Several official HUD apps were ported to Vue in 0.39 (AI Control, Race Countdown, Bus Line, Weight Distribution) and more were rebuilt in 0.40 [S4][S6].
+- Several official HUD apps were ported to Vue in 0.39 (AI Control, Race Countdown, Bus Line, Weight Distribution) [S4]. 0.40 rebuilt more apps for performance (for example Simple Digital Speedometer and Simple Pedals); the notes do not name the framework [S6].
 - BeamNG staff on the forum said in 2023 and 2024 that the game was slowly moving to Vue and advised against investing everything in AngularJS [S7][S8].
 - The Known Issues page has carried a notice since 0.34 that mods adding custom buttons to the main menu must be updated for the new Vue system [S9].
 
@@ -115,7 +115,7 @@ The tutorial warns that a typo or a missing field can stop the app from working 
 ## For AI agents
 
 - Path: `ui/modules/apps/<AppName>/` with `app.js`, `app.json`, `app.png` (250x120). Optional `settings.json`, optional `mockdata/snapshot.json` (0.40+).
-- app.json required keys: `name`, `author`, `version`, `description`, `directive`, `domElement`, `css`. Check `directive` and `domElement` agree (camelCase to lisp-case).
+- app.json required keys: `name`, `author`, `version`, `description`, `directive`, `domElement`, `css`. Check `directive` and `domElement` agree (camelCase to lisp-case). Stock 0.40 files also all set `category`; include it.
 - Ask which game version the user targets. For a Vue HUD app on 0.39+, open a stock app that ships `app.vue` (and its `app.json`, which may set `"vue": true` and `category`) in the user's install, and do not guess Vue APIs. `ui/ui-vue/mods/README.md` covers Vue UI mods (menus), not HUD apps; see [[Vue UI Mods (game README, 0.40.6)]].
 - Compare against a stock app in the user's install (`ui/modules/apps/`) for current conventions, but do not copy its code into the mod.
 - Debug with `-cefdev` and `Ctrl+U`, and reload with F5.

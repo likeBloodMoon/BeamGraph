@@ -47,7 +47,7 @@ The user folder mirrors the game folder's layout. A file at the same relative pa
 
 ## Documented troubleshooting steps
 
-Safe Mode is in Launcher > Support Tools. It starts the game with a temporary, empty user folder, so no mods, settings or saved configs are used, and nothing is saved when you quit. If a problem goes away in Safe Mode, something in the user folder is the cause. [S9] The `-safemode` launch argument does the same thing. [S10]
+Safe Mode is in Launcher > Support Tools. It starts the game with a temporary, empty user folder, so no mods, settings or saved configs are used, and nothing is saved when you quit. If a problem goes away in Safe Mode, something in the user folder is the cause. [S9] The `-safemode` launch argument starts the game with all mods disabled and the file system in safe mode; the docs do not say it uses a temporary user folder like the launcher option, so settings and saving may behave differently. [S10]
 
 If the problem is gone in Safe Mode, the documented bisection is [S9]:
 1. Open the user folder, go up one level, and rename the folder for the latest game version as a backup (for example add `_backup`). Since 0.37 that folder is `current/` [S1]; the Safe Mode page still describes it as the latest version's folder. The game creates a fresh one.
@@ -126,11 +126,12 @@ Launch arguments skip the launcher, so Safe Mode, Clear Cache and Clean Install 
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-14: 1 partly right, 25 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-14: 2 partly right, 24 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Partly right**
 
 - Repository downloads are stored in a mods/repo subfolder. ([community](https://beamng.com/threads/why-is-there-a-repo-folder-in-my-main-mods-folder.54520))
+- -safemode launch argument equals launcher Safe Mode; launch arguments make launcher tools unavailable. ([official docs](https://documentation.beamng.com/modding/programming/launch_arguments/)). **Correction:** The docs describe -safemode as 'start with all mods disabled and the file system in safe mode'. They do not say it uses a temporary user folder like the launcher option, so settings and saving may differ. Launch arguments do make the launcher tools unavailable.
 
 **Confirmed**
 
@@ -147,7 +148,6 @@ Checked claim by claim on 2026-12-14: 1 partly right, 25 confirmed. Anything not
 - In-game repository Subscribe downloads, activates and auto-updates a mod; web buttons are Subscribe, View ingame, Download Now. ([official docs](https://documentation.beamng.com/tutorials/mods/installing-mods/))
 - The Mods Manager lets users update, enable/disable and manage installed mods. ([official docs](https://documentation.beamng.com/tutorials/mods/installing-mods/))
 - Safe Mode launches with a temporary empty user folder; nothing is saved. ([official docs](https://documentation.beamng.com/support/launcher_support_tools/safe_mode/))
-- -safemode launch argument equals launcher Safe Mode; launch arguments make launcher tools unavailable. ([official docs](https://documentation.beamng.com/modding/programming/launch_arguments/))
 - Documented bisection: rename version folder to backup, let game recreate, move files back in groups. ([official docs](https://documentation.beamng.com/support/launcher_support_tools/safe_mode/))
 - Clear Cache moves files to a backup folder inside the user folder and is in the launcher Support Tools. ([official docs](https://documentation.beamng.com/support/launcher_support_tools/clear_cache/))
 - For No texture/No material: disable mods, Clear Cache, test; if a mod reintroduces it, delete it and clear cache again. ([official docs](https://documentation.beamng.com/tutorials/mods/troubleshooting-mods/))

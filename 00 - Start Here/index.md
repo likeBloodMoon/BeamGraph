@@ -4,12 +4,12 @@ type: moc
 system: core
 version: 1.5.0-beta
 sources_checked: "2026-12-12"
-beamng_latest_at_check: "0.40.6"
+beamng_latest_at_check: "0.41.0"
 ---
 
 # BeamGraph: BeamNG.drive modding knowledge graph
 
-BeamGraph (`v1.5.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12; see [[Verification Ledger]]. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
+BeamGraph (`v1.5.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see [[Verification Ledger]]. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see [[Linter Findings on Official Content (game 0.40.6.0)]]). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
 
 Obsidian canvases (diagrams of how the files connect):
 
@@ -31,13 +31,13 @@ Obsidian canvases (diagrams of how the files connect):
 - [[BeamNG's Own Rules for Modders]]: a summary of the `NOTE_FOR_MODDERS.md` file that ships in the game folder.
 - [[Using BeamGraph with AI Agents]]: setup for Claude Code, Cursor and others (rulebook, local index, MCP server).
 - [[Mod Folder Anatomy & VFS]]: the Virtual File System (VFS) layout, the v0.37+ user folder (`current`) and ZIP packaging rules.
-- [[Hotkeys & Debug Overlays]]: reload keys (`Ctrl+R`, `Ctrl+L`, `F5`), cameras (`C`, `Shift+C`; the `Ctrl+C` camera rings are unverified) and the JBeam and editor debug views.
+- [[Hotkeys & Debug Overlays]]: reload keys (`Ctrl+R`, `Ctrl+L`, `F5`), cameras (`C` next camera, `Shift+C` free camera; `Ctrl+C` has no in-game camera function) and the JBeam and editor debug views.
 
 ## 01 - 3D and Collada pipeline
 
 - [[Blender Tooling Matrix]]: how `blender5-collada`, `Blender_BeamNG_CDAE` and the official `Blender-JBeam-Editor` compare.
 - [[Blender Setup & Export Rules]]: scale (`1m`), BeamNG axes (`-Y` forward, `+X` left, `+Z` up), `ZXY Euler`, `UV0`/`UV1` and splitting light faces.
-- [[blender5-collada Workflow]]: the OpenCOLLADA pipeline for Blender 5.0+, split normals, LODs (`_a400`/`_a200`), `Colmesh-1` and `ambient` animations.
+- [[blender5-collada Workflow]]: the Collada (`.dae`) pipeline for Blender 5.0+, split normals, LODs (`_a400`/`_a200`), `Colmesh-1` and `ambient` animations.
 
 ## 02 - JBeam and physics
 
@@ -64,7 +64,7 @@ Obsidian canvases (diagrams of how the files connect):
 - [[Vehicle Configs (.pc & info.json)]]: Format 2 `.pc` files, tuning `$vars`, the 3-slot `paints` and Vehicle Selector thumbnails.
 - [[Virtual Machines (VLUA, GELUA & UI)]]: update rates (`2000 Hz` vs. GFX vs. UI), hot reloading, queues between VMs and mailboxes.
 - [[UI Stack & CEF Architecture]]: Vue SFCs vs. AngularJS, `guihooks`/`bngApi`, CEF sandbox limits and Dear ImGui.
-- [[Vehicle Lua (vlua) & Electrics]]: `init`/`reset`/`updateGFX`/`updateFixedStep`, the `electrics.values` bus and custom controllers.
+- [[Vehicle Lua (vlua) & Electrics]]: `onInit`/`onReset`/`updateGFX` for vehicle-folder Lua, controller hooks (`init`/`reset`/`update`/`updateFixedStep`), the `electrics.values` bus and custom controllers.
 - [[Flowgraph & Missions]]: node-based mission templates and reset loops.
 - [[Triggers2 & Interaction Maps]]: clickable `triggers2`, v0.40 mesh triggers, `baseTranslationGlobal` and `*.interaction.json`.
 - [[Missions & Legacy Scenarios]]: where missions live (`gameplay/missions/<level>/<type>/<id>/`), the keys official `info.json` files use, and legacy scenarios.

@@ -49,7 +49,7 @@ local function askSpeed()
 end
 ```
 
-The functions used are the ones documented above [S1][S3]. `electrics.values.wheelspeed` is an assumption; check the electrics list in [[Vehicle Lua (vlua) & Electrics]].
+The functions used are the ones documented above [S1][S3]. `wheelspeed` is a documented electrics value (m/s at the wheels; see [[Vehicle Lua (vlua) & Electrics]]).
 
 ## UI apps and streams
 

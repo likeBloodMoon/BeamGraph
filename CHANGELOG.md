@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased (2026-12-15): fixes from the outside review, and game 0.41
+
+An outside review of v1.5.0-beta (9 reviewers, 78 findings) checked the vault against the docs, release notes, the EULA and the repository rules. This release fixes its findings, settles several open questions from the game files, and re-runs the install checks on BeamNG.drive 0.41.0.0.
+
+### Fixes that change what a modder or agent does
+- Starter config and the configs note: tire pressure variables are psi (30), not pascals.
+- `agent-pack/CLAUDE.md` imports `@AGENTS.md` outside backticks, so Claude Code loads the rules; a test guards it. The agent-pack README says to copy skills to `.claude/skills/`, where to save the MCP config, and that the BeamGraph checkout must stay on disk (new rule `BG-INSTALL-007`; every skill says how to call the scripts from a mod repo).
+- `fix-pre039-lights` no longer deletes dummy materials that `vehicles/common/` still needs.
+- The user folder is no longer read-only for agents: writing inside the mod's own `mods/unpacked/<mod>/` folder is allowed (`BG-INSTALL-004`).
+- "Safe Mode plus only this mod" replaced: Safe Mode loads no mods; use `-userpath` with a fresh folder.
+- Licensing note: licence advice now sits next to EULA §11.4/§11.5, legal readings are marked as readings, bCDDL §3.1 restated.
+- `blender5-collada` is described as its README does (pure Python), with its real export option names.
+- DSE, `running`/`signal_right_input`, GroundCover lightmap sampling, `level.json`, `diffTorqueSplit`: corrected against the docs, release notes or game files.
+
+### Settled from the game files (0.41.0.0)
+- Lua in `vehicles/<name>/lua/` loads as vehicle extensions and gets `onInit`/`onReset`/`updateGFX`, never `init`/`reset`. The starter and the vlua note now use those hooks.
+- `diffType` values (`open`, `lsd`, `viscous`, `locked`, `dually`, `activeLock`) and `diffTorqueSplit` (default 0.5, share to output 1) from `differential.lua`.
+- Turbocharger keys, units and defaults from `turbocharger.lua`.
+- No official level has a root `level.json`; three carry the old single-file `main.level.json`.
+- Official emissive maps use `.color.png` (448 to 13); the starters and the example kart follow.
+- Navgraph debug view location in the World Editor.
+
+### Game 0.41
+- `extract`, `verify-rules` and `lint-vanilla` re-run on 0.41.0.0 (127 vehicles, 0 parse errors); summary in `sources/install-checks/0.41.0.0.json`.
+- Official vehicles dropped most dummy glowMap-key materials. The linter now treats a mod's glowMap keys as defined materials.
+
+### Cleanup
+- Pages that disagreed after earlier corrections now agree: the install cross-check list (which gains an "Install result" column), error counts, linter limits, starter test status, Thumbnail Generator, TSStatic `collisionType`, DecalRoad `renderPriority`, `autoJunction`, prefab format and others.
+- The linter warns on a readme or licence file at the zip root instead of allowing it. `query list` accepts `--json`. The ledger's status table counts the Advice claims.
+
 ## v1.5.0-beta (2026-12-14, first public release)
 
 ### Verification

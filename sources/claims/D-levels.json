@@ -416,13 +416,14 @@
     "AGENTS.md",
     "Starter - Level Snippets.md"
    ],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
    "source_section": "collisionType",
    "evidence": "Valid values None, Bounds, Collision Mesh (recommended), Visible Mesh (expensive), Visible Mesh Final. Docs also recommend None for decorative objects.",
-   "correction": "'Always' is too strong: use \"None\" for purely decorative props with no collision.",
-   "install_check": "grep -o '\"collisionType\":\"[^\"]*\"' across vanilla items.level.json files to see value distribution."
+   "correction": "Docs: Collision Mesh is the recommended setting, Visible Mesh is expensive, None suits decorative props. Official levels omit the field (presumably because Collision Mesh is the default, so the effect is the same).",
+   "install_check": "grep -o '\"collisionType\":\"[^\"]*\"' across vanilla items.level.json files to see value distribution.",
+   "install_result": "0.40.6.0: only Visible Mesh Final and None occur in official levels; omitting the field presumably gives the default (BG-LEVEL-007)."
   },
   {
    "id": "D-levels-018",
@@ -493,7 +494,8 @@
    "source_section": "Nodes",
    "evidence": "Each node is [x, y, z, width, depth, normalX, normalY, normalZ].",
    "correction": null,
-   "install_check": "grep '\"class\":\"MeshRoad\"' in vanilla items.level.json and count node values."
+   "install_check": "grep '\"class\":\"MeshRoad\"' in vanilla items.level.json and count node values.",
+   "install_result": "Cannot be settled from the install: no official level in 0.40.6.0 or 0.41.0.0 contains a MeshRoad (docs only)."
   },
   {
    "id": "D-levels-023",
@@ -585,12 +587,12 @@
    "note": "05 - Levels & World Editor/DecalRoad vs MeshRoad.md",
    "claim": "DecalRoad renderPriority: lower numbers draw on top",
    "also_in": [],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/world_editor/tools/decalroad_editor",
    "source_section": "Decal Road Editor page, renderPriority; plus install count of DecalRoad renderPriority by material in content/levels/*.zip",
    "evidence": "Editor docs: higher priority renders on top and lower values mean higher priority. The class page's example values (asphalt 10, line 20) conflict. Official map values overlap and do not settle it alone.",
-   "correction": null,
+   "correction": "Lower values draw on top (editor page; 'rendered in descending renderPriority order' on the class page means the same). Only the class page's example numbers conflict. Confirm with two overlapping roads in game.",
    "install_check": null,
    "rechecked_on": "2026-12-14"
   },
@@ -701,7 +703,7 @@
    "source_url": "https://documentation.beamng.com/modding/levels/level_formats/map/",
    "source_section": "autoJunction",
    "evidence": "autoJunction defaults true; false prevents automatic merging at that segment's nodes (noMerge); suggested for bridges/overpasses, tunnel ramps, close parallel roads.",
-   "correction": "Rule is a recommendation, not mandatory ('Essential' overstates).",
+   "correction": "Set it on the DecalRoad object when the overpass is a DecalRoad (official levels do); for waypoint-only map.json segments use the documented segment field.",
    "install_check": null
   },
   {
@@ -932,12 +934,12 @@
     "AGENTS.md",
     "lint_mod.py"
    ],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/modding/levels/level_formats/decals/",
    "source_section": "Legacy binary .decals",
    "evidence": "Binary TDDF .decals are deprecated and should be resaved; engine converts on load and marks data dirty. Deleting the old file is implied, not stated.",
-   "correction": null,
+   "correction": "Resave, then reload the level and check that main.decals.json holds the decals before deleting the binary .decals file (the docs say to remove it after verifying the new output). Keep a backup.",
    "install_check": "Search vanilla level zips for *.decals (should be none)."
   },
   {
@@ -1192,12 +1194,12 @@
    "note": "05 - Levels & World Editor/GroundCover & Foliage Scatter.md",
    "claim": "GroundCover queries lightmap color from terrain",
    "also_in": [],
-   "status": "unverified",
-   "source_type": "none",
+   "status": "partly",
+   "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/modding/levels/level_classes/groundcover/",
    "source_section": null,
-   "evidence": "Not mentioned on GroundCover page.",
-   "correction": null,
+   "evidence": "The GroundCover class page lists terrain lightmap color among the data GroundCover samples from TerrainBlock objects. The 0.40.6.0 foliage shader (shaders/common/foliage.hlsl) lights billboards from the terrain normal with no lightmap input.",
+   "correction": "Docs say yes; the installed shader suggests the lightmap may not affect what you see.",
    "install_check": "Official docs or staff statement, or an in-game test: paint GroundCover across a terrain area with strong baked shadow and compare billboard colour with and without the shadow caster.",
    "rechecked_on": "2026-12-14"
   },
@@ -1299,12 +1301,12 @@
    "also_in": [
     "AGENTS.md"
    ],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "patch-notes",
    "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39",
    "source_section": "Graphics / Sky",
    "evidence": "v0.39 (2026-07-29) added multiple-scattering sky, physically based night sky, volumetric clouds, auto exposure; docs say modern authoring model starts with 0.39.",
-   "correction": null,
+   "correction": "TimeOfDay and ScatterSky are long-standing Torque3D classes. What v0.39 added is the physically based sky and night sky they now drive, calibrated by celestial profiles.",
    "install_check": null
   },
   {
@@ -1467,7 +1469,8 @@
    "source_section": "Fields",
    "evidence": "All keys documented on MeshRoad page.",
    "correction": null,
-   "install_check": "Compare with a vanilla MeshRoad line."
+   "install_check": "Compare with a vanilla MeshRoad line.",
+   "install_result": "Cannot be settled from the install: no official level in 0.40.6.0 or 0.41.0.0 contains a MeshRoad (docs only)."
   },
   {
    "id": "D-levels-094",
@@ -1492,7 +1495,7 @@
    "source_url": "https://documentation.beamng.com/modding/levels/level_formats/items/",
    "source_section": "Examples",
    "evidence": "Docs examples include SpawnSphere and TSStatic lines with transform fields; collisionType value is valid per TSStatic page.",
-   "correction": "The starter snippets no longer set collisionType. Official levels never write 'Collision Mesh'; TSStatic collides through Colmesh-1 by default and only 'Visible Mesh Final' or 'None' appear (install 0.40.6.0, G-install-003).",
+   "correction": "The starter snippets no longer set collisionType. Official levels never write 'Collision Mesh' (it is presumably the default); only 'Visible Mesh Final' or 'None' appear. Writing 'Collision Mesh', the docs' recommended value, is fine too.",
    "install_check": null
   }
  ],

@@ -21,7 +21,7 @@ A level (map) is a folder of files under `levels/<name>/`. Use this note when yo
 
 ## Folder layout
 
-- The official guide lists, under `/levels/YourMap/`: `info.json` (metadata, required), `preview.png` (required), `level.json` (level configuration, listed as required), `main/` (scene object files), `art/` (level-specific meshes, textures, materials, prefabs) and `source/` (your editable originals, never packaged) [S1]. Materials live in `main.materials.json` files [S1] (see [[main.materials.json (PBR 1.5)]]).
+- The official guide lists, under `/levels/YourMap/`: `info.json` (metadata, required), `preview.png` (required), `level.json` (level configuration; §1 does not call it required, and no official level in game 0.41.0.0 has one), `main/` (scene object files), `art/` (level-specific meshes, textures, materials, prefabs) and `source/` (your editable originals, never packaged) [S1]. Materials live in `main.materials.json` files [S1] (see [[main.materials.json (PBR 1.5)]]).
 - Other common contents: `forest/` (vegetation placements), the terrain files `theTerrain.ter` / `theTerrain.terrain.json`, and `art/terrains`, `art/roads`, `art/decals`, `art/forest`, `art/shapes/...`, `art/prefabs` [S3][S4][S5].
 - Naming: use lowercase_with_underscores and never write absolute paths like `C:\...` into level data [S1].
 - Optional gameplay data sits in the same folder: `map.json` (navgraph fixes), `signals.json`, `*.sites.json`, `facilities/*.facilities.json`, `*.vehGroup.json`, `triggers.json`, and feature folders such as `buslines/`, `dragstrips/`, `driftSpots/`, `crawls/`, `quickrace/`, `camPaths/`, and legacy `scenarios/` [S6]. Missions live outside the level, at `gameplay/missions/<levelName>/<missionType>/<missionName>/` [S6]. More in [[Roads, AI Navgraph & Traffic Data]].
@@ -108,7 +108,7 @@ A minimal example (written for this note, not taken from the docs):
 - Cross-check every `spawnPoints[].objectname` and `defaultSpawnPointName` against a `SpawnSphere` `name` in the scene files.
 - Grep for `C:\`, `D:\`, `/source`, `/temp` in all level JSON before packaging.
 - Do not rename spawn, waypoint or site names without updating every reference.
-- Section 1 lists `level.json` as required, but no other page documents it. Inspect a vanilla level in the user's install before creating one.
+- Section 1 names `info.json` and `preview.png` as required metadata. It also lists a `level.json` (level configuration) without calling it required, and no other page documents it. No official level in game 0.41.0.0 has a root `level.json`; three (`autotest`, `garage_v2`, `johnson_valley`) still carry `main.level.json`, the older single-file scene tree (a nested `SimGroup` with `childs`), which `main/items.level.json` replaced. Do not create either for a new level.
 
 ## Unconfirmed
 
@@ -146,7 +146,7 @@ Checked claim by claim on 2026-12-14: 1 partly right, 21 confirmed. Anything not
 
 **Partly right**
 
-- A level folder contains info.json, preview.png, level.json, main/, art/ and an unpackaged source/ folder. ([official docs](https://documentation.beamng.com/modding/levels/level_creation/section1/))
+- A level folder contains info.json, preview.png, level.json, main/, art/ and an unpackaged source/ folder. ([official docs](https://documentation.beamng.com/modding/levels/level_creation/section1/)). **Correction:** Section 1 names info.json and preview.png as required metadata. It also lists a level.json (level configuration) without calling it required, and no other page documents it. Check a vanilla level before creating one.
 
 **Confirmed**
 

@@ -16,7 +16,9 @@ from pathlib import Path
 
 GAME_ROOTS = ("vehicles", "levels", "art", "assets", "lua", "scripts", "ui", "gameplay", "settings",
               "trackEditor", "vehicleGroups", "locales")  # docs: modding/mod-support/mod_packing/
-ALLOWED_ROOT_FILES = {"mod_info", "license", "license.txt", "readme", "readme.txt", "readme.md"}
+ALLOWED_ROOT_FILES = {"mod_info"}
+README_NAMES = {"readme", "readme.txt", "readme.md"}  # Modding Guidelines: no readme files; use the overview
+LICENSE_NAMES = {"license", "license.txt", "license.md"}  # not mentioned by the guidelines
 
 APP_KEYS = ("domElement", "name", "directive", "category", "css", "author", "version")  # install: all 108 official
 APP_CATEGORIES = {"Gameplay", "Dashboard", "Debug", "Telemetry", "General", "Photomode"}  # install: values used
@@ -67,7 +69,13 @@ def check_packing(work_root: Path, top_entries: list[str], errors: list[str], wa
         return
     for e in top_entries:
         p = work_root / e
-        if p.is_file() and e.lower() not in ALLOWED_ROOT_FILES:
+        if p.is_file() and e.lower() in README_NAMES:
+            warnings.append(f"[PACKING] Readme at the archive root: {e}. The Modding Guidelines ask for no readme files "
+                            f"in repository mods; put the text in the listing overview instead.")
+        elif p.is_file() and e.lower() in LICENSE_NAMES:
+            warnings.append(f"[PACKING] Licence file at the archive root: {e}. Whether the repository allows it is not "
+                            f"documented (the guidelines ban readmes and unused files); consider the listing text instead.")
+        elif p.is_file() and e.lower() not in ALLOWED_ROOT_FILES:
             warnings.append(f"[PACKING] Loose file at the archive root: {e}. Files belong inside a game folder "
                             f"such as vehicles/<name>/.")
         elif p.is_dir() and e not in GAME_ROOTS and e.lower() in {g.lower() for g in GAME_ROOTS}:

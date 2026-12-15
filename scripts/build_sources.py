@@ -128,13 +128,15 @@ def main() -> None:
            "# Verification Ledger", "",
            f"Every claim below was checked against a primary source on {', '.join(dates) or 'unknown'}. "
            "The machine-readable records are in `sources/claims/`; this page and the block at the end of each "
-           "note are generated from them by `scripts/build_sources.py`.", "",
+           "note are generated from them by `scripts/build_sources.py`. Some records were later settled "
+           "from a game install (0.40.6.0, and a few from 0.41.0.0); their source column says so.", "",
            "| Status | Meaning | Claims |", "| :--- | :--- | ---: |",
            f"| Confirmed | A primary source states it | {totals['confirmed']} |",
            f"| Partly right | Right idea, wrong detail; see correction | {totals['partly']} |",
            f"| Contradicted | The source says otherwise | {totals['contradicted']} |",
            f"| Outdated | Was true for an older game version | {totals['outdated']} |",
            f"| No source found | Could not be confirmed online; test against an install | {totals['unverified']} |",
+           f"| Advice | A recommendation, not a checkable fact | {totals['advice']} |",
            f"| **Total** | | **{len(claims)}** |", ""]
     for note in sorted(by_note):
         group = sorted(by_note[note], key=lambda c: STATUS_ORDER.index(c["status"]))
@@ -170,15 +172,20 @@ def main() -> None:
     out = ["---", "type: checklist", "system: qa", 'file: "_ref/rule-check.json"', "connects_from:",
            '  - "[[Verification Ledger]]"', "connects_to:", '  - "[[Local Vehicle Data (beamgraph CLI)]]"', "---", "",
            "# Install Cross-Check List", "",
-           "Claims that can be settled by reading the files of a real BeamNG.drive install. Online sources come "
-           "first in this list when they disagreed with the vault or said nothing. Run "
+           "Claims that can be settled by reading the files of a real BeamNG.drive install. Claims that online "
+           "sources contradicted or left open come first. Run "
            "`python scripts/beamgraph.py extract` then `verify-rules` for the automated subset "
            "(see [[Local Vehicle Data (beamgraph CLI)]]); the rest are manual look-ups.", "",
-           "| # | Online status | Claim | How to check in the install | Note |", "| ---: | :--- | :--- | :--- | :--- |"]
+           "Status is the claim's current status in the [[Verification Ledger]]. The Install result column says what "
+           "a check of a real install (game 0.40.6.0, some rows 0.41.0.0) found; an empty cell means the row has not "
+           "been settled from an install yet.", "",
+           "| # | Status | Claim | How to check in the install | Install result | Note |",
+           "| ---: | :--- | :--- | :--- | :--- | :--- |"]
         # noqa
     for i, c in enumerate(need, 1):
         stem = Path(c.get("note") or "").stem
-        out.append(f"| {i} | {STATUS_LABEL[c['status']]} | {esc(c.get('claim'))} | {esc(c.get('install_check'))} | {esc(stem)} |")
+        result = c.get("install_result") or ("Settled from the install (see the ledger)" if c.get("source_type") == "install" else "")
+        out.append(f"| {i} | {STATUS_LABEL[c['status']]} | {esc(c.get('claim'))} | {esc(c.get('install_check'))} | {esc(result)} | {esc(stem)} |")
     out.append("")
     (OUT_DIR / "Install Cross-Check List.md").write_text("\n".join(out), encoding="utf-8")
 

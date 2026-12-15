@@ -14,7 +14,7 @@ sources_checked: 2026-12-12
 
 ## BeamGraph: BeamNG.drive modding knowledge graph
 
-BeamGraph (`v1.5.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12; see **Verification Ledger**. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
+BeamGraph (`v1.5.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see **Verification Ledger**. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see **Linter Findings on Official Content (game 0.40.6.0)**). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
 
 Obsidian canvases (diagrams of how the files connect):
 
@@ -36,13 +36,13 @@ Obsidian canvases (diagrams of how the files connect):
 - **BeamNG's Own Rules for Modders**: a summary of the `NOTE_FOR_MODDERS.md` file that ships in the game folder.
 - **Using BeamGraph with AI Agents**: setup for Claude Code, Cursor and others (rulebook, local index, MCP server).
 - **Mod Folder Anatomy & VFS**: the Virtual File System (VFS) layout, the v0.37+ user folder (`current`) and ZIP packaging rules.
-- **Hotkeys & Debug Overlays**: reload keys (`Ctrl+R`, `Ctrl+L`, `F5`), cameras (`C`, `Shift+C`; the `Ctrl+C` camera rings are unverified) and the JBeam and editor debug views.
+- **Hotkeys & Debug Overlays**: reload keys (`Ctrl+R`, `Ctrl+L`, `F5`), cameras (`C` next camera, `Shift+C` free camera; `Ctrl+C` has no in-game camera function) and the JBeam and editor debug views.
 
 ## 01 - 3D and Collada pipeline
 
 - **Blender Tooling Matrix**: how `blender5-collada`, `Blender_BeamNG_CDAE` and the official `Blender-JBeam-Editor` compare.
 - **Blender Setup & Export Rules**: scale (`1m`), BeamNG axes (`-Y` forward, `+X` left, `+Z` up), `ZXY Euler`, `UV0`/`UV1` and splitting light faces.
-- **blender5-collada Workflow**: the OpenCOLLADA pipeline for Blender 5.0+, split normals, LODs (`_a400`/`_a200`), `Colmesh-1` and `ambient` animations.
+- **blender5-collada Workflow**: the Collada (`.dae`) pipeline for Blender 5.0+, split normals, LODs (`_a400`/`_a200`), `Colmesh-1` and `ambient` animations.
 
 ## 02 - JBeam and physics
 
@@ -69,7 +69,7 @@ Obsidian canvases (diagrams of how the files connect):
 - **Vehicle Configs (.pc & info.json)**: Format 2 `.pc` files, tuning `$vars`, the 3-slot `paints` and Vehicle Selector thumbnails.
 - **Virtual Machines (VLUA, GELUA & UI)**: update rates (`2000 Hz` vs. GFX vs. UI), hot reloading, queues between VMs and mailboxes.
 - **UI Stack & CEF Architecture**: Vue SFCs vs. AngularJS, `guihooks`/`bngApi`, CEF sandbox limits and Dear ImGui.
-- **Vehicle Lua (vlua) & Electrics**: `init`/`reset`/`updateGFX`/`updateFixedStep`, the `electrics.values` bus and custom controllers.
+- **Vehicle Lua (vlua) & Electrics**: `onInit`/`onReset`/`updateGFX` for vehicle-folder Lua, controller hooks (`init`/`reset`/`update`/`updateFixedStep`), the `electrics.values` bus and custom controllers.
 - **Flowgraph & Missions**: node-based mission templates and reset loops.
 - **Triggers2 & Interaction Maps**: clickable `triggers2`, v0.40 mesh triggers, `baseTranslationGlobal` and `*.interaction.json`.
 - **Missions & Legacy Scenarios**: where missions live (`gameplay/missions/<level>/<type>/<id>/`), the keys official `info.json` files use, and legacy scenarios.
@@ -279,7 +279,7 @@ To test changes quickly in BeamNG, reload the virtual machine you changed instea
 | `Ctrl + L` | Game Engine Lua (`GELUA`) | Reloads global Lua extensions, scenarios and World Editor scripts. |
 | `F5` | Main UI (`UI VM`) | Reloads HTML/JS HUD apps (called UI apps before v0.39) and menus. |
 | `~` (tilde) | System console | Opens the live error log and the interactive Lua console (switchable between `GELUA` and the active `VLUA`). On non-US keyboard layouts, look for "Toggle System Console" under Options → Controls → Bindings → General Debug. |
-| `Ctrl + U` | UI (CEF) DevTools | Opens the browser DevTools for the HTML UI ([default bindings](https://documentation.beamng.com/modding/input/default-keyboard-bindings/)). |
+| `Ctrl + U` | UI (CEF) console | Toggles the UI console (`cefdev_console_toggle`, [default bindings](https://documentation.beamng.com/modding/input/default-keyboard-bindings/)). The 0.39 notes call it the CEF DevTools. |
 
 ## Cameras and navigation
 
@@ -297,7 +297,7 @@ To test changes quickly in BeamNG, reload the virtual machine you changed instea
 | Collision triangle view | `Ctrl + T` (Debug UI; the Debug Actions tab appears after you enable debug in Vehicle Config) | Checks that triangle normals face outward (counter-clockwise) and shows self-collision clipping. |
 | Engine Audio Debug | World Editor (`F11`) → Audio → Engine Audio Debug | Tunes `soundConfig` and `soundConfigExhaust` gains, muffling and EQ live, then copies the JBeam back (**Engine & Exhaust Audio (soundConfig)**). |
 | GroundModel Debug | World Editor (`F11`) → Window → Debug → GroundModel Debug | Shows the live surface friction, fluid depth and groundmodel under the tires (**Terrain Materials & Groundmodels**). |
-| Navigation graph debug | World Editor (`F11`) → AI / Map debug | Draws road widths, lane directions, junctions and drivability colours from `DecalRoad` + **Navigation Map (map.json)**. |
+| Navigation graph debug | World Editor (`F11`): a navgraph road-drivability checkbox in the *View* menu, and in the *Visualization* window the modes Navgraph: Road Type, Road Drivability, Speed Limit and Hidden in Navi (read from `lua/ge/extensions/editor/mainMenu.lua` and `visualization.lua`, game 0.41.0.0; labels may be translated) | Draws road widths, lane directions, junctions and drivability colours from `DecalRoad` + **Navigation Map (map.json)**. |
 | Thumbnail generator | Load the Showroom map, select the vehicle and press its green play button | Renders consistent selector images for **Vehicle Configs (.pc & info.json)**. |
 
 <!-- beamgraph:sources:start -->
@@ -376,11 +376,11 @@ my_vehicle_mod.zip
 A level mod sits directly under `levels/<levelname>/` at the ZIP root (**Level Structure & items.level.json**):
 
 ```text
-my_level_mod.zip
+my_level_mod.zip                      # typical layout, not exhaustive
 └── levels/
     └── my_map/
         ├── info.json                     # Level title, previews, spawnPoints
-        ├── main.level.json               # Level header
+        ├── my_map_preview.jpg            # Preview image (the docs call preview.png required)
         ├── map.json                      # Optional manual AI graph -> **Navigation Map (map.json)**
         ├── my_map.ter                    # Terrain heightmap + layer mask
         ├── main/
@@ -540,7 +540,7 @@ The linter also checks the parts of a mod that are not vehicles: zip layout, HUD
 
 ## Working rules for the agent
 
-- The game folder and user folder are read-only. Work in the mod project.
+- The game folder is read-only. In the user folder, write only inside your own `mods/unpacked/<your_mod>/` folder (or your own zip in `mods/`); never touch other files there. Otherwise work in the mod project.
 - Look values up instead of recalling them. When a rule in `AGENTS.md` and the index disagree, the index wins.
 - Quote only the few lines of official files that are needed, with their path. Never copy whole official files into a mod.
 - Finish with `python scripts/lint_mod.py <mod_folder_or_zip>` and report warnings as well as errors.
@@ -583,7 +583,7 @@ Every `.dae` mesh you export for BeamNG (a vehicle flexbody, a rotating wheel or
 
 ## 3. Normals, sharp edges and light meshes
 
-- Shade curved panels smooth and mark crisp body creases with Mark Sharp (`Ctrl + E` → *Mark Sharp*) or use Weighted Normals. That is a preference for current Blender versions; the official vehicle modelling guide still describes Edge Split with Apply Modifiers and 45–60° auto-smooth. **blender5-collada Workflow** keeps loop normals on export.
+- Shade curved panels smooth and mark crisp body creases with Mark Sharp (`Ctrl + E` → *Mark Sharp*) or use Weighted Normals. That is a preference for current Blender versions; the official vehicle modelling guide has Apply Modifiers (set to Render) apply modifiers such as Edge Split, and suggests a 45–60° auto-smooth to fix shading on models from 3ds Max. **blender5-collada Workflow** keeps loop normals on export.
 - Smooth-fading lights: split the faces of different light materials (for example the brake lens and the turn signal lens) so they share no welded vertices, and do not run *Merge by Distance* across them afterwards. Otherwise the emissive fade bleeds from one material into the other in **GlowMaps & Vehicle Lighting**.
 
 <!-- beamgraph:sources:start -->
@@ -623,14 +623,14 @@ Blender 5.0+ no longer has its built-in C++ OpenCOLLADA module. BeamNG modders u
 
 | Tool | Supported formats | Strengths | Limits and best use |
 | :--- | :--- | :--- | :--- |
-| `likeBloodMoon/blender5-collada` | `.dae` import/export (ported from the Blender 4.5.1 C++ OpenCOLLADA code) + `.cdae` import, as stated in the project's own README | Full `.dae` round trip, keeps custom split normals and sharp edges, C++ core bound through `pybind11` (the maintainer's description; no independent test yet) | Check complex multi-part vehicle imports for missing sub-parts. Best for general `.dae` round trips (**blender5-collada Workflow**) |
+| `likeBloodMoon/blender5-collada` | `.dae` import/export (pure-Python port of Blender 4.5.1's Collada I/O) + `.cdae` import, and experimental `.cdae` export (static meshes only), as stated in the project's own README | Full `.dae` round trip, keeps custom split normals (Keep Normals) and sharp edges, also reads `.zae`/`.kmz`/`.zip` and (experimental) whole vehicle configs from game zips (the maintainer's description; no independent test yet) | Check complex multi-part vehicle imports for missing sub-parts. Best for general `.dae` round trips (**blender5-collada Workflow**) |
 | `Grille/Blender_BeamNG_CDAE` | `.cdae` import/export (work in progress: mesh import works, mesh export is partial, CDAE animation export is planned) + BeamNG `.dae` export only (meshes and animations) | Exports PBR v1.5 material node setups, Matrix4x4 transforms, normals, 2 UV sets and Vec4 vertex colours | Cannot import `.dae`, and writes BeamNG's subset of Collada, not general Collada. Best for importing `.cdae` meshes or exporting Materials v1.5 from Blender |
 | `BeamNG/Blender-JBeam-Editor` (official) | `.jbeam` import, editing in the viewport, and export | Edits JBeam nodes and beams in Blender, on top of the 3D vehicle meshes | Saves copying coordinates by hand between Blender vertices and the `nodes`/`beams` tables (**JBeam Anatomy & Slots**) |
 
 ## Using them together
 
 1. Model, UV-unwrap (`UV0` + `UV1`) and mark sharp edges in Blender as described in **Blender Setup & Export Rules**.
-2. Export the `.dae` geometry as in **blender5-collada Workflow** (or `.cdae` with `Blender_BeamNG_CDAE`, whose CDAE export is still partial).
+2. Export the `.dae` geometry as in **blender5-collada Workflow**. Both `blender5-collada` and `Blender_BeamNG_CDAE` can also write `.cdae`, but both mark that export as experimental or partial, so ship `.dae` unless you have tested the `.cdae` in game.
 3. Build and align the JBeam skeleton in `Blender-JBeam-Editor`, then check the finished mod package with `scripts/lint_mod.py`.
 
 <!-- beamgraph:sources:start -->
@@ -657,7 +657,7 @@ Checked claim by claim on 2026-12-12: 1 partly right, 3 confirmed. Anything not 
 
 ## `blender5-collada` Workflow
 
-Blender 5.0+ removed Blender's built-in C++ OpenCOLLADA importer and exporter. `blender5-collada` is the vault maintainer's own add-on. According to its README, it brings OpenCOLLADA import and export back through a C++ core bound with `pybind11` and `bpy`, and adds fixes for BeamNG round trips and for sharp edges and split normals. These feature statements come from the project itself; no independent source has tested them yet.
+Blender 5.0+ removed Blender's built-in C++ OpenCOLLADA importer and exporter. `blender5-collada` is the vault maintainer's own add-on. According to its README, it is a pure-Python port of Blender 4.5.1's Collada import and export (no compiled binaries; Windows, Linux and macOS), with BeamNG `.cdae` support and fixes for split normals and sharp edges. It reads `.dae` and the `.zae`, `.kmz` and `.zip` archives, imports `.cdae` v31 files (game 0.40.x), and has an experimental `.cdae` export for static meshes only that the README says is not yet confirmed in game, so it recommends `.dae` for mods. These feature statements come from the project itself; no independent source has tested them yet.
 
 ## Names in the `.dae` that other files use
 
@@ -682,7 +682,7 @@ Blender 5.0+ removed Blender's built-in C++ OpenCOLLADA importer and exporter. `
 
 - Selection Only: turn it on when you export modular sub-parts (bumpers, spoilers, wheels) or single level props to separate `.dae` files.
 - Apply Modifiers: turn it on so Mirror, Solidify and Weighted Normal modifiers are evaluated in the export while your `.blend` modifier stack stays intact.
-- Preserve Sharp Edges / Split Normals: keeps custom loop normals on curved fenders and bevels (per the project's README).
+- Keep Normals: keeps custom split normals exactly through triangulation (per the README). Keep Quads triangulates only n-gons. On import, Mark Sharp from Normals (with Sharp Threshold, default 1°) restores sharp edges.
 - Triangulate: recommended for concave n-gons and `Colmesh-1` hulls, so the collision normals are predictable.
 
 **Blender Tooling Matrix** compares `blender5-collada`, `Blender_BeamNG_CDAE` and the official `Blender-JBeam-Editor`.
@@ -1051,9 +1051,9 @@ Checked claim by claim on 2026-12-12: 2 partly right, 6 confirmed. Anything not 
 
 ---
 
-## Forced Induction, Rotators & Driver Safety Electronics (DSE)
+## Forced Induction, Rotators & Driver Safety & Electronics (DSE)
 
-Besides the base engine and tires, detailed vehicles also wire up forced induction (`turbocharger` / `supercharger`), automatic shift logic and drive modes (`vehicleController` / `driveModes`), Driver Safety & Electronics (DSE, the official controller category that covers for example Post Crash Brake and Power Steering), and `rotators` for driven parts that are not tires.
+Besides the base engine and tires, detailed vehicles also wire up forced induction (`turbocharger` / `supercharger`), automatic shift logic and drive modes (`vehicleController` / `driveModes`), driving and safety electronics (DSE: the ESC/TCS `drivingDynamics` stack in BeamNG's release notes, and also the name of an official controller category), and `rotators` for driven parts that are not tires.
 
 ## Forced induction (`turbocharger` and `supercharger`)
 
@@ -1067,14 +1067,14 @@ Mount intake and forced-induction parts through a child `slots2` intake slot, an
   "bovSoundFileName": "event:>Vehicle>Forced_Induction>Turbo_01>turbo_bov",
   "hissLoopEvent": "event:>Vehicle>Forced_Induction>Turbo_01>turbo_hiss",
   "whineLoopEvent": "event:>Vehicle>Forced_Induction>Turbo_01>turbo_spin",
-  "wastegateStart": 14.5,       // PSI where wastegate begins opening
-  "wastegateLimit": 16.5,       // PSI where wastegate is fully open
-  "maxExhaustPower": 14000,
-  "backPressureCoef": 0.000035,
-  "frictionCoef": 25.0,
-  "inertia": 1.2,
-  "pressureRatePSI": 45,
-  "damageThresholdTemperature": 650,
+  "wastegateStart": 14.5,       // PSI where the wastegate begins opening (number, or a per-gear table)
+  "wastegateLimit": 16.5,       // PSI where the wastegate is fully open
+  "maxExhaustPower": 14000,     // scales exhaust energy into the turbine (game default 1)
+  "backPressureCoef": 0.000035, // game default 0.0005
+  "frictionCoef": 25.0,         // game default 0.01
+  "inertia": 1.2,               // the game multiplies it by 100
+  "pressureRatePSI": 45,        // how fast boost may change, PSI per second (game default 30)
+  "damageThresholdTemperature": 650, // compared with exhaust + coolant + oil temperature (game default 1000)
   "pressurePSI": [
     // turbineRPM, pressure (PSI); labels as comments, a string header row may not be valid here
     [0, -2.5],
@@ -1119,7 +1119,7 @@ Vanilla controllers live under `lua/vehicle/controller/` in the game install. Yo
 ```
 
 - Automatic shift logic turns on by itself when an `automaticGearbox` is present in **Powertrain Architecture**. For a classic manual-valve racing automatic, you can try a mode string such as `automaticModes: "PRN123"` or manual-only modes. No source documents that particular string; the documented default is `"PRNDS21M"`.
-- `driveModes` and `drivingDynamics` are separate from DSE and undocumented. Both names are real: official parts in game 0.40.6.0 use `driveModes` in 63 controller rows and `drivingDynamics/CMU` in 9, but no docs page explains them. They reportedly coordinate selectable Sport/Comfort/Drift/Offroad presets that switch ESC/TCS thresholds, active differentials, exhaust valves and suspension damping at the same time.
+- In release notes BeamNG uses "DSE" / "Driving & Safety Electronics" for the `drivingDynamics` stack: ESC, TCS and related supervisors, added in v0.19 (the v0.25 notes have a "Driving & Safety Electronics" section about DSE, TCS and ESC). Drive modes (also v0.19+) replace the old ESC modes and switch those settings together with other systems; installed parts can enable them. The docs controller index separately lists a "Driver Safety & Electronics" category (Post Crash Brake, Power Steering). Neither `drivingDynamics` nor `driveModes` has its own docs page. Official parts in game 0.40.6.0 use `driveModes` in 63 controller rows and `drivingDynamics/CMU` in 9.
 
 ## `rotators` (driven parts that are not tires)
 
@@ -1131,14 +1131,11 @@ Use `rotators` instead of **Pressure Wheels & Hubs** when powertrain torque has 
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 5 partly right, 5 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
-
-**Contradicted**
-
-- "DSE" means "Driving & Safety Electronics" and is the drivingDynamics/driveModes system ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/) § Driver Safety and Electronics). **Correction:** DSE = Driver Safety & Electronics (official controller category). Treat drivingDynamics/CMU/driveModes as separate, undocumented controllers.
+Checked claim by claim on 2026-12-12: 6 partly right, 5 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
+- "DSE" means "Driving & Safety Electronics" and is the drivingDynamics/driveModes system ([official docs](https://beamng.com/game/news/patch/beamng-drive-v0-25/) § Driving & Safety Electronics). **Correction:** BeamNG uses DSE both ways: release notes mean the drivingDynamics stack (ESC, TCS and related supervisors, v0.19+), switched together by drive modes; the docs controller index has a separate 'Driver Safety & Electronics' category. Neither drivingDynamics nor driveModes has its own docs page.
 - Controller "drivingDynamics/CMU" and "driveModes" files exist ([community](https://beamng.com/posts/1694896))
 - pressurePSI and engineDef tables have header rows ["turbineRPM","pressure"] / ["rpm","efficiency","exhaustFactor"] ([community](https://www.beamng.com/threads/turbo-jbeam-options.107882)). **Correction:** Show headers as comments; a string header row may not be valid in these tables (verify).
 - wastegateLimit = PSI of peak regulated boost ([community](https://www.beamng.com/threads/turbo-jbeam-options.107882)). **Correction:** wastegateLimit is the PSI at which the wastegate is fully open.
@@ -1151,7 +1148,7 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 5 partly right, 5 confirme
 - vehicleController keys automaticModes, defaultAutomaticMode, defaultAutomaticForwardMode, torqueConverterLockupRPM/Range/MinGear, throttleCoefWhileShifting, autoDownShiftInM ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/shiftlogic-automaticgearbox))
 - Controller table header ["fileName"] with ["vehicleController", {}] ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/))
 - Controllers live in /lua/vehicle/controller/ (game install: lua/vehicle/controller/ listed (46 entries, 113 .lua files incl. subfolders)). Measured: Stock controllers are in lua/vehicle/controller/; the staff post's '/lua/controller/' path does not exist as such.
-- Turbo linked via mainEngine {"turbocharger":"turbocharger"} and turbo keys wastegateStart, wastegateLimit, maxExhaustPower, backPressureCoef, frictionCoef, inertia, pressureRatePSI, damageThresholdTemperature, pressurePSI, engineDef, bovSoundFileName, hissLoopEvent, whineLoopEvent ([community](https://www.beamng.com/threads/turbo-jbeam-options.107882))
+- Turbo linked via mainEngine {"turbocharger":"turbocharger"} and turbo keys wastegateStart, wastegateLimit, maxExhaustPower, backPressureCoef, frictionCoef, inertia, pressureRatePSI, damageThresholdTemperature, pressurePSI, engineDef, bovSoundFileName, hissLoopEvent, whineLoopEvent (game install: lua/vehicle/powertrain/turbocharger.lua). Measured: Game 0.41.0.0 turbocharger.lua reads wastegateStart and wastegateLimit in PSI (a number or a per-gear table), pressurePSI (PSI by turbine RPM), engineDef, maxExhaustPower (default 1), backPressureCoef (0.0005), frictionCoef (0.01), inertia (multiplied by 100), pressureRatePSI (30), damageThresholdTemperature (default 1000, compared with exhaust plus coolant plus oil temperature), and bovSoundFileName, hissLoopEvent and whineLoopEvent (defaults event:>Vehicle>Forced_Induction>Turbo_01>turbo_bov, turbo_hiss and turbo_spin). The community post (thread 107882) lists the same keys.
 
 <!-- beamgraph:sources:end -->
 
@@ -1263,7 +1260,7 @@ Checked claim by claim on 2026-12-12: 4 partly right, 12 confirmed. Anything not
 
 ## Scope modifiers, `$=` expressions and namespace variables
 
-- Scope modifiers: a `{"key": value}` dictionary inside a table (`nodes`, `beams`, `triangles`, `hydros`, `torsionbars`) applies to every row below it in that section until something overrides it. Reset `group`, `breakGroup`, `breakGroupType`, `deformGroup`, `deformationTriggerRatio` and `beamPrecompression` at the end of each block.
+- Scope modifiers: a `{"key": value}` dictionary inside a table (`nodes`, `beams`, `triangles`, `hydros`, `torsionbars`) applies to every row below it, in the same level and below, until something overrides it. Per the docs, an un-reset scope modifier can leak into JBeam files loaded afterwards, which is why you reset it at the end of the block. Reset `group`, `breakGroup`, `breakGroupType`, `deformGroup`, `deformationTriggerRatio` and `beamPrecompression` at the end of each block.
 - Expressions (`$=`) take Lua-style math without the `math.` prefix, for example `"$=clamp($var, 0, 1)"` or `"$=case($var == nil, 0.25, $var)"`. `$=include(...)` (since v0.34, replacing `includeCSV`) loads table data from CSV (or XLSX for prototyping). It does not import other `.jbeam` parts.
 - Special namespace variables (v0.38+): when a slot's `variables` dictionary passes `$prefix` and `$suffix`, they are added only to strings written as `"$.name"` in child parts (for example `"$.node1"`). Plain ids stay as they are.
 
@@ -1285,7 +1282,7 @@ You can mix `slots` and `slots2` across different `.jbeam` files of the same veh
 ]
 ```
 
-- Root part: only one part per vehicle may declare `"slotType": "main"`. This root part loads first. The vehicle also needs a `controller` (`vehicleController` or `dummy`) somewhere in its loaded parts; the docs do not require it to be in the main part (see **Slidenodes, Rails & Controllers**).
+- Root part: only one part per vehicle may declare `"slotType": "main"`. This root part loads first. Drivable vehicles need a `vehicleController` in some loaded part; the docs do not require it to be in the main part. If no controller is declared at all, the game adds `dummy` by itself, which is what official props rely on (see **Slidenodes, Rails & Controllers**).
 - `denyTypes` outranks `allowTypes`, but the game checks it only when a part defines `slotType` as a table. If `slotType` is a plain string, `denyTypes` is ignored.
 - `nodeMove` and `nodeOffset`: `nodeMove` moves nodes the same amount in XYZ. `nodeOffset` mirrors X outward or inward from the centerline, which is how wheel track width is set. Watch out: `nodeOffset` finds a flexbody's center from `pos.x == 0`, so it does not work properly on flexbodies that have no explicit `pos` argument.
 - Ordered node transforms (`1` to `9`) and gimbal lock: you can add a digit from `1` to `9` to a transform (`nodeRotate1`, `nodeMove2`, `nodeOffset3`). Lower numbers run first, and an unnumbered transform counts as `0`. With the same number the order is `nodeRotate` → `nodeOffset` → `nodeMove`. On an identical suffix, the child slot overrides the parent slot. To avoid gimbal lock, rotate only one axis per `nodeRotate` entry (for example `nodeRotate1` on X, `nodeRotate2` on Y).
@@ -1466,7 +1463,7 @@ Every row declares `["type", "name", "inputName", "inputIndex"]`. Devices that s
   ["differential", "differential_R", "driveshaft", 1, {
     "diffType": "lsd",
     "gearRatio": 3.73,
-    "diffTorqueSplit": 0.5,      // unverified key: not found in any source checked
+    "diffTorqueSplit": 0.5,      // share of torque sent to output 1 (game default 0.5); mainly changed on centre diffs
     "lsdPreload": 100,
     "lsdLockCoef": 0.15,
     "lsdRevLockCoef": 0.10
@@ -1488,7 +1485,7 @@ Every row declares `["type", "name", "inputName", "inputIndex"]`. Devices that s
 | `combustionEngine` / `electricMotor` | Root torque source (`inputName: "dummy"`, `inputIndex: 0`). | `"mainEngine"` (torque table, idle/max RPM, thermals, energyStorage link, **Engine & Exhaust Audio (soundConfig)**). |
 | `frictionClutch` / `torqueConverter` | Couples the engine to the gearbox. | `"clutch"` / `"torqueConverter"`. |
 | `manualGearbox` / `automaticGearbox` / `dctGearbox` / `sequentialGearbox` / `cvtGearbox` | Multiplies torque by the gear ratio (`gearRatios: [-3.5, 0, 3.8, ...]`). | `"gearbox"` + `"vehicleController"`. |
-| `differential` / `rangeBox` / `splitShaft` | `differential` splits torque across outputs `1` and `2`. `rangeBox` is the device the official 4WD controller docs refer to; no source says how its outputs are numbered. For `diffType`, `lsd` is confirmed; `open`, `locked` and `viscous` are unverified, and no official list exists. There is no `transferCase` device: the 31 modules in `lua/vehicle/powertrain/` of game 0.40.6.0 do not include one. | Inline dictionary or named block. |
+| `differential` / `rangeBox` / `splitShaft` | `differential` splits torque across outputs `1` and `2`. `rangeBox` is the device the official 4WD controller docs refer to; no source says how its outputs are numbered. For `diffType`, `lua/vehicle/powertrain/differential.lua` (game 0.41.0.0) accepts `open` (the default), `lsd`, `viscous`, `locked`, `dually` (locked, for dual rear wheels) and `activeLock`, and logs an error for anything else; a list of modes lets the driver switch between them. No docs page lists them. The same file reads `lsdPreload`, `lsdLockCoef`, `lsdRevLockCoef`, `gearRatio` and `diffTorqueSplit`. There is no `transferCase` device: the 31 modules in `lua/vehicle/powertrain/` of game 0.40.6.0 do not include one. | Inline dictionary or named block. |
 | `shaft` | Connects parts across JBeam slots and ends at the wheel hubs through `"connectedWheel"`. | Supports `"breakTriggerBeam"` and `"electricsName"`; `shaft.lua` reads both (game 0.40.6.0). `electricsName` publishes the shaft's visual rotation angle to `electrics.values` under that name. Official vehicles set them inline on shaft rows: `breakTriggerBeam` 622 times in 45 vehicles, `electricsName` 198 times in 41 vehicles. |
 
 ## Connections to other systems
@@ -1496,7 +1493,7 @@ Every row declares `["type", "name", "inputName", "inputIndex"]`. Devices that s
 - **Energy Storage & Fire Simulation**: `"mainEngine"` refers to `"energyStorage": "mainTank"`. EVs refer to a battery storage instead: the `electricMotor` block's `"energyStorage"` names an `electricBattery` storage device. Every official motor uses the name `"mainBattery"` (10 motor blocks in 3 vehicles, measured on game 0.40.6.0). The name is a convention; it only has to match the battery device's name. EVs also need `"shiftLogicName": "electricMotor"` in `vehicleController` (official).
 - **Pressure Wheels & Hubs**: the last shafts in the tree match the exact wheel `name` (`"FL"`, `"FR"`, `"RL"`, `"RR"`) through `"connectedWheel"`.
 - **Hydros, Torsionbars & Deformation**: `"breakTriggerBeam"` cuts torque delivery when a named suspension or axle beam snaps, and `"deformGroups"` triggers engine and radiator damage.
-- **Vehicle Lua (vlua) & Electrics**: the powertrain publishes documented keys such as `gear`, `gearIndex`, `wheelspeed`, `rpmTacho`, `boost` and the `oil` warning flag to `electrics.values`. `rpm`, `watertemp` and `oiltemp` are not in the official list; check them in game with `dump(electrics.values)`.
+- **Vehicle Lua (vlua) & Electrics**: the powertrain publishes documented keys such as `gear`, `gearIndex`, `wheelspeed`, `rpmTacho`, `boost` and the `oil` warning flag to `electrics.values`. `rpm`, `watertemp` and `oiltemp` are not in the official electrics list, but `vehicleController.lua` writes them in game 0.40.6.0 and 0.41.0.0 (measured; see **Slidenodes, Rails & Controllers**).
 
 <!-- beamgraph:sources:start -->
 
@@ -1504,14 +1501,12 @@ Every row declares `["type", "name", "inputName", "inputIndex"]`. Devices that s
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 4 partly right, 10 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 2 partly right, 12 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
 - Device types dctGearbox, sequentialGearbox, cvtGearbox, transferCase, rangeBox and electricMotor exist ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) § Shift Logic subpages). **Correction:** Keep gearbox/electricMotor/rangeBox names. transferCase does not exist: the 31 modules in lua/vehicle/powertrain/ of game 0.40.6.0 include no transferCase device (G-install-016, F-install-008).
-- diffType values: open, lsd, locked, viscous ([community](https://www.beamng.com/threads/torsen-differential.52065)). **Correction:** Mark open/locked/viscous as unverified until checked in vanilla jbeam/lua.
-- LSD keys lsdPreload, lsdLockCoef, lsdRevLockCoef, gearRatio, diffTorqueSplit ([community](https://www.beamng.com/threads/torsen-differential.52065)). **Correction:** diffTorqueSplit unverified
-- Powertrain publishes rpm, gear, gearIndex, wheelspeed, turboBoost and fluid temps to electrics.values ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/)). **Correction:** Use documented names: rpmTacho, boost, oil (flag). Verify rpm/watertemp/oiltemp in-game with dump(electrics).
+- Powertrain publishes rpm, gear, gearIndex, wheelspeed, turboBoost and fluid temps to electrics.values ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/)). **Correction:** rpm, watertemp and oiltemp are not in the official electrics list, but vehicleController.lua writes them in game 0.40.6.0 (measured; see Slidenodes, Rails & Controllers). Documented names: rpmTacho, boost, oil (warning flag).
 
 **Confirmed**
 
@@ -1520,6 +1515,8 @@ Checked claim by claim on 2026-12-12: 4 partly right, 10 confirmed. Anything not
 - Differential outputs are inputIndex 1 and 2; half-shafts use {"connectedWheel":"RL"/"RR"} matching pressureWheel names ([BeamNG staff (forum)](https://www.beamng.com/goto/post?id=1437593))
 - Device types frictionClutch, torqueConverter, manualGearbox, automaticGearbox, shaft, differential exist ([BeamNG staff (forum)](https://www.beamng.com/goto/post?id=1437593))
 - Powertrain devices are Lua modules in lua/vehicle/powertrain/ (game install: lua/vehicle/powertrain/ listed: 31 .lua device modules (combustionEngine, manualGearbox, supercharger, turbocharger, etc.)). Measured: Folder exists with 31 device modules.
+- diffType values: open, lsd, locked, viscous (game install: lua/vehicle/powertrain/differential.lua). Measured: Game 0.41.0.0 differential.lua selects a torque update for diffType open (default), lsd, viscous, locked, dually (locked, used for dual rear wheels) and activeLock, and logs 'Found unknown differential type' for anything else. diffType may also be a list of modes the driver can switch between.
+- LSD keys lsdPreload, lsdLockCoef, lsdRevLockCoef, gearRatio, diffTorqueSplit (game install: lua/vehicle/powertrain/differential.lua). Measured: Game 0.41.0.0 differential.lua reads lsdPreload, lsdLockCoef, lsdRevLockCoef and gearRatio, and diffTorqueSplit (default 0.5): output 1 gets diffTorqueSplit of the torque and output 2 the rest. Community configs use it mainly on centre differentials (forum post 1694896).
 - shaft supports "breakTriggerBeam" and "electricsName" (game install: lua/vehicle/powertrain/shaft.lua, lua/vehicle/powertrain.lua; content/vehicles/*.zip shaft rows in powertrain sections). Measured: shaft.lua reads jbeamData.breakTriggerBeam and electricsName; powertrain.lua maps break beams to devices and writes the visual shaft angle to electrics under electricsName. Official shaft rows: breakTriggerBeam 622x/45 vehicles, electricsName 198x/41.
 - mainEngine references "energyStorage": "mainTank" ([community](https://www.beamng.com/goto/post?id=535501))
 - EVs reference "mainBattery" from the motor (game install: content/vehicles/*.zip: electricMotor device config blocks, energyStorage values; lua/vehicle/powertrain/electricMotor.lua). Measured: All 10 official electricMotor blocks (3 vehicles) set energyStorage to mainBattery. electricMotor.lua looks storage up by that name, so it is a naming convention matching the electricBattery device.
@@ -1558,7 +1555,7 @@ Checked claim by claim on 2026-12-12: 4 partly right, 10 confirmed. Anything not
 
 ## Physics rules and ranges
 
-- `numRays` is the number of spokes per wheel side. Keep it between `10` (small or basic wheels) and `20` (smoothest); most vanilla cars use `16`. Higher counts mainly smooth rolling below `10 km/h`, and they lower the stability margin at high speed.
+- `numRays` is the number of spokes per wheel side. Keep it between `10` (small or basic wheels) and `20` (smoothest); most vanilla cars use `16`. Higher counts mainly smooth rolling below `10 km/h`, cost CPU, and can make the tire expand more at high speed (docs).
   - The docs say the count must be even on the assembled wheel. Official hub and brake parts still contain odd values such as `3` and `5`, because per-part values are merged when the wheel is assembled.
   - In the game's wheel builder, an odd count only stops hubcaps from being generated. The default is `10`, and `0` skips the wheel.
 - Typical real-world `pressurePSI` ranges:
@@ -1584,7 +1581,7 @@ Checked claim by claim on 2026-12-12: 4 partly right, 10 confirmed. Anything not
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 9 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 1 contradicted, 9 partly right, 7 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Contradicted**
 
@@ -1592,6 +1589,8 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 9 confirme
 
 **Partly right**
 
+- numRays must be an even integer, 10-20, vanilla 16 ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § numRays). **Correction:** Even numRays is needed for hubcaps on the assembled wheel; 10-20 with 16 typical. Official hub and brake parts carry odd placeholder values (3, 5): leave those alone (BG-JBEAM-016).
+- Higher numRays smooth rolling mainly <10 km/h but reduce high-speed stability ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § numRays). **Correction:** The docs say more rays smooth rolling (mostly below 10 km/h), cost CPU and can make the tire expand more at high speed. They state no stability limit.
 - Centre-node rigidifier offset must be non-zero, 0.06 standard; positive inside, negative outside ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § hubcapWidth). **Correction:** Name the key: hubcapWidth (docs: offset of the center node from the outside rim of the hubcap). hubcapOffset is a separate real key (docs: hubcap offset from the wheel face, default 0; 114 uses in game 0.40.6.0, F-install-006), so lint_mod.py's hubcapOffset default is not a non-existent key.
 - Tire friction params are multipliers of groundmodel friction; stribeckVelocity softens breakaway; stribeckExponent shapes curve ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § Friction). **Correction:** Use stribeckVelMult as the key name (multiplier) per argument list; verify in vanilla files.
 - Rim deflation support (v0.38+): vanilla tires include precompressed support beams from wheel centre to tire nodes ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § enableTireSupportBeams). **Correction:** Name the key enableTireSupportBeams (0.38, default false, opt-in).
@@ -1603,8 +1602,6 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 9 confirme
 **Confirmed**
 
 - pressureWheels header [name, hubGroup, group, node1:, node2:, nodeS, nodeArm:, wheelDir] ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § Pressure Wheels)
-- numRays must be an even integer, 10-20, vanilla 16 ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § numRays)
-- Higher numRays smooth rolling mainly <10 km/h but reduce high-speed stability ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § numRays)
 - pressurePSI real-world ranges (road 25-35, slick 22-27, light truck 30-50, crawler 5-15, heavy 50-100, aircraft 100+) ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § pressurePSI)
 - Hub beams as stiff as stable; hub damping < 10 ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § hub beams)
 - softnessCoef and treadCoef semantics (example 0.75/0.7) ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § softnessCoef/treadCoef)
@@ -1635,7 +1632,7 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 9 confirme
 - `up:` is directly above `ref:` (`+Z` axis).
 - `leftCorner:` and `rightCorner:` are deprecated legacy columns and no longer needed.
 
-Put the 4 `refNodes` on a stiff, orthogonal box on the core chassis. If the `refNodes` skew a lot on spawn or are not roughly perpendicular, cameras and gauges tilt. The refnodes must be aligned with each other: misalignment can cause camera and spawn problems, including the vehicle spawning upside down. A vehicle without `refNodes` fails to spawn.
+Put the 4 `refNodes` on a stiff, orthogonal box on the core chassis. Place `back`, `left` and `up` exactly on the Y, X and Z axes through `ref`; any skew can tilt cameras and gauges. The refnodes must be aligned with each other: misalignment can cause camera and spawn problems, including the vehicle spawning upside down. A vehicle without `refNodes` fails to spawn.
 
 ## External and internal cameras
 
@@ -1683,7 +1680,7 @@ Checked claim by claim on 2026-12-12: 2 partly right, 8 confirmed. Anything not 
 
 **Partly right**
 
-- ref need not be at 0,0,0; refNodes must be on stiff orthogonal box; skew tilts cameras ([official docs](https://documentation.beamng.com/modding/vehicle/sections/refnodes/) § Refnodes). **Correction:** Add: missing refNodes = vehicle fails to spawn; misalignment can make it spawn upside down.
+- ref need not be at 0,0,0; refNodes must be on stiff orthogonal box; skew tilts cameras ([official docs](https://documentation.beamng.com/modding/vehicle/sections/refnodes/) § Refnodes). **Correction:** Place back, left and up exactly on the Y, X and Z axes through ref (the docs ask for perfect alignment). Missing refNodes: the vehicle fails to spawn; misalignment can tilt cameras or make it spawn upside down.
 - refNodes affect cameras, steering orientation, GPS arrows, AI pathing and BeamNG.tech sensor mounts ([official docs](https://documentation.beamng.com/modding/vehicle/sections/refnodes/) § Refnodes). **Correction:** Limit to documented effects: vehicle orientation/position, cameras, sensor mounts.
 
 **Confirmed**
@@ -1757,7 +1754,7 @@ A rail is a track of one or more segments, formed by 2 or more nodes. A slidenod
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 8 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 1 contradicted, 3 partly right, 7 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Contradicted**
 
@@ -1765,12 +1762,12 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 8 confirme
 
 **Partly right**
 
+- Every vehicle or prop MUST declare vehicleController or dummy ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) § Vehicle Controller). **Correction:** Drivable vehicles need vehicleController (BG-JBEAM-001/002). When no controller is declared at all, the game adds dummy by itself (BG-JBEAM-003), which official props and trailers rely on.
 - rails syntax links:/broken:/looped/capped; capped stops at ends with capStrength (N), uncapped slides off ([official docs](https://documentation.beamng.com/modding/vehicle/sections/rails/) § Rails). **Correction:** Drop broken: from examples or mark it legacy/unused.
 - Every vehicle or prop MUST declare vehicleController or dummy (game install: default config of all 125 vehicle folders). Measured: 81 official vehicles declare neither (66 props, 14 trailers, 1 debug object). Every official vehicle whose default config has a combustion engine or a gearbox declares vehicleController.. **Correction:** Require vehicleController for drivable vehicles only.
 
 **Confirmed**
 
-- Every vehicle or prop MUST declare vehicleController or dummy ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) § Vehicle Controller)
 - Without the controller, shifting logic and engine/transmission electrics will not run (game install: lua/vehicle/controller/vehicleController/ (vehicleController.lua, shiftLogic/); electrics.values assignments listed). Measured: Shift logic lives in vehicleController/shiftLogic; vehicleController.lua writes rpm, gear, throttle, clutch, fuel, watertemp, oiltemp, ignition and other engine/gearbox electrics.
 - vehicleController params: calculateOptimalLoadShiftPoints, shiftDownRPMOffsetCoef 1.3, low/high shift RPM arrays, topSpeedLimit -1 ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) § Parameters)
 - wheelSlipUpThreshold default 20000, wheelSlipDownThreshold default 30000 ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) § Parameters)
@@ -1790,7 +1787,7 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 8 confirme
 
 Vehicle lighting in current BeamNG uses four parts together:
 
-- smoothed filament electrics in `vlua`, which the modder defines with smoothers (for example `brakelight_filament`, `lowhighbeam_filament`);
+- smoothed filament electrics (for example `brakelight_filament`, `lowhighbeam_filament`), which the modder declares in the JBeam `components` > `electrics` > `customValues` list and smooths through `smoothers` ([Smooth Lighting docs](https://documentation.beamng.com/modding/vehicle/smooth_lighting/));
 - JBeam `glowMap` entries that swap materials;
 - PBR 1.5 materials with `emissiveIntensityNits`;
 - bulbs mounted through `slots2`.
@@ -1817,7 +1814,7 @@ Vehicle lighting in current BeamNG uses four parts together:
     "materialEmissiveScaling": {"on_max": 1}
   },
   // Combined DRL + Turn Signal (negative modifier dims DRL during signal)
-  // signal_right_input / running are not documented electrics: the vehicle must define them
+  // signal_right_input, running and signal_R are standard electrics; *_filament values must be defined by the vehicle (components.electrics.customValues + smoothers)
   "my_car_drl_signal_R": {
     "simpleFunction": {"signal_right_input": -1, "running": 0.49, "signal_R": 2},
     "off": "my_car_lights",
@@ -1874,7 +1871,7 @@ Checked claim by claim on 2026-12-12: 3 partly right, 8 confirmed. Anything not 
 **Partly right**
 
 - materialEmissiveScaling {"on_max": 1} ([official docs](https://documentation.beamng.com/modding/vehicle/sections/glowmaps/) § materialEmissiveScaling). **Correction:** on_max value is the electrics threshold for full emissive; 1 is typical, 0.49 used for dual-intensity lamps.
-- Filament electrics such as brake_filament, running, signal_right_input exist ([official docs](https://docs.beamng.com/modding/vehicle/sections/electrics/) § light electrics). **Correction:** Use documented examples (brakelight_filament, lowhighbeam_filament) or state that the vehicle must define the filament electrics.
+- Filament electrics such as brake_filament, running, signal_right_input exist ([official docs](https://docs.beamng.com/modding/vehicle/sections/electrics/) § light electrics). **Correction:** running, signal_right_input and signal_R are standard documented electrics. The *_filament values (brakelight_filament, lowhighbeam_filament) are not: the vehicle declares them in JBeam components > electrics > customValues and smooths them through smoothers.
 - Bulb $variables $electric, $deformGroup, $breakGroup, $posX/Y/Z ([official docs](https://documentation.beamng.com/modding/lighting/vehicle_lights/) § Variables). **Correction:** Add the mandatory $nodeRef/$nodeX/$nodeY and $rotX/Y/Z vars; describe $breakGroup as optional.
 
 **Confirmed**
@@ -1996,7 +1993,7 @@ BeamNG's Texture Cooker reads the suffix in the file name of each 8-bit PNG sour
 | `*.data.png` (RGB/RGBA) | RGB / RGBA 8-bit | Linear | BC7 | Emissive (per the Cooker table; see the note below), multi-channel linear data |
 | `*.dataR.png` | RGB / RGBA 8-bit | Linear | BC4 (red only) | A single-channel map exported from a tool that only writes RGB |
 
-> The docs disagree with themselves here. The Texture Cooker table lists Color Palette and Emissive under `.data.png`, but the official material examples use `.color.png` for palette maps (e.g. `ardente_main_p.color.png`) and emissive maps (`example_lights_g.color.png`). Follow the vanilla files.
+> The docs disagree with themselves here. The Texture Cooker table lists Color Palette and Emissive under `.data.png`, but the official material examples use `.color.png` for palette maps (e.g. `ardente_main_p.color.png`) and emissive maps (`example_lights_g.color.png`). Follow the vanilla files: in game 0.41.0.0, official vehicle materials name a `.color.png` emissive map 448 times and a `.data.png` one 13 times. BeamGraph's starters and the example kart use `.color.png`.
 
 ## Rules and converting old textures
 
@@ -2019,7 +2016,7 @@ Checked claim by claim on 2026-12-12: 3 partly right, 11 confirmed. Anything not
 **Partly right**
 
 - Color Palette maps use *.color.png (sRGB BC7) ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § suffix table). **Correction:** Flag as docs-inconsistent; follow vanilla files (examples use .color.png).
-- Emissive maps belong under RGB .data.png (BC7 linear) ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § suffix table). **Correction:** Note the docs inconsistency; vanilla light materials appear to use .color.png emissive maps.
+- Emissive maps belong under RGB .data.png (BC7 linear) ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § suffix table). **Correction:** The docs disagree: the cooker table puts emissive under RGB .data.png, the official emissive example uses .color.png. BeamGraph's starters follow the example (.color.png).
 - Ship cooked .dds files alongside .png references in release ZIPs ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § Shipping cooked files). **Correction:** Ship cooked .dds and omit source PNGs from release zips (JSON still references .png).
 
 **Confirmed**
@@ -2048,7 +2045,7 @@ Checked claim by claim on 2026-12-12: 3 partly right, 11 confirmed. Anything not
 
 - Incoming (`mapTo`): matches the exact Blender material slot name exported by **blender5-collada Workflow**.
 - Outgoing (textures): always give full VFS `.png` paths (for example `/vehicles/my_car/my_car_main_b.color.png`). BeamNG loads the cooked `.dds` files on disk automatically (**Texture Suffixes & DDS Cooking**).
-- Outgoing (lighting): JBeam `glowMap` swaps in the emissive `"on"` and `"on_intense"` variants (**GlowMaps & Vehicle Lighting**). The old empty "dummy" materials are no longer needed.
+- Outgoing (lighting): JBeam `glowMap` swaps in the emissive `"on"` and `"on_intense"` variants (**GlowMaps & Vehicle Lighting**). Dummy materials are no longer needed for a vehicle's own glowMap key materials, which the game generates, but the glowMaps page says materials in the `common` folder still need them (the docs disagree; see **Mod Migration Guide (v0.37 to v0.40)**). In game 0.41.0.0 most official vehicles ship no material for their glowMap keys.
 - `persistentId`: optional in vehicle materials, but not dead. Measured on game 0.40.6.0: 11 of 3,652 official vehicle materials carry it, level `materials.json` files carry it about 1,700 times, and all 191 terrain materials have it. The world editor Lua treats it as the object's persistent ID and reads and sets it. Leaving it out of a vehicle material is fine; do not strip it from level files.
 
 ## 2-layer vehicle paint setup
@@ -2110,7 +2107,7 @@ Keep layer 1 unmasked (paint over the whole surface) and put the alpha-masked de
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 4 contradicted, 5 partly right, 15 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 4 contradicted, 6 partly right, 14 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Contradicted**
 
@@ -2122,6 +2119,7 @@ Checked claim by claim on 2026-12-12: 4 contradicted, 5 partly right, 15 confirm
 **Partly right**
 
 - Material format is called 'PBR 1.5' with "version": 1.5 ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Materials v1.5). **Correction:** Call it 'Materials v1.5' ("version": 1.5); 'PBR 1.5' is vault shorthand, not an official name.
+- Dummy (empty) materials for glowMap are no longer needed ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Dummy). **Correction:** Remove a dummy only when it is a vehicle-local glowMap key material that the game generates; keep dummy materials for anything in vehicles/common/. In game 0.41.0.0 most official vehicles no longer ship dummies for their glowMap keys.
 - Decals with translucentZWrite: true should use LerpAlpha ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Alpha Blend Mode / Z-Write). **Correction:** LerpAlpha is recommended (not required) with Z-Write; official decal example omits the blend op.
 - Subsurface scattering requires doubleSided: true and invertBackFaceNormals: true ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Subsurface Scattering). **Correction:** Rule is right; verify exact JSON key casing against vanilla files.
 - Leave 'ignoreExposure' OFF for vehicle lights; it makes brightness display-relative (1 ~ white) for UI markers ([official docs](https://documentation.beamng.com/modding/file_formats/materials/) § emissiveIgnoreExposure). **Correction:** Use key name emissiveIgnoreExposure; fix lint_mod.py which checks st.get('ignoreExposure').
@@ -2136,7 +2134,6 @@ Checked claim by claim on 2026-12-12: 4 contradicted, 5 partly right, 15 confirm
 - Layer 1 unmasked paint, Layer 2 alpha-masked details; masking base paint causes white/bright seams at lower Texture Quality mips ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Main paint example)
 - activeLayers: 2 and dynamicCubemap: true used on 2-layer vehicle materials ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Main paint example)
 - Always reference .png (never .dds) in materials; game loads cooked .dds automatically ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § Material references)
-- Dummy (empty) materials for glowMap are no longer needed ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Dummy)
 - Glass: translucent true, translucentBlendOp PreMulAlpha, castShadows false, translucentRecvShadows true, opacityMap ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Transparent glass)
 - v0.39+ emissive: keep textures SDR, set brightness via emissiveIntensityNits ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Emissive (lights))
 - retroreflectivity 0-1 with optional retroreflectiveColor ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Retro Reflectivity)
@@ -2266,7 +2263,7 @@ When you create a new Flowgraph mission in the World Editor, choose one of three
 
 `triggers2` was introduced in v0.31+ as the successor to the legacy `triggers` section. It defines clickable 3D hot-spots on a vehicle (for example door handles, parking brakes, ESC mode switches and hood latches, which official vehicles use) that fire vehicle Lua actions or toggle `electrics.values` directly in first-person or walking mode.
 
-In v0.40, parking-brake triggers were added to all official vehicles. The generic headlight trigger (Bruckell Nine) and the ESC-mode trigger (Bruckell Bastion) were per-vehicle changes, not a global standardization. Check the vanilla `common` trigger definitions before you write your own. `scripts/build_refs.py`, the older generator, writes an interaction map index into the `_ref/` folder that `python scripts/beamgraph.py extract` builds.
+In v0.40, parking-brake triggers were added to all official vehicles. The generic headlight trigger (Bruckell Nine) and the ESC-mode trigger (Bruckell Bastion) were per-vehicle changes, not a global standardization. Check the vanilla `common` trigger definitions before you write your own. (BeamGraph tooling, not part of the game: `scripts/build_refs.py` writes an index of the interaction maps into `_ref/`.)
 
 ## v0.40 rally stage clocks and pacenotes
 
@@ -2609,9 +2606,10 @@ Since v0.40 `createVueApp` is deprecated in favour of `.vue` files. An install c
 
 AngularJS 1.5.8 is the legacy stack, kept for backwards compatibility. Since v0.39 legacy Angular screens run through an Angular host. The official "Creating an app" tutorial still uses the Angular directive format, and it is the only HUD app format with a public step-by-step guide (**HUD Apps (UI Apps) - Structure & app.json**, **Worked Example - Digital Gauge HUD App**). BeamNG staff advise not to invest everything in AngularJS; test Angular apps on your target version.
 
-UI changes in v0.40 and v0.40.4:
+UI changes in v0.39.3 to v0.40.4:
 
-- HUD apps layout editor and multiple layouts (`v0.40`). A new scalable metrics system for HUD apps, with an improved layout editor, came in the v0.39.3 hotfix notes (not v0.40). The notes give no detail on how it works. As a general precaution, do not feed raw screen-pixel pointer deltas (`clientX`/`clientY`) directly into layout-pixel CSS inline widths without scaling.
+- `v0.39.3`: a new scalable metrics system for HUD apps and an improved layout editor UI. The notes give no detail on how it works.
+- `v0.40`: layout editor polish (developer layouts hidden, app thumbnails in the apps list). Separately, split-screen gained multiple selectable layouts, and mods can add new ones. As a general precaution, do not feed raw screen-pixel pointer deltas (`clientX`/`clientY`) directly into layout-pixel CSS inline widths without scaling.
 - Listed under Virtual Reality (PC) in `v0.40.4`: a sharper dedicated UI rendering layer is enabled by default when supported. Separately, traditional UI rendering (without the dedicated layer) uses about 100 MB less VRAM.
 - `v0.40` UI modding breaking changes: `ChangeState` replaced by `extensions.ui_router.navigate`, new `onUiChangedState` hook, `v-bng-panel` removed.
 
@@ -2679,8 +2677,8 @@ Save it from the Parts Configurator (`Ctrl + W` -> *Save & Load*):
     "my_car_engine": "my_car_engine_i4_turbo"
   },
   "vars": {
-    "$tirepressure_F": 210000,
-    "$tirepressure_R": 210000
+    "$tirepressure_F": 30,
+    "$tirepressure_R": 30
   },
   "paints": [
     {
@@ -2695,15 +2693,15 @@ Save it from the Parts Configurator (`Ctrl + W` -> *Save & Load*):
 ```
 
 - `parts` maps every `slotType` or `slots2` `name` (**JBeam Anatomy & Slots**) to the active part key.
-- `vars` overrides tuning `$variables` (tire pressures in Pa, gear ratios, alignment, fuel).
+- `vars` overrides tuning `$variables` (tire pressures, gear ratios, alignment, fuel). A value must use the unit and fall inside the range that the vehicle's `variables` section gives for it. `$tirepressure_F`/`_R` are psi by convention: they feed `pressurePSI`, and official configs set values such as 26 (the BeamGraph kart uses 24, range 12 to 36). Writing pascals here (for example 210000) gives an absurd or clamped pressure.
 - `paints` holds up to 3 RGBA + PBR paint definitions, multiplied onto the `R`/`G`/`B` channels of `colorPaletteMap` in **main.materials.json (PBR 1.5)**. The alpha channel is a legacy chrominess value that PBR does not use; keep it at `1`.
 - `licenseName` is also written to saved configs. For mod configs, the docs say to remove `paints` and `licenseName` and to set default paints in the info file with `defaultPaintName1` to `defaultPaintName3` instead.
 
 ## Metadata and thumbnails
 
-- `info.json` holds vehicle-level metadata: `Name`, `Brand`, `default_pc`, `paints`. Official files also carry `Type` (all 125 vehicle folders in game 0.40.6.0), `Country` (42) and `Body Style` (32). The docs do not describe these three, so what the game does with them (for example in filters) is unconfirmed. Some vehicle-level `info.json` files also set `defaultPaintName1` to `defaultPaintName3` (53, 12 and 8 files).
+- `info.json` holds vehicle-level metadata: `Name`, `Brand`, `default_pc`, `paints`. Official files also carry `Type` (all 125 vehicle folders in game 0.40.6.0), `Country` (42) and `Body Style` (32). The configs tutorial calls these filter fields (used by the Vehicle Selector filters) but does not list each key. It also documents many more per-config fields in `info_<config>.json` (Drivetrain, Fuel Type, Power, Weight, Years, Population and others). Some vehicle-level `info.json` files also set `defaultPaintName1` to `defaultPaintName3` (53, 12 and 8 files).
 - `info_sport.json` holds trim-level metadata: `Configuration`, `Description`, `Transmission`, `Value`, and `defaultPaintName1` to `defaultPaintName3`. `default_color` is legacy and survives in only 16 official files. Avoid it since the 0.37 paint system.
-- `sport.jpg` or `sport.png` is the selector thumbnail, kept in the same folder as the config. The docs do not give an aspect ratio. Default captures are very large, so resize them and convert to JPG. Use the built-in Thumbnail Generator UI app (fixed and updated in v0.40) to get the same studio lighting on every trim.
+- `sport.jpg` or `sport.png` is the selector thumbnail, kept in the same folder as the config. The docs do not give an aspect ratio. Default captures are very large, so resize them and convert to JPG. For the same studio lighting on every trim, load the Thumbnail Generator Showroom level and use its thumbnail generator (select the vehicle, press the green play button). It broke in 0.39 and was fixed and improved in v0.40.
 
 <!-- beamgraph:sources:start -->
 
@@ -2722,7 +2720,7 @@ Checked claim by claim on 2026-12-12: 1 outdated, 6 partly right, 4 confirmed. A
 - .pc file has "format": 2, model, parts, vars, paints ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** Mention licenseName; for mods remove paints/licenseName and use defaultPaintName1-3 in info file.
 - paints entries have baseColor RGBA, metallic, roughness, clearcoat, clearcoatRoughness; up to 3 ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_paints/paint_definition)). **Correction:** Use alpha 1 (legacy); prefer named paints via defaultPaintName1-3 for mods.
 - Saved via Parts Configurator (Ctrl+W) > Save & Load ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/))
-- info.json fields Name, Brand, Country, Body Style, Type ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** Add default_pc and paints. Install check (game 0.40.6.0, What Official Content Uses): Type is in all 125 vehicle info.json files, Country in 42 and Body Style in 32, so the keys are real; the docs do not describe what they do.
+- info.json fields Name, Brand, Country, Body Style, Type ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** The configs tutorial lists 'filter fields' among the info.json contents (used by the Vehicle Selector filters) but does not name each key. Install (game 0.40.6.0): Type is in all 125 vehicle info.json files, Country in 42 and Body Style in 32.
 - Thumbnail: 16:9 .png named like config ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** Allow .jpg; aspect ratio unverified.
 - default_color is gone from info files (game install: info*.json files). Measured: defaultPaintName1 occurs 1,182 times; default_color still occurs in 16 official files.. **Correction:** Call default_color legacy rather than removed.
 
@@ -2746,16 +2744,16 @@ There are two ways to drive the global `electrics.values` vehicle signal bus: de
 ## Declarative JBeam `electrics` and smoothers (v0.34+, no Lua needed)
 
 - Define `customValues` and `smoothers` directly in JBeam (`smootherType`: `"exponential"`, `"temporal"` or `"temporalNonLinear"`).
-- To inspect all live electrics on the active vehicle, run `dump(electrics)` in the console (`~`).
+- To inspect all live electrics on the active vehicle, open the console (`~`), switch its context selector to the active vehicle (vehicle Lua; the console starts in GE Lua, where `electrics` is not the vehicle module), then run `dump(electrics.values)`.
 
 ## Custom vehicle Lua that loads automatically (`/vehicles/<name>/lua/*.lua`)
 
-Any `.lua` file under `/vehicles/<vehiclename>/lua/` loads automatically for that vehicle and can export functions that `*.interaction.json` / `input_actions.json` call directly (**Custom Input Actions & Key Bindings**). Official sources disagree on the hook names. The [Vehicle-Specific Bindings docs](https://documentation.beamng.com/modding/input/vehicle-specific-bindings/) list `M.onInit()`, `M.onReset()` and `M.updateGFX(dt)`, while the example in the [first-vehicle-Lua-mod blog](https://beamng.com/game/news/blog/first-vehicle-lua-mod) uses `init` / `reset` / `updateGFX`. The game's own controller template exports `init`, `reset` and `updateGFX`. The example below uses the blog names; check a stock vehicle's `lua/` folder in your install before relying on either.
+Any `.lua` file under `/vehicles/<vehiclename>/lua/` loads automatically for that vehicle and can export functions that `*.interaction.json` / `input_actions.json` call directly (**Custom Input Actions & Key Bindings**). In game 0.41.0.0, `lua/vehicle/main.lua` loads these files as vehicle extensions (`extensions.loadModulesInDirectory`, skipping the `controller/`, `powertrain/` and `energyStorage/` subfolders) and then calls the extension hooks on them: `onInit` once, `updateGFX(dt)` every frame and `onReset` when the vehicle resets. That matches the [Vehicle-Specific Bindings docs](https://documentation.beamng.com/modding/input/vehicle-specific-bindings/) (`M.onInit()`, `M.onReset()`, `M.updateGFX(dt)`). The `init` / `reset` names in the 2014 [first-vehicle-Lua-mod blog](https://beamng.com/game/news/blog/first-vehicle-lua-mod) and in the game's controller template are controller hooks; a file in `vehicles/<name>/lua/` that only exports them never gets them called.
 
 ```lua
 local M = {}
 
-local function init()
+local function onInit()
   electrics.values.myShiftLight = 0
 end
 
@@ -2764,8 +2762,8 @@ local function updateGFX(dt)
   electrics.values.myShiftLight = (rpm > 6800) and 1 or 0
 end
 
-M.init = init
-M.reset = init
+M.onInit = onInit
+M.onReset = onInit   -- pressing R clears the state
 M.updateGFX = updateGFX
 return M
 ```
@@ -2780,7 +2778,7 @@ return M
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 6 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 2 contradicted, 1 partly right, 7 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Contradicted**
 
@@ -2789,7 +2787,6 @@ Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 6 confirme
 
 **Partly right**
 
-- Vehicle-folder lua uses callbacks M.onInit / M.onReset / M.updateGFX ([official docs](https://beamng.com/game/news/blog/first-vehicle-lua-mod)). **Correction:** Sources disagree: the Vehicle-Specific Bindings docs list M.onInit(), M.onReset(), M.updateGFX(dt) for vehicles/<v>/lua/*.lua (https://documentation.beamng.com/modding/input/vehicle-specific-bindings/); the blog example uses init/reset/updateGFX (https://beamng.com/game/news/blog/first-vehicle-lua-mod); controllerTemplate.lua exports init/reset/updateGFX. Check a stock vehicle's lua folder.
 - Controller hooks and electrics names (game install: lua/vehicle/controller/controllerTemplate.lua, lua/vehicle/controller.lua, lua/vehicle/electrics.lua). Measured: The game's own controller template exports init, reset and updateGFX; controller.lua also dispatches updateFixedStep. electrics.lua sets rpmTacho and computes boost from turboBoost and superchargerBoost, so turboBoost exists as an electrics value.. **Correction:** Start custom controllers from controllerTemplate.lua; turboBoost is a real electrics value.
 
 **Confirmed**
@@ -2797,7 +2794,8 @@ Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 6 confirme
 - JBeam electrics section with customValues and smoothers, since v0.34 ([official docs](https://documentation.beamng.com/modding/vehicle/sections/electrics/))
 - smootherType values exponential, temporal, temporalNonLinear ([official docs](https://documentation.beamng.com/modding/vehicle/sections/electrics/))
 - Inspect electrics with dump(electrics) in console ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/))
-- Any .lua under /vehicles/<name>/lua/ auto-loads for that vehicle ([official docs](https://beamng.com/game/news/blog/first-vehicle-lua-mod))
+- Any .lua under /vehicles/<name>/lua/ auto-loads for that vehicle (game install: lua/vehicle/main.lua). Measured: Game 0.41.0.0 main.lua init(): extensions.loadModulesInDirectory(path .. '/lua', {'controller', 'powertrain', 'energyStorage'}) loads every .lua in the vehicle's lua folder (except those subfolders) as a vehicle extension. The 2014 first-vehicle-Lua-mod blog says the same.
+- Vehicle-folder lua uses callbacks M.onInit / M.onReset / M.updateGFX (game install: lua/vehicle/main.lua). Measured: Game 0.41.0.0: files in vehicles/<v>/lua/ load as vehicle extensions (main.lua init). main.lua then calls extensions.hook('onInit'), extensions.hook('updateGFX', dt) every frame and extensions.hook('onReset') on reset. Nothing calls init or reset on these modules: those are controller hooks (controller.lua). This matches the Vehicle-Specific Bindings docs; the 2014 blog example (init/updateGFX) is outdated.
 - Put most logic in updateGFX(dt), which runs per graphics frame ([BeamNG staff (forum)](https://www.beamng.com/goto/post?id=1107989))
 - A vehicle extension receives the physics step by calling enablePhysicsStepHook() and exporting onPhysicsStep(dt) (game install: lua/vehicle/main.lua). Measured: main.lua defines enablePhysicsStepHook() and an onPhysicsStep(dtPhys) that calls extensionsHook('onPhysicsStep', dtPhys). controller.lua: fixedStepTime = 1/100, so updateFixedStep is 100 Hz.
 
@@ -2876,7 +2874,7 @@ See also: **Roads, AI Navgraph & Traffic Data** (editor workflow, Road Architect
 ## `DecalRoad` essentials
 
 - Each node has 4 values: `[x, y, z, width]`.
-- `renderPriority` sets the draw order where roads overlap. Lower numbers draw on top: the Decal Road Editor page says higher priority renders on top and that lower values mean higher priority. The class page's example values (asphalt `10`, line `20`) point the other way; do not copy them. Official maps do not settle it on their own: on game 0.40.6.0, lane-line materials use a median of 9 and other DecalRoads a median of 6, and on west_coast_usa white lines (mostly 9 to 12) and asphalt DecalRoads (11 or 12) overlap in range. A quick in-game check: two overlapping roads with priorities 1 and 20.
+- `renderPriority` sets the draw order where roads overlap. Docs: lower values draw on top. The Decal Road Editor page says higher priority renders on top and that lower values mean higher priority; the class page's "rendered in descending renderPriority order" means the same (high to low, so the lowest value is drawn last, on top). Only the class page's example values (asphalt `10`, line `20`) conflict, so treat them with care. Official maps do not settle it on their own: on game 0.40.6.0, lane-line materials use a median of 9 and other DecalRoads a median of 6, and on west_coast_usa white lines (mostly 9 to 12) and asphalt DecalRoads (11 or 12) overlap in range. A quick in-game check: two overlapping roads with priorities 1 and 20.
 - `overObjects` projects the road onto `TSStatic` decks when the static mesh's `decalType` allows it.
 - `drivability` `> 0` adds the road to the AI navigation graph (`1.0` = paved, `~0.5` = gravel/dirt, `-1` = visual only, ignored by AI).
 - `improvedSpline`, `smoothness` and `decalBias` smooth the curves and remove Z-fighting over terrain.
@@ -2903,12 +2901,13 @@ See also: **Roads, AI Navgraph & Traffic Data** (editor workflow, Road Architect
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 3 partly right, 10 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 4 partly right, 9 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
 - MeshRoad has full 3D collision; produces no AI data (use DecalRoad or map.json) ([official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § AI / collision). **Correction:** AI part confirmed. The MeshRoad class page does not describe collision, but level guide §3.4 ('Ensure collision is continuous across spans') and §12.2 ('bumps/gaps on bridges' from 'discontinuous MeshRoad collision') show MeshRoad has collision (https://documentation.beamng.com/modding/levels/level_creation/section3/, /section12/). 'Full 3D' is still not documented; verify in game.
 - DecalRoad has no collision; tires ride on terrain/TSStatic ([official docs](https://documentation.beamng.com/modding/levels/level_classes/decalorad/) § Overview)
+- DecalRoad renderPriority: lower numbers draw on top ([official docs](https://documentation.beamng.com/world_editor/tools/decalroad_editor) § Decal Road Editor page, renderPriority; plus install count of DecalRoad renderPriority by material in content/levels/*.zip). **Correction:** Lower values draw on top (editor page; 'rendered in descending renderPriority order' on the class page means the same). Only the class page's example numbers conflict. Confirm with two overlapping roads in game.
 - DecalRoad nodes have 4 values; MeshRoad nodes have 8 (game install: items.level.json DecalRoad objects). Measured: All 257,233 DecalRoad nodes have 4 values. No MeshRoad object occurs in any official level, so the 8-value MeshRoad layout cannot be checked from the install.. **Correction:** Keep the MeshRoad layout as documented, marked as not demonstrated by official levels.
 
 **Confirmed**
@@ -2918,7 +2917,6 @@ Checked claim by claim on 2026-12-12: 3 partly right, 10 confirmed. Anything not
 - MeshRoad has topMaterial, bottomMaterial, sideMaterial and textureLength ([official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § Materials)
 - Normalize MeshRoad node normals to prevent twisted banking ([official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § Normals)
 - Tune breakAngle + widthSubdivisions; MeshRoad ignores object scale ([official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § breakAngle / widthSubdivisions / Scale)
-- DecalRoad renderPriority: lower numbers draw on top ([official docs](https://documentation.beamng.com/world_editor/tools/decalroad_editor) § Decal Road Editor page, renderPriority; plus install count of DecalRoad renderPriority by material in content/levels/*.zip)
 - drivability > 0 adds road to AI graph; 1 = paved, ~0.5 gravel/dirt, -1 = ignored by AI ([official docs](https://documentation.beamng.com/modding/levels/level_classes/decalorad/) § drivability)
 - overObjects projects decal road onto static meshes ([official docs](https://documentation.beamng.com/modding/levels/level_classes/decalorad/) § overObjects)
 - improvedSpline / smoothness / decalBias smooth curves and prevent Z-fighting ([official docs](https://documentation.beamng.com/modding/levels/level_classes/decalorad/) § improvedSpline / smoothness / decalBias)
@@ -2934,7 +2932,7 @@ Checked claim by claim on 2026-12-12: 3 partly right, 10 confirmed. Anything not
 
 ## How it connects
 
-- From the `TerrainBlock` it reads terrain height, slope, normal, possibly lightmap color (unconfirmed: not on the official GroundCover page, and the GroundCover shader in game 0.40.6.0 `shaders/common/foliage.hlsl` lights billboards from the terrain normal with no lightmap input) and the painted terrain `layer` names from **Terrain Materials & Groundmodels**.
+- From the `TerrainBlock` it reads terrain height, slope, normal, terrain lightmap color (the official GroundCover page lists it among the sampled data, but the foliage shader in game 0.40.6.0, `shaders/common/foliage.hlsl`, lights billboards from the terrain normal with no lightmap input, so the lightmap may not affect what you see) and the painted terrain `layer` names from **Terrain Materials & Groundmodels**.
 - For its visuals it uses an alpha-cutout foliage atlas through `material` (`billboardUVs`). It can also scatter `.dae` shapes (`shapeFilename`) exported with **blender5-collada Workflow**.
 
 ## Minimal example
@@ -2979,16 +2977,13 @@ The example is spread over several lines so it is easier to read. Put it on one 
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 partly right, 1 no source found, 4 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 3 partly right, 4 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
 - Per-type arrays billboardUVs, layer, probability, sizeMin, sizeMax, sizeExponent, shapeFilename align by index ([official docs](https://documentation.beamng.com/modding/levels/level_classes/groundcover/) § Per-type fields). **Correction:** Docs show top-level parallel arrays, but install 0.40.6.0 (What Official Content Uses, GroundCover fields) shows all 229 official GroundCover objects carry a 'Types' field and none has these keys at top level. Official saves store per-type data under Types; whether the top-level form loads is unconfirmed.
 - Use shapeFilename + shapeCullRadius for sparse shapes; Forest for trees ([official docs](https://documentation.beamng.com/modding/levels/level_classes/groundcover/) § shapeFilename / shapeCullRadius)
-
-**No source found**
-
-- GroundCover queries lightmap color from terrain ([source](https://documentation.beamng.com/modding/levels/level_classes/groundcover/)). Check in your install: Official docs or staff statement, or an in-game test: paint GroundCover across a terrain area with strong baked shadow and compare billboard colour with and without the shadow caster.
+- GroundCover queries lightmap color from terrain ([official docs](https://documentation.beamng.com/modding/levels/level_classes/groundcover/)). **Correction:** Docs say yes; the installed shader suggests the lightmap may not affect what you see.
 
 **Confirmed**
 
@@ -3065,7 +3060,7 @@ A level (map) is a folder of files under `levels/<name>/`. Use this note when yo
 
 ## Folder layout
 
-- The official guide lists, under `/levels/YourMap/`: `info.json` (metadata, required), `preview.png` (required), `level.json` (level configuration, listed as required), `main/` (scene object files), `art/` (level-specific meshes, textures, materials, prefabs) and `source/` (your editable originals, never packaged) [S1]. Materials live in `main.materials.json` files [S1] (see **main.materials.json (PBR 1.5)**).
+- The official guide lists, under `/levels/YourMap/`: `info.json` (metadata, required), `preview.png` (required), `level.json` (level configuration; §1 does not call it required, and no official level in game 0.41.0.0 has one), `main/` (scene object files), `art/` (level-specific meshes, textures, materials, prefabs) and `source/` (your editable originals, never packaged) [S1]. Materials live in `main.materials.json` files [S1] (see **main.materials.json (PBR 1.5)**).
 - Other common contents: `forest/` (vegetation placements), the terrain files `theTerrain.ter` / `theTerrain.terrain.json`, and `art/terrains`, `art/roads`, `art/decals`, `art/forest`, `art/shapes/...`, `art/prefabs` [S3][S4][S5].
 - Naming: use lowercase_with_underscores and never write absolute paths like `C:\...` into level data [S1].
 - Optional gameplay data sits in the same folder: `map.json` (navgraph fixes), `signals.json`, `*.sites.json`, `facilities/*.facilities.json`, `*.vehGroup.json`, `triggers.json`, and feature folders such as `buslines/`, `dragstrips/`, `driftSpots/`, `crawls/`, `quickrace/`, `camPaths/`, and legacy `scenarios/` [S6]. Missions live outside the level, at `gameplay/missions/<levelName>/<missionType>/<missionName>/` [S6]. More in **Roads, AI Navgraph & Traffic Data**.
@@ -3152,7 +3147,7 @@ A minimal example (written for this note, not taken from the docs):
 - Cross-check every `spawnPoints[].objectname` and `defaultSpawnPointName` against a `SpawnSphere` `name` in the scene files.
 - Grep for `C:\`, `D:\`, `/source`, `/temp` in all level JSON before packaging.
 - Do not rename spawn, waypoint or site names without updating every reference.
-- Section 1 lists `level.json` as required, but no other page documents it. Inspect a vanilla level in the user's install before creating one.
+- Section 1 names `info.json` and `preview.png` as required metadata. It also lists a `level.json` (level configuration) without calling it required, and no other page documents it. No official level in game 0.41.0.0 has a root `level.json`; three (`autotest`, `garage_v2`, `johnson_valley`) still carry `main.level.json`, the older single-file scene tree (a nested `SimGroup` with `childs`), which `main/items.level.json` replaced. Do not create either for a new level.
 
 ## Unconfirmed
 
@@ -3190,7 +3185,7 @@ Checked claim by claim on 2026-12-14: 1 partly right, 21 confirmed. Anything not
 
 **Partly right**
 
-- A level folder contains info.json, preview.png, level.json, main/, art/ and an unpackaged source/ folder. ([official docs](https://documentation.beamng.com/modding/levels/level_creation/section1/))
+- A level folder contains info.json, preview.png, level.json, main/, art/ and an unpackaged source/ folder. ([official docs](https://documentation.beamng.com/modding/levels/level_creation/section1/)). **Correction:** Section 1 names info.json and preview.png as required metadata. It also lists a level.json (level configuration) without calling it required, and no other page documents it. Check a vanilla level before creating one.
 
 **Confirmed**
 
@@ -3318,7 +3313,7 @@ On level load BeamNG merges three sources automatically:
 
 - `nodes` can also be a range string such as `"tunnel_A_1-tunnel_A_10"`. Both ends need the same prefix and a numeric suffix.
 - `oneWay` and `flipDirection`: by default, travel follows the order of the `nodes` array (`A → B → C`). `"flipDirection": true` reverses the legal direction (`C → B → A`) without reordering the authored nodes.
-- `autoJunction: false`: use it on overpasses, tunnels and tight parallel ramps. It stops the graph builder from joining an overpass node to the highway directly underneath. The docs describe it for `map.json` segments, but in official levels (0.40.6.0) it is set on `DecalRoad` objects (236 of them) and on no `map.json` segment, so setting it on the road object is the tested route.
+- `autoJunction: false`: use it on overpasses, tunnels and tight parallel ramps. It stops the graph builder from joining an overpass node to the highway directly underneath. Where the overpass is a `DecalRoad`, set `autoJunction: false` on the road object, as official levels (0.40.6.0) do on 236 roads. For waypoint-only segments in `map.json` there is no road object, so use the documented segment field and check the result with the navgraph debug view (**Hotkeys & Debug Overlays**). That official levels never set it in `map.json` does not show the segment field fails.
 - `autoLanes`, `lanesLeft`, `lanesRight`: `autoLanes` defaults to `true`, and `lanesLeft`/`lanesRight` are only used when `"autoLanes": false`.
 - Other segment fields: `speedLimit` (m/s; `<= 0` = estimated), `type` (e.g. `private`), `gatedRoad`, `hiddenInNavi`.
 - `rightHandDrive` is not a `map.json` field. Set it in the level's `info.json` as `"roadRules": {"rightHandDrive": true}`.
@@ -3341,7 +3336,7 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 4 partly right, 7 confirme
 - map.json nodes reference existing BeamNGWaypoint or DecalRoad node names ([official docs](https://documentation.beamng.com/modding/levels/level_formats/map/) § Node references). **Correction:** Map format page also allows 'other existing navigation nodes' besides BeamNGWaypoint names and DecalRoad-generated nodes (https://documentation.beamng.com/modding/levels/level_formats/map/).
 - lanesLeft is a segment field ([official docs](https://documentation.beamng.com/modding/levels/level_formats/map/) § Segment fields). **Correction:** Example with lanesLeft must also set "autoLanes": false, otherwise lanesLeft is ignored.
 - Missing segment fields not covered: speedLimit, autoLanes, type/gatedRoad/hiddenInNavi ([official docs](https://documentation.beamng.com/modding/levels/level_formats/map/) § Segment fields). **Correction:** Add these fields to the schema list.
-- map.json segments use autoJunction: false for overpasses (game install: 11 map.json files; DecalRoad objects). Measured: map.json has one top-level key, segments; segment keys are nodes, drivability, oneWay, flipDirection, lanesLeft, speedLimit, gatedRoad, lanesRight. autoJunction is not used in any map.json but is set on 236 DecalRoad objects (autoLanes on 203).. **Correction:** Set autoJunction on the DecalRoad object, as official levels do.
+- map.json segments use autoJunction: false for overpasses (game install: 11 map.json files; DecalRoad objects). Measured: map.json has one top-level key, segments; segment keys are nodes, drivability, oneWay, flipDirection, lanesLeft, speedLimit, gatedRoad, lanesRight. autoJunction is not used in any map.json but is set on 236 DecalRoad objects (autoLanes on 203).. **Correction:** When the overpass is a DecalRoad, set autoJunction: false on the road object (official levels do this on 236 roads). For waypoint-only segments in map.json, use the documented segment field and check the result with navgraph debug drawing.
 
 **Confirmed**
 
@@ -3376,7 +3371,7 @@ Roads in a BeamNG map are something to see and drive on, and they also tell the 
 
 - In the Decal Road Editor, hold ALT and left-click to place nodes; release ALT to finish. A new road may stay invisible until you set a Material in the Inspector [S5].
 - Fields: `material`, `nodes` (each `[x, y, z, width]`), `textureLength` (meters per texture repeat), `renderPriority`, `zBias`/`decalBias`, `distanceFade`, `startEndFade`, `overObjects` (project onto meshes, needed for bridges), spline settings `improvedSpline`, `smoothness`, `detail`, `looped`, legacy `breakAngle` [S6].
-- `renderPriority` layering: sources disagree. The class page only says roads draw "in descending priority order", and its examples give asphalt `10` and a line marking `20`, which hints that higher numbers draw on top [S6]. The editor page says higher priority renders on top but also "lower values means higher priority" [S5]. Test in game.
+- `renderPriority` layering: lower values draw on top. The editor page says so directly ("lower values means higher priority") [S5], and the class page's "rendered in descending renderPriority order" means the same, since the lowest value is drawn last [S6]. Only the class page's example numbers (asphalt `10`, line `20`) conflict. Confirm in game with two overlapping roads (see **DecalRoad vs MeshRoad**).
 - Same `renderPriority` on stacked roads causes z-fighting [S1].
 
 ## DecalRoad: AI / navigation fields
@@ -3551,7 +3546,7 @@ Projected surface details (road markings, oil stains, cracks, skid marks, graffi
 
 - Combine decal variations into one texture atlas instead of many separate materials. The official decal data page lists this as a best practice, without giving a performance reason. Atlases are set up through `texRows`/`texCols`/`textureCoords`. Keep the atlas frame count `<= 16`.
 - A decal is fully visible above `fadeStartPixelSize` and hidden below `fadeEndPixelSize`. Tune `clippingAngle` so decals do not stretch down steep curbs and walls, and use cooked `.dds` textures (**Texture Suffixes & DDS Cooking**).
-- Old binary `.decals` files are deprecated. Resave the level to write `*.decals.json`, then delete the old binary `.decals` file.
+- Old binary `.decals` files are deprecated. Resave the level to write `*.decals.json`, reload the level and check that `main.decals.json` holds your decals, and only then delete the old binary `.decals` file (the docs say to remove it after verifying the new output). Keep a backup.
 
 <!-- beamgraph:sources:start -->
 
@@ -3559,12 +3554,13 @@ Projected surface details (road markings, oil stains, cracks, skid marks, graffi
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 partly right, 2 advice (a recommendation, not a checkable fact), 9 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 3 partly right, 2 advice (a recommendation, not a checkable fact), 8 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
 - Zones have priority for overlap; parking spots have street and nightTime flags ([official docs](https://documentation.beamng.com/modding/levels/level_formats/sites/) § Zones / parking tags). **Correction:** priority is a custom field, and street/nightTime are tags; list the other tags.
 - Keep zone/parking names stable once missions, facilities, buslines or vehGroup files reference them ([official docs](https://documentation.beamng.com/modding/levels/level_formats/sites/) § Stable names)
+- Legacy binary .decals deprecated; resave to *.decals.json and delete binary ([official docs](https://documentation.beamng.com/modding/levels/level_formats/decals/) § Legacy binary .decals). **Correction:** Resave, then reload the level and check that main.decals.json holds the decals before deleting the binary .decals file (the docs say to remove it after verifying the new output). Keep a backup.
 
 **Advice (a recommendation, not a checkable fact)**
 
@@ -3580,7 +3576,6 @@ Checked claim by claim on 2026-12-12: 2 partly right, 2 advice (a recommendation
 - *.decals.json (commonly main.decals.json) stores instances grouped by DecalData name with position, normal, tangent, size, frame, UID ([official docs](https://documentation.beamng.com/modding/levels/level_formats/decals/) § .decals.json)
 - Atlas frame count <= 16 ([official docs](https://documentation.beamng.com/modding/levels/level_formats/decals/) § Atlases)
 - Above fadeStartPixelSize fully visible, below fadeEndPixelSize hidden ([official docs](https://documentation.beamng.com/modding/levels/level_formats/decals/) § Fade)
-- Legacy binary .decals deprecated; resave to *.decals.json and delete binary ([official docs](https://documentation.beamng.com/modding/levels/level_formats/decals/) § Legacy binary .decals)
 - *.decals.json, managedDecalData.json, *.sites.json and signals.json structure (game install: level archives). Measured: 21 main.decals.json files and no binary .decals. DecalData keys: material, textureCoordCount, size, fadeStartPixelSize, fadeEndPixelSize, renderPriority, texRows, texCols, frame, randomize, clippingAngle. signals.json keys: controllers, instances, sequences. Sites files include city, facilities, garages and bounds.
 
 <!-- beamgraph:sources:end -->
@@ -3591,7 +3586,7 @@ Checked claim by claim on 2026-12-12: 2 partly right, 2 advice (a recommendation
 
 See also: **World Editor Basics, Scene Objects & Lighting** (TimeOfDay time values, LevelInfo, lights).
 
-Since BeamNG.drive v0.39, outdoor level lighting is built around one `TimeOfDay` object and one `ScatterSky` object, and the docs describe it as calibrated against JSON sky profiles that `core_celestial` loads. Most levels can leave the profile unset and use the built-in Earth defaults; no official level in 0.40.6.0 sets its own profile (see below).
+Outdoor level lighting has long used one `TimeOfDay` and one `ScatterSky` object (both Torque3D classes). Since BeamNG.drive v0.39 they drive a physically based sky and night sky, which the docs describe as calibrated against JSON sky profiles that `core_celestial` loads. Most levels can leave the profile unset and use the built-in Earth defaults; no official level in 0.40.6.0 sets its own profile (see below).
 
 ## What `TimeOfDay` and `ScatterSky` each do
 
@@ -3625,16 +3620,16 @@ These steps help avoid blown-out skies and broken night lighting.
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 partly right, 11 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 3 partly right, 10 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
+- Modern sky/lighting model (TimeOfDay + ScatterSky + celestial profiles) starts with v0.39 ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-39) § Graphics / Sky). **Correction:** TimeOfDay and ScatterSky are long-standing Torque3D classes. What v0.39 added is the physically based sky and night sky they now drive, calibrated by celestial profiles.
 - Tune exposure first; large EV offsets break calibrated balance with vehicle emissiveIntensityNits headlights ([official docs](https://documentation.beamng.com/modding/lighting/sky/) § Exposure). **Correction:** Drop the headlight emissiveIntensityNits link (unsourced).
 - Legacy pre-0.39 day-sky fields may appear in old levels; author against modern fields ([official docs](https://documentation.beamng.com/modding/levels/level_classes/skyweather/) § Legacy fields). **Correction:** Older ScatterSky fields are not limited to old saves: in game 0.40.6.0 all 19 official ScatterSky objects carry mieScattering and ambientScale and none writes an atmo* field (install, What Official Content Uses (game 0.40.6.0)). Docs (https://documentation.beamng.com/modding/levels/level_classes/skyweather/) still name the atmo* fields as the current authoring controls.
 
 **Confirmed**
 
-- Modern sky/lighting model (TimeOfDay + ScatterSky + celestial profiles) starts with v0.39 ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-39) § Graphics / Sky)
 - TimeOfDay holds time, latitude, longitude, date, UTC offset and optional celestialProfile ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tod/) § Fields)
 - ScatterSky renders scattering, sky ambient, celestial bodies, night sky, debug overlays ([official docs](https://documentation.beamng.com/modding/levels/level_classes/skyweather/) § ScatterSky)
 - Only azimuth and elevation are networked ScatterSky fields ([official docs](https://documentation.beamng.com/modding/levels/level_classes/skyweather/) § Networked fields)
@@ -3666,7 +3661,7 @@ Static 3D level assets are either `TSStatic` objects (individual scene objects) 
 ## `TSStatic` fields
 
 - `shapeName` is the full VFS path to the model, usually the `.dae` exported with **blender5-collada Workflow** (`.cdae` and `.dts` are also accepted).
-- `collisionType`: leave it at the default collision mesh (a low-poly `Colmesh-1` inside the `.dae`). Official levels (0.40.6.0) set this field on only about 4% of `TSStatic` objects, and the only values written are `"Visible Mesh Final"` and `"None"`. The string `"Collision Mesh"` never appears in a level file because it is the default. `"Visible Mesh"` on high-poly props costs a lot of frame time (**Performance & Optimization Checklist**).
+- `collisionType`: the docs list `"Collision Mesh"` as the recommended setting (a low-poly `Colmesh-1` inside the `.dae`). Official levels (0.40.6.0) set this field on only about 4% of `TSStatic` objects, and the only values written are `"Visible Mesh Final"` and `"None"`. `"Collision Mesh"` never appears in a level file, presumably because it is the default, so leaving the field out or writing it should give the same result. `"Visible Mesh"` on high-poly props costs a lot of frame time (**Performance & Optimization Checklist**).
 - `playAmbient: true` plays a looping Collada `ambient` animation track. Animated `TSStatic` objects become process-enabled and leave the static shape manager's batched path.
 
 ## How the forest system is organised
@@ -3706,19 +3701,17 @@ A level normally has one `Forest` object (`"name": "theForest"`) in `items.level
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 5 partly right, 7 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
-
-**Contradicted**
-
-- TSStatic should set collisionType "Collision Mesh" (game install: TSStatic objects in items.level.json and *.prefab.json). Measured: 81,964 TSStatic objects; collisionType is written on about 4% of them and the only values are "Visible Mesh Final" (2,076) and "None" (1,895). The string "Collision Mesh" appears in no level file.. **Correction:** Omit the field for the default collision mesh.
+Checked claim by claim on 2026-12-12: 7 partly right, 6 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
 - Forest Editor saves one .forest4.json per ForestItemData internalName ([official docs](https://documentation.beamng.com/modding/levels/level_classes/forest/) § Saving). **Correction:** Editor writes one file per item type on save; the loader accepts any file name/grouping under forest/.
 - ForestItemData example includes field "radius": 2.5 alongside mass, rigidity, windScale, trunkBendScale, branchAmp, detailAmp, detailFreq ([official docs](https://documentation.beamng.com/modding/levels/level_formats/forest/) § managedItemData fields table). **Correction:** The forest format page does not list 'radius' for ForestItemData, but the Forest Editor page (https://documentation.beamng.com/world_editor/tools/forest_editor/, Meshes section) lists it as 'Radius used during placement to ensure items are not crowded'. Keep it as an editor placement field; add tightnessCoefficient/dampingCoefficient.
+- TSStatic collisionType should be "Collision Mesh"; "Visible Mesh" on high-poly props is expensive ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tsstatic/) § collisionType). **Correction:** Docs: Collision Mesh is the recommended setting, Visible Mesh is expensive, None suits decorative props. Official levels omit the field (presumably because Collision Mesh is the default, so the effect is the same).
 - shapeName is full VFS path to the .dae ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tsstatic/) § shapeName). **Correction:** Mention .cdae/.dts are also accepted.
 - playAmbient: true plays a Collada 'ambient' animation; animated TSStatics cannot be merged into static batches ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tsstatic/) § playAmbient / static rendering). **Correction:** Say: animated statics leave the batched static shape manager path (not 'merged').
 - Biome tools scatter by terrain material, slope, elevation and grayscale density masks ([official docs](https://documentation.beamng.com/world_editor/tools/biome_tool/) § Parameters). **Correction:** Remove 'elevation' and 'grayscale'; list Layer Material, Layer Mask, Slope Influence/Range, border brushes.
+- TSStatic should set collisionType "Collision Mesh" (game install: TSStatic objects in items.level.json and *.prefab.json). Measured: 81,964 TSStatic objects; collisionType is written on about 4% of them and the only values are "Visible Mesh Final" (2,076) and "None" (1,895). The string "Collision Mesh" appears in no level file.. **Correction:** Docs recommend Collision Mesh; official levels omit the field, which presumably gives the same default. Either works; omit it to match official files.
 
 **Confirmed**
 
@@ -3726,7 +3719,6 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 5 partly right, 7 confirme
 - managedItemData.json lives at levels/<map>/art/forest/managedItemData.json, keyed by item name, class ForestItemData ([official docs](https://documentation.beamng.com/modding/levels/level_formats/forest/) § managedItemData.json)
 - Deprecated *.forest and *.forest.json formats log deprecation warnings; resave and delete ([official docs](https://documentation.beamng.com/modding/levels/level_classes/forest/) § Deprecated formats)
 - Usually one Forest object named theForest; its transform does not move forest items ([official docs](https://documentation.beamng.com/modding/levels/level_classes/forest/) § Forest object)
-- TSStatic collisionType should be "Collision Mesh"; "Visible Mesh" on high-poly props is expensive ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tsstatic/) § collisionType)
 - Collision mesh inside the .dae must be named Colmesh-1 ([official docs](https://documentation.beamng.com/modding/levels/export_dae/) § Collision mesh)
 - *.forest4.json lines use type, pos, rotationMatrix (9) and a single scale number (game install: 1,081 *.forest4.json files (first 200 lines each)). Measured: Every sampled line has pos (3 values), rotationMatrix (9), type and scale (number); nearly all also have ctxid. 3 legacy *.forest.json files remain. ForestItemData fields in managedItemData.json include windScale, branchAmp, detailAmp, detailFreq, trunkBendScale, tightnessCoefficient and rigidity.
 
@@ -3977,7 +3969,7 @@ The World Editor is BeamNG's in-game tool for building and changing levels. This
 - Edit options: toggle driving in the editor, world/local gizmo, grid snap, rotate snap, terrain snap [S1].
 - Edit modes: Object Select, Create Object, Camera Path, Decal, Forest, Mesh Road, Particle, River, Decal Road, Terrain Tools; each lists its shortcuts in the bottom bar. Camera speed and Time Of Day sliders sit on the far right [S1].
 - Ctrl+click a field or slider to type a value [S1].
-- Saving (BeamNG staff, 2020): a level is a folder; use "Save Level". Edits to a shipped map are saved under the user folder's `levels/<name>/`, only changed files are written, and they override the originals; delete them to restore the default [S2].
+- Saving (BeamNG staff, 2020): a level is a folder; use "Save Level". Edits to a shipped map are saved under the user folder's `levels/<name>/`, only changed files are written, and they override the originals; delete them to restore the default [S2]. The File menu in game 0.40.6.0 and 0.41.0.0 has New Level (`Ctrl+N`), Open Level (`Ctrl+O`) and Save Level (`Ctrl+S`); Save Level As is commented out in `lua/ge/extensions/editor/mainMenu.lua` (see **Level Folder Anatomy & info.json**).
 - Windows include Scene Tree, Inspector, Asset Browser, Material Editor, Level Validator, Sites Editor, Vehicle Groups Manager [S3].
 - Level Validator: "Find issues with the level" lists floating objects/forest items, duplicates and material errors [S4].
 
@@ -3996,7 +3988,7 @@ The World Editor is BeamNG's in-game tool for building and changing levels. This
 
 ## Prefabs
 
-- Formats `.prefab` and `.prefab.json`; the editor page recommends `.prefab` [S10]. Sources disagree in practice: official levels in game 0.40.6.0 ship 146 `*.prefab.json` files (**What Official Content Uses (game 0.40.6.0)**). Prefer `.prefab.json` to match shipped content.
+- Formats `.prefab` and `.prefab.json`; the editor page recommends `.prefab` [S10]. Sources disagree in practice: official levels in game 0.40.6.0 ship 146 `*.prefab.json` files (**What Official Content Uses (game 0.40.6.0)**). Both formats load. Either is fine; pick one and keep it consistent.
 - Create: select the objects, use Put Into New Group, then right-click the group and choose Pack Prefab (grouping first avoids a position offset). Unpack to edit, re-pack to save the prefab file; packed prefabs are saved with the level [S10].
 - Load: in the Asset Browser, right-click the file and choose Spawn Prefab at Origin [S10].
 
@@ -4035,10 +4027,6 @@ The World Editor is BeamNG's in-game tool for building and changing levels. This
 - Use `startTime` (0 to 1, 0 = noon), never wall-clock hours.
 - For new lights write `intensity` + `intensityUnit`, not `brightness`.
 - For TSStatic, check that the `shapeName` file exists in the mod or game (`.dae` or `.cdae`).
-
-## Unconfirmed
-
-- Exact File-menu labels in 0.40 ("Save Level", any "New Level"): the overview page only says File handles open/load/save [S1]; the staff answer is from 2020 [S2].
 
 ## Sources
 - [S1] World Editor Overview: https://documentation.beamng.com/world_editor/overview/ (official)
@@ -4123,7 +4111,7 @@ See also: **User Folder, Mods Manager & Troubleshooting** (Safe Mode, Clear Cach
 | "Spaghetti" stretched vertices | Mesh vertices lie outside their assigned JBeam `[group]:`, or the node group spans detached parts. | Cover the mesh with at least 3 non-collinear nodes (docs) in a dedicated node `group`; 4 non-coplanar nodes is a rule of thumb. |
 | Vehicle explodes or jitters on spawn | `beamSpring`/`beamDamp` too high for `nodeWeight`, zero-length beams, or `torsionbars` whose lever angle is far from 90° (the docs say stability drops the further it is from 90°). | Test in zero gravity and cycle the physics skeleton debug modes with `Ctrl+B` (one is beam stress). Look for zero-length beams: the docs list no message, but game 0.40.6.0 logs a warning "zero size beam between nodes" (`jbeam.pushToPhysics`) when both nodes sit at the same position, and an error "beam has same node at both ends" (the beam is then disabled) from `lua/vehicle/jbeam/stage2.lua`. Then lower spring/damp or raise `nodeWeight`. |
 | Torsionbar or rail does not detach when the part breaks | `breakGroup` does not break `torsionbars`, `torsionHydros` or `rails` directly. | Add a zero-spring dummy beam (`breakGroupType: 1`) between 2 consecutive nodes of the torsionbar or rail (**Hydros, Torsionbars & Deformation**). |
-| Vehicle spawns in the passenger seat / won't drive (v0.40+) | The driver seat is not marked on its occupant slot. The game Lua (0.40.6.0) gives every unmarked seat "passenger" permission, blocks driving input in it, and seats the player in `FL`/`FR` or the nearest free seat when no seat is marked as driver. | Set `$isDriver` on the driver's `seat_occupant` slot (**Occupant Slots & Split-Screen**). |
+| Vehicle spawns in the passenger seat / won't drive (v0.40+) | The driver seat is not marked on its occupant slot. The game Lua (0.40.6.0) gives every unmarked seat "passenger" permission, blocks driving input in it, and seats the player in `FL`/`FR` or the nearest free seat when no seat is marked as driver. | Set `$isDriver` to `"LHD"` or `"RHD"` on the driver's `seat_occupant` slot (**Occupant Slots & Split-Screen**). |
 | Spawn instability with duplicate seats (unconfirmed, not in the docs or patch notes) | Unclear. Reusing one seat part in the driver and passenger slots is normal: 71 official `.pc` files do it (game 0.40.6.0). Two occupant slots with the same seat ID do log "Duplicate occupant slot id". | Give every seat a unique `$seatID`, then test the config with and without the extra seat (**Vehicle Configs (.pc & info.json)**). |
 | GPU VRAM OOM crash on Intel D3D12 (v0.39.3+) | Known issue listed in the v0.39.3 notes: some Intel D3D12 drivers use excessive VRAM. | Temporary workaround, not a fix: switch the renderer to Vulkan or D3D11 in Graphics settings. |
 | Mod doesn't appear in the Vehicle/Level Selector | An extra wrapper folder inside the ZIP (`my_mod/vehicles/...`), or the mod was placed in the deprecated `0.36` folder. | Make sure the game's top-level folders (`vehicles/`, `levels/`, `art/`, `lua/`, `ui/` ...; full list in **Packing & Shipping a Mod**) sit at the ZIP root, and that the zip is installed unextracted in `.../BeamNG/BeamNG.drive/current/mods/` (**Mod Folder Anatomy & VFS**). |
@@ -4152,7 +4140,7 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 5 partly right, 4 confirme
 
 **Partly right**
 
-- Vehicle spawns in passenger seat / won't drive (v0.40+) due to missing driver-seat occupant metadata (game install: lua/common/jbeam/sections/occupantSlots.lua, lua/ge/extensions/gameplay/seatOccupants.lua, common.zip occupant_generic.jbeam). Measured: $isDriver sets a slot to driver permission; others default to passenger. Driving input is blocked in a passenger seat. With no driver slot the game picks FL/FR, else nearest free seat.. **Correction:** Missing $isDriver makes every seat a passenger seat, so the vehicle cannot be driven. The player lands in a passenger seat only when no seat has ID FL/FR (by drive side) and the nearest free seat is a passenger seat.
+- Vehicle spawns in passenger seat / won't drive (v0.40+) due to missing driver-seat occupant metadata (game install: lua/common/jbeam/sections/occupantSlots.lua, lua/ge/extensions/gameplay/seatOccupants.lua, common.zip occupant_generic.jbeam). Measured: $isDriver sets a slot to driver permission; others default to passenger. Driving input is blocked in a passenger seat. With no driver slot the game picks FL/FR, else nearest free seat.. **Correction:** The v0.40 notes say only the driver's seat occupant can drive and that the driver's seat is marked with $isDriver set to LHD or RHD. Without it the vehicle cannot be driven from that seat's camera (occupant docs). The player lands in a passenger seat only when no seat has ID FL/FR (by drive side) and the nearest free seat is a passenger seat.
 - Spaghetti stretched vertices: enclose mesh with >=4 non-coplanar nodes ([official docs](https://documentation.beamng.com/modding/vehicle/intro_jbeam/common_issues)). **Correction:** At least 3 non-collinear nodes (docs); 4 non-coplanar is a rule of thumb.
 - Test with Beam Stress debug (Ctrl+B) ([official docs](https://documentation.beamng.com/modding/input/default-keyboard-bindings/)). **Correction:** Ctrl+B cycles physics skeleton modes (one is beam stress).
 - items.level.json fails if wrapped in [...] or multi-line; subfolder SimGroup requires matching name in parent ([official docs](https://documentation.beamng.com/modding/levels/level_formats/items/)). **Correction:** An invalid line is skipped and logged; don't claim the entire file fails.
@@ -4233,7 +4221,7 @@ Changes:
 
 Repair checklist for v0.40:
 
-1. Put the vehicle-level `occupantSystem` section in the body/frame JBeam (not root `main`, since v0.40.4). `occupantSlots` sections belong only in `occupant_generic` files. Each seat gets a `seat_occupant` slot, and the driver seat is marked with `$isDriver` (**Occupant Slots & Split-Screen**). Reports that the vehicle spawns in the passenger seat without it come from the community and are not documented.
+1. Put the vehicle-level `occupantSystem` section in a part that is always loaded. The docs use the vehicle's main JBeam; vanilla 0.40.6.0 has it in body/frame parts (v0.40.4 moved it there to keep old mods working). `occupantSlots` sections belong only in `occupant_generic` files. Each seat gets a `seat_occupant` slot, and the driver seat is marked with `$isDriver` (**Occupant Slots & Split-Screen**). The v0.40 notes say only the driver's seat occupant can drive, and that the driver's seat is marked with `$isDriver` set to `LHD` or `RHD`.
 2. Replace custom legacy Lua scripts for parking brake, ESC and headlight clicks with standard `triggers2` hooks (**Flowgraph & Missions**).
 3. If your custom license plate textures compensated for darkened output, re-check them under the v0.40.4+ sRGB rendering.
 
@@ -4299,14 +4287,14 @@ See also: **Packing & Shipping a Mod**, **Mod Repository Submission & Rules** (n
 - [ ] No zero-length beams, unused orphan nodes, or overly stiff springs that cause micro-jitter.
 - [ ] `pressureWheels` disables the expensive `triangleCollision` on standard street tires, and the assembled wheel uses `numRays: 16`. The docs ask for an even count from `10` to `20`. In the game's wheel builder an odd count only stops hubcaps from being generated, and official hub and brake parts carry odd values that are merged into the wheel.
 - [ ] Multi-axle trailers disable unnecessary `selfCollision` and inner-dually `hubSide*TriangleCollision` flags.
-- [ ] `vlua` logic lives in `updateGFX(dt)` unless it really needs to run on every physics step. The official Virtual Machines page says vehicle physics steps at 2000 Hz (`onPhysicsStep`); that a controller's `updateFixedStep(dtSim)` runs at the same rate comes only from a forum post.
+- [ ] `vlua` logic lives in `updateGFX(dt)` unless it really needs to run on every physics step. The official Virtual Machines page says vehicle physics steps at 2000 Hz (`onPhysicsStep`). A controller's per-step hook is `update(dt)`; its `updateFixedStep(dt)` runs at 100 Hz (`BG-LUA-004`, measured in `controller.lua`).
 
 ## Levels and 3D geometry
 
-- [ ] `TSStatic` buildings and props collide through a simplified `Colmesh-1` hull (the default when `collisionType` is not set). Avoid `"Visible Mesh"`/`"Visible Mesh Final"` on detailed props, and use `"None"` for decoration.
+- [ ] `TSStatic` buildings and props collide through a simplified collision hull. The docs list `collisionType: "Collision Mesh"` as the recommended setting; official files usually omit the field, which in game 0.40.6.0 uses the shape's collision meshes (`Colmesh-*`, an install observation, not a docs statement). Avoid `"Visible Mesh"`/`"Visible Mesh Final"` on detailed props, and use `"None"` for decoration.
 - [ ] Repeated vegetation, rocks and scatter use the `Forest` system (`*.forest4.json`) instead of thousands of individual `TSStatic` entries.
 - [ ] Detailed meshes include screen-size LODs inside the `.dae`. Official level meshes use the `_a<N>` suffix on LOD nodes (for example `_a1000`, `_a400`, `_a90`): measured on game 0.40.6.0, 7,360 node names in 4,855 level `.dae` files. The same files also contain `start01`, `detail<N>` and `nulldetail` nodes.
-- [ ] Non-animated `TSStatic` props can be rendered through the Static Shape Manager (batching). Keeping `playAmbient: false` is a common habit, but the docs don't tie batching to it.
+- [ ] Batching through the Static Shape Manager needs `dynamic: false` and no playing `ambient` animation. `playAmbient: true` on a shape with an `ambient` sequence takes it off the batched path (TSStatic docs).
 
 <!-- beamgraph:sources:start -->
 
@@ -4314,19 +4302,19 @@ See also: **Packing & Shipping a Mod**, **Mod Repository Submission & Rules** (n
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 3 partly right, 5 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 4 partly right, 4 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
 - RGB data.png -> BC7 is a 4x VRAM penalty ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle-art/optimization/materials-and-meshes/)). **Correction:** State it as 2x to 4x and cite both pages; the fix (save grayscale or use *.dataR.png) is the same either way.
 - Bundle cooked .dds in release ZIP while materials reference .png ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/)). **Correction:** Ship DDS instead of (not alongside) the PNGs.
-- Non-animated TSStatic with playAmbient false is batched by the Static Shape Manager ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tsstatic/))
+- TSStatic uses collisionType 'Collision Mesh' (not 'Visible Mesh') ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tsstatic/)). **Correction:** Collision Mesh is the docs' recommended setting; official levels omit the field (same effect if it is the default). Colmesh-1 naming needs a separate source.
+- Non-animated TSStatic with playAmbient false is batched by the Static Shape Manager ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tsstatic/)). **Correction:** Batching through the Static Shape Manager needs dynamic false and no playing ambient animation: playAmbient true on a shape with an ambient sequence makes the object process-enabled and takes it off the batched path.
 
 **Confirmed**
 
 - Grayscale *.data.png / *.dataR.png cook to BC4; RGB *.data.png cooks to BC7 ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/))
 - Power-of-two, >=16x16; each resolution step multiplies VRAM by 4x; avoid unnecessary 4K ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/))
-- TSStatic uses collisionType 'Collision Mesh' (not 'Visible Mesh') ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tsstatic/))
 - LODs named _a400, _a200, _a50 inside the .dae (game install: content/levels/*.zip: node names in 4,855 .dae files). Measured: 7,360 node names end in _a<N> (e.g. _a1000, _a400, _a180, _a90). The same files also have start01, detail<N> and nulldetail nodes.
 - Physics runs at 2000 Hz
 
@@ -4345,8 +4333,8 @@ Minimal starter files to copy into a new mod. The UI, script and translation sta
 
 - `Starter - Minimal Vehicle Part.jbeam`: `slots2`, `flexbodies`, and scoped `nodes`/`beams`/`triangles` with correct scope resets (**JBeam Anatomy & Slots**).
 - `Starter - PBR 1.5 Paint & Lights.materials.json`: 2-layer paint with an unmasked base, `metallicFactor: 1`/`clearCoatFactor: 1`, and a pair of v0.39+ light materials using `emissiveIntensityNits` (**main.materials.json (PBR 1.5)**).
-- `Starter - Vehicle Lua Electrics.lua`: a safe `vlua` module with `init`/`reset`/`updateGFX` that publishes custom `electrics.values` (**Vehicle Lua (vlua) & Electrics**).
-- `Starter - Vehicle Config.pc`: a Format 2 `.pc` configuration with `parts`, `$vars` and the 3-slot `paints` (**Vehicle Configs (.pc & info.json)**).
+- `Starter - Vehicle Lua Electrics.lua`: a safe `vlua` module with `onInit`/`onReset`/`updateGFX` (the hooks the game calls for files in `vehicles/<name>/lua/`) that publishes custom `electrics.values` (**Vehicle Lua (vlua) & Electrics**).
+- `Starter - Vehicle Config.pc`: a Format 2 `.pc` configuration with `parts`, `$vars` and the 3-slot `paints` (**Vehicle Configs (.pc & info.json)**). Its tire pressures (30) are psi: each `$var` must fall inside the range your vehicle's `variables` section defines.
 - `Starter - Skia License Plate.sktemplate.json` and `Starter - License Plate Part.jbeam`: a `version: 3` Skia plate template and its `licenseplate_design_2_1` part (**Skins, Dynamic Decals & License Plates**).
 
 ## UI, script and translation starters
@@ -4378,7 +4366,7 @@ Templates to copy for level files. They follow BeamNG's line-delimited JSON and 
 {"class":"TSStatic","name":"garage_01","position":[14,22,100],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":[1,1,1],"shapeName":"/levels/my_map/art/shapes/garage_01.dae"}
 ```
 
-The `TSStatic` line leaves out `collisionType`, as most official `TSStatic` objects do. Where official level and prefab files in game 0.40.6.0 set it, the value is `Visible Mesh Final` or `None` (**What Official Content Uses (game 0.40.6.0)**). Leaving it out gives the default collision mesh. The string `Collision Mesh` appears in no official level file.
+The `TSStatic` line leaves out `collisionType`, as most official `TSStatic` objects do. Where official level and prefab files in game 0.40.6.0 set it, the value is `Visible Mesh Final` or `None` (**What Official Content Uses (game 0.40.6.0)**). Leaving it out presumably gives the default collision mesh. The docs list `"Collision Mesh"` as the recommended setting and it is fine to write it; official level files simply never do.
 
 ## 2. `MeshRoad` object with 8 values per node (one line in `items.level.json`)
 ```json
@@ -4414,7 +4402,7 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 3 confirmed. Anything not 
 
 **Contradicted**
 
-- Starter SpawnSphere / TSStatic lines include rotationMatrix, collisionType 'Collision Mesh' ([official docs](https://documentation.beamng.com/modding/levels/level_formats/items/) § Examples). **Correction:** The starter snippets no longer set collisionType. Official levels never write 'Collision Mesh'; TSStatic collides through Colmesh-1 by default and only 'Visible Mesh Final' or 'None' appear (install 0.40.6.0, G-install-003).
+- Starter SpawnSphere / TSStatic lines include rotationMatrix, collisionType 'Collision Mesh' ([official docs](https://documentation.beamng.com/modding/levels/level_formats/items/) § Examples). **Correction:** The starter snippets no longer set collisionType. Official levels never write 'Collision Mesh' (it is presumably the default); only 'Visible Mesh Final' or 'None' appear. Writing 'Collision Mesh', the docs' recommended value, is fine too.
 
 **Confirmed**
 
@@ -4468,7 +4456,7 @@ The one failed check was in the BeamGraph arm, task 5. The agent wrote a control
 
 ## Case Study: Linting a Published Add-On Mod
 
-BeamGraph's linter was first written against a self-contained example kart. This is its first run on a real, published add-on mod: Pillar Pod Digital Gauges by likeBloodMoon (commit `cc94e11`, 2026-12-13), checked against the index of game 0.40.6.0.
+BeamGraph's linter was first written against a self-contained example kart. This is its first run on a real, published add-on mod: Pillar Pod Digital Gauges by likeBloodMoon (commit `cc94e11`, 2026-12-13), checked against the index of game 0.40.6.0. The results below are from the linter as of 2026-12-13. Checks for electrics names and for the base vehicle's mesh names were added afterwards (see **Local Vehicle Data (beamgraph CLI)**), so the two mesh warnings and the missed electrics fault would come out differently today; the fault-injection table has not been re-run since.
 
 ## The mod
 
@@ -4534,20 +4522,20 @@ None of these checks existed before this run. Each was added because this mod ne
 - `$variables` must be defined
 - `actionsEnabled` ids are compared with the mod's interaction maps
 
-Re-running all 125 official vehicle folders with the new checks gives 12 errors in 7 folders. Six are unresolved node references, and six are official parts that list a controller file the game does not ship.
+Re-running all 125 official vehicle folders with the new checks gave 12 errors in 7 folders on 2026-12-13. Six were unresolved node references, and six were official parts that list a controller file the game does not ship. After the warning review on 2026-12-14 the same run gave 10 error lines (**Linter Findings on Official Content (game 0.40.6.0)**).
 
 ## Limits
 
 - Static only. Nothing here says the gauges display correctly or the screens work in game.
-- Electrics names, Lua code and HTML are not checked.
-- Base-vehicle mesh names are not in the index, so a misspelt mesh is only a warning.
+- At the time of this run, electrics names, Lua code and HTML were not checked. Electrics names are checked now (as warnings); Lua code and HTML still are not.
+- At the time of this run, base-vehicle mesh names were not in the index, so a misspelt mesh was only a warning. The index holds them now.
 - One mod is one data point. Mods with their own nodes and beams exercise other checks.
 
 ---
 
 ## Dogfood Mod Audit (`beamgraph_kart.zip`)
 
-We wanted to know whether BeamGraph (originally v1.2.0) and `agent-pack/` can guide an AI agent to produce a clean BeamNG.drive vehicle mod from scratch. To test it, we generated a complete drop-in vehicle mod (`examples/beamgraph_kart.zip`) strictly from BeamGraph's rules and audited it with `scripts/lint_mod.py` plus a physics/geometry checker.
+We wanted to know whether BeamGraph (originally v1.2.0) and `agent-pack/` can guide an AI agent to produce a clean BeamNG.drive vehicle mod from scratch. To test it, we generated a complete drop-in vehicle mod (`examples/beamgraph_kart.zip`) strictly from BeamGraph's rules and audited it with `scripts/lint_mod.py` plus a physics/geometry checker. The zip is a source example for `mods/unpacked/` use: it holds the source `.png` textures and no cooked `.dds`, so do not upload it as it is. A release zip ships the cooked DDS files instead (see **Texture Suffixes & DDS Cooking**). Its emissive maps were renamed to `.color.png` on 2026-12-15 to match official content.
 
 ## Bugs caught and fixed during the test loop
 
@@ -4639,13 +4627,13 @@ So a part never needs to contain every node it mentions. Names are resolved afte
 | A row with `optional` set is skipped quietly when one of its nodes is missing | `links.lua` | Use `{"optional": true}` for beams to nodes that only exist with another part (official 0.40.6.0 files use it about 11,400 times: 9,822 in `beams`, the rest in `props`, `triangles`, `torsionbars` and `triggers2`) |
 | `numRays` defaults to `10`; a wheel with `numRays` `0` is not built; hubcaps are only generated when `numRays` is even | `sections/wheels.lua`, `wheelTypes/hubWheels.lua` | Even is required for hubcaps, not for the wheel itself |
 | `hubcapOffset` and `hubcapWidth` are both read | `wheelTypes/hubWheels.lua` | Both are real keys |
-| With no `controller` section at all, the game adds `dummy` | `lua/vehicle/controller.lua` | Props need no controller; a drivable vehicle still needs `vehicleController` |
+| With no `controller` section at all, the game adds `dummy` | `lua/vehicle/controller.lua` | Props need no controller; vehicles with an engine or gearbox must declare `vehicleController` (BG-JBEAM-001), and other drivable vehicles should (BG-JBEAM-002) |
 | `vehicleController` is relocated to `vehicleController/vehicleController` | `lua/vehicle/controller.lua` | The name in JBeam stays `vehicleController` |
 | Occupant slots are read from the `occupantSlots` section, with duplicate ids logged as errors | `sections/occupantSlots.lua` | The section lives in the game's `occupant_generic` part; vehicles enable `occupantSystem` and offer `seat_occupant` slots |
 
 ## Writing a controller
 
-`lua/vehicle/controller/controllerTemplate.lua` is the game's own starting point. It exports `init`, `reset` and `updateGFX`. `controller.lua` also calls `updateFixedStep` on controllers that provide it. Read the template before writing a controller, and reuse the helpers BeamNG names in its note: `lua/common/utils.lua`, `lua/common/mathlib.lua` and `lua/ge/ge_utils.lua`. The game runs LuaJIT (Lua 5.1).
+`lua/vehicle/controller/controllerTemplate.lua` is the game's own starting point. It exports `init`, `reset` and `updateGFX`. `controller.lua` also calls `update(dt)` on every physics step (2000 Hz) and `updateFixedStep(dt)` at 100 Hz on controllers that export them (BG-LUA-004). Read the template before writing a controller, and reuse the helpers BeamNG names in its note: `lua/common/utils.lua`, `lua/common/mathlib.lua` and `lua/ge/ge_utils.lua`. The game runs LuaJIT (Lua 5.1).
 
 ## Electrics names
 
@@ -4716,13 +4704,21 @@ So a part never needs to contain every node it mentions. Names are resolved afte
 ## What the index can and cannot resolve
 
 - Resolved through the index now: part names, node ids, node groups, material names, slot types, variables, controller files, mesh names and powertrain device names of the base vehicle and of `vehicles/common`.
-- Not in the index: action names, rail names, the maps that materials use, and electrics names. Rules that need them stay warnings for mods and are silent for official archives.
-- Electrics names are not checked at all. The game creates them in Lua at run time, and the index stores no list of them. A check of `glowMap` keys, prop `func` values or controller rows would need the extractor to collect the names that `lua/vehicle/electrics.lua`, the controllers and the powertrain devices assign.
+- Not in the index: action names, rail names and the maps that materials use. Rules that need them stay warnings for mods and are silent for official archives.
+- Electrics names come from `_ref/electrics.json`. Unknown names in `props` (`func`), `glowMap` (`simpleFunction`) and `hydros` (`inputSource`) are warnings for mods; the check is off for official archives and for mods whose Lua uses computed keys.
 - Mesh names are only as complete as the mesh files. A `.cdae` that ships without its `.dae` cannot be read. `lint-vanilla` prints how many mesh names it could not check for that reason.
 
 ## After the review
 
 Measured on the same install on 2026-12-14, after the changes: 10 error lines and 1,521 warning lines across the 125 official vehicle archives, with 118 archives free of errors. Before the review the same run gave 12 error lines and 4,517 warning lines. The errors are the same leftovers in official files as before: unresolved node references in three vehicles, and parts in four vehicles that list a controller file the game does not ship. 921 references were resolved through another official vehicle and are no longer reported. The new mesh check reports 68 flexbody or prop meshes that no `.dae` of the vehicle or of `vehicles/common` defines. All 373 official `.dae` files could be read, so none of the mesh results rest on cached files.
+
+## Game 0.41.0.0 (2026-12-15)
+
+The same run on game 0.41.0.0 covers 127 official vehicle archives (the Starlander and the car crusher are new). The tool now prints findings, including the ones a report summarises as "N more", so its totals are not comparable with the 0.40.6.0 line counts above.
+
+- 17 errors and 3,041 warnings, 119 archives free of errors. The errors are the same kinds of leftover as before: 10 unresolved node references (`atv`, `nine`, and new ones in a `pickup` flatbed cargo part) and 7 parts that list a controller file the game does not ship (now also `containerTrailer`, which lists `braking/absClassic`).
+- 0.41 made one linter rule wrong. Official vehicles no longer ship a material for most of their `glowMap` keys, because the game generates those (glowMaps docs). Before the fix, about 1,400 Collada slots named like a `glowMap` key were reported as "no matching mapTo" (0.40.6.0 had 137 such warnings). `lint_mod.py` now treats every `glowMap` key of the mod as a defined material, which removed 1,237 warnings.
+- `verify-rules`: 27 of 33 checks hold (26 on 0.40.6.0). The six that do not are the ones the vault already explains: odd `numRays` placeholders in hub and brake parts, the removed `beamSpring` ratio rule, `slots` tables with a `type` header, and three material keys no official material uses.
 
 What the code guarantees, and the mock install in the test suite checks:
 
@@ -4785,7 +4781,7 @@ python scripts/beamgraph.py lint-vanilla                    # linter false posit
 python scripts/beamgraph.py scaffold <model> <slotType> --name <mod_prefix> --out <mod folder>
 ```
 
-Add `--json` to any query for machine-readable output.
+Add `--json` to any query for machine-readable output. `query <model> part <name>` always prints JSON.
 
 ## Mesh names
 
@@ -4892,7 +4888,7 @@ In Lua the tool recognises four patterns:
 
 With `_ref/electrics.json` the linter also checks the electrics names a mod reads in `props` (`func`), `glowMap` (`simpleFunction`) and `hydros` (`inputSource`). A name is known when it is in the index, when a Lua file of the mod (`lua/` or `vehicles/<model>/lua/`) sets or reads it, or when the mod's JBeam declares it with `electricsName`. An unknown name is a warning with the closest known names, never an error, because a value can be created at run time. The check is off for official archives, and for a mod whose Lua writes values under a computed key.
 
-Measured on game 0.40.6.0: all 125 official vehicle folders lint in about a minute with 12 errors in 7 vehicles (leftovers in official files, such as a misspelt node in the ATV roll cage) and none in the other 118. The summary is in `sources/install-checks/0.40.6.0.json`.
+Measured on game 0.40.6.0 after the 2026-12-14 review: all 125 official vehicle folders lint in about a minute with 10 error lines and 1,521 warning lines, all errors leftovers in official files (such as a misspelt node in the ATV roll cage), and 118 folders free of errors. On game 0.41.0.0 (127 folders) the linter prints 17 errors and 3,041 warnings counted as findings, a different count from the 0.40.6.0 lines; 119 folders are free of errors (see **Linter Findings on Official Content (game 0.40.6.0)**). The summaries are in `sources/install-checks/`.
 
 ## How to read the numbers
 
@@ -4917,16 +4913,16 @@ Measured on game 0.40.6.0: all 125 official vehicle folders lint in about a minu
 
 ## Rule Index
 
-The 127 rules of `agent-pack/AGENTS.md`, each with a stable ID, its evidence and the claims behind it. The claims and their sources are in **Verification Ledger**, under the notes named in the last column, and in `sources/claims/`. This page and `AGENTS.md` are generated from `sources/rules.json` by `scripts/build_rules.py`.
+The 128 rules of `agent-pack/AGENTS.md`, each with a stable ID, its evidence and the claims behind it. The claims and their sources are in **Verification Ledger**, under the notes named in the last column, and in `sources/claims/`. This page and `AGENTS.md` are generated from `sources/rules.json` by `scripts/build_rules.py`.
 
 | Evidence | Meaning | Rules |
 | :--- | :--- | ---: |
-| docs | Confirmed by official docs, patch notes or BeamNG staff | 69 |
-| install | Confirmed by reading the files of a real install | 14 |
-| docs+install | Both | 30 |
+| docs | Confirmed by official docs, patch notes or BeamNG staff | 68 |
+| install | Confirmed by reading the files of a real install | 16 |
+| docs+install | Both | 29 |
 | community | Community reports only | 2 |
 | heuristic | No confirmed source; treat it as advice and check the user's install | 3 |
-| policy | How to work with BeamGraph, not a claim about the game | 9 |
+| policy | How to work with BeamGraph, not a claim about the game | 10 |
 
 Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended) or `advice`. A claim counts as evidence when it is confirmed. A correction is a claim the source corrected; it counts when the rule states the corrected form.
 
@@ -4935,11 +4931,12 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | ID | Rule | Strength | Evidence | Claims | Status | Claim IDs | Ledger section |
 | :--- | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
 | BG-INSTALL-001 | BeamGraph ships no game data. Before relying on any part name, slot type, powertrain device or value for an official vehicle, look it up in the user's own install. | must | policy | 0 |  |  |  |
-| BG-INSTALL-002 | `python scripts/beamgraph.py extract` builds a local, git-ignored index in `_ref/`. Re-run it when `_ref/manifest.json` `game_version` no longer matches the game. Ask the user for the game path if auto-detection fails. | should | policy | 0 |  |  |  |
+| BG-INSTALL-002 | `python scripts/beamgraph.py extract` builds a local, git-ignored index in `_ref/`. Re-run it when `_ref/manifest.json` `game_version` no longer matches the game. Ask the user for the game path if auto-detection fails. Commands in this file and in the skills are written as run from the BeamGraph root; from a mod repo, call them by the BeamGraph checkout's path (see `BG-INSTALL-007`). | should | policy | 0 |  |  |  |
 | BG-INSTALL-003 | `python scripts/beamgraph.py query <model>` / `query <model> powertrain` / `query find --slot-type <type>` return the real values with their source file. | advice | policy | 0 |  |  |  |
-| BG-INSTALL-004 | The game folder and user folder are **read-only**: never write, move or delete there. | must | policy | 0 |  |  |  |
+| BG-INSTALL-004 | The game folder is **read-only**: never write, move or delete there. In the user folder, write only inside the mod's own folder (`mods/unpacked/<your_mod>/`, the official dev location) or the mod's own zip in `mods/`; never touch other files there (settings, cache, other mods, saves). | must | policy | 0 |  |  |  |
 | BG-INSTALL-005 | Never copy official files wholesale into a mod or repo, and never commit `_ref/`. | must | policy | 0 |  |  |  |
 | BG-INSTALL-006 | When a rule below and the local index disagree, the index wins. Report the conflict and run `python scripts/beamgraph.py verify-rules`. | must | policy | 0 |  |  |  |
+| BG-INSTALL-007 | BeamGraph's scripts, notes and `_ref/` live in the BeamGraph checkout, not in the mod repo. Ask the user for its path once and run commands as `python "<BeamGraph>/scripts/lint_mod.py" <mod>`; read notes such as `07 - Golden Starters/...` from the same folder. Never report a check as passed if the script could not be found or run. | must | policy | 0 |  |  |  |
 
 ## 1. Coordinate system and packaging (VFS)
 
@@ -4954,8 +4951,8 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 
 | ID | Rule | Strength | Evidence | Claims | Status | Claim IDs | Ledger section |
 | :--- | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
-| BG-JBEAM-001 | A vehicle with a combustion engine or a gearbox MUST declare `["vehicleController", {}]` in `"controller"` (in any loaded part, not necessarily `main`): every such official vehicle in game 0.40.6.0 does. | must | docs+install | 5 | 3 confirmed, 2 partly | A-jbeam-structure-033, B-powertrain-lua-017, F-install-018, F-install-019 (correction), A-jbeam-structure-008 (correction) | **Slidenodes, Rails & Controllers**, **Forced Induction, Rotators & DSE**, **JBeam Anatomy & Slots** |
-| BG-JBEAM-002 | Declare `vehicleController` on other drivable vehicles too; the install gives no counter-example, and the docs ask every vehicle or prop for `vehicleController` or `dummy`. | should | docs+install | 2 | 1 confirmed, 1 partly | A-jbeam-structure-033, F-install-019 (correction) | **Slidenodes, Rails & Controllers** |
+| BG-JBEAM-001 | A vehicle with a combustion engine or a gearbox MUST declare `["vehicleController", {}]` in `"controller"` (in any loaded part, not necessarily `main`): every such official vehicle in game 0.40.6.0 does. | must | docs+install | 5 | 2 confirmed, 3 partly | A-jbeam-structure-033, B-powertrain-lua-017, F-install-018, F-install-019 (correction), A-jbeam-structure-008 (correction) | **Slidenodes, Rails & Controllers**, **Forced Induction, Rotators & DSE**, **JBeam Anatomy & Slots** |
+| BG-JBEAM-002 | Declare `vehicleController` on other drivable vehicles too; the install gives no counter-example, and the docs ask every vehicle or prop for `vehicleController` or `dummy`. | should | install | 2 | 2 partly | A-jbeam-structure-033, F-install-019 (correction) | **Slidenodes, Rails & Controllers** |
 | BG-JBEAM-003 | When no controller is declared the game adds `dummy` by itself, which is what 81 official props and trailers rely on. | advice | install | 2 | 1 partly, 1 contradicted | G-install-015 (correction), F-install-019 (correction) | **Slidenodes, Rails & Controllers** |
 | BG-JBEAM-004 | Only one part per vehicle may be `"slotType": "main"`. | should | docs | 1 | 1 partly | A-jbeam-structure-008 (correction) | **JBeam Anatomy & Slots** |
 | BG-JBEAM-005 | Any `{"key": val}` scope modifier row in `nodes`/`beams`/`triangles`/`hydros` leaks to every row below it. | must | docs | 1 | 1 confirmed | A-jbeam-structure-002 | **JBeam Anatomy & Slots** |
@@ -4968,7 +4965,7 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-JBEAM-012 | Torsionbars and rails are NOT broken directly by `breakGroup`. They break when a breakable beam between 2 consecutive nodes breaks (slidenodes cannot be broken by a group). | must | docs | 3 | 2 confirmed, 1 partly | A-jbeam-structure-040, A-jbeam-structure-050, A-jbeam-structure-048 (correction) | **Slidenodes, Rails & Controllers**, **Hydros, Torsionbars & Deformation** |
 | BG-JBEAM-013 | A community technique (not in the docs) for breaking torsionbars and rails is a zero-spring dummy beam (`breakGroupType: 1`, `disableMeshBreaking: true`, `disableTriangleBreaking: true`) in the `breakGroup`. | advice | heuristic | 1 | 1 partly | A-jbeam-structure-051 | **Hydros, Torsionbars & Deformation** |
 | BG-JBEAM-014 | Keep torsionbar lever angles close to `90°`. | should | docs | 1 | 1 confirmed | A-jbeam-structure-045 | **Hydros, Torsionbars & Deformation** |
-| BG-JBEAM-015 | Pressure wheels: `numRays` on the assembled wheel should be an **even integer** (docs; `10` to `20` recommended, `16` in most official wheel parts). | should | docs+install | 3 | 1 confirmed, 2 partly | A-jbeam-structure-056, F-install-005 (correction), G-install-013 (correction) | **Pressure Wheels & Hubs** |
+| BG-JBEAM-015 | Pressure wheels: `numRays` on the assembled wheel should be an **even integer** (docs; `10` to `20` recommended, `16` in most official wheel parts). | should | install | 3 | 3 partly | A-jbeam-structure-056, F-install-005 (correction), G-install-013 (correction) | **Pressure Wheels & Hubs** |
 | BG-JBEAM-016 | Official hub and brake parts also carry odd `numRays` values (`3`, `5`) that the wheel part replaces, so do not "fix" those. | should | install | 2 | 2 partly | F-install-005 (correction), G-install-013 (correction) | **Pressure Wheels & Hubs** |
 | BG-JBEAM-017 | Don't set `hubcapWidth` (center node rigidifier) to `0` (`0.06` is common). | should | docs+install | 2 | 1 confirmed, 1 partly | F-install-006, A-jbeam-structure-060 (correction) | **Pressure Wheels & Hubs** |
 | BG-JBEAM-018 | Keep hub beam damping `< 10`. | should | docs | 1 | 1 confirmed | A-jbeam-structure-059 | **Pressure Wheels & Hubs** |
@@ -4978,8 +4975,8 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-JBEAM-022 | `nodeOffset` requires explicit `pos` on flexbodies. | should | docs | 1 | 1 confirmed | A-jbeam-structure-010 | **JBeam Anatomy & Slots** |
 | BG-JBEAM-023 | Avoid gimbal lock by putting only ONE axis per `nodeRotate1`/`nodeRotate2`. | should | docs | 1 | 1 confirmed | A-jbeam-structure-011 | **JBeam Anatomy & Slots** |
 | BG-JBEAM-024 | v0.40 occupants: never write `occupantSlots` (it is internal to `occupant_generic`). | must | docs+install | 3 | 1 confirmed, 1 partly, 1 contradicted | F-install-004, A-jbeam-structure-070 (correction), E-versions-ui-gameplay-020 (correction) | **Occupant Slots & Split-Screen**, **Mod Migration Guide (v0.37 to v0.40)** |
-| BG-JBEAM-025 | Add a `slots2` row per seat with `allowTypes` `["seat_occupant"]` and default `"occupant_generic"`, plus `"occupantSystem": {"enabled": true, "version": 1}` (vanilla puts it in frame/body JBeam since v0.40.4). | must | docs+install | 6 | 3 confirmed, 2 partly, 1 contradicted | F-install-004, G-install-020, E-versions-ui-gameplay-019, A-jbeam-structure-071 (correction), A-jbeam-structure-074 (correction), E-versions-ui-gameplay-020 (correction) | **Occupant Slots & Split-Screen**, **Mod Migration Guide (v0.37 to v0.40)** |
-| BG-JBEAM-026 | Pass the seat variables (`$seatID`, `$TriggerHighlightMesh`, 7 `$occupant_attachnode*` nodes) and set `$isDriver` (`"LHD"`/`"RHD"`) on the driver seat: without `$isDriver` every seat is a passenger seat and the vehicle cannot be driven. | must | docs+install | 5 | 2 confirmed, 3 partly | A-jbeam-structure-073, G-install-020, A-jbeam-structure-075 (correction), E-versions-ui-gameplay-021 (correction), E-versions-ui-gameplay-020 (correction) | **Occupant Slots & Split-Screen**, **Console Error & Symptom Index**, **Mod Migration Guide (v0.37 to v0.40)** |
+| BG-JBEAM-025 | Add a `slots2` row per seat with `allowTypes` `["seat_occupant"]` and default `"occupant_generic"`, plus `"occupantSystem": {"enabled": true, "version": 1}`. The docs put `occupantSystem` in the vehicle's main JBeam; vanilla 0.40.6.0 has it in body/frame parts. Either works as long as the part is loaded. | must | docs+install | 6 | 3 confirmed, 2 partly, 1 contradicted | F-install-004, G-install-020, E-versions-ui-gameplay-019, A-jbeam-structure-071 (correction), A-jbeam-structure-074 (correction), E-versions-ui-gameplay-020 (correction) | **Occupant Slots & Split-Screen**, **Mod Migration Guide (v0.37 to v0.40)** |
+| BG-JBEAM-026 | Pass the seat variables (`$seatID`, `$TriggerHighlightMesh`, 7 `$occupant_attachnode*` nodes) and set `$isDriver` (`"LHD"`/`"RHD"`) on the driver seat only. Without it the vehicle cannot be driven from that seat's camera (docs); only the driver's seat occupant controls steering and throttle (v0.40 notes). | must | docs+install | 5 | 2 confirmed, 3 partly | A-jbeam-structure-073, G-install-020, A-jbeam-structure-075 (correction), E-versions-ui-gameplay-021 (correction), E-versions-ui-gameplay-020 (correction) | **Occupant Slots & Split-Screen**, **Console Error & Symptom Index**, **Mod Migration Guide (v0.37 to v0.40)** |
 | BG-JBEAM-027 | Reusing one seat part in the driver and passenger slots of a `.pc` config is normal in official configs. Duplicate `$seatID` values log `Duplicate occupant slot id` and drop the second slot (spawn instability from duplicate seats is unconfirmed). | advice | heuristic | 1 | 1 unverified | A-jbeam-structure-080 | **Occupant Slots & Split-Screen** |
 | BG-JBEAM-028 | `triggers2` supports unique `"mesh"` highlighting, `*.interaction.json` and `actionsEnabled`. | should | docs+install | 4 | 4 confirmed | E-versions-ui-gameplay-034, E-versions-ui-gameplay-038, E-versions-ui-gameplay-039, F-install-017 | **Triggers2 & Interaction Maps** |
 | BG-JBEAM-029 | Couplers: `couplerLock: true` blocks manual detach (L key) but keeps discovery; `couplerWeld: true` blocks reattach and excludes the coupler from discovery. | should | docs+install | 3 | 3 confirmed | A-jbeam-structure-084, A-jbeam-structure-085, G-install-024 | **Couplers & Cargo Storage** |
@@ -5005,7 +5002,7 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-MAT-013 | Foliage subsurface scattering requires BOTH Double Sided and Invert Backface Normals (JSON key casing unconfirmed). | should | docs | 1 | 1 partly | C-materials-pipeline-015 (correction) | **main.materials.json (PBR 1.5)** |
 | BG-MAT-014 | v0.39+ emissive lights: keep emissive textures in SDR range and drive brightness with **`emissiveIntensityNits`**. | must | docs | 3 | 3 confirmed | C-materials-pipeline-016, E-versions-ui-gameplay-009, E-versions-ui-gameplay-010 | **main.materials.json (PBR 1.5)**, **Mod Migration Guide (v0.37 to v0.40)** |
 | BG-MAT-015 | Leave `emissiveIgnoreExposure` **OFF** on vehicle lights. The key is real (per layer; `ignoreExposure` is not a key), but no official vehicle or level material sets it. | should | docs+install | 4 | 1 confirmed, 3 partly | G-install-018, C-materials-pipeline-017 (correction), E-versions-ui-gameplay-011 (correction), F-install-012 (correction) | **main.materials.json (PBR 1.5)** |
-| BG-MAT-016 | A `glowMap` key material needs no `materials.json` entry (it is generated per vehicle), but materials in the common folder still need dummy materials, so do not remove dummies wholesale. | should | docs | 2 | 1 confirmed, 1 partly | C-materials-pipeline-012, E-versions-ui-gameplay-016 (correction) | **main.materials.json (PBR 1.5)**, **Mod Migration Guide (v0.37 to v0.40)** |
+| BG-MAT-016 | A `glowMap` key material needs no `materials.json` entry (the game generates it per vehicle; most official vehicles dropped these dummies in 0.41), but materials in the common folder still need dummy materials, so do not remove dummies wholesale. | should | docs | 2 | 2 partly | C-materials-pipeline-012, E-versions-ui-gameplay-016 (correction) | **main.materials.json (PBR 1.5)**, **Mod Migration Guide (v0.37 to v0.40)** |
 | BG-MAT-017 | `glowMap` thresholds: `<= 0.0001` = `off`, `> 0.0001 and < 0.5` = `on`, `>= 0.5` = `on_intense`. | should | docs | 1 | 1 confirmed | C-materials-pipeline-035 | **GlowMaps & Vehicle Lighting** |
 | BG-MAT-018 | For `materialEmissiveScaling`, `"on"` must match `"off"` visually except for emissive. | must | docs | 1 | 1 confirmed | C-materials-pipeline-040 | **GlowMaps & Vehicle Lighting** |
 
@@ -5015,9 +5012,9 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | :--- | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
 | BG-LUA-001 | Put 99% of vehicle logic in `updateGFX(dt)`. | should | docs | 1 | 1 confirmed | B-powertrain-lua-054 | **Vehicle Lua (vlua) & Electrics** |
 | BG-LUA-002 | Reserve per-physics-step code for direct physics or torque overrides, with zero table allocations inside it. | should | docs | 1 | 1 confirmed | B-powertrain-lua-054 | **Vehicle Lua (vlua) & Electrics** |
-| BG-LUA-003 | The official 2000 Hz step is `onPhysicsStep` in `lua/vehicle/main.lua`. | should | docs | 2 | 2 confirmed | B-powertrain-lua-056, J-lua-mods-021 | **Virtual Machines (VLUA, GELUA & UI)**, **Lua Extensions & Script Mods** |
+| BG-LUA-003 | The official 2000 Hz step is `onPhysicsStep` in `lua/vehicle/main.lua`. A vehicle extension gets it only after calling `enablePhysicsStepHook()` once (for example in `onExtensionLoaded`) and exporting `M.onPhysicsStep(dtPhys)`; a controller exports `M.update(dt)` instead. | should | docs+install | 3 | 3 confirmed | B-powertrain-lua-056, J-lua-mods-021, M-install-ui-025 | **Virtual Machines (VLUA, GELUA & UI)**, **Lua Extensions & Script Mods**, **Vehicle Lua (vlua) & Electrics** |
 | BG-LUA-004 | A controller's `updateFixedStep(dt)` runs at 100 Hz. The per-physics-step (2000 Hz) controller hook is `update(dt)`; `updatePhysicsStep` is only a profiler label, not a function the game calls. | should | install | 1 | 1 contradicted | B-powertrain-lua-053 (correction) | **Vehicle Lua (vlua) & Electrics** |
-| BG-LUA-005 | Reset hooks: controllers export `M.reset` (when it is absent the game runs `init` again on reset), and vehicle extensions use the `onReset` hook. Neither is mandatory; use the one that fits the module to clear state on `R`. | should | docs+install | 3 | 1 confirmed, 1 partly, 1 contradicted | J-lua-mods-022, B-powertrain-lua-052 (correction), B-powertrain-lua-051 (correction) | **Lua Extensions & Script Mods**, **Vehicle Lua (vlua) & Electrics** |
+| BG-LUA-005 | Reset hooks: controllers export `M.reset` (when it is absent the game runs `init` again on reset), and vehicle extensions use the `onReset` hook. Files in `vehicles/<name>/lua/` load as vehicle extensions, so they get `onInit`, `onReset` and `updateGFX(dt)`, not `init`/`reset`. Neither reset hook is mandatory; use the one that fits the module type. | should | docs+install | 3 | 2 confirmed, 1 contradicted | J-lua-mods-022, B-powertrain-lua-051, B-powertrain-lua-052 (correction) | **Lua Extensions & Script Mods**, **Vehicle Lua (vlua) & Electrics** |
 | BG-LUA-006 | Cross-VM calls must use async queues (`obj:queueGameEngineLua`, `be:getPlayerVehicle(0):queueLuaCommand`, `bngApi.engineLua`) or VLUA mailboxes. | must | docs | 5 | 5 confirmed | B-powertrain-lua-058, J-lua-mods-028, J-lua-mods-029, J-lua-mods-033, E-versions-ui-gameplay-054 | **Virtual Machines (VLUA, GELUA & UI)**, **Cross-VM Messaging (GELUA, VLUA & UI)**, **UI Stack & CEF Architecture** |
 | BG-LUA-007 | Mailboxes are GELUA → VLUA only; for VLUA → UI telemetry use guihooks/streams. | should | docs | 3 | 2 confirmed, 1 partly | J-lua-mods-032, J-lua-mods-031, B-powertrain-lua-059 (correction) | **Cross-VM Messaging (GELUA, VLUA & UI)**, **Virtual Machines (VLUA, GELUA & UI)** |
 | BG-LUA-008 | The game has three isolated VMs: `VLUA` (`/lua/vehicle/`, one per vehicle, own thread), `GELUA` (`/lua/ge/`, main thread) and `UI` (`/ui/`, separate process). `/lua/common/` holds shared libraries and is not a message channel. | should | docs | 2 | 2 confirmed | B-powertrain-lua-055, J-lua-mods-002 | **Virtual Machines (VLUA, GELUA & UI)**, **Lua Extensions & Script Mods** |
@@ -5033,7 +5030,7 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-LEVEL-004 | Put level groundmodel overrides in `levels/<levelname>/groundModels/*.json` and never edit `gameengine.zip`. | must | docs | 3 | 3 confirmed | D-levels-056, D-levels-059, H-levels-021 | **Terrain Materials & Groundmodels**, **Level Folder Anatomy & info.json** |
 | BG-LEVEL-005 | Use the groundmodel keys `hydrodynamicFriction` and `flowBehaviorIndex` (not the old misspelled keys). | should | docs+install | 2 | 1 confirmed, 1 partly | D-levels-058, G-install-008 (correction) | **Terrain Materials & Groundmodels** |
 | BG-LEVEL-006 | For overpasses and tunnels, set `"autoJunction": false` on the `DecalRoad` (what official levels do) or on the `map.json` segment (documented). | should | docs+install | 3 | 2 confirmed, 1 partly | D-levels-037, H-levels-051, G-install-005 (correction) | **Navigation Map (map.json)**, **Roads, AI Navgraph & Traffic Data** |
-| BG-LEVEL-007 | `TSStatic` collides through `Colmesh-1` by default. Official levels only ever write `collisionType` as `"Visible Mesh Final"` or `"None"`, so omit the field unless you need one of those. | should | docs+install | 3 | 2 confirmed, 1 contradicted | D-levels-018, C-materials-pipeline-072, G-install-003 (correction) | **TSStatic & Forest System**, **blender5-collada Workflow** |
+| BG-LEVEL-007 | `TSStatic` `collisionType`: the docs recommend `"Collision Mesh"`. Official levels only ever write `"Visible Mesh Final"` or `"None"` and otherwise omit the field, presumably because the default uses the shape's collision meshes (`Colmesh-*`). Omitting it or writing `"Collision Mesh"` should give the same result. | should | docs+install | 3 | 2 confirmed, 1 partly | D-levels-018, C-materials-pipeline-072, G-install-003 (correction) | **TSStatic & Forest System**, **blender5-collada Workflow** |
 | BG-LEVEL-008 | `GroundCover` scatters grass and clutter procedurally; set `reflectScale: 0` and `shapesCastShadows: false` to protect FPS. | should | docs+install | 3 | 3 confirmed | D-levels-068, D-levels-070, G-install-010 | **GroundCover & Foliage Scatter** |
 | BG-LEVEL-012 | A level subfolder's `items.level.json` is loaded only when the parent `items.level.json` has a `{"class":"SimGroup","name":"<FolderName>"}` line; the names must match exactly. | must | docs | 2 | 2 confirmed | D-levels-003, H-levels-004 | **Level Structure & items.level.json**, **Level Folder Anatomy & info.json** |
 | BG-LEVEL-013 | Forest instances in `*.forest4.json` use item types defined by `internalName` in `art/forest/managedItemData.json`. Do not write the deprecated `*.forest` or `*.forest.json` formats. | should | docs | 4 | 4 confirmed | H-levels-075, D-levels-012, D-levels-014, H-levels-077 | **World Editor Basics, Scene Objects & Lighting**, **TSStatic & Forest System** |
@@ -5044,8 +5041,8 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | :--- | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
 | BG-PLATE-001 | Skia license plates (`version: 3`): author modern plates as `*.sktemplate.json` (`"version": 3`, `"type": "licenseplate"`, formats `30-15` `512x256` / `52-11` `1024x196`), wired with `"slotType": "licenseplate_design_2_1"` and `"licenseplate_path"`. | must | docs+install | 4 | 4 confirmed | C-materials-pipeline-046, C-materials-pipeline-047, C-materials-pipeline-048, F-install-014 | **Skins, Dynamic Decals & License Plates** |
 | BG-PLATE-002 | Never use legacy HTML license plate generators. | must | docs | 1 | 1 confirmed | C-materials-pipeline-050 | **Skins, Dynamic Decals & License Plates** |
-| BG-LEVEL-009 | Level decals (`v0.39+`): decal datablocks live in `art/decals/managedDecalData.json` (atlas frames `<= 16`) and instances in `*.decals.json` (delete legacy binary `.decals`). | must | docs+install | 5 | 5 confirmed | D-levels-050, D-levels-051, D-levels-052, D-levels-054, G-install-011 | **Sites, Signals & Level Decals** |
-| BG-LEVEL-010 | Outdoor skies (`v0.39+`) use one `TimeOfDay` and one `ScatterSky`. The sky profile comes from `TimeOfDay.celestialProfile` first, then from a `celestial.json` in the level folder (no official level uses either). | should | docs+install | 4 | 4 confirmed | D-levels-081, D-levels-085, D-levels-086, G-install-007 | **Sky, Atmosphere & Lighting (v0.39+)** |
+| BG-LEVEL-009 | Level decals (`v0.39+`): decal datablocks live in `art/decals/managedDecalData.json` (atlas frames `<= 16`) and instances in `*.decals.json` (delete legacy binary `.decals`). | must | docs+install | 5 | 4 confirmed, 1 partly | D-levels-050, D-levels-051, D-levels-052, D-levels-054, G-install-011 | **Sites, Signals & Level Decals** |
+| BG-LEVEL-010 | Outdoor skies (`v0.39+`) use one `TimeOfDay` and one `ScatterSky`. The sky profile comes from `TimeOfDay.celestialProfile` first, then from a `celestial.json` in the level folder (no official level uses either). | should | docs+install | 4 | 3 confirmed, 1 partly | D-levels-081, D-levels-085, D-levels-086, G-install-007 | **Sky, Atmosphere & Lighting (v0.39+)** |
 | BG-LEVEL-011 | Calibrate sky exposure before EV offsets. | should | docs | 1 | 1 partly | D-levels-087 (correction) | **Sky, Atmosphere & Lighting (v0.39+)** |
 | BG-UI-001 | UI stack (CEF): prefer Vue SFCs with DOM/CSS or Canvas 2D over legacy AngularJS or WebGL. | should | docs | 5 | 2 confirmed, 3 partly | K-ui-apps-007, K-ui-apps-010, E-versions-ui-gameplay-047 (correction), E-versions-ui-gameplay-052 (correction), K-ui-apps-072 (correction) | **HUD Apps (UI Apps) - Structure & app.json**, **UI Stack & CEF Architecture**, **Vehicle Dashboard Screens (HTML Textures)** |
 | BG-UI-002 | Vue has been the primary UI framework since v0.39; start from `ui/ui-vue/mods/README.md`. | should | docs | 3 | 2 confirmed, 1 partly | K-ui-apps-007, K-ui-apps-008, E-versions-ui-gameplay-047 (correction) | **HUD Apps (UI Apps) - Structure & app.json**, **UI Stack & CEF Architecture** |
@@ -5114,7 +5111,7 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-PUB-003 | Never ship a file at the same path as a game file unless replacing it is the point of the mod; rename copied parts, meshes and materials. | must | docs | 6 | 6 confirmed | L-publishing-018, L-publishing-019, L-publishing-020, L-publishing-021, L-publishing-022, L-publishing-024 | **Avoiding Overwrites & Mod Conflicts** |
 | BG-PUB-004 | `lint_mod.py` reports `[OVERWRITE]` for files that replace game files when the index exists. | advice | policy | 0 |  |  |  |
 | BG-PUB-005 | No readme or unused files in a repository zip. | should | docs | 1 | 1 confirmed | L-publishing-040 | **Mod Repository Submission & Rules** |
-| BG-PUB-006 | Credit every third-party asset and only ship assets you may share. | should | docs | 3 | 3 confirmed | L-publishing-037, L-publishing-054, L-publishing-096 | **Mod Repository Submission & Rules**, **Mod Licensing, EULA & Asset Rights** |
+| BG-PUB-006 | Only ship assets you made or have permission to use (Modding Guidelines), and credit their authors (the forum Mods-section rules require credits). | should | docs | 3 | 3 confirmed | L-publishing-037, L-publishing-054, L-publishing-096 | **Mod Repository Submission & Rules**, **Mod Licensing, EULA & Asset Rights** |
 | BG-PUB-007 | Read `<userfolder>/beamng.log` for errors and "duplicate files found" before calling a mod ready. | should | docs | 3 | 3 confirmed | L-publishing-026, L-publishing-041, L-publishing-078 | **Avoiding Overwrites & Mod Conflicts**, **Mod Repository Submission & Rules**, **User Folder, Mods Manager & Troubleshooting** |
 
 ---
@@ -5162,7 +5159,7 @@ local function askSpeed()
 end
 ```
 
-The functions used are the ones documented above [S1][S3]. `electrics.values.wheelspeed` is an assumption; check the electrics list in **Vehicle Lua (vlua) & Electrics**.
+The functions used are the ones documented above [S1][S3]. `wheelspeed` is a documented electrics value (m/s at the wheels; see **Vehicle Lua (vlua) & Electrics**).
 
 ## UI apps and streams
 
@@ -5590,7 +5587,7 @@ Officially documented hook names [S1]:
 ## Vehicle-side script pieces (not physics)
 
 - A vehicle can carry its own Lua files at `vehicles/<vehicle>/lua/<file>.lua`. Input actions can call functions exported on `M` as `<file>.<function>(...)`, and the engine calls `M.onInit()`, `M.onReset()` and `M.updateGFX(dt)` [S11].
-- Sources disagree on the hook names. The Vehicle-Specific Bindings page uses `onInit` / `onReset` [S11]. The official blog example uses `init` / `reset` / `updateGFX` [S15], and the game's controller template uses `init`, `reset`, `updateGFX` (see **Vehicle Lua (vlua) & Electrics**). Check a stock vehicle's `lua/` folder in the install.
+- The game settles the hook names. `lua/vehicle/main.lua` (game 0.41.0.0) loads every file in the vehicle's `lua/` folder as a vehicle extension (the `controller/`, `powertrain/` and `energyStorage/` subfolders excepted), then calls the extension hooks `onInit`, `updateGFX` and `onReset` on them. `init` / `reset` are controller hooks (the game's controller template), so the 2014 blog example that uses `init` [S15] is outdated for these files (see **Vehicle Lua (vlua) & Electrics**).
 - Controllers are Lua sub-modules called from the JBeam `controller` section. Each entry starts with a controller name (`fileName` is the documented required argument) [S12][S13]. Vanilla controllers live in the install under `lua/vehicle/controller` [S13]. These pages do not document how to write a custom controller; see **Vehicle Lua (vlua) & Electrics**.
 
 ## Common mistakes
@@ -5608,7 +5605,7 @@ Officially documented hook names [S1]:
 - Load with `extensions.load(name)`, unload with `extensions.unload(name)`, broadcast with `extensions.hook(evt)`.
 - Startup loading: `scripts/<modName>/modScript.lua` with `setExtensionUnloadMode("<name>", "manual")` before `extensions.load("<name>")`. The game supports this but marks it as deprecated in a code comment, so check `core/modmanager.lua` in the user's install on newer versions.
 - Before using any hook not in the table above, grep `lua/ge/main.lua` and `lua/common/extensions.lua` in the user's install for the name.
-- Vehicle-local Lua: `vehicles/<model>/lua/*.lua` with `updateGFX(dt)` plus `onInit` / `onReset` (Vehicle-Specific Bindings page) or `init` / `reset` (blog and the game's controller template). Confirm against a stock vehicle in the install.
+- Vehicle-local Lua: `vehicles/<model>/lua/*.lua` exports `updateGFX(dt)` plus `onInit` / `onReset` (Vehicle-Specific Bindings page; confirmed in `lua/vehicle/main.lua`, game 0.41.0.0). `init` / `reset` are only for controllers.
 
 ## Unconfirmed
 
@@ -5951,7 +5948,7 @@ For the overall UI stack (CEF, Vue, Angular, ImGui) see **UI Stack & CEF Archite
 - In 0.39, "UI Apps" were renamed "HUD Apps" because they are part of the gameplay HUD, not interface-wide modules [S4].
 - In 0.39 the HUD app management screen and the layout editor were ported to Vue, with a controller-first flow for browsing, adding, positioning and configuring apps [S4]. The layout editor now lives in the Pause menu's System tab [S5].
 - Since 0.39 all UI layouts can be opened and edited at any time, not only a subset [S4].
-- Since 0.40 the layout editor shows thumbnails, and an app can ship sample data in `mockdata/snapshot.json`, which the layout editor displays [S6].
+- Since 0.40 the HUD apps list shows thumbnails, and an app can ship sample data in `mockdata/snapshot.json`, which the layout editor displays [S6].
 
 ## Angular vs Vue: what the sources say
 
@@ -5959,7 +5956,7 @@ For the overall UI stack (CEF, Vue, Angular, ImGui) see **UI Stack & CEF Archite
 - The 0.39 release notes say Vue is now the primary UI framework, and that legacy Angular screens still run through an Angular host while they are migrated [S4].
 - The same notes tell modders to start from `ui/ui-vue/mods/README.md` in the game install. It covers folder setup, Vue single-file components, `index.js` load/unload hooks, Pause-menu tabs, rail buttons and routes [S4].
 - 0.40 deprecated `createVueApp` (it now logs a warning) in favour of `.vue` files, removed the `v-bng-panel` directive (breaking), and added the drag-and-drop directives `v-bng-drag-container` and `v-bng-drag-item` [S6].
-- Several official HUD apps were ported to Vue in 0.39 (AI Control, Race Countdown, Bus Line, Weight Distribution) and more were rebuilt in 0.40 [S4][S6].
+- Several official HUD apps were ported to Vue in 0.39 (AI Control, Race Countdown, Bus Line, Weight Distribution) [S4]. 0.40 rebuilt more apps for performance (for example Simple Digital Speedometer and Simple Pedals); the notes do not name the framework [S6].
 - BeamNG staff on the forum said in 2023 and 2024 that the game was slowly moving to Vue and advised against investing everything in AngularJS [S7][S8].
 - The Known Issues page has carried a notice since 0.34 that mods adding custom buttons to the main menu must be updated for the new Vue system [S9].
 
@@ -6043,7 +6040,7 @@ The tutorial warns that a typo or a missing field can stop the app from working 
 ## For AI agents
 
 - Path: `ui/modules/apps/<AppName>/` with `app.js`, `app.json`, `app.png` (250x120). Optional `settings.json`, optional `mockdata/snapshot.json` (0.40+).
-- app.json required keys: `name`, `author`, `version`, `description`, `directive`, `domElement`, `css`. Check `directive` and `domElement` agree (camelCase to lisp-case).
+- app.json required keys: `name`, `author`, `version`, `description`, `directive`, `domElement`, `css`. Check `directive` and `domElement` agree (camelCase to lisp-case). Stock 0.40 files also all set `category`; include it.
 - Ask which game version the user targets. For a Vue HUD app on 0.39+, open a stock app that ships `app.vue` (and its `app.json`, which may set `"vue": true` and `category`) in the user's install, and do not guess Vue APIs. `ui/ui-vue/mods/README.md` covers Vue UI mods (menus), not HUD apps; see **Vue UI Mods (game README, 0.40.6)**.
 - Compare against a stock app in the user's install (`ui/modules/apps/`) for current conventions, but do not copy its code into the mod.
 - Debug with `-cefdev` and `Ctrl+U`, and reload with F5.
@@ -6160,7 +6157,7 @@ Keep keys unique to your mod (for example, include the mod's ID) so merged table
 
 ## Before 0.39 (why old threads say it does not work)
 
-- In 2021 a community modder shipped `locales/en-US.json` in a mod and proposed suffixed files like `en-US_<name>_core.json` for merging. A BeamNG staff member replied that merging used to work but no longer did [S5] (staff post).
+- In 2021 a community modder asked to add a suffixed file such as `locales/en-US_<name>_core.json` for his mod's keys and suggested a merge scheme like `input_actions_suffix.json`. A BeamNG staff member replied that such files used to be merged years ago but no longer were [S5] (staff post).
 - In 2025 a community test with `locales/en-US.json` in a map mod made the map's key work but broke every other translation, consistent with the file replacing the whole language table [S6] (community).
 - Another forum reply relayed that "translations are for internal use only" [S7] (community).
 - Community language-pack mods replace the game's translation files and are then picked under Settings > Language [S8] (community).
@@ -6502,13 +6499,15 @@ The folder and required files [S1] and the image size [S1] come from the officia
   "directive": "myDigitalDash",
   "domElement": "<my-digital-dash></my-digital-dash>",
   "css": { "width": "260px", "height": "120px", "bottom": "20px", "right": "20px" },
+  "category": "Dashboard",
+  "types": ["ui.apps.categories.dashboard"],
   "preserveAspectRatio": true
 }
 ```
 
 - `directive` must equal the name passed to `.directive(...)` in app.js, and `domElement` is that name in lisp-case [S1].
 - `css` gives a default size and one vertical plus one horizontal anchor [S1].
-- Optional: a `types` key holding a category translation key (community pattern, e.g. `ui.apps.categories.dashboard`) [S3][S4].
+- `category` and `types` are not in the official (AngularJS-era) tutorial's key list, but all 108 stock app.json files on 0.40.6.0 carry `category`, and the 0.39+ app selector groups apps by it [S13]. The example sets both, with `types` holding the category translation key (`ui.apps.categories.dashboard`) [S3][S4]. This Angular example has not been loaded in game yet; the Vue starter has.
 
 ## app.js
 
@@ -6586,7 +6585,7 @@ What each part relies on:
 
 ## For AI agents
 
-- Generate exactly three files under `ui/modules/apps/<AppName>/`. Keep the directive name camelCase and domElement lisp-case.
+- Generate exactly three files under `ui/modules/apps/<AppName>/`. Keep the directive name camelCase and domElement lisp-case. Include `category` in app.json: stock 0.40 files all set it.
 - Convert speeds from m/s, and keep `fuel` as a 0..1 fraction.
 - Guard against a missing `streams.electrics` on the first updates.
 - Ask the user for the target game version. On 0.39+, warn that this is the legacy Angular format (still used by 40 of 108 stock apps on 0.40.6.0 [S13]) and offer to model a Vue version on a stock app that ships `app.vue`.
@@ -6751,7 +6750,7 @@ This note covers what BeamNG's legal texts say about making and sharing mods: wh
 
 - The licence does not let you change the game's source code or build parts of the game into another work, except where the modding guidelines allow it (EULA §3.3). [S1]
 - The ban on reverse engineering or decompiling explicitly says that modding the game's content files is not reverse engineering (§4.2). [S1]
-- Modding is allowed only as the modding guidelines permit (§4.2). The guidelines are therefore part of the licence terms. [S1][S2]
+- Modding is allowed only as the modding guidelines permit (§4.2). The EULA points to the guidelines by link to define what modding is permitted (§3.3, §4.2), so breaking them may also mean acting outside the licence. That is a reading of the text, not something the EULA states. [S1][S2]
 - Without permission you may not copy or distribute the Software or parts of it beyond what the EULA allows (§4.1/§4.2), and you may not use the Software or any part of it commercially (§4.2). [S1]
 - You may not remove or change BeamNG logos in the game's interface. A UI skin may show your own logo only if BeamNG's logo stays at least the same size (§4.2). [S1]
 - BeamNG may change the game in ways that stop older content from working (§2.3). Keeping user content working is the creator's job, not BeamNG's (§11.8). [S1]
@@ -6770,10 +6769,11 @@ This note covers what BeamNG's legal texts say about making and sharing mods: wh
 
 ## Picking a licence and reusing other people's work
 
-- BeamNG's docs recommend choosing a licence for your mod. Work you made entirely yourself can go under any licence you like. They advise naming an explicit licence instead of saying "public domain", which does not exist legally everywhere. [S3]
+- BeamNG's docs recommend choosing a licence for your mod. Work you made entirely yourself can go under any licence you like, as far as your own rights go. They advise naming an explicit licence instead of saying "public domain", which does not exist legally everywhere. [S3]
+- For mods listed on beamng.com the EULA adds two terms. §11.4: creators "should not setup special usage terms or license fees" for UGC distributed or advertised within beamng.com and BeamNG services. §11.5: anyone who shares UGC on the internet accepts that other users may use, copy and archive it and create derivative works. A licence that matches these terms (a permissive licence, or bCDDL for code based on BeamNG's) fits a repository listing. A restrictive licence (no re-uploads, no derivatives, non-commercial only) is in tension with §11.4 and §11.5 there; how the two interact has not been tested. This is a reading of the text, not legal advice. [S1]
 - For anything you did not make from scratch, check its original licence and follow it. If its terms don't fit your plans, get explicit permission or use different assets. BeamNG can consider your mod for the repository when it respects licences and the law. [S3]
 - Much of BeamNG's official source code is released under the open-source bCDDL licence. You may copy or modify it in your mod as long as you follow bCDDL. [S3] The protocols page names `lua/vehicle/protocols/*.lua` as an example: you may copy and modify them and redistribute the result under bCDDL or a compatible licence. [S4]
-- bCDDL v1.1 requires you to also make the Source Code available under bCDDL when you distribute Covered Software, and to include a copy of the licence (§3.1). [S5]
+- bCDDL v1.1 §3.1: Covered Software you distribute must be available in Source Code form, only under bCDDL, with a copy of the licence included. For Lua shipped as plain source that means keeping it under bCDDL with the licence text; compiled or obfuscated forms must come with the source as well. Your own separate files may use other licences (see the licence text on larger works). [S5]
 - The documented bCDDL permission covers source code. The docs found do not say that official meshes, textures or sounds are under bCDDL. For reusing BeamNG assets outside BeamNG (for example in other games), a BeamNG Team member said in 2022 that it is decided case by case through BeamNG's licensing team. [S3][S6]
 
 ## Trademarks
@@ -6784,7 +6784,7 @@ This note covers what BeamNG's legal texts say about making and sharing mods: wh
 ## Common mistakes
 
 - Treating "free mod" as permission to reuse game rips or other modders' work. The guidelines and forum rules require permission. [S2][S8]
-- Releasing with no stated licence when you want others to be allowed to reuse your work. [S3]
+- Releasing with no stated licence when you want others to be allowed to reuse your work outside BeamNG's community (inside it, §11.5 already lets other users reuse shared UGC). [S1][S3]
 - Copying official Lua without keeping bCDDL terms and source availability. [S4][S5]
 - Adding paid or special usage terms to a listing hosted on beamng.com. [S1]
 
@@ -6792,7 +6792,7 @@ This note covers what BeamNG's legal texts say about making and sharing mods: wh
 
 - When you copy or adapt official `.lua` code into a mod, keep a bCDDL notice, include the licence text (or a link to https://beamng.com/bCDDL-1.1.txt), and keep the source readable. Do not obfuscate it.
 - Do not put extracted official meshes, textures or sounds into a mod meant to be shared outside BeamNG. Inside a BeamNG mod, reference official assets by path where possible instead of copying them (see **Avoiding Overwrites & Mod Conflicts**).
-- Ask the user to name a licence for their own work, and add a LICENSE note to the repository listing text (the guidelines say no readme files inside the zip).
+- Ask the user to name a licence for their own work, and add a LICENSE note to the repository listing text (the guidelines say no readme files inside the zip). For a beamng.com listing, suggest only permissive or bCDDL-compatible terms (EULA §11.4 and §11.5); mention that this is not legal advice.
 - If the mod contains third-party assets, record where each came from and whether there is permission. Stop before publishing if permission is missing.
 - Do not name the mod or its branding after BeamNG trademarks.
 
@@ -6817,7 +6817,11 @@ This note covers what BeamNG's legal texts say about making and sharing mods: wh
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-14: 18 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-14: 1 partly right, 17 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+
+**Partly right**
+
+- bCDDL 1.1 §3.1 requires distributing source form under bCDDL and including a copy of the licence. ([official docs](https://beamng.com/bCDDL-1.1.txt)). **Correction:** §3.1: Covered Software you distribute must be available in Source Code form, only under bCDDL, with a copy of the licence. For Lua shipped as plain source that means keeping it under bCDDL with the licence text; compiled or obfuscated forms need the source too. Your own separate files may use other licences.
 
 **Confirmed**
 
@@ -6836,7 +6840,6 @@ Checked claim by claim on 2026-12-14: 18 confirmed. Anything not listed here has
 - For non-original assets you must comply with original licence or get explicit permission; this enables repository consideration. ([official docs](https://documentation.beamng.com/modding/programming/legal/))
 - Much official BeamNG source code is under the open-source bCDDL; you may reuse it in mods under bCDDL terms. ([official docs](https://documentation.beamng.com/modding/programming/legal/))
 - Official lua/vehicle/protocols/*.lua are bCDDL and may be copied, modified and redistributed under bCDDL or compatible licence. ([official docs](https://documentation.beamng.com/modding/protocols/))
-- bCDDL 1.1 §3.1 requires distributing source form under bCDDL and including a copy of the licence. ([official docs](https://beamng.com/bCDDL-1.1.txt))
 - Trademark guidelines allow referential use of BeamNG word marks but not logos; marks may not be incorporated into own product names. ([official docs](https://www.beamng.com/game/support/policies/trademark-guidelines/))
 - Whether official non-code assets are bCDDL, or whether a LICENSE file counts as a disallowed readme, is not documented. ([official docs](https://documentation.beamng.com/modding/programming/legal/))
 
@@ -6922,7 +6925,7 @@ Current repository categories include Vehicles (e.g. Land), Props, Terrains/Leve
 - Keep the zip name the same across updates, and remind the user to raise the repository "Version" field.
 - Write the description in the listing text, and ask the user for at least 2 in-game screenshots.
 - If the mod has assets the user did not make, ask where they came from and whether there is permission. Do not prepare a repository upload for ripped game models.
-- Ask the user to check the console for errors after a clean load (Safe Mode plus only this mod) before uploading.
+- Ask the user to check the console for errors after a clean load before uploading: launch with `-userpath <fresh folder>` holding only this mod, or disable every other mod in the Mods Manager. (Safe Mode loads no mods at all, so it cannot test one.)
 
 ## Unconfirmed
 
@@ -7057,7 +7060,7 @@ The packing guide lists these as the top-level folders a mod can use [S1]:
 
 ## For AI agents
 
-- After building a zip, list its entries (`unzip -l` / `zipfile.namelist()`): every entry must start with one of `vehicles/ levels/ art/ assets/ lua/ scripts/ ui/ gameplay/ settings/ trackEditor/ vehicleGroups/`. Fail if any entry starts with a mod-name folder or sits loose at the root. Do not fail on a root `mod_info/` folder or a readme or licence file: BeamGraph's own `scripts/lint_content.py` allows these, and zips downloaded from the repository are reported to carry `mod_info/` (not confirmed by an official source).
+- After building a zip, list its entries (`unzip -l` / `zipfile.namelist()`): every entry must start with one of `vehicles/ levels/ art/ assets/ lua/ scripts/ ui/ gameplay/ settings/ trackEditor/ vehicleGroups/`. Fail if any entry starts with a mod-name folder or sits loose at the root. A readme at the root breaks the repository guidelines: warn and suggest moving the text to the listing overview. Treat a LICENSE file as a warning, since its status is not documented. Ignore a root `mod_info/` folder: zips downloaded from the repository are reported to carry it (not confirmed by an official source). BeamGraph's `scripts/lint_content.py` follows these rules.
 - Pack from `<user folder>/mods/unpacked/<mod>/`. The output goes to `<user folder>/mods/<mod>.zip`.
 - For Automation exports expect exactly `vehicles/` and `art/` at the root.
 - To merge packs, merge the folder trees. Do not put a zip inside a zip.
@@ -7143,7 +7146,7 @@ The user folder mirrors the game folder's layout. A file at the same relative pa
 
 ## Documented troubleshooting steps
 
-Safe Mode is in Launcher > Support Tools. It starts the game with a temporary, empty user folder, so no mods, settings or saved configs are used, and nothing is saved when you quit. If a problem goes away in Safe Mode, something in the user folder is the cause. [S9] The `-safemode` launch argument does the same thing. [S10]
+Safe Mode is in Launcher > Support Tools. It starts the game with a temporary, empty user folder, so no mods, settings or saved configs are used, and nothing is saved when you quit. If a problem goes away in Safe Mode, something in the user folder is the cause. [S9] The `-safemode` launch argument starts the game with all mods disabled and the file system in safe mode; the docs do not say it uses a temporary user folder like the launcher option, so settings and saving may behave differently. [S10]
 
 If the problem is gone in Safe Mode, the documented bisection is [S9]:
 1. Open the user folder, go up one level, and rename the folder for the latest game version as a backup (for example add `_backup`). Since 0.37 that folder is `current/` [S1]; the Safe Mode page still describes it as the latest version's folder. The game creates a fresh one.
@@ -7222,11 +7225,12 @@ Launch arguments skip the launcher, so Safe Mode, Clear Cache and Clean Install 
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-14: 1 partly right, 25 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-14: 2 partly right, 24 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
 - Repository downloads are stored in a mods/repo subfolder. ([community](https://beamng.com/threads/why-is-there-a-repo-folder-in-my-main-mods-folder.54520))
+- -safemode launch argument equals launcher Safe Mode; launch arguments make launcher tools unavailable. ([official docs](https://documentation.beamng.com/modding/programming/launch_arguments/)). **Correction:** The docs describe -safemode as 'start with all mods disabled and the file system in safe mode'. They do not say it uses a temporary user folder like the launcher option, so settings and saving may differ. Launch arguments do make the launcher tools unavailable.
 
 **Confirmed**
 
@@ -7243,7 +7247,6 @@ Checked claim by claim on 2026-12-14: 1 partly right, 25 confirmed. Anything not
 - In-game repository Subscribe downloads, activates and auto-updates a mod; web buttons are Subscribe, View ingame, Download Now. ([official docs](https://documentation.beamng.com/tutorials/mods/installing-mods/))
 - The Mods Manager lets users update, enable/disable and manage installed mods. ([official docs](https://documentation.beamng.com/tutorials/mods/installing-mods/))
 - Safe Mode launches with a temporary empty user folder; nothing is saved. ([official docs](https://documentation.beamng.com/support/launcher_support_tools/safe_mode/))
-- -safemode launch argument equals launcher Safe Mode; launch arguments make launcher tools unavailable. ([official docs](https://documentation.beamng.com/modding/programming/launch_arguments/))
 - Documented bisection: rename version folder to backup, let game recreate, move files back in groups. ([official docs](https://documentation.beamng.com/support/launcher_support_tools/safe_mode/))
 - Clear Cache moves files to a backup folder inside the user folder and is in the launcher Support Tools. ([official docs](https://documentation.beamng.com/support/launcher_support_tools/clear_cache/))
 - For No texture/No material: disable mods, Clear Cache, test; if a mod reintroduces it, delete it and clear cache again. ([official docs](https://documentation.beamng.com/tutorials/mods/troubleshooting-mods/))

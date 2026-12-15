@@ -1,9 +1,12 @@
 -- Place at: /vehicles/<vehiclename>/lua/custom_electrics.lua
+-- Files in a vehicle's lua/ folder load as vehicle extensions, so the game calls
+-- onInit, onReset and updateGFX on them (lua/vehicle/main.lua, game 0.41.0.0).
+-- init/reset are controller hooks and are not called here.
 local M = {}
 
 local shiftSmoother = nil
 
-local function init()
+local function onInit()
   shiftSmoother = newTemporalSmoothing(10, 15)
   electrics.values.myShiftLight = 0
   electrics.values.myActiveAero = 0
@@ -20,8 +23,7 @@ local function updateGFX(dt)
   electrics.values.myActiveAero = (speed > 30) and 1 or 0
 end
 
--- Hook names per the official first-vehicle-Lua-mod blog (init/reset/updateGFX); verify in-game
-M.init = init
-M.reset = init
+M.onInit = onInit
+M.onReset = onInit -- pressing R resets the smoother and the values
 M.updateGFX = updateGFX
 return M

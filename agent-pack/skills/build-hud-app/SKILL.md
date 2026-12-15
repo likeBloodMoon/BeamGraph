@@ -5,6 +5,8 @@ description: Build a BeamNG.drive HUD app (gauge, readout, telemetry panel) show
 
 # Skill: Build a HUD app
 
+Paths: `python scripts/...` commands, `_ref/` and note paths such as `07 - Golden Starters/...` are relative to the BeamGraph checkout. From a mod repo, run them as `python "<BeamGraph>/scripts/..."` and read the notes from that folder; ask the user for its path once (`BG-INSTALL-007`).
+
 Read first: `11 - UI & HUD Apps/HUD Apps (UI Apps) - Structure & app.json.md` and `HUD App Data Flow (Streams, bngApi & guihooks).md`. For menu changes instead of a HUD gauge, use a Vue UI mod (`Vue UI Mods (game README, 0.40.6).md`).
 
 ## Steps

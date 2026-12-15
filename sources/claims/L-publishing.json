@@ -40,7 +40,8 @@
    "source_section": "",
    "evidence": "Top Level Folders table lists these eleven folders with descriptions.",
    "correction": null,
-   "install_check": "compare with top-level folders of the game install content"
+   "install_check": "compare with top-level folders of the game install content",
+   "install_result": "Translations also load from locales/ (BG-UI-014); the linter accepts it as a top-level folder."
   },
   {
    "id": "L-publishing-004",
@@ -945,12 +946,12 @@
    "note": "12 - Publishing & Support/User Folder, Mods Manager & Troubleshooting.md",
    "claim": "-safemode launch argument equals launcher Safe Mode; launch arguments make launcher tools unavailable.",
    "also_in": [],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/modding/programming/launch_arguments/",
    "source_section": "",
    "evidence": "User folder and mods table; How to pass arguments note.",
-   "correction": null,
+   "correction": "The docs describe -safemode as 'start with all mods disabled and the file system in safe mode'. They do not say it uses a temporary user folder like the launcher option, so settings and saving may differ. Launch arguments do make the launcher tools unavailable.",
    "install_check": ""
   },
   {
@@ -1283,12 +1284,12 @@
    "note": "12 - Publishing & Support/Mod Licensing, EULA & Asset Rights.md",
    "claim": "bCDDL 1.1 §3.1 requires distributing source form under bCDDL and including a copy of the licence.",
    "also_in": [],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://beamng.com/bCDDL-1.1.txt",
    "source_section": "",
    "evidence": "Availability of Source Code clause.",
-   "correction": null,
+   "correction": "§3.1: Covered Software you distribute must be available in Source Code form, only under bCDDL, with a copy of the licence. For Lua shipped as plain source that means keeping it under bCDDL with the licence text; compiled or obfuscated forms need the source too. Your own separate files may use other licences.",
    "install_check": ""
   },
   {

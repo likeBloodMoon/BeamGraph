@@ -1,0 +1,47 @@
+{
+ "game_version": "0.41.0.0",
+ "checked_on": "2026-12-15",
+ "platform": "Windows, Steam",
+ "tool_version": "1.5.0-beta",
+ "extract": {
+  "archives": 128,
+  "vehicle_folders": 127,
+  "parse_errors": 0,
+  "mesh_names": 39411,
+  "dae_files_parsed": 383,
+  "cdae_only": 0,
+  "electrics_names": 921,
+  "electrics_assigned_in_lua": 196,
+  "levels": {
+   "archives": 22,
+   "items_level_json_files": 1552,
+   "object_lines": 167044,
+   "invalid_lines": 0
+  }
+ },
+ "verify_rules": {
+  "hold": 27,
+  "total": 33,
+  "not_holding": [
+   "numRays even in every part (odd placeholders in hub/brake parts)",
+   "old beamSpring/nodeWeight < 1,500,000 rule (removed)",
+   "slots2 header (6 tables use 'type' as first column)",
+   "instanceBaseColor, emissiveIgnoreExposure, ignoreExposure not used by official vehicle materials"
+  ],
+  "note": "The checks that do not hold are the same kinds as on 0.40.6.0."
+ },
+ "lint_vanilla": {
+  "errors": 17,
+  "warnings": 3041,
+  "error_free_vehicles": 119,
+  "counting": "findings, including the ones a report summarises as 'N more'; not comparable with the 'error lines' / 'warning lines' of 0.40.6.0",
+  "errors_detail": "10 unresolved node references (atv, nine, pickup) and 7 official parts that list a controller file the game does not ship (containerTrailer, sbr, scintilla, sunburst2, vivace)",
+  "linter_change": "Collada slots named like a glowMap key are now treated as defined (the game generates those materials). On 0.41 this removed 1,237 warnings; 0.40.6.0 had only 137 such slot warnings, so official vehicles appear to have dropped most dummy glowMap-key materials in 0.41."
+ },
+ "changes_seen_from_0.40.6.0": [
+  "2 more vehicle folders: starlander, car_crusher",
+  "1 more level archive (snowy_mountain)",
+  "Collada slots without a materials.json entry rose from 137 to about 1,400, almost all glowMap keys (see linter_change)"
+ ],
+ "note": "Counts only. No game data is stored in this repository."
+}

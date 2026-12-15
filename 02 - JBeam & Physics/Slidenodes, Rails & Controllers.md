@@ -66,7 +66,7 @@ A rail is a track of one or more segments, formed by 2 or more nodes. A slidenod
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 8 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 1 contradicted, 3 partly right, 7 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Contradicted**
 
@@ -74,12 +74,12 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 8 confirme
 
 **Partly right**
 
+- Every vehicle or prop MUST declare vehicleController or dummy ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) § Vehicle Controller). **Correction:** Drivable vehicles need vehicleController (BG-JBEAM-001/002). When no controller is declared at all, the game adds dummy by itself (BG-JBEAM-003), which official props and trailers rely on.
 - rails syntax links:/broken:/looped/capped; capped stops at ends with capStrength (N), uncapped slides off ([official docs](https://documentation.beamng.com/modding/vehicle/sections/rails/) § Rails). **Correction:** Drop broken: from examples or mark it legacy/unused.
 - Every vehicle or prop MUST declare vehicleController or dummy (game install: default config of all 125 vehicle folders). Measured: 81 official vehicles declare neither (66 props, 14 trailers, 1 debug object). Every official vehicle whose default config has a combustion engine or a gearbox declares vehicleController.. **Correction:** Require vehicleController for drivable vehicles only.
 
 **Confirmed**
 
-- Every vehicle or prop MUST declare vehicleController or dummy ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) § Vehicle Controller)
 - Without the controller, shifting logic and engine/transmission electrics will not run (game install: lua/vehicle/controller/vehicleController/ (vehicleController.lua, shiftLogic/); electrics.values assignments listed). Measured: Shift logic lives in vehicleController/shiftLogic; vehicleController.lua writes rpm, gear, throttle, clutch, fuel, watertemp, oiltemp, ignition and other engine/gearbox electrics.
 - vehicleController params: calculateOptimalLoadShiftPoints, shiftDownRPMOffsetCoef 1.3, low/high shift RPM arrays, topSpeedLimit -1 ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) § Parameters)
 - wheelSlipUpThreshold default 20000, wheelSlipDownThreshold default 30000 ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) § Parameters)

@@ -491,12 +491,12 @@
    "also_in": [
     "AGENTS.md"
    ],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/",
    "source_section": "Dummy",
-   "evidence": "Examples page shows a Stages [{},{},{},{}] dummy and says dummy materials no longer need to be included.",
-   "correction": null,
+   "evidence": "Typical Materials says dummy materials no longer need to be included. The glowMaps page says a glowMap key material is generated per vehicle, but materials in the common folder still need dummy materials.",
+   "correction": "Remove a dummy only when it is a vehicle-local glowMap key material that the game generates; keep dummy materials for anything in vehicles/common/. In game 0.41.0.0 most official vehicles no longer ship dummies for their glowMap keys.",
    "install_check": null
   },
   {
@@ -702,7 +702,7 @@
    "source_url": "https://documentation.beamng.com/modding/materials/texture_cooker/",
    "source_section": "suffix table",
    "evidence": "Cooker table lists Emissive under RGB .data.png, but the official emissive example uses example_lights_g.color.png.",
-   "correction": "Note the docs inconsistency; vanilla light materials appear to use .color.png emissive maps.",
+   "correction": "The docs disagree: the cooker table puts emissive under RGB .data.png, the official emissive example uses .color.png. BeamGraph's starters follow the example (.color.png).",
    "install_check": "List suffixes of emissiveMap values in vanilla materials"
   },
   {
@@ -924,7 +924,7 @@
    "source_url": "https://docs.beamng.com/modding/vehicle/sections/electrics/",
    "source_section": "light electrics",
    "evidence": "_filament values are modder-defined via smoothers using function_filament naming; docs examples are brakelight_filament, lowhighbeam_filament, signal_R_filament etc. brake_filament, running, signal_right_input not found.",
-   "correction": "Use documented examples (brakelight_filament, lowhighbeam_filament) or state that the vehicle must define the filament electrics.",
+   "correction": "running, signal_right_input and signal_R are standard documented electrics. The *_filament values (brakelight_filament, lowhighbeam_filament) are not: the vehicle declares them in JBeam components > electrics > customValues and smooths them through smoothers.",
    "install_check": "grep -r '_filament' vehicles/common/**/*.jbeam / vehicle lua"
   },
   {

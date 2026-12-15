@@ -5,6 +5,8 @@ description: Create a modern BeamNG.drive v0.40 Skia (version 3) license plate m
 
 # Skill: Create a Skia `version: 3` license plate mod
 
+Paths: `python scripts/...` commands, `_ref/` and note paths such as `07 - Golden Starters/...` are relative to the BeamGraph checkout. From a mod repo, run them as `python "<BeamGraph>/scripts/..."` and read the notes from that folder; ask the user for its path once (`BG-INSTALL-007`).
+
 ## Steps
 1. Create the VFS folder:
    - `/vehicles/common/licenseplates/<plate_name>/` (lowercase, no spaces or special characters).

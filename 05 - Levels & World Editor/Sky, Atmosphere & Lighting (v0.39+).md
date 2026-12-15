@@ -15,7 +15,7 @@ connects_to:
 
 See also: [[World Editor Basics, Scene Objects & Lighting]] (TimeOfDay time values, LevelInfo, lights).
 
-Since BeamNG.drive v0.39, outdoor level lighting is built around one `TimeOfDay` object and one `ScatterSky` object, and the docs describe it as calibrated against JSON sky profiles that `core_celestial` loads. Most levels can leave the profile unset and use the built-in Earth defaults; no official level in 0.40.6.0 sets its own profile (see below).
+Outdoor level lighting has long used one `TimeOfDay` and one `ScatterSky` object (both Torque3D classes). Since BeamNG.drive v0.39 they drive a physically based sky and night sky, which the docs describe as calibrated against JSON sky profiles that `core_celestial` loads. Most levels can leave the profile unset and use the built-in Earth defaults; no official level in 0.40.6.0 sets its own profile (see below).
 
 ## What `TimeOfDay` and `ScatterSky` each do
 
@@ -49,16 +49,16 @@ These steps help avoid blown-out skies and broken night lighting.
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 partly right, 11 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 3 partly right, 10 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Partly right**
 
+- Modern sky/lighting model (TimeOfDay + ScatterSky + celestial profiles) starts with v0.39 ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-39) § Graphics / Sky). **Correction:** TimeOfDay and ScatterSky are long-standing Torque3D classes. What v0.39 added is the physically based sky and night sky they now drive, calibrated by celestial profiles.
 - Tune exposure first; large EV offsets break calibrated balance with vehicle emissiveIntensityNits headlights ([official docs](https://documentation.beamng.com/modding/lighting/sky/) § Exposure). **Correction:** Drop the headlight emissiveIntensityNits link (unsourced).
 - Legacy pre-0.39 day-sky fields may appear in old levels; author against modern fields ([official docs](https://documentation.beamng.com/modding/levels/level_classes/skyweather/) § Legacy fields). **Correction:** Older ScatterSky fields are not limited to old saves: in game 0.40.6.0 all 19 official ScatterSky objects carry mieScattering and ambientScale and none writes an atmo* field (install, What Official Content Uses (game 0.40.6.0)). Docs (https://documentation.beamng.com/modding/levels/level_classes/skyweather/) still name the atmo* fields as the current authoring controls.
 
 **Confirmed**
 
-- Modern sky/lighting model (TimeOfDay + ScatterSky + celestial profiles) starts with v0.39 ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-39) § Graphics / Sky)
 - TimeOfDay holds time, latitude, longitude, date, UTC offset and optional celestialProfile ([official docs](https://documentation.beamng.com/modding/levels/level_classes/tod/) § Fields)
 - ScatterSky renders scattering, sky ambient, celestial bodies, night sky, debug overlays ([official docs](https://documentation.beamng.com/modding/levels/level_classes/skyweather/) § ScatterSky)
 - Only azimuth and elevation are networked ScatterSky fields ([official docs](https://documentation.beamng.com/modding/levels/level_classes/skyweather/) § Networked fields)

@@ -65,7 +65,7 @@
         "normalMap": "/vehicles/my_car/my_car_lights_nm.normal.png",
         "roughnessMap": "/vehicles/my_car/my_car_lights_r.data.png",
         "metallicMap": "/vehicles/my_car/my_car_lights_m.data.png",
-        "emissiveMap": "/vehicles/my_car/my_car_lights_e.data.png",
+        "emissiveMap": "/vehicles/my_car/my_car_lights_e.color.png",
         "emissiveFactor": [1, 1, 1],
         "emissiveIntensityNits": 3500,
         "clearCoatFactor": 1,

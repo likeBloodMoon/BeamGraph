@@ -69,10 +69,19 @@ def test_outputs_current() -> None:
     print("[PASS] AGENTS.md and Rule Index match sources/rules.json and sources/claims/")
 
 
+def test_claude_md_imports_agents() -> None:
+    """Claude Code skips imports inside code spans, so CLAUDE.md needs a bare @AGENTS.md line."""
+    import re
+    text = (Path(build_rules.__file__).resolve().parent.parent / "agent-pack" / "CLAUDE.md").read_text(encoding="utf-8")
+    assert re.search(r"(?m)^@AGENTS\.md\s*$", text), "agent-pack/CLAUDE.md has no bare @AGENTS.md import line"
+    print("[PASS] CLAUDE.md imports AGENTS.md outside a code span")
+
+
 def main() -> None:
     test_rules_file()
     test_validator_catches_drift()
     test_outputs_current()
+    test_claude_md_imports_agents()
 
 
 if __name__ == "__main__":

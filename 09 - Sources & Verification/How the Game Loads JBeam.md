@@ -61,13 +61,13 @@ So a part never needs to contain every node it mentions. Names are resolved afte
 | A row with `optional` set is skipped quietly when one of its nodes is missing | `links.lua` | Use `{"optional": true}` for beams to nodes that only exist with another part (official 0.40.6.0 files use it about 11,400 times: 9,822 in `beams`, the rest in `props`, `triangles`, `torsionbars` and `triggers2`) |
 | `numRays` defaults to `10`; a wheel with `numRays` `0` is not built; hubcaps are only generated when `numRays` is even | `sections/wheels.lua`, `wheelTypes/hubWheels.lua` | Even is required for hubcaps, not for the wheel itself |
 | `hubcapOffset` and `hubcapWidth` are both read | `wheelTypes/hubWheels.lua` | Both are real keys |
-| With no `controller` section at all, the game adds `dummy` | `lua/vehicle/controller.lua` | Props need no controller; a drivable vehicle still needs `vehicleController` |
+| With no `controller` section at all, the game adds `dummy` | `lua/vehicle/controller.lua` | Props need no controller; vehicles with an engine or gearbox must declare `vehicleController` (BG-JBEAM-001), and other drivable vehicles should (BG-JBEAM-002) |
 | `vehicleController` is relocated to `vehicleController/vehicleController` | `lua/vehicle/controller.lua` | The name in JBeam stays `vehicleController` |
 | Occupant slots are read from the `occupantSlots` section, with duplicate ids logged as errors | `sections/occupantSlots.lua` | The section lives in the game's `occupant_generic` part; vehicles enable `occupantSystem` and offer `seat_occupant` slots |
 
 ## Writing a controller
 
-`lua/vehicle/controller/controllerTemplate.lua` is the game's own starting point. It exports `init`, `reset` and `updateGFX`. `controller.lua` also calls `updateFixedStep` on controllers that provide it. Read the template before writing a controller, and reuse the helpers BeamNG names in its note: `lua/common/utils.lua`, `lua/common/mathlib.lua` and `lua/ge/ge_utils.lua`. The game runs LuaJIT (Lua 5.1).
+`lua/vehicle/controller/controllerTemplate.lua` is the game's own starting point. It exports `init`, `reset` and `updateGFX`. `controller.lua` also calls `update(dt)` on every physics step (2000 Hz) and `updateFixedStep(dt)` at 100 Hz on controllers that export them (BG-LUA-004). Read the template before writing a controller, and reuse the helpers BeamNG names in its note: `lua/common/utils.lua`, `lua/common/mathlib.lua` and `lua/ge/ge_utils.lua`. The game runs LuaJIT (Lua 5.1).
 
 ## Electrics names
 

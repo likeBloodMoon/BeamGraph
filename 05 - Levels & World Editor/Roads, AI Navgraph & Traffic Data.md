@@ -28,7 +28,7 @@ Roads in a BeamNG map are something to see and drive on, and they also tell the 
 
 - In the Decal Road Editor, hold ALT and left-click to place nodes; release ALT to finish. A new road may stay invisible until you set a Material in the Inspector [S5].
 - Fields: `material`, `nodes` (each `[x, y, z, width]`), `textureLength` (meters per texture repeat), `renderPriority`, `zBias`/`decalBias`, `distanceFade`, `startEndFade`, `overObjects` (project onto meshes, needed for bridges), spline settings `improvedSpline`, `smoothness`, `detail`, `looped`, legacy `breakAngle` [S6].
-- `renderPriority` layering: sources disagree. The class page only says roads draw "in descending priority order", and its examples give asphalt `10` and a line marking `20`, which hints that higher numbers draw on top [S6]. The editor page says higher priority renders on top but also "lower values means higher priority" [S5]. Test in game.
+- `renderPriority` layering: lower values draw on top. The editor page says so directly ("lower values means higher priority") [S5], and the class page's "rendered in descending renderPriority order" means the same, since the lowest value is drawn last [S6]. Only the class page's example numbers (asphalt `10`, line `20`) conflict. Confirm in game with two overlapping roads (see [[DecalRoad vs MeshRoad]]).
 - Same `renderPriority` on stacked roads causes z-fighting [S1].
 
 ## DecalRoad: AI / navigation fields

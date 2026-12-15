@@ -607,7 +607,7 @@
    "source_url": null,
    "source_section": "lua/common/jbeam/sections/occupantSlots.lua, lua/ge/extensions/gameplay/seatOccupants.lua, common.zip occupant_generic.jbeam",
    "evidence": "$isDriver sets a slot to driver permission; others default to passenger. Driving input is blocked in a passenger seat. With no driver slot the game picks FL/FR, else nearest free seat.",
-   "correction": "Missing $isDriver makes every seat a passenger seat, so the vehicle cannot be driven. The player lands in a passenger seat only when no seat has ID FL/FR (by drive side) and the nearest free seat is a passenger seat.",
+   "correction": "The v0.40 notes say only the driver's seat occupant can drive and that the driver's seat is marked with $isDriver set to LHD or RHD. Without it the vehicle cannot be driven from that seat's camera (occupant docs). The player lands in a passenger seat only when no seat has ID FL/FR (by drive side) and the nearest free seat is a passenger seat.",
    "install_check": null,
    "rechecked_on": "2026-12-14"
   },
@@ -1283,12 +1283,12 @@
    "also_in": [
     "AGENTS.md"
    ],
-   "status": "confirmed",
+   "status": "partly",
    "source_type": "official-docs",
    "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
    "source_section": null,
    "evidence": "TSStatic options: None, Bounds, Collision Mesh, Visible Mesh, Visible Mesh Final; Collision Mesh 'recommended'. Colmesh-1 naming not stated on the page.",
-   "correction": "Colmesh-1 naming needs a separate source.",
+   "correction": "Collision Mesh is the docs' recommended setting; official levels omit the field (same effect if it is the default). Colmesh-1 naming needs a separate source.",
    "install_check": null
   },
   {
@@ -1301,7 +1301,7 @@
    "source_url": "https://documentation.beamng.com/modding/levels/level_classes/tsstatic/",
    "source_section": null,
    "evidence": "TSStatic page: TSStatic objects without animation can be rendered through the static shape manager (batching). playAmbient plays an 'ambient' sequence if present; page doesn't tie batching to playAmbient explicitly.",
-   "correction": null,
+   "correction": "Batching through the Static Shape Manager needs dynamic false and no playing ambient animation: playAmbient true on a shape with an ambient sequence makes the object process-enabled and takes it off the batched path.",
    "install_check": null
   },
   {

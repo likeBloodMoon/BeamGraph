@@ -68,13 +68,21 @@ connects_to:
 ## What the index can and cannot resolve
 
 - Resolved through the index now: part names, node ids, node groups, material names, slot types, variables, controller files, mesh names and powertrain device names of the base vehicle and of `vehicles/common`.
-- Not in the index: action names, rail names, the maps that materials use, and electrics names. Rules that need them stay warnings for mods and are silent for official archives.
-- Electrics names are not checked at all. The game creates them in Lua at run time, and the index stores no list of them. A check of `glowMap` keys, prop `func` values or controller rows would need the extractor to collect the names that `lua/vehicle/electrics.lua`, the controllers and the powertrain devices assign.
+- Not in the index: action names, rail names and the maps that materials use. Rules that need them stay warnings for mods and are silent for official archives.
+- Electrics names come from `_ref/electrics.json`. Unknown names in `props` (`func`), `glowMap` (`simpleFunction`) and `hydros` (`inputSource`) are warnings for mods; the check is off for official archives and for mods whose Lua uses computed keys.
 - Mesh names are only as complete as the mesh files. A `.cdae` that ships without its `.dae` cannot be read. `lint-vanilla` prints how many mesh names it could not check for that reason.
 
 ## After the review
 
 Measured on the same install on 2026-12-14, after the changes: 10 error lines and 1,521 warning lines across the 125 official vehicle archives, with 118 archives free of errors. Before the review the same run gave 12 error lines and 4,517 warning lines. The errors are the same leftovers in official files as before: unresolved node references in three vehicles, and parts in four vehicles that list a controller file the game does not ship. 921 references were resolved through another official vehicle and are no longer reported. The new mesh check reports 68 flexbody or prop meshes that no `.dae` of the vehicle or of `vehicles/common` defines. All 373 official `.dae` files could be read, so none of the mesh results rest on cached files.
+
+## Game 0.41.0.0 (2026-12-15)
+
+The same run on game 0.41.0.0 covers 127 official vehicle archives (the Starlander and the car crusher are new). The tool now prints findings, including the ones a report summarises as "N more", so its totals are not comparable with the 0.40.6.0 line counts above.
+
+- 17 errors and 3,041 warnings, 119 archives free of errors. The errors are the same kinds of leftover as before: 10 unresolved node references (`atv`, `nine`, and new ones in a `pickup` flatbed cargo part) and 7 parts that list a controller file the game does not ship (now also `containerTrailer`, which lists `braking/absClassic`).
+- 0.41 made one linter rule wrong. Official vehicles no longer ship a material for most of their `glowMap` keys, because the game generates those (glowMaps docs). Before the fix, about 1,400 Collada slots named like a `glowMap` key were reported as "no matching mapTo" (0.40.6.0 had 137 such warnings). `lint_mod.py` now treats every `glowMap` key of the mod as a defined material, which removed 1,237 warnings.
+- `verify-rules`: 27 of 33 checks hold (26 on 0.40.6.0). The six that do not are the ones the vault already explains: odd `numRays` placeholders in hub and brake parts, the removed `beamSpring` ratio rule, `slots` tables with a `type` header, and three material keys no official material uses.
 
 What the code guarantees, and the mock install in the test suite checks:
 

@@ -79,7 +79,7 @@ The packing guide lists these as the top-level folders a mod can use [S1]:
 
 ## For AI agents
 
-- After building a zip, list its entries (`unzip -l` / `zipfile.namelist()`): every entry must start with one of `vehicles/ levels/ art/ assets/ lua/ scripts/ ui/ gameplay/ settings/ trackEditor/ vehicleGroups/`. Fail if any entry starts with a mod-name folder or sits loose at the root. Do not fail on a root `mod_info/` folder or a readme or licence file: BeamGraph's own `scripts/lint_content.py` allows these, and zips downloaded from the repository are reported to carry `mod_info/` (not confirmed by an official source).
+- After building a zip, list its entries (`unzip -l` / `zipfile.namelist()`): every entry must start with one of `vehicles/ levels/ art/ assets/ lua/ scripts/ ui/ gameplay/ settings/ trackEditor/ vehicleGroups/`. Fail if any entry starts with a mod-name folder or sits loose at the root. A readme at the root breaks the repository guidelines: warn and suggest moving the text to the listing overview. Treat a LICENSE file as a warning, since its status is not documented. Ignore a root `mod_info/` folder: zips downloaded from the repository are reported to carry it (not confirmed by an official source). BeamGraph's `scripts/lint_content.py` follows these rules.
 - Pack from `<user folder>/mods/unpacked/<mod>/`. The output goes to `<user folder>/mods/<mod>.zip`.
 - For Automation exports expect exactly `vehicles/` and `art/` at the root.
 - To merge packs, merge the folder trees. Do not put a zip inside a zip.

@@ -17,7 +17,7 @@ connects_to:
 
 ## How it connects
 
-- From the `TerrainBlock` it reads terrain height, slope, normal, possibly lightmap color (unconfirmed: not on the official GroundCover page, and the GroundCover shader in game 0.40.6.0 `shaders/common/foliage.hlsl` lights billboards from the terrain normal with no lightmap input) and the painted terrain `layer` names from [[Terrain Materials & Groundmodels]].
+- From the `TerrainBlock` it reads terrain height, slope, normal, terrain lightmap color (the official GroundCover page lists it among the sampled data, but the foliage shader in game 0.40.6.0, `shaders/common/foliage.hlsl`, lights billboards from the terrain normal with no lightmap input, so the lightmap may not affect what you see) and the painted terrain `layer` names from [[Terrain Materials & Groundmodels]].
 - For its visuals it uses an alpha-cutout foliage atlas through `material` (`billboardUVs`). It can also scatter `.dae` shapes (`shapeFilename`) exported with [[blender5-collada Workflow]].
 
 ## Minimal example
@@ -62,16 +62,13 @@ The example is spread over several lines so it is easier to read. Put it on one 
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 partly right, 1 no source found, 4 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 3 partly right, 4 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Partly right**
 
 - Per-type arrays billboardUVs, layer, probability, sizeMin, sizeMax, sizeExponent, shapeFilename align by index ([official docs](https://documentation.beamng.com/modding/levels/level_classes/groundcover/) § Per-type fields). **Correction:** Docs show top-level parallel arrays, but install 0.40.6.0 (What Official Content Uses, GroundCover fields) shows all 229 official GroundCover objects carry a 'Types' field and none has these keys at top level. Official saves store per-type data under Types; whether the top-level form loads is unconfirmed.
 - Use shapeFilename + shapeCullRadius for sparse shapes; Forest for trees ([official docs](https://documentation.beamng.com/modding/levels/level_classes/groundcover/) § shapeFilename / shapeCullRadius)
-
-**No source found**
-
-- GroundCover queries lightmap color from terrain ([source](https://documentation.beamng.com/modding/levels/level_classes/groundcover/)). Check in your install: Official docs or staff statement, or an in-game test: paint GroundCover across a terrain area with strong baked shadow and compare billboard colour with and without the shadow caster.
+- GroundCover queries lightmap color from terrain ([official docs](https://documentation.beamng.com/modding/levels/level_classes/groundcover/)). **Correction:** Docs say yes; the installed shader suggests the lightmap may not affect what you see.
 
 **Confirmed**
 

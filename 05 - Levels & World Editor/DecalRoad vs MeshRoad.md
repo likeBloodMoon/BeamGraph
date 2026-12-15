@@ -26,7 +26,7 @@ See also: [[Roads, AI Navgraph & Traffic Data]] (editor workflow, Road Architect
 ## `DecalRoad` essentials
 
 - Each node has 4 values: `[x, y, z, width]`.
-- `renderPriority` sets the draw order where roads overlap. Lower numbers draw on top: the Decal Road Editor page says higher priority renders on top and that lower values mean higher priority. The class page's example values (asphalt `10`, line `20`) point the other way; do not copy them. Official maps do not settle it on their own: on game 0.40.6.0, lane-line materials use a median of 9 and other DecalRoads a median of 6, and on west_coast_usa white lines (mostly 9 to 12) and asphalt DecalRoads (11 or 12) overlap in range. A quick in-game check: two overlapping roads with priorities 1 and 20.
+- `renderPriority` sets the draw order where roads overlap. Docs: lower values draw on top. The Decal Road Editor page says higher priority renders on top and that lower values mean higher priority; the class page's "rendered in descending renderPriority order" means the same (high to low, so the lowest value is drawn last, on top). Only the class page's example values (asphalt `10`, line `20`) conflict, so treat them with care. Official maps do not settle it on their own: on game 0.40.6.0, lane-line materials use a median of 9 and other DecalRoads a median of 6, and on west_coast_usa white lines (mostly 9 to 12) and asphalt DecalRoads (11 or 12) overlap in range. A quick in-game check: two overlapping roads with priorities 1 and 20.
 - `overObjects` projects the road onto `TSStatic` decks when the static mesh's `decalType` allows it.
 - `drivability` `> 0` adds the road to the AI navigation graph (`1.0` = paved, `~0.5` = gravel/dirt, `-1` = visual only, ignored by AI).
 - `improvedSpline`, `smoothness` and `decalBias` smooth the curves and remove Z-fighting over terrain.
@@ -53,12 +53,13 @@ See also: [[Roads, AI Navgraph & Traffic Data]] (editor workflow, Road Architect
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 3 partly right, 10 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 4 partly right, 9 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Partly right**
 
 - MeshRoad has full 3D collision; produces no AI data (use DecalRoad or map.json) ([official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § AI / collision). **Correction:** AI part confirmed. The MeshRoad class page does not describe collision, but level guide §3.4 ('Ensure collision is continuous across spans') and §12.2 ('bumps/gaps on bridges' from 'discontinuous MeshRoad collision') show MeshRoad has collision (https://documentation.beamng.com/modding/levels/level_creation/section3/, /section12/). 'Full 3D' is still not documented; verify in game.
 - DecalRoad has no collision; tires ride on terrain/TSStatic ([official docs](https://documentation.beamng.com/modding/levels/level_classes/decalorad/) § Overview)
+- DecalRoad renderPriority: lower numbers draw on top ([official docs](https://documentation.beamng.com/world_editor/tools/decalroad_editor) § Decal Road Editor page, renderPriority; plus install count of DecalRoad renderPriority by material in content/levels/*.zip). **Correction:** Lower values draw on top (editor page; 'rendered in descending renderPriority order' on the class page means the same). Only the class page's example numbers conflict. Confirm with two overlapping roads in game.
 - DecalRoad nodes have 4 values; MeshRoad nodes have 8 (game install: items.level.json DecalRoad objects). Measured: All 257,233 DecalRoad nodes have 4 values. No MeshRoad object occurs in any official level, so the 8-value MeshRoad layout cannot be checked from the install.. **Correction:** Keep the MeshRoad layout as documented, marked as not demonstrated by official levels.
 
 **Confirmed**
@@ -68,7 +69,6 @@ Checked claim by claim on 2026-12-12: 3 partly right, 10 confirmed. Anything not
 - MeshRoad has topMaterial, bottomMaterial, sideMaterial and textureLength ([official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § Materials)
 - Normalize MeshRoad node normals to prevent twisted banking ([official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § Normals)
 - Tune breakAngle + widthSubdivisions; MeshRoad ignores object scale ([official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § breakAngle / widthSubdivisions / Scale)
-- DecalRoad renderPriority: lower numbers draw on top ([official docs](https://documentation.beamng.com/world_editor/tools/decalroad_editor) § Decal Road Editor page, renderPriority; plus install count of DecalRoad renderPriority by material in content/levels/*.zip)
 - drivability > 0 adds road to AI graph; 1 = paved, ~0.5 gravel/dirt, -1 = ignored by AI ([official docs](https://documentation.beamng.com/modding/levels/level_classes/decalorad/) § drivability)
 - overObjects projects decal road onto static meshes ([official docs](https://documentation.beamng.com/modding/levels/level_classes/decalorad/) § overObjects)
 - improvedSpline / smoothness / decalBias smooth curves and prevent Z-fighting ([official docs](https://documentation.beamng.com/modding/levels/level_classes/decalorad/) § improvedSpline / smoothness / decalBias)

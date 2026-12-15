@@ -300,7 +300,7 @@
    "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-39/",
    "source_section": "",
    "evidence": "Notes: context menu now working in CEF DevTools Ctrl+U.",
-   "correction": null,
+   "correction": "The default bindings table names Ctrl+U 'Toggle UI Console' (cefdev_console_toggle); the 0.39 notes call it CEF DevTools.",
    "install_check": ""
   },
   {

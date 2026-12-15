@@ -64,7 +64,7 @@ The linter also checks the parts of a mod that are not vehicles: zip layout, HUD
 
 ## Working rules for the agent
 
-- The game folder and user folder are read-only. Work in the mod project.
+- The game folder is read-only. In the user folder, write only inside your own `mods/unpacked/<your_mod>/` folder (or your own zip in `mods/`); never touch other files there. Otherwise work in the mod project.
 - Look values up instead of recalling them. When a rule in `AGENTS.md` and the index disagree, the index wins.
 - Quote only the few lines of official files that are needed, with their path. Never copy whole official files into a mod.
 - Finish with `python scripts/lint_mod.py <mod_folder_or_zip>` and report warnings as well as errors.

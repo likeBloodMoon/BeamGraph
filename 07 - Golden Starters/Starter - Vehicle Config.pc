@@ -9,8 +9,8 @@
   },
   "vars": {
     "$fuel": 45,
-    "$tirepressure_F": 220000,
-    "$tirepressure_R": 220000
+    "$tirepressure_F": 30,
+    "$tirepressure_R": 30
   },
   "paints": [
     {

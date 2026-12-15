@@ -29,7 +29,7 @@ connects_to:
 - `up:` is directly above `ref:` (`+Z` axis).
 - `leftCorner:` and `rightCorner:` are deprecated legacy columns and no longer needed.
 
-Put the 4 `refNodes` on a stiff, orthogonal box on the core chassis. If the `refNodes` skew a lot on spawn or are not roughly perpendicular, cameras and gauges tilt. The refnodes must be aligned with each other: misalignment can cause camera and spawn problems, including the vehicle spawning upside down. A vehicle without `refNodes` fails to spawn.
+Put the 4 `refNodes` on a stiff, orthogonal box on the core chassis. Place `back`, `left` and `up` exactly on the Y, X and Z axes through `ref`; any skew can tilt cameras and gauges. The refnodes must be aligned with each other: misalignment can cause camera and spawn problems, including the vehicle spawning upside down. A vehicle without `refNodes` fails to spawn.
 
 ## External and internal cameras
 
@@ -77,7 +77,7 @@ Checked claim by claim on 2026-12-12: 2 partly right, 8 confirmed. Anything not 
 
 **Partly right**
 
-- ref need not be at 0,0,0; refNodes must be on stiff orthogonal box; skew tilts cameras ([official docs](https://documentation.beamng.com/modding/vehicle/sections/refnodes/) § Refnodes). **Correction:** Add: missing refNodes = vehicle fails to spawn; misalignment can make it spawn upside down.
+- ref need not be at 0,0,0; refNodes must be on stiff orthogonal box; skew tilts cameras ([official docs](https://documentation.beamng.com/modding/vehicle/sections/refnodes/) § Refnodes). **Correction:** Place back, left and up exactly on the Y, X and Z axes through ref (the docs ask for perfect alignment). Missing refNodes: the vehicle fails to spawn; misalignment can tilt cameras or make it spawn upside down.
 - refNodes affect cameras, steering orientation, GPS arrows, AI pathing and BeamNG.tech sensor mounts ([official docs](https://documentation.beamng.com/modding/vehicle/sections/refnodes/) § Refnodes). **Correction:** Limit to documented effects: vehicle orientation/position, cameras, sensor mounts.
 
 **Confirmed**

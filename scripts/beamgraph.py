@@ -1734,6 +1734,9 @@ def cmd_query(args) -> int:
     ref = Path(args.ref)
     if args.model == "list":
         manifest, _ = _load_ref(ref)
+        if getattr(args, "json", False):
+            print(json.dumps({"game_version": manifest["game_version"], "vehicles": manifest["vehicles"]}, indent=1))
+            return 0
         print(f"# Indexed vehicles — game {manifest['game_version']} ({manifest['game_version_source']})")
         for v in manifest["vehicles"]:
             print(f"{v['model']:28s} {str(v['brand'] or ''):14s} {str(v['name'] or ''):28s} parts={v['parts']:4d} "

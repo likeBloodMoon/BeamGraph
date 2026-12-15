@@ -39,7 +39,7 @@ connects_to:
 
 ## Physics rules and ranges
 
-- `numRays` is the number of spokes per wheel side. Keep it between `10` (small or basic wheels) and `20` (smoothest); most vanilla cars use `16`. Higher counts mainly smooth rolling below `10 km/h`, and they lower the stability margin at high speed.
+- `numRays` is the number of spokes per wheel side. Keep it between `10` (small or basic wheels) and `20` (smoothest); most vanilla cars use `16`. Higher counts mainly smooth rolling below `10 km/h`, cost CPU, and can make the tire expand more at high speed (docs).
   - The docs say the count must be even on the assembled wheel. Official hub and brake parts still contain odd values such as `3` and `5`, because per-part values are merged when the wheel is assembled.
   - In the game's wheel builder, an odd count only stops hubcaps from being generated. The default is `10`, and `0` skips the wheel.
 - Typical real-world `pressurePSI` ranges:
@@ -65,7 +65,7 @@ connects_to:
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 9 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 1 contradicted, 9 partly right, 7 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Contradicted**
 
@@ -73,6 +73,8 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 9 confirme
 
 **Partly right**
 
+- numRays must be an even integer, 10-20, vanilla 16 ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § numRays). **Correction:** Even numRays is needed for hubcaps on the assembled wheel; 10-20 with 16 typical. Official hub and brake parts carry odd placeholder values (3, 5): leave those alone (BG-JBEAM-016).
+- Higher numRays smooth rolling mainly <10 km/h but reduce high-speed stability ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § numRays). **Correction:** The docs say more rays smooth rolling (mostly below 10 km/h), cost CPU and can make the tire expand more at high speed. They state no stability limit.
 - Centre-node rigidifier offset must be non-zero, 0.06 standard; positive inside, negative outside ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § hubcapWidth). **Correction:** Name the key: hubcapWidth (docs: offset of the center node from the outside rim of the hubcap). hubcapOffset is a separate real key (docs: hubcap offset from the wheel face, default 0; 114 uses in game 0.40.6.0, F-install-006), so lint_mod.py's hubcapOffset default is not a non-existent key.
 - Tire friction params are multipliers of groundmodel friction; stribeckVelocity softens breakaway; stribeckExponent shapes curve ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § Friction). **Correction:** Use stribeckVelMult as the key name (multiplier) per argument list; verify in vanilla files.
 - Rim deflation support (v0.38+): vanilla tires include precompressed support beams from wheel centre to tire nodes ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § enableTireSupportBeams). **Correction:** Name the key enableTireSupportBeams (0.38, default false, opt-in).
@@ -84,8 +86,6 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 9 confirme
 **Confirmed**
 
 - pressureWheels header [name, hubGroup, group, node1:, node2:, nodeS, nodeArm:, wheelDir] ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § Pressure Wheels)
-- numRays must be an even integer, 10-20, vanilla 16 ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § numRays)
-- Higher numRays smooth rolling mainly <10 km/h but reduce high-speed stability ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § numRays)
 - pressurePSI real-world ranges (road 25-35, slick 22-27, light truck 30-50, crawler 5-15, heavy 50-100, aircraft 100+) ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § pressurePSI)
 - Hub beams as stiff as stable; hub damping < 10 ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § hub beams)
 - softnessCoef and treadCoef semantics (example 0.75/0.7) ([official docs](https://documentation.beamng.com/modding/vehicle/sections/wheels/) § softnessCoef/treadCoef)

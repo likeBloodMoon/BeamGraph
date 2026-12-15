@@ -48,7 +48,7 @@ Keep keys unique to your mod (for example, include the mod's ID) so merged table
 
 ## Before 0.39 (why old threads say it does not work)
 
-- In 2021 a community modder shipped `locales/en-US.json` in a mod and proposed suffixed files like `en-US_<name>_core.json` for merging. A BeamNG staff member replied that merging used to work but no longer did [S5] (staff post).
+- In 2021 a community modder asked to add a suffixed file such as `locales/en-US_<name>_core.json` for his mod's keys and suggested a merge scheme like `input_actions_suffix.json`. A BeamNG staff member replied that such files used to be merged years ago but no longer were [S5] (staff post).
 - In 2025 a community test with `locales/en-US.json` in a map mod made the map's key work but broke every other translation, consistent with the file replacing the whole language table [S6] (community).
 - Another forum reply relayed that "translations are for internal use only" [S7] (community).
 - Community language-pack mods replace the game's translation files and are then picked under Settings > Language [S8] (community).

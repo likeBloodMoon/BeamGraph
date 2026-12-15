@@ -1,5 +1,5 @@
 <!--
-  BeamGraph starter: a minimal Vue UI mod (not yet tested in game).
+  BeamGraph starter: a minimal Vue UI mod (tested in game 0.40.6.0 on 2026-12-14).
   Put it at ui/ui-vue/mods/<your_mod>/Hello.vue. The game compiles it at runtime.
   Slot names change between versions: check ui/ui-vue/src/services/uiMods/slots.js in your install.
   modInfo must sit in a plain <script> block, not in <script setup>.

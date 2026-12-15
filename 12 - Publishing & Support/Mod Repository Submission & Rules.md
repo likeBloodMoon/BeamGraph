@@ -86,7 +86,7 @@ Current repository categories include Vehicles (e.g. Land), Props, Terrains/Leve
 - Keep the zip name the same across updates, and remind the user to raise the repository "Version" field.
 - Write the description in the listing text, and ask the user for at least 2 in-game screenshots.
 - If the mod has assets the user did not make, ask where they came from and whether there is permission. Do not prepare a repository upload for ripped game models.
-- Ask the user to check the console for errors after a clean load (Safe Mode plus only this mod) before uploading.
+- Ask the user to check the console for errors after a clean load before uploading: launch with `-userpath <fresh folder>` holding only this mod, or disable every other mod in the Mods Manager. (Safe Mode loads no mods at all, so it cannot test one.)
 
 ## Unconfirmed
 

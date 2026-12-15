@@ -1,5 +1,5 @@
 <!--
-  BeamGraph starter: a minimal Vue HUD app (not yet tested in game).
+  BeamGraph starter: a minimal Vue HUD app (tested in game 0.40.6.0 on 2026-12-14).
   Copy this folder to ui/modules/apps/<YourAppName>/ inside your mod, rename the
   directive/domElement in app.json, and add a 250x120 app.png preview.
   Data comes from the "electrics" stream; useStreams() stops the stream when the app closes.

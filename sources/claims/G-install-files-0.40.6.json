@@ -44,12 +44,12 @@
    "also_in": [
     "AGENTS.md"
    ],
-   "status": "contradicted",
+   "status": "partly",
    "source_type": "install",
    "source_url": null,
    "source_section": "TSStatic objects in items.level.json and *.prefab.json",
    "evidence": "81,964 TSStatic objects; collisionType is written on about 4% of them and the only values are \"Visible Mesh Final\" (2,076) and \"None\" (1,895). The string \"Collision Mesh\" appears in no level file.",
-   "correction": "Omit the field for the default collision mesh.",
+   "correction": "Docs recommend Collision Mesh; official levels omit the field, which presumably gives the same default. Either works; omit it to match official files.",
    "install_check": null
   },
   {
@@ -77,7 +77,7 @@
    "source_url": null,
    "source_section": "11 map.json files; DecalRoad objects",
    "evidence": "map.json has one top-level key, segments; segment keys are nodes, drivability, oneWay, flipDirection, lanesLeft, speedLimit, gatedRoad, lanesRight. autoJunction is not used in any map.json but is set on 236 DecalRoad objects (autoLanes on 203).",
-   "correction": "Set autoJunction on the DecalRoad object, as official levels do.",
+   "correction": "When the overpass is a DecalRoad, set autoJunction: false on the road object (official levels do this on 236 roads). For waypoint-only segments in map.json, use the documented segment field and check the result with navgraph debug drawing.",
    "install_check": null
   },
   {

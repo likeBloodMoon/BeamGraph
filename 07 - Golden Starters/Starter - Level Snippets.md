@@ -24,7 +24,7 @@ Templates to copy for level files. They follow BeamNG's line-delimited JSON and 
 {"class":"TSStatic","name":"garage_01","position":[14,22,100],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":[1,1,1],"shapeName":"/levels/my_map/art/shapes/garage_01.dae"}
 ```
 
-The `TSStatic` line leaves out `collisionType`, as most official `TSStatic` objects do. Where official level and prefab files in game 0.40.6.0 set it, the value is `Visible Mesh Final` or `None` ([[What Official Content Uses (game 0.40.6.0)]]). Leaving it out gives the default collision mesh. The string `Collision Mesh` appears in no official level file.
+The `TSStatic` line leaves out `collisionType`, as most official `TSStatic` objects do. Where official level and prefab files in game 0.40.6.0 set it, the value is `Visible Mesh Final` or `None` ([[What Official Content Uses (game 0.40.6.0)]]). Leaving it out presumably gives the default collision mesh. The docs list `"Collision Mesh"` as the recommended setting and it is fine to write it; official level files simply never do.
 
 ## 2. `MeshRoad` object with 8 values per node (one line in `items.level.json`)
 ```json
@@ -60,7 +60,7 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 3 confirmed. Anything not 
 
 **Contradicted**
 
-- Starter SpawnSphere / TSStatic lines include rotationMatrix, collisionType 'Collision Mesh' ([official docs](https://documentation.beamng.com/modding/levels/level_formats/items/) § Examples). **Correction:** The starter snippets no longer set collisionType. Official levels never write 'Collision Mesh'; TSStatic collides through Colmesh-1 by default and only 'Visible Mesh Final' or 'None' appear (install 0.40.6.0, G-install-003).
+- Starter SpawnSphere / TSStatic lines include rotationMatrix, collisionType 'Collision Mesh' ([official docs](https://documentation.beamng.com/modding/levels/level_formats/items/) § Examples). **Correction:** The starter snippets no longer set collisionType. Official levels never write 'Collision Mesh' (it is presumably the default); only 'Visible Mesh Final' or 'None' appear. Writing 'Collision Mesh', the docs' recommended value, is fine too.
 
 **Confirmed**
 

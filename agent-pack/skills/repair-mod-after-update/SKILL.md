@@ -5,6 +5,8 @@ description: Find and fix what broke in a BeamNG.drive mod after a game update, 
 
 # Skill: Repair a mod after a game update
 
+Paths: `python scripts/...` commands, `_ref/` and note paths such as `07 - Golden Starters/...` are relative to the BeamGraph checkout. From a mod repo, run them as `python "<BeamGraph>/scripts/..."` and read the notes from that folder; ask the user for its path once (`BG-INSTALL-007`).
+
 Read first: `06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37 to v0.40).md` and `Console Error & Symptom Index.md`.
 
 ## Steps

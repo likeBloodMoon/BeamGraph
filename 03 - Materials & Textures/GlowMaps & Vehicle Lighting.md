@@ -15,7 +15,7 @@ connects_to:
 
 Vehicle lighting in current BeamNG uses four parts together:
 
-- smoothed filament electrics in `vlua`, which the modder defines with smoothers (for example `brakelight_filament`, `lowhighbeam_filament`);
+- smoothed filament electrics (for example `brakelight_filament`, `lowhighbeam_filament`), which the modder declares in the JBeam `components` > `electrics` > `customValues` list and smooths through `smoothers` ([Smooth Lighting docs](https://documentation.beamng.com/modding/vehicle/smooth_lighting/));
 - JBeam `glowMap` entries that swap materials;
 - PBR 1.5 materials with `emissiveIntensityNits`;
 - bulbs mounted through `slots2`.
@@ -42,7 +42,7 @@ Vehicle lighting in current BeamNG uses four parts together:
     "materialEmissiveScaling": {"on_max": 1}
   },
   // Combined DRL + Turn Signal (negative modifier dims DRL during signal)
-  // signal_right_input / running are not documented electrics: the vehicle must define them
+  // signal_right_input, running and signal_R are standard electrics; *_filament values must be defined by the vehicle (components.electrics.customValues + smoothers)
   "my_car_drl_signal_R": {
     "simpleFunction": {"signal_right_input": -1, "running": 0.49, "signal_R": 2},
     "off": "my_car_lights",
@@ -99,7 +99,7 @@ Checked claim by claim on 2026-12-12: 3 partly right, 8 confirmed. Anything not 
 **Partly right**
 
 - materialEmissiveScaling {"on_max": 1} ([official docs](https://documentation.beamng.com/modding/vehicle/sections/glowmaps/) § materialEmissiveScaling). **Correction:** on_max value is the electrics threshold for full emissive; 1 is typical, 0.49 used for dual-intensity lamps.
-- Filament electrics such as brake_filament, running, signal_right_input exist ([official docs](https://docs.beamng.com/modding/vehicle/sections/electrics/) § light electrics). **Correction:** Use documented examples (brakelight_filament, lowhighbeam_filament) or state that the vehicle must define the filament electrics.
+- Filament electrics such as brake_filament, running, signal_right_input exist ([official docs](https://docs.beamng.com/modding/vehicle/sections/electrics/) § light electrics). **Correction:** running, signal_right_input and signal_R are standard documented electrics. The *_filament values (brakelight_filament, lowhighbeam_filament) are not: the vehicle declares them in JBeam components > electrics > customValues and smooths them through smoothers.
 - Bulb $variables $electric, $deformGroup, $breakGroup, $posX/Y/Z ([official docs](https://documentation.beamng.com/modding/lighting/vehicle_lights/) § Variables). **Correction:** Add the mandatory $nodeRef/$nodeX/$nodeY and $rotX/Y/Z vars; describe $breakGroup as optional.
 
 **Confirmed**

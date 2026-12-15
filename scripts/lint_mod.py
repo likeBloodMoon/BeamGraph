@@ -780,6 +780,10 @@ def lint_mod(target: Path, ref: Path | None = None, base_from_index: bool = True
 
                 known_groups = all_node_groups | ext["groups"]
                 known_mats = set(mat_defs) | mat_mapto | ext["materials"] | mod_mats
+                # The game generates a material for every glowMap key (docs: glowMaps), so a Collada slot named like a
+                # glowMap key needs no materials.json entry. Official vehicles dropped most of these dummies in 0.41.
+                known_mats |= {str(k) for _f, p in all_parts.values() if isinstance(p, dict)
+                               and isinstance(p.get("glowMap"), dict) for k in p["glowMap"]}
                 known_mats_lc = {m.lower() for m in known_mats}  # the game matches material names without case
                 known_parts = set(all_parts) | ext["parts"] | mod_parts
                 game_names = _index_all_names(ref) if (official and index_has_names) else None

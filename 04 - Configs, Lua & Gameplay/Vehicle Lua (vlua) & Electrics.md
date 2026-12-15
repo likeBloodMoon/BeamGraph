@@ -30,16 +30,16 @@ There are two ways to drive the global `electrics.values` vehicle signal bus: de
 ## Declarative JBeam `electrics` and smoothers (v0.34+, no Lua needed)
 
 - Define `customValues` and `smoothers` directly in JBeam (`smootherType`: `"exponential"`, `"temporal"` or `"temporalNonLinear"`).
-- To inspect all live electrics on the active vehicle, run `dump(electrics)` in the console (`~`).
+- To inspect all live electrics on the active vehicle, open the console (`~`), switch its context selector to the active vehicle (vehicle Lua; the console starts in GE Lua, where `electrics` is not the vehicle module), then run `dump(electrics.values)`.
 
 ## Custom vehicle Lua that loads automatically (`/vehicles/<name>/lua/*.lua`)
 
-Any `.lua` file under `/vehicles/<vehiclename>/lua/` loads automatically for that vehicle and can export functions that `*.interaction.json` / `input_actions.json` call directly ([[Custom Input Actions & Key Bindings]]). Official sources disagree on the hook names. The [Vehicle-Specific Bindings docs](https://documentation.beamng.com/modding/input/vehicle-specific-bindings/) list `M.onInit()`, `M.onReset()` and `M.updateGFX(dt)`, while the example in the [first-vehicle-Lua-mod blog](https://beamng.com/game/news/blog/first-vehicle-lua-mod) uses `init` / `reset` / `updateGFX`. The game's own controller template exports `init`, `reset` and `updateGFX`. The example below uses the blog names; check a stock vehicle's `lua/` folder in your install before relying on either.
+Any `.lua` file under `/vehicles/<vehiclename>/lua/` loads automatically for that vehicle and can export functions that `*.interaction.json` / `input_actions.json` call directly ([[Custom Input Actions & Key Bindings]]). In game 0.41.0.0, `lua/vehicle/main.lua` loads these files as vehicle extensions (`extensions.loadModulesInDirectory`, skipping the `controller/`, `powertrain/` and `energyStorage/` subfolders) and then calls the extension hooks on them: `onInit` once, `updateGFX(dt)` every frame and `onReset` when the vehicle resets. That matches the [Vehicle-Specific Bindings docs](https://documentation.beamng.com/modding/input/vehicle-specific-bindings/) (`M.onInit()`, `M.onReset()`, `M.updateGFX(dt)`). The `init` / `reset` names in the 2014 [first-vehicle-Lua-mod blog](https://beamng.com/game/news/blog/first-vehicle-lua-mod) and in the game's controller template are controller hooks; a file in `vehicles/<name>/lua/` that only exports them never gets them called.
 
 ```lua
 local M = {}
 
-local function init()
+local function onInit()
   electrics.values.myShiftLight = 0
 end
 
@@ -48,8 +48,8 @@ local function updateGFX(dt)
   electrics.values.myShiftLight = (rpm > 6800) and 1 or 0
 end
 
-M.init = init
-M.reset = init
+M.onInit = onInit
+M.onReset = onInit   -- pressing R clears the state
 M.updateGFX = updateGFX
 return M
 ```
@@ -64,7 +64,7 @@ return M
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 6 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 2 contradicted, 1 partly right, 7 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Contradicted**
 
@@ -73,7 +73,6 @@ Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 6 confirme
 
 **Partly right**
 
-- Vehicle-folder lua uses callbacks M.onInit / M.onReset / M.updateGFX ([official docs](https://beamng.com/game/news/blog/first-vehicle-lua-mod)). **Correction:** Sources disagree: the Vehicle-Specific Bindings docs list M.onInit(), M.onReset(), M.updateGFX(dt) for vehicles/<v>/lua/*.lua (https://documentation.beamng.com/modding/input/vehicle-specific-bindings/); the blog example uses init/reset/updateGFX (https://beamng.com/game/news/blog/first-vehicle-lua-mod); controllerTemplate.lua exports init/reset/updateGFX. Check a stock vehicle's lua folder.
 - Controller hooks and electrics names (game install: lua/vehicle/controller/controllerTemplate.lua, lua/vehicle/controller.lua, lua/vehicle/electrics.lua). Measured: The game's own controller template exports init, reset and updateGFX; controller.lua also dispatches updateFixedStep. electrics.lua sets rpmTacho and computes boost from turboBoost and superchargerBoost, so turboBoost exists as an electrics value.. **Correction:** Start custom controllers from controllerTemplate.lua; turboBoost is a real electrics value.
 
 **Confirmed**
@@ -81,7 +80,8 @@ Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 6 confirme
 - JBeam electrics section with customValues and smoothers, since v0.34 ([official docs](https://documentation.beamng.com/modding/vehicle/sections/electrics/))
 - smootherType values exponential, temporal, temporalNonLinear ([official docs](https://documentation.beamng.com/modding/vehicle/sections/electrics/))
 - Inspect electrics with dump(electrics) in console ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/))
-- Any .lua under /vehicles/<name>/lua/ auto-loads for that vehicle ([official docs](https://beamng.com/game/news/blog/first-vehicle-lua-mod))
+- Any .lua under /vehicles/<name>/lua/ auto-loads for that vehicle (game install: lua/vehicle/main.lua). Measured: Game 0.41.0.0 main.lua init(): extensions.loadModulesInDirectory(path .. '/lua', {'controller', 'powertrain', 'energyStorage'}) loads every .lua in the vehicle's lua folder (except those subfolders) as a vehicle extension. The 2014 first-vehicle-Lua-mod blog says the same.
+- Vehicle-folder lua uses callbacks M.onInit / M.onReset / M.updateGFX (game install: lua/vehicle/main.lua). Measured: Game 0.41.0.0: files in vehicles/<v>/lua/ load as vehicle extensions (main.lua init). main.lua then calls extensions.hook('onInit'), extensions.hook('updateGFX', dt) every frame and extensions.hook('onReset') on reset. Nothing calls init or reset on these modules: those are controller hooks (controller.lua). This matches the Vehicle-Specific Bindings docs; the 2014 blog example (init/updateGFX) is outdated.
 - Put most logic in updateGFX(dt), which runs per graphics frame ([BeamNG staff (forum)](https://www.beamng.com/goto/post?id=1107989))
 - A vehicle extension receives the physics step by calling enablePhysicsStepHook() and exporting onPhysicsStep(dt) (game install: lua/vehicle/main.lua). Measured: main.lua defines enablePhysicsStepHook() and an onPhysicsStep(dtPhys) that calls extensionsHook('onPhysicsStep', dtPhys). controller.lua: fixedStepTime = 1/100, so updateFixedStep is 100 Hz.
 

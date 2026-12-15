@@ -328,12 +328,10 @@
    "note": "02 - JBeam & Physics/Powertrain Architecture.md",
    "claim": "diffType values: open, lsd, locked, viscous",
    "also_in": [],
-   "status": "partly",
-   "source_type": "community",
-   "source_url": "https://www.beamng.com/threads/torsen-differential.52065",
-   "source_section": null,
-   "evidence": "Only 'lsd' found in forum/staff-discussed examples; no official list of diffType values (Powertrain doc is a TODO stub).",
-   "correction": "Mark open/locked/viscous as unverified until checked in vanilla jbeam/lua.",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_section": "lua/vehicle/powertrain/differential.lua",
+   "evidence": "Game 0.41.0.0 differential.lua selects a torque update for diffType open (default), lsd, viscous, locked, dually (locked, used for dual rear wheels) and activeLock, and logs 'Found unknown differential type' for anything else. diffType may also be a list of modes the driver can switch between.",
    "install_check": "grep -oh '\"diffType\" *: *\"[a-zA-Z]*\"' across vehicles/*/*.jbeam; read lua/vehicle/powertrain/differential.lua"
   },
   {
@@ -341,12 +339,10 @@
    "note": "02 - JBeam & Physics/Powertrain Architecture.md",
    "claim": "LSD keys lsdPreload, lsdLockCoef, lsdRevLockCoef, gearRatio, diffTorqueSplit",
    "also_in": [],
-   "status": "partly",
-   "source_type": "community",
-   "source_url": "https://www.beamng.com/threads/torsen-differential.52065",
-   "source_section": null,
-   "evidence": "lsdPreload, lsdLockCoef, lsdRevLockCoef and gearRatio appear in forum examples (staff Goosah discussed lockCoef). diffTorqueSplit not found in any source checked.",
-   "correction": "diffTorqueSplit unverified",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_section": "lua/vehicle/powertrain/differential.lua",
+   "evidence": "Game 0.41.0.0 differential.lua reads lsdPreload, lsdLockCoef, lsdRevLockCoef and gearRatio, and diffTorqueSplit (default 0.5): output 1 gets diffTorqueSplit of the torque and output 2 the rest. Community configs use it mainly on centre differentials (forum post 1694896).",
    "install_check": "grep diffTorqueSplit in vanilla jbeams / lua/vehicle/powertrain/differential.lua"
   },
   {
@@ -400,7 +396,7 @@
    "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/",
    "source_section": null,
    "evidence": "Official electrics list has gear, gearIndex, wheelspeed, rpmTacho, rpmspin, boost, boostMax, oil (0/1 warning above 130C). No rpm, turboBoost, oiltemp or watertemp entries.",
-   "correction": "Use documented names: rpmTacho, boost, oil (flag). Verify rpm/watertemp/oiltemp in-game with dump(electrics).",
+   "correction": "rpm, watertemp and oiltemp are not in the official electrics list, but vehicleController.lua writes them in game 0.40.6.0 (measured; see Slidenodes, Rails & Controllers). Documented names: rpmTacho, boost, oil (warning flag).",
    "install_check": "In console: dump(electrics.values) on a turbo vanilla car; grep 'electrics.values.' in lua/vehicle/powertrain/*.lua"
   },
   {
@@ -408,12 +404,12 @@
    "note": "02 - JBeam & Physics/Forced Induction, Rotators & DSE.md",
    "claim": "\"DSE\" means \"Driving & Safety Electronics\" and is the drivingDynamics/driveModes system",
    "also_in": [],
-   "status": "contradicted",
+   "status": "partly",
    "source_type": "official-docs",
-   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/",
-   "source_section": "Driver Safety and Electronics",
-   "evidence": "Official controller docs use DSE as short name for 'Driver Safety & Electronics'; that category lists Post Crash Brake and Power Steering. drivingDynamics/CMU/driveModes are not mentioned in docs.",
-   "correction": "DSE = Driver Safety & Electronics (official controller category). Treat drivingDynamics/CMU/driveModes as separate, undocumented controllers.",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-25/",
+   "source_section": "Driving & Safety Electronics",
+   "evidence": "The v0.25 release notes have a 'Driving & Safety Electronics' section about DSE, TCS and ESC, which are drivingDynamics supervisors. The v0.19 notes introduce the Driving Dynamics supervisors and vehicle-wide drive modes that supersede the old ESC modes. The docs controller index separately lists a 'Driver Safety & Electronics' category (Post Crash Brake, Power Steering).",
+   "correction": "BeamNG uses DSE both ways: release notes mean the drivingDynamics stack (ESC, TCS and related supervisors, v0.19+), switched together by drive modes; the docs controller index has a separate 'Driver Safety & Electronics' category. Neither drivingDynamics nor driveModes has its own docs page.",
    "install_check": "ls lua/vehicle/controller/ and lua/vehicle/controller/drivingDynamics/"
   },
   {
@@ -488,11 +484,9 @@
    "claim": "Turbo linked via mainEngine {\"turbocharger\":\"turbocharger\"} and turbo keys wastegateStart, wastegateLimit, maxExhaustPower, backPressureCoef, frictionCoef, inertia, pressureRatePSI, damageThresholdTemperature, pressurePSI, engineDef, bovSoundFileName, hissLoopEvent, whineLoopEvent",
    "also_in": [],
    "status": "confirmed",
-   "source_type": "community",
-   "source_url": "https://www.beamng.com/threads/turbo-jbeam-options.107882",
-   "source_section": null,
-   "evidence": "Community post lists all these keys and the mainEngine link (value is a block name you choose). Also lists turboSizeCoef, bovSoundVolumeCoef, hissVolumePerPSI, whineVolumePer10kRPM, whinePitchPer10kRPM. No official doc page for turbocharger.",
-   "correction": null,
+   "source_type": "install",
+   "source_section": "lua/vehicle/powertrain/turbocharger.lua",
+   "evidence": "Game 0.41.0.0 turbocharger.lua reads wastegateStart and wastegateLimit in PSI (a number or a per-gear table), pressurePSI (PSI by turbine RPM), engineDef, maxExhaustPower (default 1), backPressureCoef (0.0005), frictionCoef (0.01), inertia (multiplied by 100), pressureRatePSI (30), damageThresholdTemperature (default 1000, compared with exhaust plus coolant plus oil temperature), and bovSoundFileName, hissLoopEvent and whineLoopEvent (defaults event:>Vehicle>Forced_Induction>Turbo_01>turbo_bov, turbo_hiss and turbo_spin). The community post (thread 107882) lists the same keys.",
    "install_check": "grep -A40 '\"turbocharger\" *:' in vanilla *_turbo*.jbeam (e.g. vehicles/covet)"
   },
   {
@@ -886,7 +880,7 @@
    "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/",
    "source_section": null,
    "evidence": "Select the vehicle in console and run dump(electrics).",
-   "correction": null,
+   "correction": "Run it with the console's context switched to the active vehicle (vehicle Lua); dump(electrics.values) lists the values.",
    "install_check": null
   },
   {
@@ -895,10 +889,9 @@
    "claim": "Any .lua under /vehicles/<name>/lua/ auto-loads for that vehicle",
    "also_in": [],
    "status": "confirmed",
-   "source_type": "official-docs",
-   "source_url": "https://beamng.com/game/news/blog/first-vehicle-lua-mod",
-   "source_section": null,
-   "evidence": "Official 2014 blog: create a lua folder in the vehicle folder; the game loads any .lua there. Old source; not restated in current docs.",
+   "source_type": "install",
+   "source_section": "lua/vehicle/main.lua",
+   "evidence": "Game 0.41.0.0 main.lua init(): extensions.loadModulesInDirectory(path .. '/lua', {'controller', 'powertrain', 'energyStorage'}) loads every .lua in the vehicle's lua folder (except those subfolders) as a vehicle extension. The 2014 first-vehicle-Lua-mod blog says the same.",
    "correction": null,
    "install_check": "check a vanilla vehicle folder for lua/*.lua and how lua/vehicle/main.lua loads them"
   },
@@ -910,12 +903,10 @@
     "AGENTS.md",
     "lint_mod.py"
    ],
-   "status": "partly",
-   "source_type": "official-docs",
-   "source_url": "https://beamng.com/game/news/blog/first-vehicle-lua-mod",
-   "source_section": null,
-   "evidence": "Official blog names init, reset and updateGFX(dt) as auto-called functions (M.init, M.updateGFX). onInit/onReset not documented for these modules; extensions docs list onExtensionLoaded, onUpdate, onGuiUpdate.",
-   "correction": "Sources disagree: the Vehicle-Specific Bindings docs list M.onInit(), M.onReset(), M.updateGFX(dt) for vehicles/<v>/lua/*.lua (https://documentation.beamng.com/modding/input/vehicle-specific-bindings/); the blog example uses init/reset/updateGFX (https://beamng.com/game/news/blog/first-vehicle-lua-mod); controllerTemplate.lua exports init/reset/updateGFX. Check a stock vehicle's lua folder.",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_section": "lua/vehicle/main.lua",
+   "evidence": "Game 0.41.0.0: files in vehicles/<v>/lua/ load as vehicle extensions (main.lua init). main.lua then calls extensions.hook('onInit'), extensions.hook('updateGFX', dt) every frame and extensions.hook('onReset') on reset. Nothing calls init or reset on these modules: those are controller hooks (controller.lua). This matches the Vehicle-Specific Bindings docs; the 2014 blog example (init/updateGFX) is outdated.",
    "install_check": "grep -n 'reset\\|onReset' lua/vehicle/main.lua and lua/vehicle/extensions/*.lua"
   },
   {
@@ -1102,7 +1093,7 @@
    "source_url": "https://documentation.beamng.com/modding/vehicle/tutorials/configs/",
    "source_section": null,
    "evidence": "Docs mention name, brand, default_pc, defaultPaintName and paints; other fields used for filters, not named.",
-   "correction": "Add default_pc and paints. Install check (game 0.40.6.0, What Official Content Uses): Type is in all 125 vehicle info.json files, Country in 42 and Body Style in 32, so the keys are real; the docs do not describe what they do.",
+   "correction": "The configs tutorial lists 'filter fields' among the info.json contents (used by the Vehicle Selector filters) but does not name each key. Install (game 0.40.6.0): Type is in all 125 vehicle info.json files, Country in 42 and Body Style in 32.",
    "install_check": "open vehicles/<vanilla>/info.json"
   },
   {

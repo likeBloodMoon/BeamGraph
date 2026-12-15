@@ -79,7 +79,7 @@ Changes:
 
 Repair checklist for v0.40:
 
-1. Put the vehicle-level `occupantSystem` section in the body/frame JBeam (not root `main`, since v0.40.4). `occupantSlots` sections belong only in `occupant_generic` files. Each seat gets a `seat_occupant` slot, and the driver seat is marked with `$isDriver` ([[Occupant Slots & Split-Screen]]). Reports that the vehicle spawns in the passenger seat without it come from the community and are not documented.
+1. Put the vehicle-level `occupantSystem` section in a part that is always loaded. The docs use the vehicle's main JBeam; vanilla 0.40.6.0 has it in body/frame parts (v0.40.4 moved it there to keep old mods working). `occupantSlots` sections belong only in `occupant_generic` files. Each seat gets a `seat_occupant` slot, and the driver seat is marked with `$isDriver` ([[Occupant Slots & Split-Screen]]). The v0.40 notes say only the driver's seat occupant can drive, and that the driver's seat is marked with `$isDriver` set to `LHD` or `RHD`.
 2. Replace custom legacy Lua scripts for parking brake, ESC and headlight clicks with standard `triggers2` hooks ([[Flowgraph & Missions]]).
 3. If your custom license plate textures compensated for darkened output, re-check them under the v0.40.4+ sRGB rendering.
 

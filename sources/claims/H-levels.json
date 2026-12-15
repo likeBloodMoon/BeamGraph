@@ -13,8 +13,9 @@
    "source_url": "https://documentation.beamng.com/modding/levels/level_creation/section1/",
    "source_section": "",
    "evidence": "Section 1 lists these; level.json is not documented elsewhere.",
-   "correction": null,
-   "install_check": "List files in a vanilla levels/<name>/ folder (inside content/levels zips)."
+   "correction": "Section 1 names info.json and preview.png as required metadata. It also lists a level.json (level configuration) without calling it required, and no other page documents it. Check a vanilla level before creating one.",
+   "install_check": "List files in a vanilla levels/<name>/ folder (inside content/levels zips).",
+   "install_result": "0.41.0.0: no official level has a root level.json; autotest, garage_v2 and johnson_valley carry main.level.json, the older single-file scene tree."
   },
   {
    "id": "H-levels-002",

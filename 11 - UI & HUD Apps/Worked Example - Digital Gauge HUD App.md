@@ -42,13 +42,15 @@ The folder and required files [S1] and the image size [S1] come from the officia
   "directive": "myDigitalDash",
   "domElement": "<my-digital-dash></my-digital-dash>",
   "css": { "width": "260px", "height": "120px", "bottom": "20px", "right": "20px" },
+  "category": "Dashboard",
+  "types": ["ui.apps.categories.dashboard"],
   "preserveAspectRatio": true
 }
 ```
 
 - `directive` must equal the name passed to `.directive(...)` in app.js, and `domElement` is that name in lisp-case [S1].
 - `css` gives a default size and one vertical plus one horizontal anchor [S1].
-- Optional: a `types` key holding a category translation key (community pattern, e.g. `ui.apps.categories.dashboard`) [S3][S4].
+- `category` and `types` are not in the official (AngularJS-era) tutorial's key list, but all 108 stock app.json files on 0.40.6.0 carry `category`, and the 0.39+ app selector groups apps by it [S13]. The example sets both, with `types` holding the category translation key (`ui.apps.categories.dashboard`) [S3][S4]. This Angular example has not been loaded in game yet; the Vue starter has.
 
 ## app.js
 
@@ -126,7 +128,7 @@ What each part relies on:
 
 ## For AI agents
 
-- Generate exactly three files under `ui/modules/apps/<AppName>/`. Keep the directive name camelCase and domElement lisp-case.
+- Generate exactly three files under `ui/modules/apps/<AppName>/`. Keep the directive name camelCase and domElement lisp-case. Include `category` in app.json: stock 0.40 files all set it.
 - Convert speeds from m/s, and keep `fuel` as a 0..1 fraction.
 - Guard against a missing `streams.electrics` on the first updates.
 - Ask the user for the target game version. On 0.39+, warn that this is the legacy Angular format (still used by 40 of 108 stock apps on 0.40.6.0 [S13]) and offer to model a Vue version on a stock app that ships `app.vue`.

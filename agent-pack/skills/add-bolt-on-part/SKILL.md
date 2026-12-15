@@ -5,6 +5,8 @@ description: Add a new part (gauge pod, spoiler, bumper, accessory) that fits an
 
 # Skill: Add a bolt-on part to an existing vehicle
 
+Paths: `python scripts/...` commands, `_ref/` and note paths such as `07 - Golden Starters/...` are relative to the BeamGraph checkout. From a mod repo, run them as `python "<BeamGraph>/scripts/..."` and read the notes from that folder; ask the user for its path once (`BG-INSTALL-007`).
+
 Read first: `02 - JBeam & Physics/JBeam Anatomy & Slots.md`, skill `wire-slots2-part`, and the case study `08 - QA & Dogfood Test Report/Case Study - Pillar Pod Digital Gauges.md` (a real add-on mod checked this way).
 
 ## Steps

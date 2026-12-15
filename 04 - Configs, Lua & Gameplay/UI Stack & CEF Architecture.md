@@ -36,9 +36,10 @@ Since v0.40 `createVueApp` is deprecated in favour of `.vue` files. An install c
 
 AngularJS 1.5.8 is the legacy stack, kept for backwards compatibility. Since v0.39 legacy Angular screens run through an Angular host. The official "Creating an app" tutorial still uses the Angular directive format, and it is the only HUD app format with a public step-by-step guide ([[HUD Apps (UI Apps) - Structure & app.json]], [[Worked Example - Digital Gauge HUD App]]). BeamNG staff advise not to invest everything in AngularJS; test Angular apps on your target version.
 
-UI changes in v0.40 and v0.40.4:
+UI changes in v0.39.3 to v0.40.4:
 
-- HUD apps layout editor and multiple layouts (`v0.40`). A new scalable metrics system for HUD apps, with an improved layout editor, came in the v0.39.3 hotfix notes (not v0.40). The notes give no detail on how it works. As a general precaution, do not feed raw screen-pixel pointer deltas (`clientX`/`clientY`) directly into layout-pixel CSS inline widths without scaling.
+- `v0.39.3`: a new scalable metrics system for HUD apps and an improved layout editor UI. The notes give no detail on how it works.
+- `v0.40`: layout editor polish (developer layouts hidden, app thumbnails in the apps list). Separately, split-screen gained multiple selectable layouts, and mods can add new ones. As a general precaution, do not feed raw screen-pixel pointer deltas (`clientX`/`clientY`) directly into layout-pixel CSS inline widths without scaling.
 - Listed under Virtual Reality (PC) in `v0.40.4`: a sharper dedicated UI rendering layer is enabled by default when supported. Separately, traditional UI rendering (without the dedicated layer) uses about 100 MB less VRAM.
 - `v0.40` UI modding breaking changes: `ChangeState` replaced by `extensions.ui_router.navigate`, new `onUiChangedState` hook, `v-bng-panel` removed.
 

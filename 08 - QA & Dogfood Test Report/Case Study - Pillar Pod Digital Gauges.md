@@ -12,7 +12,7 @@ connects_to:
 
 # Case Study: Linting a Published Add-On Mod
 
-BeamGraph's linter was first written against a self-contained example kart. This is its first run on a real, published add-on mod: Pillar Pod Digital Gauges by likeBloodMoon (commit `cc94e11`, 2026-12-13), checked against the index of game 0.40.6.0.
+BeamGraph's linter was first written against a self-contained example kart. This is its first run on a real, published add-on mod: Pillar Pod Digital Gauges by likeBloodMoon (commit `cc94e11`, 2026-12-13), checked against the index of game 0.40.6.0. The results below are from the linter as of 2026-12-13. Checks for electrics names and for the base vehicle's mesh names were added afterwards (see [[Local Vehicle Data (beamgraph CLI)]]), so the two mesh warnings and the missed electrics fault would come out differently today; the fault-injection table has not been re-run since.
 
 ## The mod
 
@@ -78,11 +78,11 @@ None of these checks existed before this run. Each was added because this mod ne
 - `$variables` must be defined
 - `actionsEnabled` ids are compared with the mod's interaction maps
 
-Re-running all 125 official vehicle folders with the new checks gives 12 errors in 7 folders. Six are unresolved node references, and six are official parts that list a controller file the game does not ship.
+Re-running all 125 official vehicle folders with the new checks gave 12 errors in 7 folders on 2026-12-13. Six were unresolved node references, and six were official parts that list a controller file the game does not ship. After the warning review on 2026-12-14 the same run gave 10 error lines ([[Linter Findings on Official Content (game 0.40.6.0)]]).
 
 ## Limits
 
 - Static only. Nothing here says the gauges display correctly or the screens work in game.
-- Electrics names, Lua code and HTML are not checked.
-- Base-vehicle mesh names are not in the index, so a misspelt mesh is only a warning.
+- At the time of this run, electrics names, Lua code and HTML were not checked. Electrics names are checked now (as warnings); Lua code and HTML still are not.
+- At the time of this run, base-vehicle mesh names were not in the index, so a misspelt mesh was only a warning. The index holds them now.
 - One mod is one data point. Mods with their own nodes and beams exercise other checks.

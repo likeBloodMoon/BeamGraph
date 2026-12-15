@@ -30,7 +30,7 @@ To test changes quickly in BeamNG, reload the virtual machine you changed instea
 | `Ctrl + L` | Game Engine Lua (`GELUA`) | Reloads global Lua extensions, scenarios and World Editor scripts. |
 | `F5` | Main UI (`UI VM`) | Reloads HTML/JS HUD apps (called UI apps before v0.39) and menus. |
 | `~` (tilde) | System console | Opens the live error log and the interactive Lua console (switchable between `GELUA` and the active `VLUA`). On non-US keyboard layouts, look for "Toggle System Console" under Options → Controls → Bindings → General Debug. |
-| `Ctrl + U` | UI (CEF) DevTools | Opens the browser DevTools for the HTML UI ([default bindings](https://documentation.beamng.com/modding/input/default-keyboard-bindings/)). |
+| `Ctrl + U` | UI (CEF) console | Toggles the UI console (`cefdev_console_toggle`, [default bindings](https://documentation.beamng.com/modding/input/default-keyboard-bindings/)). The 0.39 notes call it the CEF DevTools. |
 
 ## Cameras and navigation
 
@@ -48,7 +48,7 @@ To test changes quickly in BeamNG, reload the virtual machine you changed instea
 | Collision triangle view | `Ctrl + T` (Debug UI; the Debug Actions tab appears after you enable debug in Vehicle Config) | Checks that triangle normals face outward (counter-clockwise) and shows self-collision clipping. |
 | Engine Audio Debug | World Editor (`F11`) → Audio → Engine Audio Debug | Tunes `soundConfig` and `soundConfigExhaust` gains, muffling and EQ live, then copies the JBeam back ([[Engine & Exhaust Audio (soundConfig)]]). |
 | GroundModel Debug | World Editor (`F11`) → Window → Debug → GroundModel Debug | Shows the live surface friction, fluid depth and groundmodel under the tires ([[Terrain Materials & Groundmodels]]). |
-| Navigation graph debug | World Editor (`F11`) → AI / Map debug | Draws road widths, lane directions, junctions and drivability colours from `DecalRoad` + [[Navigation Map (map.json)]]. |
+| Navigation graph debug | World Editor (`F11`): a navgraph road-drivability checkbox in the *View* menu, and in the *Visualization* window the modes Navgraph: Road Type, Road Drivability, Speed Limit and Hidden in Navi (read from `lua/ge/extensions/editor/mainMenu.lua` and `visualization.lua`, game 0.41.0.0; labels may be translated) | Draws road widths, lane directions, junctions and drivability colours from `DecalRoad` + [[Navigation Map (map.json)]]. |
 | Thumbnail generator | Load the Showroom map, select the vehicle and press its green play button | Renders consistent selector images for [[Vehicle Configs (.pc & info.json)]]. |
 
 <!-- beamgraph:sources:start -->

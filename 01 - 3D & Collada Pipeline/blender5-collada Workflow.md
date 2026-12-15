@@ -13,7 +13,7 @@ connects_to:
 
 # `blender5-collada` Workflow
 
-Blender 5.0+ removed Blender's built-in C++ OpenCOLLADA importer and exporter. `blender5-collada` is the vault maintainer's own add-on. According to its README, it brings OpenCOLLADA import and export back through a C++ core bound with `pybind11` and `bpy`, and adds fixes for BeamNG round trips and for sharp edges and split normals. These feature statements come from the project itself; no independent source has tested them yet.
+Blender 5.0+ removed Blender's built-in C++ OpenCOLLADA importer and exporter. `blender5-collada` is the vault maintainer's own add-on. According to its README, it is a pure-Python port of Blender 4.5.1's Collada import and export (no compiled binaries; Windows, Linux and macOS), with BeamNG `.cdae` support and fixes for split normals and sharp edges. It reads `.dae` and the `.zae`, `.kmz` and `.zip` archives, imports `.cdae` v31 files (game 0.40.x), and has an experimental `.cdae` export for static meshes only that the README says is not yet confirmed in game, so it recommends `.dae` for mods. These feature statements come from the project itself; no independent source has tested them yet.
 
 ## Names in the `.dae` that other files use
 
@@ -38,7 +38,7 @@ Blender 5.0+ removed Blender's built-in C++ OpenCOLLADA importer and exporter. `
 
 - Selection Only: turn it on when you export modular sub-parts (bumpers, spoilers, wheels) or single level props to separate `.dae` files.
 - Apply Modifiers: turn it on so Mirror, Solidify and Weighted Normal modifiers are evaluated in the export while your `.blend` modifier stack stays intact.
-- Preserve Sharp Edges / Split Normals: keeps custom loop normals on curved fenders and bevels (per the project's README).
+- Keep Normals: keeps custom split normals exactly through triangulation (per the README). Keep Quads triangulates only n-gons. On import, Mark Sharp from Normals (with Sharp Threshold, default 1°) restores sharp edges.
 - Triangulate: recommended for concave n-gons and `Colmesh-1` hulls, so the collision normals are predictable.
 
 [[Blender Tooling Matrix]] compares `blender5-collada`, `Blender_BeamNG_CDAE` and the official `Blender-JBeam-Editor`.

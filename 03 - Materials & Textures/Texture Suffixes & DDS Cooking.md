@@ -24,7 +24,7 @@ BeamNG's Texture Cooker reads the suffix in the file name of each 8-bit PNG sour
 | `*.data.png` (RGB/RGBA) | RGB / RGBA 8-bit | Linear | BC7 | Emissive (per the Cooker table; see the note below), multi-channel linear data |
 | `*.dataR.png` | RGB / RGBA 8-bit | Linear | BC4 (red only) | A single-channel map exported from a tool that only writes RGB |
 
-> The docs disagree with themselves here. The Texture Cooker table lists Color Palette and Emissive under `.data.png`, but the official material examples use `.color.png` for palette maps (e.g. `ardente_main_p.color.png`) and emissive maps (`example_lights_g.color.png`). Follow the vanilla files.
+> The docs disagree with themselves here. The Texture Cooker table lists Color Palette and Emissive under `.data.png`, but the official material examples use `.color.png` for palette maps (e.g. `ardente_main_p.color.png`) and emissive maps (`example_lights_g.color.png`). Follow the vanilla files: in game 0.41.0.0, official vehicle materials name a `.color.png` emissive map 448 times and a `.data.png` one 13 times. BeamGraph's starters and the example kart use `.color.png`.
 
 ## Rules and converting old textures
 
@@ -47,7 +47,7 @@ Checked claim by claim on 2026-12-12: 3 partly right, 11 confirmed. Anything not
 **Partly right**
 
 - Color Palette maps use *.color.png (sRGB BC7) ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § suffix table). **Correction:** Flag as docs-inconsistent; follow vanilla files (examples use .color.png).
-- Emissive maps belong under RGB .data.png (BC7 linear) ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § suffix table). **Correction:** Note the docs inconsistency; vanilla light materials appear to use .color.png emissive maps.
+- Emissive maps belong under RGB .data.png (BC7 linear) ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § suffix table). **Correction:** The docs disagree: the cooker table puts emissive under RGB .data.png, the official emissive example uses .color.png. BeamGraph's starters follow the example (.color.png).
 - Ship cooked .dds files alongside .png references in release ZIPs ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/) § Shipping cooked files). **Correction:** Ship cooked .dds and omit source PNGs from release zips (JSON still references .png).
 
 **Confirmed**

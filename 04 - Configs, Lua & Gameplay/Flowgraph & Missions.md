@@ -35,7 +35,7 @@ When you create a new Flowgraph mission in the World Editor, choose one of three
 
 `triggers2` was introduced in v0.31+ as the successor to the legacy `triggers` section. It defines clickable 3D hot-spots on a vehicle (for example door handles, parking brakes, ESC mode switches and hood latches, which official vehicles use) that fire vehicle Lua actions or toggle `electrics.values` directly in first-person or walking mode.
 
-In v0.40, parking-brake triggers were added to all official vehicles. The generic headlight trigger (Bruckell Nine) and the ESC-mode trigger (Bruckell Bastion) were per-vehicle changes, not a global standardization. Check the vanilla `common` trigger definitions before you write your own. `scripts/build_refs.py`, the older generator, writes an interaction map index into the `_ref/` folder that `python scripts/beamgraph.py extract` builds.
+In v0.40, parking-brake triggers were added to all official vehicles. The generic headlight trigger (Bruckell Nine) and the ESC-mode trigger (Bruckell Bastion) were per-vehicle changes, not a global standardization. Check the vanilla `common` trigger definitions before you write your own. (BeamGraph tooling, not part of the game: `scripts/build_refs.py` writes an index of the interaction maps into `_ref/`.)
 
 ## v0.40 rally stage clocks and pacenotes
 

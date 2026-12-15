@@ -1,6 +1,6 @@
 {
   "title": "BeamNG.drive Engineering Guardrails (BeamGraph v1.5.0-beta)",
-  "intro": "Rules for AI agents editing BeamNG.drive vehicles, materials, Lua scripts and levels. They were checked against official docs and patch notes up to v0.40.6 and against a 0.40.6.0 install. Follow them, and never assume Unity, Unreal or DirectX conventions.",
+  "intro": "Rules for AI agents editing BeamNG.drive vehicles, materials, Lua scripts and levels. They were checked against official docs and patch notes up to v0.41 and against a 0.40.6.0 install; `verify-rules` gives the same results on 0.41.0.0. Follow them, and never assume Unity, Unreal or DirectX conventions.",
   "sections": [
     {
       "id": "install",
@@ -76,7 +76,7 @@
       "id": "BG-INSTALL-002",
       "section": "install",
       "strength": "should",
-      "text": "`python scripts/beamgraph.py extract` builds a local, git-ignored index in `_ref/`. Re-run it when `_ref/manifest.json` `game_version` no longer matches the game. Ask the user for the game path if auto-detection fails.",
+      "text": "`python scripts/beamgraph.py extract` builds a local, git-ignored index in `_ref/`. Re-run it when `_ref/manifest.json` `game_version` no longer matches the game. Ask the user for the game path if auto-detection fails. Commands in this file and in the skills are written as run from the BeamGraph root; from a mod repo, call them by the BeamGraph checkout's path (see `BG-INSTALL-007`).",
       "policy": true
     },
     {
@@ -90,7 +90,7 @@
       "id": "BG-INSTALL-004",
       "section": "install",
       "strength": "must",
-      "text": "The game folder and user folder are **read-only**: never write, move or delete there.",
+      "text": "The game folder is **read-only**: never write, move or delete there. In the user folder, write only inside the mod's own folder (`mods/unpacked/<your_mod>/`, the official dev location) or the mod's own zip in `mods/`; never touch other files there (settings, cache, other mods, saves).",
       "policy": true
     },
     {
@@ -105,6 +105,13 @@
       "section": "install",
       "strength": "must",
       "text": "When a rule below and the local index disagree, the index wins. Report the conflict and run `python scripts/beamgraph.py verify-rules`.",
+      "policy": true
+    },
+    {
+      "id": "BG-INSTALL-007",
+      "section": "install",
+      "strength": "must",
+      "text": "BeamGraph's scripts, notes and `_ref/` live in the BeamGraph checkout, not in the mod repo. Ask the user for its path once and run commands as `python \"<BeamGraph>/scripts/lint_mod.py\" <mod>`; read notes such as `07 - Golden Starters/...` from the same folder. Never report a check as passed if the script could not be found or run.",
       "policy": true
     },
     {
@@ -421,7 +428,7 @@
       "id": "BG-JBEAM-025",
       "section": "jbeam",
       "strength": "must",
-      "text": "Add a `slots2` row per seat with `allowTypes` `[\"seat_occupant\"]` and default `\"occupant_generic\"`, plus `\"occupantSystem\": {\"enabled\": true, \"version\": 1}` (vanilla puts it in frame/body JBeam since v0.40.4).",
+      "text": "Add a `slots2` row per seat with `allowTypes` `[\"seat_occupant\"]` and default `\"occupant_generic\"`, plus `\"occupantSystem\": {\"enabled\": true, \"version\": 1}`. The docs put `occupantSystem` in the vehicle's main JBeam; vanilla 0.40.6.0 has it in body/frame parts. Either works as long as the part is loaded.",
       "claims": [
         "F-install-004",
         "G-install-020",
@@ -437,7 +444,7 @@
       "id": "BG-JBEAM-026",
       "section": "jbeam",
       "strength": "must",
-      "text": "Pass the seat variables (`$seatID`, `$TriggerHighlightMesh`, 7 `$occupant_attachnode*` nodes) and set `$isDriver` (`\"LHD\"`/`\"RHD\"`) on the driver seat: without `$isDriver` every seat is a passenger seat and the vehicle cannot be driven.",
+      "text": "Pass the seat variables (`$seatID`, `$TriggerHighlightMesh`, 7 `$occupant_attachnode*` nodes) and set `$isDriver` (`\"LHD\"`/`\"RHD\"`) on the driver seat only. Without it the vehicle cannot be driven from that seat's camera (docs); only the driver's seat occupant controls steering and throttle (v0.40 notes).",
       "claims": [
         "A-jbeam-structure-073",
         "G-install-020"
@@ -667,7 +674,7 @@
       "id": "BG-MAT-016",
       "section": "materials",
       "strength": "should",
-      "text": "A `glowMap` key material needs no `materials.json` entry (it is generated per vehicle), but materials in the common folder still need dummy materials, so do not remove dummies wholesale.",
+      "text": "A `glowMap` key material needs no `materials.json` entry (the game generates it per vehicle; most official vehicles dropped these dummies in 0.41), but materials in the common folder still need dummy materials, so do not remove dummies wholesale.",
       "claims": [
         "C-materials-pipeline-012"
       ],
@@ -715,10 +722,11 @@
       "id": "BG-LUA-003",
       "section": "lua",
       "strength": "should",
-      "text": "The official 2000 Hz step is `onPhysicsStep` in `lua/vehicle/main.lua`.",
+      "text": "The official 2000 Hz step is `onPhysicsStep` in `lua/vehicle/main.lua`. A vehicle extension gets it only after calling `enablePhysicsStepHook()` once (for example in `onExtensionLoaded`) and exporting `M.onPhysicsStep(dtPhys)`; a controller exports `M.update(dt)` instead.",
       "claims": [
         "B-powertrain-lua-056",
-        "J-lua-mods-021"
+        "J-lua-mods-021",
+        "M-install-ui-025"
       ]
     },
     {
@@ -735,13 +743,13 @@
       "id": "BG-LUA-005",
       "section": "lua",
       "strength": "should",
-      "text": "Reset hooks: controllers export `M.reset` (when it is absent the game runs `init` again on reset), and vehicle extensions use the `onReset` hook. Neither is mandatory; use the one that fits the module to clear state on `R`.",
+      "text": "Reset hooks: controllers export `M.reset` (when it is absent the game runs `init` again on reset), and vehicle extensions use the `onReset` hook. Files in `vehicles/<name>/lua/` load as vehicle extensions, so they get `onInit`, `onReset` and `updateGFX(dt)`, not `init`/`reset`. Neither reset hook is mandatory; use the one that fits the module type.",
       "claims": [
-        "J-lua-mods-022"
+        "J-lua-mods-022",
+        "B-powertrain-lua-051"
       ],
       "corrections": [
-        "B-powertrain-lua-052",
-        "B-powertrain-lua-051"
+        "B-powertrain-lua-052"
       ]
     },
     {
@@ -865,7 +873,7 @@
       "id": "BG-LEVEL-007",
       "section": "levels",
       "strength": "should",
-      "text": "`TSStatic` collides through `Colmesh-1` by default. Official levels only ever write `collisionType` as `\"Visible Mesh Final\"` or `\"None\"`, so omit the field unless you need one of those.",
+      "text": "`TSStatic` `collisionType`: the docs recommend `\"Collision Mesh\"`. Official levels only ever write `\"Visible Mesh Final\"` or `\"None\"` and otherwise omit the field, presumably because the default uses the shape's collision meshes (`Colmesh-*`). Omitting it or writing `\"Collision Mesh\"` should give the same result.",
       "claims": [
         "D-levels-018",
         "C-materials-pipeline-072"
@@ -1409,7 +1417,7 @@
       "id": "BG-PUB-006",
       "section": "publishing",
       "strength": "should",
-      "text": "Credit every third-party asset and only ship assets you may share.",
+      "text": "Only ship assets you made or have permission to use (Modding Guidelines), and credit their authors (the forum Mods-section rules require credits).",
       "claims": [
         "L-publishing-037",
         "L-publishing-054",

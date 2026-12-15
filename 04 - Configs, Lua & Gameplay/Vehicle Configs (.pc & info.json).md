@@ -28,8 +28,8 @@ Save it from the Parts Configurator (`Ctrl + W` -> *Save & Load*):
     "my_car_engine": "my_car_engine_i4_turbo"
   },
   "vars": {
-    "$tirepressure_F": 210000,
-    "$tirepressure_R": 210000
+    "$tirepressure_F": 30,
+    "$tirepressure_R": 30
   },
   "paints": [
     {
@@ -44,15 +44,15 @@ Save it from the Parts Configurator (`Ctrl + W` -> *Save & Load*):
 ```
 
 - `parts` maps every `slotType` or `slots2` `name` ([[JBeam Anatomy & Slots]]) to the active part key.
-- `vars` overrides tuning `$variables` (tire pressures in Pa, gear ratios, alignment, fuel).
+- `vars` overrides tuning `$variables` (tire pressures, gear ratios, alignment, fuel). A value must use the unit and fall inside the range that the vehicle's `variables` section gives for it. `$tirepressure_F`/`_R` are psi by convention: they feed `pressurePSI`, and official configs set values such as 26 (the BeamGraph kart uses 24, range 12 to 36). Writing pascals here (for example 210000) gives an absurd or clamped pressure.
 - `paints` holds up to 3 RGBA + PBR paint definitions, multiplied onto the `R`/`G`/`B` channels of `colorPaletteMap` in [[main.materials.json (PBR 1.5)]]. The alpha channel is a legacy chrominess value that PBR does not use; keep it at `1`.
 - `licenseName` is also written to saved configs. For mod configs, the docs say to remove `paints` and `licenseName` and to set default paints in the info file with `defaultPaintName1` to `defaultPaintName3` instead.
 
 ## Metadata and thumbnails
 
-- `info.json` holds vehicle-level metadata: `Name`, `Brand`, `default_pc`, `paints`. Official files also carry `Type` (all 125 vehicle folders in game 0.40.6.0), `Country` (42) and `Body Style` (32). The docs do not describe these three, so what the game does with them (for example in filters) is unconfirmed. Some vehicle-level `info.json` files also set `defaultPaintName1` to `defaultPaintName3` (53, 12 and 8 files).
+- `info.json` holds vehicle-level metadata: `Name`, `Brand`, `default_pc`, `paints`. Official files also carry `Type` (all 125 vehicle folders in game 0.40.6.0), `Country` (42) and `Body Style` (32). The configs tutorial calls these filter fields (used by the Vehicle Selector filters) but does not list each key. It also documents many more per-config fields in `info_<config>.json` (Drivetrain, Fuel Type, Power, Weight, Years, Population and others). Some vehicle-level `info.json` files also set `defaultPaintName1` to `defaultPaintName3` (53, 12 and 8 files).
 - `info_sport.json` holds trim-level metadata: `Configuration`, `Description`, `Transmission`, `Value`, and `defaultPaintName1` to `defaultPaintName3`. `default_color` is legacy and survives in only 16 official files. Avoid it since the 0.37 paint system.
-- `sport.jpg` or `sport.png` is the selector thumbnail, kept in the same folder as the config. The docs do not give an aspect ratio. Default captures are very large, so resize them and convert to JPG. Use the built-in Thumbnail Generator UI app (fixed and updated in v0.40) to get the same studio lighting on every trim.
+- `sport.jpg` or `sport.png` is the selector thumbnail, kept in the same folder as the config. The docs do not give an aspect ratio. Default captures are very large, so resize them and convert to JPG. For the same studio lighting on every trim, load the Thumbnail Generator Showroom level and use its thumbnail generator (select the vehicle, press the green play button). It broke in 0.39 and was fixed and improved in v0.40.
 
 <!-- beamgraph:sources:start -->
 
@@ -71,7 +71,7 @@ Checked claim by claim on 2026-12-12: 1 outdated, 6 partly right, 4 confirmed. A
 - .pc file has "format": 2, model, parts, vars, paints ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** Mention licenseName; for mods remove paints/licenseName and use defaultPaintName1-3 in info file.
 - paints entries have baseColor RGBA, metallic, roughness, clearcoat, clearcoatRoughness; up to 3 ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_paints/paint_definition)). **Correction:** Use alpha 1 (legacy); prefer named paints via defaultPaintName1-3 for mods.
 - Saved via Parts Configurator (Ctrl+W) > Save & Load ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/))
-- info.json fields Name, Brand, Country, Body Style, Type ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** Add default_pc and paints. Install check (game 0.40.6.0, What Official Content Uses): Type is in all 125 vehicle info.json files, Country in 42 and Body Style in 32, so the keys are real; the docs do not describe what they do.
+- info.json fields Name, Brand, Country, Body Style, Type ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** The configs tutorial lists 'filter fields' among the info.json contents (used by the Vehicle Selector filters) but does not name each key. Install (game 0.40.6.0): Type is in all 125 vehicle info.json files, Country in 42 and Body Style in 32.
 - Thumbnail: 16:9 .png named like config ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** Allow .jpg; aspect ratio unverified.
 - default_color is gone from info files (game install: info*.json files). Measured: defaultPaintName1 occurs 1,182 times; default_color still occurs in 16 official files.. **Correction:** Call default_color legacy rather than removed.
 

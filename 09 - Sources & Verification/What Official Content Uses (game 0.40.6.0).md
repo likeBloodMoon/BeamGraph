@@ -12,7 +12,7 @@ connects_to:
 
 # What Official Content Uses (game 0.40.6.0)
 
-Names and counts measured from the files of one BeamNG.drive install (version 0.40.6.0, Windows/Steam, 2026-12-12): 126 vehicle archives with 5,294 JBeam files and 21,336 parts, and 21 level archives with 1,275 `items.level.json` files (152,004 object lines). Use it to check whether a key, section or class name is real and how common it is. A name that is absent here is not proof that the game rejects it, only that official content does not use it.
+Names and counts measured from the files of one BeamNG.drive install (version 0.40.6.0, Windows/Steam, 2026-12-12): 126 vehicle archives (125 vehicle folders plus `common`) with 5,294 JBeam files and 21,336 parts, and 21 level archives with 1,275 `items.level.json` files (152,004 object lines). Use it to check whether a key, section or class name is real and how common it is. A name that is absent here is not proof that the game rejects it, only that official content does not use it.
 
 Only names and counts are listed. No game data is reproduced. Regenerate for your own version with `python scripts/beamgraph.py extract` and `stats`.
 
@@ -529,7 +529,32 @@ Options on `slots2` rows:
 ### Table headers
 
 | Section | Header columns seen (most common first) |
-| :--- | :--- || `nodes` | `id`, `posX`, `posY`, `posZ` || `beams` | `id1:`, `id2:` || `triangles` | `id1:`, `id2:`, `id3:`, `0`, `5`, `8` || `flexbodies` | `mesh`, `[group]:`, `nonFlexMaterials`, `nonRLexMaterials`, `bolide_sunvisor_mounts`, `rbonFlexMaterials`, `[groWup]:` || `props` | `func`, `mesh`, `idRef:`, `idX:`, `idY:`, `baseRotation`, `rotation`, `min`, `max`, `offset`, `translation`, `multiplier`, `transration`, `murtiprier` || `hydros` | `id1:`, `id2:` || `torsionbars` | `id1:`, `id2:`, `id3:`, `id4:` || `torsionHydros` | `id1:`, `id2:`, `id3:`, `id4:` || `slidenodes` | `id:`, `attached`, `tolerance`, `spring`, `strength`, `capStrength`, `railName`, `fixToRail`, `mlixToRail`, `tlixToRail`, `RailName` || `refNodes` | `ref:`, `back:`, `left:`, `up:`, `leftCorner:`, `rightCorner:` || `pressureWheels` | `name`, `group`, `node1:`, `node2:`, `nodeS`, `nodeArm:`, `wheelDir`, `hubGroup` || `powertrain` | `type`, `name`, `inputName`, `inputIndex` || `energyStorage` | `type`, `name` || `controller` | `fileName` || `triggers2` | `id`, `idRef:`, `idX:`, `idY:`, `type`, `size`, `baseRotation`, `rotation`, `translation`, `baseTranslation` || `triggerEventLinks2` | `triggerId:triggers2`, `triggerInput`, `inputAction`, `radialMenuIcon`, `radialMenuPath` || `thrusters` | `id1:`, `id2:`, `factor`, `thrustLimit`, `control` || `camerasInternal` | `type`, `x`, `y`, `z`, `fov`, `id1:`, `id2:`, `id3:`, `id4:`, `id5:`, `id6:` || `variables` | `name`, `type`, `unit`, `category`, `default`, `min`, `max`, `title`, `description`, `stepDis`, `minDis`, `maxDis` || `slots` | `type`, `default`, `description` || `slots2` | `allowTypes`, `denyTypes`, `default`, `description`, `name`, `type` || `rotators` | `name`, `[group]:`, `node1:`, `node2:`, `nodeArm:`, `wheelDir` || `cargoStorage` | `groupId`, `name`, `cargoTypes`, `capacity` |
+| :--- | :--- |
+| `nodes` | `id`, `posX`, `posY`, `posZ` |
+| `beams` | `id1:`, `id2:` |
+| `triangles` | `id1:`, `id2:`, `id3:`, `0`, `5`, `8` |
+| `flexbodies` | `mesh`, `[group]:`, `nonFlexMaterials`, `nonRLexMaterials`, `bolide_sunvisor_mounts`, `rbonFlexMaterials`, `[groWup]:` |
+| `props` | `func`, `mesh`, `idRef:`, `idX:`, `idY:`, `baseRotation`, `rotation`, `min`, `max`, `offset`, `translation`, `multiplier`, `transration`, `murtiprier` |
+| `hydros` | `id1:`, `id2:` |
+| `torsionbars` | `id1:`, `id2:`, `id3:`, `id4:` |
+| `torsionHydros` | `id1:`, `id2:`, `id3:`, `id4:` |
+| `slidenodes` | `id:`, `attached`, `tolerance`, `spring`, `strength`, `capStrength`, `railName`, `fixToRail`, `mlixToRail`, `tlixToRail`, `RailName` |
+| `refNodes` | `ref:`, `back:`, `left:`, `up:`, `leftCorner:`, `rightCorner:` |
+| `pressureWheels` | `name`, `group`, `node1:`, `node2:`, `nodeS`, `nodeArm:`, `wheelDir`, `hubGroup` |
+| `powertrain` | `type`, `name`, `inputName`, `inputIndex` |
+| `energyStorage` | `type`, `name` |
+| `controller` | `fileName` |
+| `triggers2` | `id`, `idRef:`, `idX:`, `idY:`, `type`, `size`, `baseRotation`, `rotation`, `translation`, `baseTranslation` |
+| `triggerEventLinks2` | `triggerId:triggers2`, `triggerInput`, `inputAction`, `radialMenuIcon`, `radialMenuPath` |
+| `thrusters` | `id1:`, `id2:`, `factor`, `thrustLimit`, `control` |
+| `camerasInternal` | `type`, `x`, `y`, `z`, `fov`, `id1:`, `id2:`, `id3:`, `id4:`, `id5:`, `id6:` |
+| `variables` | `name`, `type`, `unit`, `category`, `default`, `min`, `max`, `title`, `description`, `stepDis`, `minDis`, `maxDis` |
+| `slots` | `type`, `default`, `description` |
+| `slots2` | `allowTypes`, `denyTypes`, `default`, `description`, `name`, `type` |
+| `rotators` | `name`, `[group]:`, `node1:`, `node2:`, `nodeArm:`, `wheelDir` |
+| `cargoStorage` | `groupId`, `name`, `cargoTypes`, `capacity` |
+
+Names seen only once or twice in this table are typos in official files, kept here because they occur, not because they work. Do not copy them: for example `nonRLexMaterials`, `rbonFlexMaterials` and `[groWup]:` (for `nonFlexMaterials` and `[group]:`), `transration`, `murtiprier`, `mlixToRail` and `RailName`.
 
 ### Materials (`*materials.json` in vehicle folders)
 

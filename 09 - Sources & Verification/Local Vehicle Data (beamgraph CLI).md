@@ -55,7 +55,7 @@ python scripts/beamgraph.py lint-vanilla                    # linter false posit
 python scripts/beamgraph.py scaffold <model> <slotType> --name <mod_prefix> --out <mod folder>
 ```
 
-Add `--json` to any query for machine-readable output.
+Add `--json` to any query for machine-readable output. `query <model> part <name>` always prints JSON.
 
 ## Mesh names
 
@@ -162,7 +162,7 @@ In Lua the tool recognises four patterns:
 
 With `_ref/electrics.json` the linter also checks the electrics names a mod reads in `props` (`func`), `glowMap` (`simpleFunction`) and `hydros` (`inputSource`). A name is known when it is in the index, when a Lua file of the mod (`lua/` or `vehicles/<model>/lua/`) sets or reads it, or when the mod's JBeam declares it with `electricsName`. An unknown name is a warning with the closest known names, never an error, because a value can be created at run time. The check is off for official archives, and for a mod whose Lua writes values under a computed key.
 
-Measured on game 0.40.6.0: all 125 official vehicle folders lint in about a minute with 12 errors in 7 vehicles (leftovers in official files, such as a misspelt node in the ATV roll cage) and none in the other 118. The summary is in `sources/install-checks/0.40.6.0.json`.
+Measured on game 0.40.6.0 after the 2026-12-14 review: all 125 official vehicle folders lint in about a minute with 10 error lines and 1,521 warning lines, all errors leftovers in official files (such as a misspelt node in the ATV roll cage), and 118 folders free of errors. On game 0.41.0.0 (127 folders) the linter prints 17 errors and 3,041 warnings counted as findings, a different count from the 0.40.6.0 lines; 119 folders are free of errors (see [[Linter Findings on Official Content (game 0.40.6.0)]]). The summaries are in `sources/install-checks/`.
 
 ## How to read the numbers
 

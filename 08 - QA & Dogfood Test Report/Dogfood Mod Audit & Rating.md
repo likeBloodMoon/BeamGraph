@@ -14,7 +14,7 @@ connects_to:
 
 # Dogfood Mod Audit (`beamgraph_kart.zip`)
 
-We wanted to know whether BeamGraph (originally v1.2.0) and `agent-pack/` can guide an AI agent to produce a clean BeamNG.drive vehicle mod from scratch. To test it, we generated a complete drop-in vehicle mod (`examples/beamgraph_kart.zip`) strictly from BeamGraph's rules and audited it with `scripts/lint_mod.py` plus a physics/geometry checker.
+We wanted to know whether BeamGraph (originally v1.2.0) and `agent-pack/` can guide an AI agent to produce a clean BeamNG.drive vehicle mod from scratch. To test it, we generated a complete drop-in vehicle mod (`examples/beamgraph_kart.zip`) strictly from BeamGraph's rules and audited it with `scripts/lint_mod.py` plus a physics/geometry checker. The zip is a source example for `mods/unpacked/` use: it holds the source `.png` textures and no cooked `.dds`, so do not upload it as it is. A release zip ships the cooked DDS files instead (see [[Texture Suffixes & DDS Cooking]]). Its emissive maps were renamed to `.color.png` on 2026-12-15 to match official content.
 
 ## Bugs caught and fixed during the test loop
 

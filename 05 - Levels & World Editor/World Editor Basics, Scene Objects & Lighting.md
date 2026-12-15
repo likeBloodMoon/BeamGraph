@@ -23,7 +23,7 @@ The World Editor is BeamNG's in-game tool for building and changing levels. This
 - Edit options: toggle driving in the editor, world/local gizmo, grid snap, rotate snap, terrain snap [S1].
 - Edit modes: Object Select, Create Object, Camera Path, Decal, Forest, Mesh Road, Particle, River, Decal Road, Terrain Tools; each lists its shortcuts in the bottom bar. Camera speed and Time Of Day sliders sit on the far right [S1].
 - Ctrl+click a field or slider to type a value [S1].
-- Saving (BeamNG staff, 2020): a level is a folder; use "Save Level". Edits to a shipped map are saved under the user folder's `levels/<name>/`, only changed files are written, and they override the originals; delete them to restore the default [S2].
+- Saving (BeamNG staff, 2020): a level is a folder; use "Save Level". Edits to a shipped map are saved under the user folder's `levels/<name>/`, only changed files are written, and they override the originals; delete them to restore the default [S2]. The File menu in game 0.40.6.0 and 0.41.0.0 has New Level (`Ctrl+N`), Open Level (`Ctrl+O`) and Save Level (`Ctrl+S`); Save Level As is commented out in `lua/ge/extensions/editor/mainMenu.lua` (see [[Level Folder Anatomy & info.json]]).
 - Windows include Scene Tree, Inspector, Asset Browser, Material Editor, Level Validator, Sites Editor, Vehicle Groups Manager [S3].
 - Level Validator: "Find issues with the level" lists floating objects/forest items, duplicates and material errors [S4].
 
@@ -42,7 +42,7 @@ The World Editor is BeamNG's in-game tool for building and changing levels. This
 
 ## Prefabs
 
-- Formats `.prefab` and `.prefab.json`; the editor page recommends `.prefab` [S10]. Sources disagree in practice: official levels in game 0.40.6.0 ship 146 `*.prefab.json` files ([[What Official Content Uses (game 0.40.6.0)]]). Prefer `.prefab.json` to match shipped content.
+- Formats `.prefab` and `.prefab.json`; the editor page recommends `.prefab` [S10]. Sources disagree in practice: official levels in game 0.40.6.0 ship 146 `*.prefab.json` files ([[What Official Content Uses (game 0.40.6.0)]]). Both formats load. Either is fine; pick one and keep it consistent.
 - Create: select the objects, use Put Into New Group, then right-click the group and choose Pack Prefab (grouping first avoids a position offset). Unpack to edit, re-pack to save the prefab file; packed prefabs are saved with the level [S10].
 - Load: in the Asset Browser, right-click the file and choose Spawn Prefab at Origin [S10].
 
@@ -81,10 +81,6 @@ The World Editor is BeamNG's in-game tool for building and changing levels. This
 - Use `startTime` (0 to 1, 0 = noon), never wall-clock hours.
 - For new lights write `intensity` + `intensityUnit`, not `brightness`.
 - For TSStatic, check that the `shapeName` file exists in the mod or game (`.dae` or `.cdae`).
-
-## Unconfirmed
-
-- Exact File-menu labels in 0.40 ("Save Level", any "New Level"): the overview page only says File handles open/load/save [S1]; the staff answer is from 2020 [S2].
 
 ## Sources
 - [S1] World Editor Overview: https://documentation.beamng.com/world_editor/overview/ (official)

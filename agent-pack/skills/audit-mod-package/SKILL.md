@@ -17,4 +17,4 @@ description: Perform a pre-release audit of a BeamNG.drive vehicle or level mod 
 4. JBeam hygiene:
    - Check every `*.jbeam` for `deformationTriggerRatio`, `deformGroup` or `breakGroup` modifiers that leak across section ends.
    - Check the assembled wheel for an odd `numRays` (hub and brake parts may carry odd values, as official ones do; do not flag those) and for `hubcapWidth` set to `0`.
-   - Confirm `refNodes` orientation (`-Y` forward, `+X` left, `+Z` up) and v0.40 occupants (`seat_occupant` `slots2` rows plus `occupantSystem`, which vanilla places in body/frame since v0.40.4; no hand-written `occupantSlots`).
+   - Confirm `refNodes` orientation (`-Y` forward, `+X` left, `+Z` up) and v0.40 occupants (`seat_occupant` `slots2` rows plus `occupantSystem` in any loaded part: the docs use the main JBeam, vanilla uses body/frame, and both are fine; no hand-written `occupantSlots`).

@@ -61,11 +61,11 @@ my_vehicle_mod.zip
 A level mod sits directly under `levels/<levelname>/` at the ZIP root ([[Level Structure & items.level.json]]):
 
 ```text
-my_level_mod.zip
+my_level_mod.zip                      # typical layout, not exhaustive
 └── levels/
     └── my_map/
         ├── info.json                     # Level title, previews, spawnPoints
-        ├── main.level.json               # Level header
+        ├── my_map_preview.jpg            # Preview image (the docs call preview.png required)
         ├── map.json                      # Optional manual AI graph -> [[Navigation Map (map.json)]]
         ├── my_map.ter                    # Terrain heightmap + layer mask
         ├── main/

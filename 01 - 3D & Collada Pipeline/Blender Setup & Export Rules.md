@@ -39,7 +39,7 @@ Every `.dae` mesh you export for BeamNG (a vehicle flexbody, a rotating wheel or
 
 ## 3. Normals, sharp edges and light meshes
 
-- Shade curved panels smooth and mark crisp body creases with Mark Sharp (`Ctrl + E` → *Mark Sharp*) or use Weighted Normals. That is a preference for current Blender versions; the official vehicle modelling guide still describes Edge Split with Apply Modifiers and 45–60° auto-smooth. [[blender5-collada Workflow]] keeps loop normals on export.
+- Shade curved panels smooth and mark crisp body creases with Mark Sharp (`Ctrl + E` → *Mark Sharp*) or use Weighted Normals. That is a preference for current Blender versions; the official vehicle modelling guide has Apply Modifiers (set to Render) apply modifiers such as Edge Split, and suggests a 45–60° auto-smooth to fix shading on models from 3ds Max. [[blender5-collada Workflow]] keeps loop normals on export.
 - Smooth-fading lights: split the faces of different light materials (for example the brake lens and the turn signal lens) so they share no welded vertices, and do not run *Merge by Distance* across them afterwards. Otherwise the emissive fade bleeds from one material into the other in [[GlowMaps & Vehicle Lighting]].
 
 <!-- beamgraph:sources:start -->
