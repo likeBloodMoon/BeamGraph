@@ -16,7 +16,7 @@ Status key: ✅ done · 🟡 started · ⬜ not started · 🔒 needs a real Bea
 - ✅ `scripts/beamgraph.py`: read-only extractor, query CLI, `verify-rules`, `lint-vanilla` (tested on a mock install in the test suite and run on a real one)
 - ✅ Run on a real install (game 0.40.6.0, Windows/Steam): extractor indexes 125 vehicle folders with 0 parse errors; 23 measured findings in `sources/claims/F-install-0.40.6.json`; summary in `sources/install-checks/0.40.6.0.json`
 - ✅ Coverage beyond vehicles: levels, missions, script mods, HUD apps and Vue UI mods, translations, packing and publishing (23 new notes, 385 sourced claims, 24 install findings)
-- 🟡 Tested in game (0.40.6.0): the Vue HUD app, Vue UI mod, GE Lua extension, modScript and translation starters. Not yet tested in game: the vehicle and level starters, the example kart, and the recipes
+- 🟡 Tested in game: the Vue HUD app, Vue UI mod, GE Lua extension, modScript and translation starters (0.40.6.0), and the example kart, which spawns, drives and steers (0.41.0.0). Not yet tested in game: the vehicle and level starters, and the recipes
 - ✅ All notes and docs rewritten in plain language, with 67 inconsistencies between notes resolved against the sources and the install
 - ✅ Publish audit: no game data, no personal or machine data, stricter `.gitignore`
 
@@ -34,7 +34,7 @@ Goal: the extractor and the rules are checked against official content as well a
 - ✅ `beamgraph.py doctor`: one command that says whether the install was found and whether the index exists and is current
 - 🟡 Continuous integration: the workflow (Windows + Linux) runs on every push; check the first run on GitHub
 - ✅ Linter checks for non-vehicle content (packing, HUD apps, Vue UI mods, levels, missions, translations, modScript, overwrites) run over the official HUD apps, missions and translations of 0.40.6.0; the rules that fired on official content were removed or weakened
-- 🟡 Example kart's seat rebuilt the documented way (`seat_occupant` slot with `occupant_generic`, plus `occupantSystem`); it lints with 0 errors against the real index. Spawning it in game is still open
+- 🟡 Example kart's seat rebuilt the documented way (`seat_occupant` slot with `occupant_generic`, plus `occupantSystem`); it lints with 0 errors against the real index. The rebuilt kart spawns, drives and steers in game 0.41.0.0; the seat camera and lights are still to check
 
 Exit test: `verify-rules` and `lint-vanilla` reports for one named game version are committed as summaries (counts only, no game data), and every failing rule is fixed or labelled.
 

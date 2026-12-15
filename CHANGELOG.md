@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased (2026-12-15): fixes from the outside review, and game 0.41
+## Unreleased
+
+### Example kart
+- Rebuilt in Blender 5.3.1 with real meshes (17 meshes, 58 nodes, 350 beams) and tested in game 0.41.0.0: it spawns, drives and steers. Lints with 0 errors against the 0.41 index.
+- Its emissive maps use `.color.png`, like official content.
+- `test_beamgraph.py` uses the new kart's node positions.
+
+## v1.5.1-beta (2026-12-15): fixes from the outside review, and game 0.41
 
 An outside review of v1.5.0-beta (9 reviewers, 78 findings) checked the vault against the docs, release notes, the EULA and the repository rules. This release fixes its findings, settles several open questions from the game files, and re-runs the install checks on BeamNG.drive 0.41.0.0.
 

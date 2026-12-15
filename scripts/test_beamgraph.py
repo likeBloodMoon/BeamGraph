@@ -307,13 +307,13 @@ def test_vehicle_extractor() -> None:
         doc = json.loads((ref / "vehicles" / "beamgraph_kart.json").read_text(encoding="utf-8"))
         body = doc["parts"]["bgk_body_std"]
         rows = {r[0]: r for r in body["node_rows"]}
-        assert len(body["node_rows"]) == body["nodes"] and rows["n1r"] == ["n1r", -0.46, -1.2, 0.44, ["bgk_nose_grp"]], rows["n1r"]
+        assert len(body["node_rows"]) == body["nodes"] and rows["n1r"] == ["n1r", -0.4, -0.95, 0.2, ["bgk_nose_grp"]], rows["n1r"]
         assert sorted({r[0] for p in doc["parts"].values() for r in p["node_rows"]}) == doc["node_ids"]
         common = json.loads((ref / "vehicles" / "common.json").read_text(encoding="utf-8"))
         assert common["parts"]["common_part"]["node_rows"] == [["a", 0, 0, 0, []], ["b", 1, -0.5, 0.1, []]], common["parts"]["common_part"]
         allj = json.loads(nodes("--json", "--limit", "9999").stdout)
         assert len(allj["nodes"]) == len(doc["node_ids"]) and all(n["fitted"] for n in allj["nodes"] if n["part"] == "bgk_body_std"), allj["nodes"][:3]
-        near = json.loads(nodes("--near=-0.46,-1.2,0.5", "--radius", "0.3", "--json").stdout)["nodes"]
+        near = json.loads(nodes("--near=-0.4,-0.95,0.26", "--radius", "0.3", "--json").stdout)["nodes"]
         assert [n["id"] for n in near[:2]] == ["n1r", "n2r"] and near[0]["distance"] == 0.06 and near[0]["part"] == "bgk_body_std", near
         assert all(n["distance"] <= 0.3 for n in near) and "n1l" not in [n["id"] for n in near], near
         out = nodes("--part", "bgk_body_std", "--group", "bgk_nose_grp", "n1")
@@ -326,7 +326,7 @@ def test_vehicle_extractor() -> None:
         assert nodes("--near", "1,2").returncode != 0
         mcp_nodes = subprocess.run([sys.executable, str(ROOT / "scripts" / "beamgraph_mcp.py"), "--ref", str(ref)], capture_output=True, text=True,
                                    input=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "list_nodes", "arguments": {
-                                       "model": "beamgraph_kart", "near": "-0.46,-1.2,0.5", "radius": 0.1}}}) + "\n")
+                                       "model": "beamgraph_kart", "near": "-0.4,-0.95,0.26", "radius": 0.1}}}) + "\n")
         reply = json.loads(mcp_nodes.stdout.strip())["result"]
         assert not reply["isError"] and "n1r" in reply["content"][0]["text"] and "n1l" not in reply["content"][0]["text"], reply
         assert beamgraph.vehicle_nodes({"p": {"name": "p", "variables": {"$w": {"default": 0.5}}, "node_rows": [
