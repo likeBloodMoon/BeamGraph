@@ -38,7 +38,8 @@ BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Ob
 
 On game 0.41.0.0 the extractor reads all 127 official vehicle folders without a parse error, and the linter's findings on official vehicles are explained in `09 - Sources & Verification/Linter Findings on Official Content (game 0.40.6.0).md`. After each game release, `scripts/game_update.py` re-reads the install, compares it with the previous version and reruns the in-game checks.
 
-This is a beta. The three walkthroughs and every starter file were tested in game; unless a note says otherwise, the rest has not been. If you find something wrong, open an issue with the "statement is wrong or outdated" form.
+> [!NOTE]
+> This is a beta. The three walkthroughs and every starter file were tested in game; unless a note says otherwise, the rest has not been. If you find something wrong, open an issue with the "statement is wrong or outdated" form.
 
 ## Does it help AI agents?
 
@@ -79,7 +80,10 @@ python scripts/test_beamgraph.py
 
 ### Use real values from your own install
 
-BeamGraph ships no game data. `scripts/beamgraph.py` reads your installed copy without changing it and builds a local index of parts, slots, node and beam counts, powertrain trees and values, each with the file it came from. The index lives in `_ref/`, which git ignores. Do not commit or publish it, because it is derived from game content.
+BeamGraph ships no game data. `scripts/beamgraph.py` reads your installed copy without changing it and builds a local index of parts, slots, node and beam counts, powertrain trees and values, each with the file it came from.
+
+> [!WARNING]
+> The index lives in `_ref/`, which git ignores. Do not commit or publish it, because it is derived from game content.
 
 ```bash
 python scripts/beamgraph.py extract            # or: --game "<path to BeamNG.drive>"
