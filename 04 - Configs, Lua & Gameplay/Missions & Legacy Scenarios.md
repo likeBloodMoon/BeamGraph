@@ -12,8 +12,8 @@ connects_to:
 # Missions & Legacy Scenarios
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 18 statements, last on 2026-12-14
-> 18 confirmed. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+> [!success] Checked: 21 statements, last on 2026-12-19
+> 21 confirmed. 5 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
 > Researched 2026-12-14 · Game version in sources: not stated per page (docs site is on 0.40.2.0; pages last modified 2021 to Mar 2026). Inline markers like [S1] point to the Sources list at the end of this note.
@@ -72,6 +72,12 @@ The docs list 11 templates [S3]: AI Race, Arrive, Chase, Delivery, Drag Race (ma
 
 Choose "flowgraph" as the mission type and start from a template: Empty Project, Barebones Mission Template (Intro / Gameplay / Outro states) or Simple Scenario-like Template (adds a reset loop) [S4]. Details in [[Flowgraph Files & Editor (.flow.json)]].
 
+Checked in game 0.41.0.0 with [[Golden Starters Index|the Flowgraph mission starter]]:
+
+- A mission `info.json` with only `name`, `description`, `author`, `missionType`, `missionTypeData`, `startTrigger`, `startCondition` and `visibleCondition` is enough. The mission system listed it under the ID `<level>/<missionType>/<folder>`, and it started.
+- A Flowgraph mission runs the file named in `missionTypeData.fgPath`. Without that key it takes the first `*.flow.json` in the mission folder; with no file at all it copies the game's Simple Scenario template into the folder (the game's `gameplay/missionTypes/flowgraph/constructor.lua`).
+- Once the mission runs, its Flowgraph manager carries the mission's name from `info.json`. The `name` stored inside the `.flow.json` file is not used for it, so look for the mission name when you search the running managers in the Flowgraph editor or with `core_flowgraphManager.getAllManagers()`.
+
 ## Legacy scenarios (outdated docs)
 
 - The Scenario docs are titled "(Outdated)" and "pending changes" [S6][S7].
@@ -116,7 +122,7 @@ Choose "flowgraph" as the mission type and start from a template: Empty Project,
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-14: 18 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-14: 21 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Confirmed**
 
@@ -138,5 +144,8 @@ Checked claim by claim on 2026-12-14: 18 confirmed. Anything not listed here has
 - A scenario is a JSON array with one object, optional same-name Lua file, and prefabs in the same directory. ([official docs](https://documentation.beamng.com/modding/gamemodes/scenario/))
 - Official mission info.json files all carry: name, description, author, date, missionType, missionTypeData, startTrigger, startCondition, visibleCondition, setupModules, retryBehaviour, grouping, careerSetup, additionalAttributes, customAdditionalAttributes, devMission (game install: gameplay/missions/*/*/*/info.json). Measured: Keys present in all 544 official mission info.json files; layers in 536, isAvailableAsScenario in 158.
 - Most common official mission type folders: timeTrial, aiRace, delivery, crawl, arrive, chase, drift (game install: gameplay/missions/<level>/<type>/). Measured: Counts 176, 38, 38, 28, 27, 26, 22 of 544 missions.
+- A mission info.json with name, description, author, missionType, missionTypeData, startTrigger, startCondition and visibleCondition is listed by the mission system under <level>/<missionType>/<folder> and can be started (game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: gameplay_missions_missions.getMissionById('gridmap_v2/flowgraph/bgstarter_fg') returned the mission; after missionManager.startInstant it was the foreground mission and its Flowgraph manager was running.
+- A Flowgraph mission uses missionTypeData.fgPath, else the first *.flow.json in the mission folder, else copies simpleScenarioTemplate.flow.json into the folder (game install: gameplay/missionTypes/flowgraph/constructor.lua, game 0.41.0.0). Measured: Game file gameplay/missionTypes/flowgraph/constructor.lua (read, not copied); in the test fgPath was the folder's flowgraph.flow.json.
+- The Flowgraph manager of a running mission takes its name from the mission's info.json, not from the name stored in the .flow.json file (game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: getAllManagers() after startInstant listed 'My first Flowgraph mission' (info.json name) while the project file is named 'My Flowgraph'; savedFilename held only the file name flowgraph.flow.json.
 
 <!-- beamgraph:sources:end -->

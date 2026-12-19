@@ -13,10 +13,16 @@ Open an issue with the "statement is wrong or outdated" form. Say where it is, w
    - `status`: `confirmed`, `partly`, `contradicted`, `outdated` or `unverified`
    - `source_type`: `official-docs`, `official-github`, `patch-notes`, `staff-forum`, `community` or `install`
    - `source_url` (or, for `install`, the archive and file path in `source_section`), a short paraphrase in `evidence`, and `fetched_on`
+   - `unverified` and `advice` may have `source_type` `none`. Every other status needs the link or the install path; `build_sources.py` refuses to run while a record breaks this, and CI runs it.
 3. Run `python scripts/build_sources.py` to regenerate the ledger and the note blocks. Do not edit text between the `beamgraph:sources` markers by hand.
 4. Run `python scripts/test_beamgraph.py`.
+5. Fill in the pull request checklist.
 
 Word things at the strength the evidence supports. "MUST" needs a source that says so. A community rule of thumb is fine if it is labelled as one.
+
+## Checking in the game
+
+If you have BeamNG.drive installed, `python scripts/test_ingame_all.py` loads the vehicle, level and Flowgraph starters in one game start and checks that an edited mod file is picked up without a restart. It takes about three minutes and uses a throw-away user folder, so your own mods and settings are not touched. For your own mod, `python scripts/ingame_test.py --mod <folder> --model <vehicle>` spawns it and collects the log lines; see `09 - Sources & Verification/In-Game Test Harness (ingame_test.py).md`. Put the game version and the script in the claim's `source_section`.
 
 ## Game content
 

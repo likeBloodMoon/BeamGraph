@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BeamGraph End-to-End Automated Test & Regression Suite (v1.7.0-beta)
+BeamGraph End-to-End Automated Test & Regression Suite (v1.8.0-beta)
 Verifies:
   1. Vault bundle generation (build_bundle.py) & full vault validation (validate_vault.py)
   2. Dogfood mod clean pass (examples/beamgraph_kart.zip -> 0 errors, no warning about the game's occupant part)
@@ -127,6 +127,21 @@ def test_linter_negative_cases() -> None:
         r4 = lint_mod.lint_mod(base / "bad_lvl")
         assert any("expected 8" in e for e in r4["errors"]), "Missed 4-value MeshRoad node"
 
+        # Case D: level mistakes found by loading the level starter in game 0.41.0.0
+        (lvl / "items.level.json").write_text('{"class":"SimGroup","name":"MissionGroup"}\n'
+                                              '{"class":"SimGroup","name":"Props","__parent":"MissionGroup"}\n'
+                                              '{"class":"SpawnSphere","name":"spawn_default","position":[0,0,100]}\n', encoding="utf-8")
+        (lvl.parent / "forest").mkdir()
+        (lvl.parent / "forest" / "pine.forest4.json").write_text('{"ctxid":0,"type":"pine","pos":[0,0,0]}\n', encoding="utf-8")
+        w5 = " ".join(lint_mod.lint_mod(base / "bad_lvl")["warnings"])
+        assert "'spawn_default' has no __parent" in w5 and "'MissionGroup' has no __parent" not in w5, w5
+        assert "SimGroup 'Props'" in w5 and "SpawnSphere 'spawn_default' has no dataBlock" in w5, w5
+        assert "forest type 'pine'" in w5, w5
+        (lvl.parent / "art" / "forest").mkdir(parents=True)
+        (lvl.parent / "art" / "forest" / "managedItemData.json").write_text(
+            '{"pine": {"name": "pine", "class": "forestItemData", "shapeFile": "/x.dae"}}', encoding="utf-8")
+        assert "forest type 'pine'" not in " ".join(lint_mod.lint_mod(base / "bad_lvl")["warnings"])
+
     print("[PASS] 3. Linter negative regression suite (8/8 synthetic bugs caught)")
 
 
@@ -145,9 +160,11 @@ def test_build_refs_mock() -> None:
             zf.writestr("vehicles/common/licenseplates/demo.sktemplate.json", '{"name":"demo","version":3,"format":{"30-15":{}}}')
             zf.writestr("vehicles/common/occupant_seat.jbeam", '{"occupant_seat_FL": {"variables": {"$seatID": "FL", "$occupant_camPitch": 0}}}')
 
-        r = run_cmd([sys.executable, str(ROOT / "scripts" / "build_refs.py"), mock_dir])
+        # Write to a temporary folder: the real _ref/ may hold the user's game index
+        ref_dir = m / "out_ref"
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_refs.py"), mock_dir], capture_output=True,
+                           text=True, env={**os.environ, "BEAMGRAPH_REF_DIR": str(ref_dir)})
         assert r.returncode == 0, f"build_refs failed: {r.stdout} {r.stderr}"
-        ref_dir = ROOT / "_ref"
         expected = [
             "00 - Local vlua Index.md",
             "00 - Local Powertrain Index.md",
@@ -160,7 +177,6 @@ def test_build_refs_mock() -> None:
         ]
         for fname in expected:
             assert (ref_dir / fname).exists(), f"Missing generated ref index: {fname}"
-        shutil.rmtree(ref_dir)
 
     print("[PASS] 4. build_refs.py mock install test (8/8 local reference indexes verified)")
 
@@ -919,6 +935,37 @@ def test_game_diff_offline() -> None:
     print("[PASS] 13. Game diff and update routine offline checks (snapshot, diff, CLI, log comparison, coverage table)")
 
 
+def test_claim_records() -> None:
+    """The real claim records pass the source check; made-up broken records are each caught."""
+    import tempfile
+    import build_sources as bs
+    assert bs.check_claims() == [], bs.check_claims()[:5]
+    with tempfile.TemporaryDirectory() as td:
+        vault = Path(td)
+        (vault / "Note.md").write_text("x", encoding="utf-8")
+        cdir = vault / "sources" / "claims"
+        cdir.mkdir(parents=True)
+        base = {"note": "Note.md", "claim": "c", "evidence": "e"}
+        claims = [
+            dict(base, id="t-1", status="confirmed", source_type="official-docs", source_url="https://example.org"),
+            dict(base, id="t-2", status="confirmed", source_type="official-docs", source_url=None),
+            dict(base, id="t-3", status="partly", source_type="install", source_section=None),
+            dict(base, id="t-4", status="unverified", source_type="none"),
+            dict(base, id="t-5", status="maybe", source_type="none"),
+            dict(base, id="t-1", status="advice", source_type="none"),
+            dict(base, id="t-6", status="advice", source_type="none", note="Missing note.md"),
+        ]
+        (cdir / "T.json").write_text(json.dumps({"pages_consulted": 3, "claims": claims}), encoding="utf-8")
+        errs = bs.check_claims(cdir, vault)
+        joined = "\n".join(errs)
+        for needle in ("pages_consulted", "t-2: status confirmed needs", "t-3: install claim needs",
+                       "t-5: unknown status", "t-1: id also used", "t-6: note"):
+            assert needle in joined, (needle, errs)
+        assert "t-4" not in joined, errs
+        assert len(errs) == 6, errs
+    print("[PASS] 14. Claim records: every real record has a source where its status needs one; 6 broken records caught")
+
+
 if __name__ == "__main__":
     test_vault_pipeline()
     test_dogfood_mod()
@@ -933,4 +980,5 @@ if __name__ == "__main__":
     test_ingame_harness_offline()
     test_generated_pages()
     test_game_diff_offline()
-    print("\nALL BEAMGRAPH v1.7.0-beta QA TESTS PASSED.")
+    test_claim_records()
+    print("\nALL BEAMGRAPH v1.8.0-beta QA TESTS PASSED.")

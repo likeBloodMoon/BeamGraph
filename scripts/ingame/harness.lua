@@ -2,6 +2,9 @@
 -- Loaded by the harness mod's modScript.lua. Reads /bgtest/job.json, starts a level,
 -- spawns the vehicle and config named there, records what the game loaded, takes a
 -- screenshot, writes /bgtest_result.json in the user folder and quits the game.
+-- Session mode (job.serve): after a job it stays in the game and runs /bgtest/next.json when that file
+-- appears, writing /bgtest_result_<id>.json; mods in mods/unpacked/ are read live, so changed files are
+-- used by the next job without a restart. {"quit": true} in next.json ends the game.
 -- Written for BeamNG.drive 0.41. MIT licence, part of BeamGraph.
 
 local M = {}
@@ -14,6 +17,9 @@ local result = {harness = 'bgtest', steps = {}}
 local vehReply = nil
 local spawnIndex = 0
 local spawnStart = 0
+local serving = false
+local currentLevel = nil
+local pollT = 0
 
 local function step(msg)
   log('I', 'bgtest', msg)
@@ -30,8 +36,12 @@ local function finish(ok, why)
   result.ok = ok
   result.reason = why
   result.game_version = beamng_versiond or (Engine and Engine.getVersionString and Engine.getVersionString()) or nil
-  jsonWriteFile('/bgtest_result.json', result, true)
   step('done ok=' .. tostring(ok) .. ' ' .. tostring(why))
+  if serving then
+    jsonWriteFile('/bgtest_result_' .. tostring(job and job.id or 0) .. '.json', result, true)
+    return
+  end
+  jsonWriteFile('/bgtest_result.json', result, true)
   if not (job and job.keep_open) then
     shutdown(0)
   end
@@ -123,10 +133,35 @@ local function vehicleReply(r)
   vehReply = r
 end
 
+local function startJob(j)
+  job = j
+  t, stateT, spawnIndex, vehReply = 0, 0, 0, nil
+  result = {harness = 'bgtest', steps = {}, job = job}
+  if type(job.spawns) == 'table' and #job.spawns > 0 then
+    result.spawns = {}
+    spawnIndex = 1
+    job.model, job.config = job.spawns[1].model, job.spawns[1].config
+  end
+  if serving and currentLevel and (job.level or 'gridmap_v2') == currentLevel then
+    step('level ' .. tostring(currentLevel) .. ' already loaded')
+    setState('level_ready')
+  else
+    setState('wait_menu')
+  end
+end
+
 local function onExtensionLoaded()
   job = jsonReadFile('/bgtest/job.json')
   if not job then
     log('E', 'bgtest', 'no /bgtest/job.json, harness idle')
+    return
+  end
+  if job.serve then
+    serving = true
+    job = nil
+    pcall(function() settings.setValue('onlineFeatures', 'disable') end)
+    pcall(function() settings.setValue('telemetry', 'disable') end)
+    log('I', 'bgtest', 'harness loaded in session mode, waiting for /bgtest/next.json')
     return
   end
   result.job = job
@@ -142,8 +177,23 @@ local function onExtensionLoaded()
   step('harness loaded, job ' .. tostring(job.name))
 end
 
+local function poll(dtReal)
+  pollT = pollT + dtReal
+  if pollT < 0.5 then return end
+  pollT = 0
+  if not FS:fileExists('/bgtest/next.json') then return end
+  local j = jsonReadFile('/bgtest/next.json')
+  FS:removeFile('/bgtest/next.json')
+  if not j then return end
+  if j.quit then shutdown(0) return end
+  startJob(j)
+end
+
 local function onUpdate(dtReal)
-  if not job then return end
+  if not job then
+    if serving then poll(dtReal) end
+    return
+  end
   t = t + dtReal
   stateT = stateT + dtReal
   if t > (job.timeout or 240) then
@@ -154,6 +204,7 @@ local function onUpdate(dtReal)
 
   if state == 'wait_menu' then
     if stateT > (job.menu_wait or 8) then
+      currentLevel = nil
       setState('loading_level')
       freeroam_freeroam.startFreeroam(path.getPathLevelMain(job.level or 'gridmap_v2'))
     end
@@ -212,12 +263,16 @@ local function onUpdate(dtReal)
       result.screenshot_ok = true
       step('screenshot written after ' .. string.format('%.1f', stateT) .. ' s')
     end
-    if (shotDone and stateT > 2) or stateT > (job.screenshot and 40 or 2) then
+    if (shotDone and stateT > (job.after_wait or 2)) or stateT > math.max(job.after_wait or 2, job.screenshot and 40 or 2) then
       if job.screenshot and not shotDone then
         result.screenshot_ok = false
         step('screenshot not written after 40 s')
       end
       result.vehicle_side = vehReply
+      if job.lua_after and result.lua_after_result == nil then
+        local ok, err = pcall(function() result.lua_after_result = load(job.lua_after)() end)
+        if not ok then result.lua_after_error = tostring(err) end
+      end
       if spawnIndex > 0 then
         table.insert(result.spawns, {model = job.model, config = job.config, t_start = spawnStart, t_end = t,
                                      vehicle = result.vehicle, vehicle_side = vehReply})
@@ -237,12 +292,14 @@ end
 
 local function onWorldReadyState(s)
   if job and s == 2 and state == 'loading_level' then
+    currentLevel = job.level or 'gridmap_v2'
     setState('level_ready')
   end
 end
 
 local function onClientStartMission()
   if job and state == 'loading_level' then
+    currentLevel = job.level or 'gridmap_v2'
     setState('level_ready')
   end
 end

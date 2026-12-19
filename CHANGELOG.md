@@ -12,6 +12,24 @@
 
 ### Starters
 - The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 (`scripts/test_starters_ingame.py`). The part starter's node names clashed with the Covet's hood nodes and silently replaced them; they now start with `mycar_`.
+- The level snippets were wrong. Loaded as a small level, they never finished loading: no object had `__parent`, the spawn sphere had no `dataBlock`, the forest type was never defined and every group sat in one file. They now follow the layout of official levels (one `items.level.json` per group, `SpawnSphereMarker`, a `TSForestItemData` in `art/forest/managedItemData.json`), and `scripts/test_level_starter_ingame.py` loads them: every object exists, the car stands at the spawn point, the AI road map has both waypoints and both trees are placed.
+- New `Starter - Flowgraph Mission/`: a mission folder for gridmap_v2 whose project file was saved by the game's own Flowgraph code. `scripts/test_flowgraph_starter_ingame.py` checks that the game lists it, loads the file and runs the graph when the mission starts.
+- The Missions note says what a minimal Flowgraph mission needs, how the game picks the project file, and that the running manager carries the mission's name. The Flowgraph note describes what a saved project file holds.
+
+### Linter
+- Level mods: warnings for an object without `__parent`, a group whose own `items.level.json` is missing, a spawn sphere without `dataBlock`, and a forest type that no `TSForestItemData` defines. On all official levels it reports only the empty `track_builder_pieces` group in gridmap_v2, which the game also logs.
+
+### In-game tests
+- Session mode: the harness stays in the game between tests and skips the level load when the level is already loaded. `scripts/test_ingame_all.py` runs the vehicle, level and Flowgraph starter tests and a live reload check in one game start, in about three minutes. `game_update.py` runs it too.
+- Live reload checked: files of a mod in `mods/unpacked/` are read live, and an edited JBeam part is used on the next respawn without a restart.
+- A job can run a second Lua chunk after a wait (`lua_after`), for checks the game log cannot answer in time.
+
+### Contributing
+- Pull request checklist in `.github/pull_request_template.md`.
+- `build_sources.py` checks every claim record before it builds the ledger: a known status and source type, no repeated ids, an existing note, and a link or an install path for every status that rests on evidence. Three records had their source only in the correction text; it is in the source fields now. The test suite checks the same with made-up broken records.
+
+### Fixes
+- The `build_refs` test deleted the real `_ref/` folder, so running the test suite wiped the local game index. It now writes to a temporary folder (`BEAMGRAPH_REF_DIR`).
 
 ### Log messages
 - The log collector gives a line that names no mod to the mod named on the line before it, and leaves out Lua table dumps, so reruns give the same result.

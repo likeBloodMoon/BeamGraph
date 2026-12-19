@@ -8,8 +8,9 @@ Steps, in order:
   2. Re-extract the index from the installed game.
   3. Snapshot the new index and diff it against the previous snapshot (`beamgraph.py diff`).
   4. Re-check the rules (`verify-rules`) and lint the official vehicles (`lint-vanilla`).
-  5. Load the three walkthrough mods in the game and re-record the log messages of the broken mods in
-     `eval/faults/` (skip with --no-ingame; needs the game to start, about 10 minutes).
+  5. Load the three walkthrough mods in the game, run the starter tests and the live reload check
+     (`test_ingame_all.py`, one game start), and re-record the log messages of the broken mods in
+     `eval/faults/` (skip with --no-ingame; needs the game to start, about 15 minutes).
   6. Write a report to `_ref/updates/<version>.md`, with a checklist of what a person still has to do:
      read the patch notes, update claims and notes, and publish a "what changed for modders" note.
 
@@ -83,6 +84,22 @@ def walkthrough_checks() -> list[dict]:
         checks.append({"walkthrough": folder, "ok": ok, "config_loaded": loaded,
                        "part_active": None if part is None else part in parts, "nodes": v.get("nodes")})
     return checks
+
+
+STARTER_REPORTS = ("starters-ingame.json", "level-starter-ingame.json", "flowgraph-starter-ingame.json",
+                   "live-reload-ingame.json")
+
+
+def starter_checks() -> dict:
+    """Vehicle, level and Flowgraph starters plus live reload, in one game start (test_ingame_all.py)."""
+    code, _ = run([sys.executable, str(SCRIPTS / "test_ingame_all.py")], timeout=1200)
+    out = {"exit": code}
+    for name in STARTER_REPORTS:
+        f = ROOT / "_ref" / name
+        rep = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        out[name.replace("-ingame.json", "")] = {"ok": bool(rep.get("ok")),
+                                                  "failed": [k for k, v in (rep.get("checks") or {}).items() if v is False]}
+    return out
 
 
 def log_message_change(before: dict | None, after: dict | None) -> list[str]:
@@ -159,6 +176,7 @@ def main(argv: list[str] | None = None) -> int:
     # 5. in game
     if not a.no_ingame:
         report["steps"]["walkthroughs"] = walkthrough_checks()
+        report["steps"]["starters"] = starter_checks()
         lm = ROOT / "sources" / "log-messages" / f"{version}.json"
         prev = sorted((ROOT / "sources" / "log-messages").glob("*.json"))
         before = json.loads(prev[-1].read_text(encoding="utf-8")) if prev else None
@@ -187,6 +205,10 @@ def main(argv: list[str] | None = None) -> int:
                       f"({t['error_free']} error-free)."]
     if "walkthroughs" in s:
         lines += ["", "Walkthroughs in game: " + ", ".join(f"{w['walkthrough']} {'ok' if w['ok'] else 'FAILED'}" for w in s["walkthroughs"])]
+    if "starters" in s:
+        st = {k: v for k, v in s["starters"].items() if k != "exit"}
+        lines += ["", "Starters in game: " + ", ".join(f"{k} {'ok' if v['ok'] else 'FAILED (' + ', '.join(v['failed']) + ')'}"
+                                                     for k, v in st.items())]
     if "log_messages" in s:
         ch = s["log_messages"]["changed"]
         lines += ["", "Log messages of the broken mods: " + (("changed for " + ", ".join(ch)) if ch else "unchanged")]
@@ -196,7 +218,7 @@ def main(argv: list[str] | None = None) -> int:
               f"1. Read the release notes ({PATCH_NOTES}) and list what touches JBeam, Lua, materials, UI apps, levels or the World Editor.",
               "2. For each vehicle, slot type or section above that changed, find the notes and claims that name it and re-check them.",
               "3. Look at every rule that does not hold, and at any new kind of linter finding on official vehicles.",
-              "4. If a walkthrough failed, fix it before anything else: beginners follow those first.",
+              "4. If a walkthrough or a starter failed, fix it before anything else: beginners follow those first.",
               "5. Run `python scripts/build_log_lookup.py` if the log messages changed, then `build_sources.py` and `build_rules.py`.",
               f"6. Write the note \"What Changed for Modders ({version})\" from this report and the release notes, and link it from the index.",
               "7. Run the update with --write-summary once the numbers are final, so the counts are kept in sources/install-checks/."]

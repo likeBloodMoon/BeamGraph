@@ -1,0 +1,29 @@
+{
+ "name": "My first Flowgraph mission",
+ "description": "Starts a Flowgraph project that writes one line to the log.",
+ "author": "your_name",
+ "missionType": "flowgraph",
+ "missionTypeData": {},
+ "startTrigger": {
+  "type": "coordinates",
+  "level": "gridmap_v2",
+  "pos": [
+   0,
+   0,
+   100.5
+  ],
+  "radius": 3,
+  "rot": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "startCondition": {
+  "type": "always"
+ },
+ "visibleCondition": {
+  "type": "always"
+ }
+}

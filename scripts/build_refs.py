@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BeamGraph Local Reference Generator (v1.7.0-beta)
+BeamGraph Local Reference Generator (v1.8.0-beta)
 Scans a user's local BeamNG.drive installation to build offline Obsidian & AI
 grounding notes inside `_ref/` without redistributing copyrighted game files.
 
@@ -419,8 +419,9 @@ def main() -> None:
         print(f"[i] Detected BeamNG User Folder: {user_folder}")
 
     vault_root = Path(__file__).resolve().parent.parent
-    ref_dir = vault_root / "_ref"
-    ref_dir.mkdir(exist_ok=True)
+    # BEAMGRAPH_REF_DIR lets tests write somewhere else than the real index folder
+    ref_dir = Path(os.environ.get("BEAMGRAPH_REF_DIR") or vault_root / "_ref")
+    ref_dir.mkdir(parents=True, exist_ok=True)
 
     vlua_n, pt_n = build_lua_module_index(beamng_dir, ref_dir)
     gm_n = build_groundmodels_index(beamng_dir, ref_dir)

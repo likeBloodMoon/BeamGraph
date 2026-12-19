@@ -55,7 +55,7 @@ import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-TOOL_VERSION = "1.7.0-beta"
+TOOL_VERSION = "1.8.0-beta"
 VAULT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REF = VAULT_ROOT / "_ref"
 STEAM_APP_ID = "284160"

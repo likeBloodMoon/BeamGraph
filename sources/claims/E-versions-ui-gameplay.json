@@ -1042,8 +1042,8 @@
    "claim": "CEF runs with disable-gpu/disable-gpu-compositing; WebGL unreliable; 'CEF 148' builds",
    "also_in": [],
    "status": "partly",
-   "source_type": "none",
-   "source_url": null,
+   "source_type": "staff-forum",
+   "source_url": "https://beamng.com/goto/post?id=1378616",
    "source_section": null,
    "evidence": "No official source found for CEF version or GPU flags; v0.39 notes only say CEF was updated, no version.",
    "correction": "Only a 2021 BeamNG staff report: GPU raster was off in CEF DevTools and WebGL appeared disabled (https://beamng.com/goto/post?id=1378616). The disable-gpu flag names and CEF version remain unsourced; check on your version.",
@@ -1326,9 +1326,9 @@
     "AGENTS.md"
    ],
    "status": "confirmed",
-   "source_type": "none",
-   "source_url": null,
-   "source_section": null,
+   "source_type": "official-docs",
+   "source_url": "https://documentation.beamng.com/modding/programming/virtualmachines/",
+   "source_section": "Update rates",
    "evidence": "Not checked in this task (other agent area).",
    "correction": "Official Virtual Machines page (https://documentation.beamng.com/modding/programming/virtualmachines/, Update rates) says vehicle Lua physics steps at 2000 Hz via onPhysicsStep (see B-powertrain-lua-056, J-lua-mods-021). The rate of a controller's updateFixedStep is only stated in a forum post (B-powertrain-lua-053).",
    "install_check": null

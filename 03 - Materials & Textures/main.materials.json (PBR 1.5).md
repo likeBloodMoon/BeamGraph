@@ -18,7 +18,7 @@ connects_to:
 
 <!-- beamgraph:status:start -->
 > [!success] Checked: 24 statements, last on 2026-12-12
-> 14 confirmed, 10 corrected after the check. 5 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+> 14 confirmed, 10 corrected after the check. 6 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
 `main.materials.json` defines the surface materials for vehicles, props and level meshes in the Materials v1.5 format (`"version": 1.5`). "PBR 1.5" is shorthand used in this vault, not an official BeamNG name.
@@ -110,7 +110,7 @@ Checked claim by claim on 2026-12-12: 4 contradicted, 6 partly right, 14 confirm
 **Confirmed**
 
 - Stage key names baseColorMap, normalMap, roughnessMap, metallicMap, ambientOcclusionMap, opacityMap, colorPaletteMap, colorPaletteMapUseUV, metallicFactor, roughnessFactor, clearCoatFactor exist ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Main paint (ardente_main) / palette example)
-- clearCoatRoughnessFactor is a valid stage key
+- clearCoatRoughnessFactor is a valid stage key (game install: vehicles/*/main.materials.json, game 0.40.6.0 (What Official Content Uses)). Measured: Not seen in the file-format field table or examples fetched (clearCoatMap and paletteClearCoatRoughness appear instead).
 - metallicFactor and clearCoatFactor default to 0 and must be 1 on paintable layers ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Palette Metallic / Palette Clear Coat)
 - paletteBaseColor, paletteMetallic, paletteRoughness, paletteClearCoat, paletteClearCoatRoughness all default true ([official docs](https://documentation.beamng.com/modding/file_formats/materials/) § field table)
 - Layer 1 unmasked paint, Layer 2 alpha-masked details; masking base paint causes white/bright seams at lower Texture Quality mips ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Main paint example)

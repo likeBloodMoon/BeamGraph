@@ -31,7 +31,7 @@ Every BeamNG level mounts under `/levels/<levelname>/`. Its scene hierarchy is s
 | File / Path | Role |
 | :--- | :--- |
 | `info.json` | The level selector card (`title`, `description`, `previews`, `size`, `spawnPoints` pointing to `SpawnSphere` names). |
-| `main/items.level.json` | Root scene objects (`SimGroup`, `TerrainBlock`, `Forest`, `TimeOfDay`, `ScatterSky`, `SpawnSphere`, `TSStatic`, `DecalRoad`, `MeshRoad`, `SFXEmitter`). Official 0.40.6.0 levels contain no class named `Sky` (they use `ScatterSky`, plus one `SkyBox`) and no `MeshRoad`. |
+| `main/items.level.json` | The root of the scene tree. In official levels it holds only the `MissionGroup` `SimGroup`; the objects (`TerrainBlock`, `Forest`, `TimeOfDay`, `ScatterSky`, `SpawnSphere`, `TSStatic`, `DecalRoad`, `SFXEmitter` and so on) sit in group files below it. Official 0.40.6.0 levels contain no class named `Sky` (they use `ScatterSky`, plus one `SkyBox`) and no `MeshRoad`. |
 | `main/<GroupName>/items.level.json` | A subfolder file, loaded automatically (and recursively) whenever the parent file has a `SimGroup` with exactly that `name`. |
 | `<name>.ter` & `<name>.terrain.json` | The binary `.ter` holds the heightmap, layer map and material names (`TerrainBlock.terrainFile` points at it). `.terrain.json` is only a metadata companion; the engine reads the `.ter` ([[Terrain Materials & Groundmodels]]). |
 | `map.json` | Optional manual AI navigation graph segments ([[Navigation Map (map.json)]]). |
@@ -42,12 +42,15 @@ Every BeamNG level mounts under `/levels/<levelname>/`. Its scene hierarchy is s
 Never wrap `items.level.json` in a JSON array `[...]`. Each line must be exactly one standalone, valid JSON object with a valid `"class"` field (and, for most objects, a `"name"`), and no trailing commas:
 
 ```json
-{"class":"SimGroup","name":"Buildings"}
-{"class":"TSStatic","name":"garage_01","position":[12.5,-40.0,100.2],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":[1,1,1],"shapeName":"/levels/my_map/art/shapes/garage_01.dae"}
-{"class":"SpawnSphere","name":"spawn_default","position":[0,0,100.5],"radius":5}
+{"class":"SimGroup","name":"Buildings","__parent":"MissionGroup"}
+{"class":"TSStatic","name":"garage_01","__parent":"Buildings","position":[12.5,-40.0,100.2],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":[1,1,1],"shapeName":"/levels/my_map/art/shapes/garage_01.dae"}
+{"class":"SpawnSphere","name":"spawn_default","__parent":"PlayerDropPoints","dataBlock":"SpawnSphereMarker","position":[0,0,100.5],"radius":5}
 ```
 
-- A `SimGroup` line like `{"class":"SimGroup","name":"Buildings"}` tells BeamNG to look for `Buildings/items.level.json` next to the current file and load all objects in it. That file can declare its own groups in turn.
+These lines come from different files: each object goes in the file of the group it names in `__parent`. The full layout, as loaded in game 0.41.0.0, is in [[Starter - Level Snippets]].
+
+- A `SimGroup` line like `{"class":"SimGroup","name":"Buildings"}` tells BeamNG to look for `Buildings/items.level.json` next to the current file and load all objects in it. That file can declare its own groups in turn. If the file is missing, the game logs "Unable to deserialize file ... Path not found".
+- Every object except `MissionGroup` names its group in `__parent`. In game 0.41.0.0 an object without it is still created, with a logged error ("object has no parent, putting it into MissionGroup").
 - The spawn name is your choice. Use the same name as `defaultSpawnPointName` in `info.json`; [[Level Folder Anatomy & info.json]] uses `spawns_default`, the name the guide suggests.
 - The console logs malformed JSON lines and skips them. Validate line by line after any scripted batch edit.
 

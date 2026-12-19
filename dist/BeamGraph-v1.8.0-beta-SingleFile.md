@@ -1,9 +1,9 @@
 ---
-title: BeamGraph v1.7.0-beta — Complete Offline Handbook
+title: BeamGraph v1.8.0-beta — Complete Offline Handbook
 sources_checked: 2026-12-12
 ---
 
-# BeamGraph v1.7.0-beta — Complete BeamNG.drive Modding Handbook
+# BeamGraph v1.8.0-beta — Complete BeamNG.drive Modding Handbook
 
 > Single-file compilation of the entire **BeamGraph** Obsidian Vault for phone reading and AI coding context.
 
@@ -14,7 +14,7 @@ sources_checked: 2026-12-12
 
 ## BeamGraph: BeamNG.drive modding knowledge graph
 
-BeamGraph (`v1.7.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see **Verification Ledger**. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see **Linter Findings on Official Content (game 0.40.6.0)**). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
+BeamGraph (`v1.8.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see **Verification Ledger**. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see **Linter Findings on Official Content (game 0.40.6.0)**). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
 
 Diagrams of how the files connect: **Pipeline Diagrams** shows all five as pictures (also on the website). In Obsidian you can open them as canvases:
 
@@ -3105,7 +3105,7 @@ Checked claim by claim on 2026-12-12: 3 partly right, 11 confirmed. Anything not
 
 <!-- beamgraph:status:start -->
 > [!success] Checked: 24 statements, last on 2026-12-12
-> 14 confirmed, 10 corrected after the check. 5 of them measured in a game install. Details in **the list at the end**.
+> 14 confirmed, 10 corrected after the check. 6 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 `main.materials.json` defines the surface materials for vehicles, props and level meshes in the Materials v1.5 format (`"version": 1.5`). "PBR 1.5" is shorthand used in this vault, not an official BeamNG name.
@@ -3197,7 +3197,7 @@ Checked claim by claim on 2026-12-12: 4 contradicted, 6 partly right, 14 confirm
 **Confirmed**
 
 - Stage key names baseColorMap, normalMap, roughnessMap, metallicMap, ambientOcclusionMap, opacityMap, colorPaletteMap, colorPaletteMapUseUV, metallicFactor, roughnessFactor, clearCoatFactor exist ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Main paint (ardente_main) / palette example)
-- clearCoatRoughnessFactor is a valid stage key
+- clearCoatRoughnessFactor is a valid stage key (game install: vehicles/*/main.materials.json, game 0.40.6.0 (What Official Content Uses)). Measured: Not seen in the file-format field table or examples fetched (clearCoatMap and paletteClearCoatRoughness appear instead).
 - metallicFactor and clearCoatFactor default to 0 and must be 1 on paintable layers ([official docs](https://documentation.beamng.com/modding/materials/materials_1.5/) § Palette Metallic / Palette Clear Coat)
 - paletteBaseColor, paletteMetallic, paletteRoughness, paletteClearCoat, paletteClearCoatRoughness all default true ([official docs](https://documentation.beamng.com/modding/file_formats/materials/) § field table)
 - Layer 1 unmasked paint, Layer 2 alpha-masked details; masking base paint causes white/bright seams at lower Texture Quality mips ([official docs](https://documentation.beamng.com/modding/materials/vehicle/typicalmaterials/) § Main paint example)
@@ -3378,8 +3378,8 @@ Checked claim by claim on 2026-12-12: 1 partly right, 7 confirmed. Anything not 
 ## Flowgraph Files & Editor (.flow.json)
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 15 statements, last on 2026-12-14
-> 14 confirmed, 1 corrected after the check. Details in **the list at the end**.
+> [!success] Checked: 16 statements, last on 2026-12-19
+> 15 confirmed, 1 corrected after the check. 1 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 > Researched 2026-12-14 · Game version in sources: not stated (pages last modified 2021 to 2025). Inline markers like [S1] point to the Sources list at the end of this note.
@@ -3405,6 +3405,10 @@ Before Flowgraph, custom level and mission logic meant understanding and extendi
 - A project does not depend on a level or scenario and can be stored in any folder [S3].
 - For missions, the `*.flow.json` sits in the mission folder `gameplay/missions/<level>/<type>/<name>/` [S11]. See **Missions & Legacy Scenarios**.
 - Two official level `info.json` files in game 0.40.6.0 have a `flowgraphs` key (**What Official Content Uses (game 0.40.6.0)**). This suggests levels can list Flowgraph projects to load; the docs do not describe the key.
+
+## What a project file holds
+
+A project saved by game 0.41.0.0 is one JSON object with `name`, `description`, `authors`, `version` (0.2), `graphs`, `stateGraphId`, `variables` and `macros`. `graphs` maps graph IDs to graphs; each graph has `nodes` (keyed by node ID, each with a `type` such as `events/onUpdate` or `debug/log`, plus `dynamicMode` and `hardcodedPins` for values typed into the node) and `links`, a list of `[fromNode, outPin, toNode, inPin, ...]` entries. A new project has a "New State" graph with an On Update node and a "States" graph that enters it. **The Flowgraph mission starter** is such a file, written by the game, with one Log node added.
 
 ## Core concepts
 
@@ -3456,7 +3460,7 @@ When you create a Flowgraph mission you pick a template [S4] (short version in *
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-14: 1 partly right, 14 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-14: 1 partly right, 15 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
@@ -3478,6 +3482,7 @@ Checked claim by claim on 2026-12-14: 1 partly right, 14 confirmed. Anything not
 - Variable values set apply only at the end of the frame; Table and Flow types not allowed. ([official docs](https://documentation.beamng.com/modding/flowgraph/introduction-to-flowgraph/variables/))
 - Flowgraph mission templates: Empty, Barebones (Intro/Gameplay/Outro), Simple Scenario-like. ([official docs](https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions/))
 - Mission Intro starts faded to black and needs a Fade from black node. ([official docs](https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions/))
+- A project saved by the game has name, description, authors, version 0.2, graphs, stateGraphId, variables and macros; nodes carry type, dynamicMode and hardcodedPins; links are [fromNode, outPin, toNode, inPin, ...] lists (game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: core_flowgraphManager.addManager():_onSerialize() in game 0.41.0.0, with a debug/log node added through graph:createNode and createLink; the saved file loaded again with loadManager.
 
 <!-- beamgraph:sources:end -->
 
@@ -3486,8 +3491,8 @@ Checked claim by claim on 2026-12-14: 1 partly right, 14 confirmed. Anything not
 ## Missions & Legacy Scenarios
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 18 statements, last on 2026-12-14
-> 18 confirmed. 2 of them measured in a game install. Details in **the list at the end**.
+> [!success] Checked: 21 statements, last on 2026-12-19
+> 21 confirmed. 5 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 > Researched 2026-12-14 · Game version in sources: not stated per page (docs site is on 0.40.2.0; pages last modified 2021 to Mar 2026). Inline markers like [S1] point to the Sources list at the end of this note.
@@ -3546,6 +3551,12 @@ The docs list 11 templates [S3]: AI Race, Arrive, Chase, Delivery, Drag Race (ma
 
 Choose "flowgraph" as the mission type and start from a template: Empty Project, Barebones Mission Template (Intro / Gameplay / Outro states) or Simple Scenario-like Template (adds a reset loop) [S4]. Details in **Flowgraph Files & Editor (.flow.json)**.
 
+Checked in game 0.41.0.0 with **the Flowgraph mission starter**:
+
+- A mission `info.json` with only `name`, `description`, `author`, `missionType`, `missionTypeData`, `startTrigger`, `startCondition` and `visibleCondition` is enough. The mission system listed it under the ID `<level>/<missionType>/<folder>`, and it started.
+- A Flowgraph mission runs the file named in `missionTypeData.fgPath`. Without that key it takes the first `*.flow.json` in the mission folder; with no file at all it copies the game's Simple Scenario template into the folder (the game's `gameplay/missionTypes/flowgraph/constructor.lua`).
+- Once the mission runs, its Flowgraph manager carries the mission's name from `info.json`. The `name` stored inside the `.flow.json` file is not used for it, so look for the mission name when you search the running managers in the Flowgraph editor or with `core_flowgraphManager.getAllManagers()`.
+
 ## Legacy scenarios (outdated docs)
 
 - The Scenario docs are titled "(Outdated)" and "pending changes" [S6][S7].
@@ -3590,7 +3601,7 @@ Choose "flowgraph" as the mission type and start from a template: Empty Project,
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-14: 18 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-14: 21 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Confirmed**
 
@@ -3612,6 +3623,9 @@ Checked claim by claim on 2026-12-14: 18 confirmed. Anything not listed here has
 - A scenario is a JSON array with one object, optional same-name Lua file, and prefabs in the same directory. ([official docs](https://documentation.beamng.com/modding/gamemodes/scenario/))
 - Official mission info.json files all carry: name, description, author, date, missionType, missionTypeData, startTrigger, startCondition, visibleCondition, setupModules, retryBehaviour, grouping, careerSetup, additionalAttributes, customAdditionalAttributes, devMission (game install: gameplay/missions/*/*/*/info.json). Measured: Keys present in all 544 official mission info.json files; layers in 536, isAvailableAsScenario in 158.
 - Most common official mission type folders: timeTrial, aiRace, delivery, crawl, arrive, chase, drift (game install: gameplay/missions/<level>/<type>/). Measured: Counts 176, 38, 38, 28, 27, 26, 22 of 544 missions.
+- A mission info.json with name, description, author, missionType, missionTypeData, startTrigger, startCondition and visibleCondition is listed by the mission system under <level>/<missionType>/<folder> and can be started (game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: gameplay_missions_missions.getMissionById('gridmap_v2/flowgraph/bgstarter_fg') returned the mission; after missionManager.startInstant it was the foreground mission and its Flowgraph manager was running.
+- A Flowgraph mission uses missionTypeData.fgPath, else the first *.flow.json in the mission folder, else copies simpleScenarioTemplate.flow.json into the folder (game install: gameplay/missionTypes/flowgraph/constructor.lua, game 0.41.0.0). Measured: Game file gameplay/missionTypes/flowgraph/constructor.lua (read, not copied); in the test fgPath was the folder's flowgraph.flow.json.
+- The Flowgraph manager of a running mission takes its name from the mission's info.json, not from the name stored in the .flow.json file (game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: getAllManagers() after startInstant listed 'My first Flowgraph mission' (info.json name) while the project file is named 'My Flowgraph'; savedFilename held only the file name flowgraph.flow.json.
 
 <!-- beamgraph:sources:end -->
 
@@ -3743,7 +3757,7 @@ Checked claim by claim on 2026-12-12: 7 partly right, 5 confirmed. Anything not 
 - Vue is the current primary UI stack; mod Vue code lives under /ui/ui-vue/mods/<name>/ as SFCs ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-39) § User Interface / Modding). **Correction:** Vue is primary since v0.39 and legacy Angular screens run through an Angular host (https://beamng.com/game/news/patch/beamng-drive-v0-39/). /ui/ui-vue/mods/<mod>/ is for Vue UI mods (menu slots, pause actions, routes) per ui/ui-vue/mods/README.md; HUD apps stay in ui/modules/apps (59 of 108 stock apps ship app.vue on 0.40.6.0, see M-install-ui-008).
 - Vue HUD apps opt in with "vue": true in app.json ([official docs](https://documentation.beamng.com/modding/ui/app_creation/)). **Correction:** Install 0.40.6.0: 41 of 108 stock app.json files set "vue": true, while 59 ship app.vue, so not every Vue app sets it (see M-install-ui-008/009). Not in https://documentation.beamng.com/modding/ui/app_creation/; copy the pattern from a stock Vue app.
 - OnBeforeResourceLoad filters external URLs; CSP worker-src 'none'; bundle assets locally ([community](https://www.beamng.com/goto/post?id=1741404)). **Correction:** State: external resources are blocked by an allow-list (community reports); drop the CEF callback name and CSP detail unless probed.
-- CEF runs with disable-gpu/disable-gpu-compositing; WebGL unreliable; 'CEF 148' builds. **Correction:** Only a 2021 BeamNG staff report: GPU raster was off in CEF DevTools and WebGL appeared disabled (https://beamng.com/goto/post?id=1378616). The disable-gpu flag names and CEF version remain unsourced; check on your version.
+- CEF runs with disable-gpu/disable-gpu-compositing; WebGL unreliable; 'CEF 148' builds ([BeamNG staff (forum)](https://beamng.com/goto/post?id=1378616)). **Correction:** Only a 2021 BeamNG staff report: GPU raster was off in CEF DevTools and WebGL appeared disabled (https://beamng.com/goto/post?id=1378616). The disable-gpu flag names and CEF version remain unsourced; check on your version.
 - Developer/editor overlays use Dear ImGui via GELUA (im.ImTextureHandler) ([official docs](https://documentation.beamng.com/world_editor/api_reference/gui_api)). **Correction:** Cite ui_imgui binding; verify ImTextureHandler name in install.
 
 **Confirmed**
@@ -4711,7 +4725,7 @@ Every BeamNG level mounts under `/levels/<levelname>/`. Its scene hierarchy is s
 | File / Path | Role |
 | :--- | :--- |
 | `info.json` | The level selector card (`title`, `description`, `previews`, `size`, `spawnPoints` pointing to `SpawnSphere` names). |
-| `main/items.level.json` | Root scene objects (`SimGroup`, `TerrainBlock`, `Forest`, `TimeOfDay`, `ScatterSky`, `SpawnSphere`, `TSStatic`, `DecalRoad`, `MeshRoad`, `SFXEmitter`). Official 0.40.6.0 levels contain no class named `Sky` (they use `ScatterSky`, plus one `SkyBox`) and no `MeshRoad`. |
+| `main/items.level.json` | The root of the scene tree. In official levels it holds only the `MissionGroup` `SimGroup`; the objects (`TerrainBlock`, `Forest`, `TimeOfDay`, `ScatterSky`, `SpawnSphere`, `TSStatic`, `DecalRoad`, `SFXEmitter` and so on) sit in group files below it. Official 0.40.6.0 levels contain no class named `Sky` (they use `ScatterSky`, plus one `SkyBox`) and no `MeshRoad`. |
 | `main/<GroupName>/items.level.json` | A subfolder file, loaded automatically (and recursively) whenever the parent file has a `SimGroup` with exactly that `name`. |
 | `<name>.ter` & `<name>.terrain.json` | The binary `.ter` holds the heightmap, layer map and material names (`TerrainBlock.terrainFile` points at it). `.terrain.json` is only a metadata companion; the engine reads the `.ter` (**Terrain Materials & Groundmodels**). |
 | `map.json` | Optional manual AI navigation graph segments (**Navigation Map (map.json)**). |
@@ -4722,12 +4736,15 @@ Every BeamNG level mounts under `/levels/<levelname>/`. Its scene hierarchy is s
 Never wrap `items.level.json` in a JSON array `[...]`. Each line must be exactly one standalone, valid JSON object with a valid `"class"` field (and, for most objects, a `"name"`), and no trailing commas:
 
 ```json
-{"class":"SimGroup","name":"Buildings"}
-{"class":"TSStatic","name":"garage_01","position":[12.5,-40.0,100.2],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":[1,1,1],"shapeName":"/levels/my_map/art/shapes/garage_01.dae"}
-{"class":"SpawnSphere","name":"spawn_default","position":[0,0,100.5],"radius":5}
+{"class":"SimGroup","name":"Buildings","__parent":"MissionGroup"}
+{"class":"TSStatic","name":"garage_01","__parent":"Buildings","position":[12.5,-40.0,100.2],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":[1,1,1],"shapeName":"/levels/my_map/art/shapes/garage_01.dae"}
+{"class":"SpawnSphere","name":"spawn_default","__parent":"PlayerDropPoints","dataBlock":"SpawnSphereMarker","position":[0,0,100.5],"radius":5}
 ```
 
-- A `SimGroup` line like `{"class":"SimGroup","name":"Buildings"}` tells BeamNG to look for `Buildings/items.level.json` next to the current file and load all objects in it. That file can declare its own groups in turn.
+These lines come from different files: each object goes in the file of the group it names in `__parent`. The full layout, as loaded in game 0.41.0.0, is in **Starter - Level Snippets**.
+
+- A `SimGroup` line like `{"class":"SimGroup","name":"Buildings"}` tells BeamNG to look for `Buildings/items.level.json` next to the current file and load all objects in it. That file can declare its own groups in turn. If the file is missing, the game logs "Unable to deserialize file ... Path not found".
+- Every object except `MissionGroup` names its group in `__parent`. In game 0.41.0.0 an object without it is still created, with a logged error ("object has no parent, putting it into MissionGroup").
 - The spawn name is your choice. Use the same name as `defaultSpawnPointName` in `info.json`; **Level Folder Anatomy & info.json** uses `spawns_default`, the name the guide suggests.
 - The console logs malformed JSON lines and skips them. Validate line by line after any scripted batch edit.
 
@@ -6137,7 +6154,7 @@ Checked claim by claim on 2026-12-12: 4 partly right, 4 confirmed. Anything not 
 - Grayscale *.data.png / *.dataR.png cook to BC4; RGB *.data.png cooks to BC7 ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/))
 - Power-of-two, >=16x16; each resolution step multiplies VRAM by 4x; avoid unnecessary 4K ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/))
 - LODs named _a400, _a200, _a50 inside the .dae (game install: content/levels/*.zip: node names in 4,855 .dae files). Measured: 7,360 node names end in _a<N> (e.g. _a1000, _a400, _a180, _a90). The same files also have start01, detail<N> and nulldetail nodes.
-- Physics runs at 2000 Hz
+- Physics runs at 2000 Hz ([official docs](https://documentation.beamng.com/modding/programming/virtualmachines/) § Update rates)
 
 <!-- beamgraph:sources:end -->
 
@@ -6439,11 +6456,11 @@ Fix: A config's `info_<name>.json` is strict JSON. Check it with a JSON validato
 ## Golden Starters Index
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 1 statement, last on 2026-12-19
-> 1 confirmed. 1 of them measured in a game install. Details in **the list at the end**.
+> [!success] Checked: 2 statements, last on 2026-12-19
+> 2 confirmed. 2 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
-Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14. The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 on 2026-12-19 by `scripts/test_starters_ingame.py`, put on the Ibishu Covet with only the slot type and model changed. The license plate starters and the level snippets have not been tested in game yet.
+Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14. The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 on 2026-12-19 by `scripts/test_starters_ingame.py`, put on the Ibishu Covet with only the slot type and model changed. The level snippets were loaded as a small level the same day by `scripts/test_level_starter_ingame.py`, after they were rewritten to the folder layout official levels use. The Flowgraph mission starter was written by the game itself and started as a mission by `scripts/test_flowgraph_starter_ingame.py`. The license plate starters have not been tested in game yet.
 
 That test found that the part starter's first node names (`h1rr`, `h1r` and so on) were also the Covet's own hood node names, so the starter silently replaced the Covet's nodes instead of adding its own. The names now start with `mycar_`. Give every node in your part a prefix of your own for the same reason; the game does not warn about a duplicate node name.
 
@@ -6461,6 +6478,7 @@ That test found that the part starter's first node names (`h1rr`, `h1r` and so o
 - `Starter - Vue UI Mod.vue`: a button mounted in the `mainmenu.top` slot. Tested in game: it shows at the top of the main menu and counts clicks (**Vue UI Mods (game README, 0.40.6)**).
 - `Starter - GE Lua Extension.lua`: the `local M = {}` module pattern with `onExtensionLoaded`, `onUpdate`, a throttled `guihooks.trigger` and a call into vehicle Lua. Tested in game: it loads and logs "loaded" (**Lua Extensions & Script Mods**, **Cross-VM Messaging (GELUA, VLUA & UI)**).
 - `Starter - modScript.lua`: loads the extension at startup from `scripts/<your_mod>/modScript.lua`, with `setExtensionUnloadMode` before `extensions.load` as the game expects. Tested in game 0.40.6.0.
+- `Starter - Flowgraph Mission/` (`info.json`, `flowgraph.flow.json`): a Flowgraph mission for gridmap_v2 whose graph writes one line to the log when the mission starts. The project file was created and saved by the game's own Flowgraph code, then trimmed of the date and editor history. Tested in game 0.41.0.0: the mission is listed, its Flowgraph file loads, and starting the mission runs the graph. Copy the folder to `gameplay/missions/<level>/flowgraph/<mission_name>/` and change the level and position in `startTrigger` (**Missions & Legacy Scenarios**, **Flowgraph Files & Editor (.flow.json)**).
 - `Starter - Translation en-US.json`: flat keys with a mod prefix and a `{{placeholder}}`. Ship it as `locales/translations/en-US/<yourmod>.translation.json` (the game ignores files that do not end in `.translation.json`), with the same file name in every other language folder. Tested in game: it loads without errors; nothing in the starters displays its keys (**Translations & Locales for Mods**).
 
 `scripts/test_beamgraph.py` lints all starters.
@@ -6475,11 +6493,12 @@ That test found that the part starter's first node names (`h1rr`, `h1r` and so o
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-19: 1 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-19: 2 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Confirmed**
 
 - The vehicle part, materials, vehicle Lua and config starters load in game 0.41.0.0 on the Covet with only slotType and model changed (game install: scripts/test_starters_ingame.py, covet, game 0.41.0.0, 2026-12-19). Measured: Part my_car_hood_std fitted in covet_mod, 805 nodes against 796 (its 9 nodes); electrics myShiftLight and myActiveAero present; materials my_car_main, my_car_lights, my_car_lights_on loaded; config starter loaded with its tire pressure variables. Only log lines: the placeholder mesh my_car_hood not found. Before the node names were prefixed, the part reused 9 Covet node names and the count stayed at 796.
+- The Flowgraph mission starter is listed, loads and runs in game 0.41.0.0 (game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: Mission listed, type flowgraph, fgPath its flowgraph.flow.json, loadManager ok (5 nodes); after startInstant it was the foreground mission with its manager running. Run on its own, the log showed 'my flowgraph started' once the game closed.
 
 <!-- beamgraph:sources:end -->
 
@@ -6488,29 +6507,53 @@ Checked claim by claim on 2026-12-19: 1 confirmed. Anything not listed here has 
 ## Starter - Level Snippets
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 4 statements, last on 2026-12-12
-> 3 confirmed, 1 corrected after the check. Details in **the list at the end**.
+> [!success] Checked: 11 statements, last on 2026-12-19
+> 10 confirmed, 1 corrected after the check. 7 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
-Templates to copy for level files. They follow BeamNG's line-delimited JSON and spline formats.
+Templates to copy for level files. They follow BeamNG's line-delimited JSON and the folder layout of official levels. Replace `my_map` with your level's folder name. These snippets were loaded in game 0.41.0.0 as a small level; see the last section.
 
-## 1. Line-delimited `main/items.level.json` (never wrap it in `[...]`)
+## 1. The scene tree: one file per group
+
+Every line in an `items.level.json` file is one object, and every object except `MissionGroup` names its group in `__parent`. A `SimGroup` line makes the game load the file of the same name one folder down, so each group needs its own folder and file. Never wrap a file in `[...]`.
+
+`levels/my_map/main/items.level.json`:
 ```json
-{"class":"SimGroup","name":"Environment"}
-{"class":"SimGroup","name":"Buildings"}
-{"class":"Forest","name":"theForest","position":[0,0,0],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":[1,1,1],"lodReflectScalar":2}
-{"class":"SpawnSphere","name":"spawn_default","position":[0,0,100.5],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"radius":5}
-{"class":"TSStatic","name":"garage_01","position":[14,22,100],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":[1,1,1],"shapeName":"/levels/my_map/art/shapes/garage_01.dae"}
+{"name":"MissionGroup","class":"SimGroup","enabled":"1"}
 ```
+
+`levels/my_map/main/MissionGroup/items.level.json`:
+```json
+{"name":"PlayerDropPoints","class":"SimGroup","__parent":"MissionGroup","enabled":"1"}
+{"name":"Level_objects","class":"SimGroup","__parent":"MissionGroup"}
+```
+
+`levels/my_map/main/MissionGroup/PlayerDropPoints/items.level.json`:
+```json
+{"name":"spawn_default","class":"SpawnSphere","__parent":"PlayerDropPoints","dataBlock":"SpawnSphereMarker","position":[0,0,100.5],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"radius":5}
+```
+
+`levels/my_map/main/MissionGroup/Level_objects/items.level.json`:
+```json
+{"name":"theLevelInfo","class":"LevelInfo","__parent":"Level_objects","canvasClearColor":"black","visibleDistance":2000,"globalEnviromentMap":"BNG_Sky_02_cubemap"}
+{"name":"theForest","class":"Forest","__parent":"Level_objects","lodReflectScalar":2}
+{"name":"garage_01","class":"TSStatic","__parent":"Level_objects","position":[14,22,100],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":[1,1,1],"shapeName":"/levels/my_map/art/shapes/garage_01.dae"}
+```
+
+Without `__parent`, the game still creates the object but logs an error for each one ("object has no parent, putting it into MissionGroup"). A `SpawnSphere` without `dataBlock` logs "no datablock on shape"; every official spawn sphere uses `SpawnSphereMarker`. A `LevelInfo` without `globalEnviromentMap` (spelled that way) logs an error when a vehicle spawns and falls back to `BNG_Sky_02_cubemap`. Name `spawn_default` in `info.json` as `defaultSpawnPointName`; see **Level Folder Anatomy & info.json**.
 
 The `TSStatic` line leaves out `collisionType`, as most official `TSStatic` objects do. Where official level and prefab files in game 0.40.6.0 set it, the value is `Visible Mesh Final` or `None` (**What Official Content Uses (game 0.40.6.0)**). Leaving it out presumably gives the default collision mesh. The docs list `"Collision Mesh"` as the recommended setting and it is fine to write it; official level files simply never do.
 
-## 2. `MeshRoad` object with 8 values per node (one line in `items.level.json`)
+Object names share one namespace with material names. A `GroundPlane` and a material both called `my_ground` clash, and the object is not created.
+
+## 2. `MeshRoad` object with 8 values per node (one line in a group's file)
 ```json
-{"class":"MeshRoad","name":"bridge_deck_01","topMaterial":"road_asphalt","bottomMaterial":"road_concrete","sideMaterial":"road_concrete","textureLength":8,"breakAngle":3,"widthSubdivisions":2,"nodes":[[0,0,105,8,0.6,0,0,1],[40,0,105,8,0.6,0,0,1],[80,5,106,8,0.6,0,0,1]]}
+{"name":"bridge_deck_01","class":"MeshRoad","__parent":"Level_objects","topMaterial":"road_asphalt","bottomMaterial":"road_concrete","sideMaterial":"road_concrete","textureLength":8,"breakAngle":3,"widthSubdivisions":2,"nodes":[[0,0,105,8,0.6,0,0,1],[40,0,105,8,0.6,0,0,1],[80,5,106,8,0.6,0,0,1]]}
 ```
 
-## 3. Manual AI segment (`levels/<name>/map.json`)
+No official level in 0.40.6.0 or 0.41.0.0 contains a `MeshRoad`; see **DecalRoad vs MeshRoad**. Define the three materials in your level, or use material names your level already has.
+
+## 3. Manual AI segment (`levels/my_map/map.json`)
 ```json
 {
   "segments": {
@@ -6523,11 +6566,38 @@ The `TSStatic` line leaves out `collisionType`, as most official `TSStatic` obje
 }
 ```
 
-## 4. Placed forest instances (`levels/<name>/forest/pine_large.forest4.json`)
+The segment's nodes are waypoint objects in the scene tree; the radius is the waypoint's scale:
 ```json
-{"type":"pine_large","pos":[25.4,-18.2,100.1],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":1.0}
-{"type":"pine_large","pos":[31.0,-24.6,100.4],"rotationMatrix":[0,-1,0,1,0,0,0,0,1],"scale":0.88}
+{"name":"bridge_wp_1","class":"BeamNGWaypoint","__parent":"Level_objects","position":[0,0,105],"scale":[8,8,8]}
+{"name":"bridge_wp_2","class":"BeamNGWaypoint","__parent":"Level_objects","position":[40,0,105],"scale":[8,8,8]}
 ```
+
+## 4. Placed forest instances (`levels/my_map/forest/pine_large.forest4.json`)
+```json
+{"ctxid":0,"type":"pine_large","pos":[25.4,-18.2,100.1],"rotationMatrix":[1,0,0,0,1,0,0,0,1],"scale":1.0}
+{"ctxid":0,"type":"pine_large","pos":[31.0,-24.6,100.4],"rotationMatrix":[0,-1,0,1,0,0,0,0,1],"scale":0.88}
+```
+
+`type` must name a forest item defined in the level, or the game skips the line ("unable to find forest data block"). Official levels define their items in `levels/<name>/art/forest/managedItemData.json`:
+```json
+{
+  "pine_large": {
+    "name": "pine_large",
+    "internalName": "pine_large",
+    "class": "TSForestItemData",
+    "shapeFile": "/levels/my_map/art/shapes/trees/pine_large.dae",
+    "mass": 30,
+    "rigidity": 50,
+    "windScale": 0.4
+  }
+}
+```
+
+## Loaded in game 0.41.0.0
+
+`scripts/test_level_starter_ingame.py` builds a level from the code blocks on this page, with a shared game shape in place of the garage and tree models and a `GroundPlane` as the floor, starts it and spawns a Covet. On 2026-12-19 every object above existed, the car stood at `spawn_default`, both waypoints were in the AI road map and both forest instances were placed. The only log lines were warnings that the level has no license plate design of its own, which the game handles by using the default one.
+
+The earlier version of these snippets put every object in one `main/items.level.json` without `__parent`, a `SpawnSphere` without `dataBlock` and forest lines without a defined item. In the game that level never finished loading.
 
 <!-- beamgraph:sources:start -->
 
@@ -6535,7 +6605,7 @@ The `TSStatic` line leaves out `collisionType`, as most official `TSStatic` obje
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 3 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 1 contradicted, 10 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Contradicted**
 
@@ -6546,6 +6616,13 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 3 confirmed. Anything not 
 - Forest object line uses lodReflectScalar (example value 2) ([official docs](https://documentation.beamng.com/modding/levels/level_classes/forest/) § Fields)
 - Starter MeshRoad line keys topMaterial/bottomMaterial/sideMaterial/textureLength/breakAngle/widthSubdivisions/nodes(8) ([official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § Fields)
 - Starter map.json segment with drivability 1 and autoJunction false ([official docs](https://documentation.beamng.com/modding/levels/level_formats/map/) § Segment fields)
+- An items.level.json object without __parent is still created, and the game logs an error for it (game install: scripts/test_level_starter_ingame.py, level bgstarter_map, game 0.41.0.0, 2026-12-19). Measured: Log: engine::Sim::createObject 'object has no parent, putting it into MissionGroup' once per object without __parent.
+- A SimGroup line makes the game load items.level.json from the folder of the same name one level down (game install: scripts/test_level_starter_ingame.py, level bgstarter_map, game 0.41.0.0, 2026-12-19). Measured: With SimGroups Environment and Buildings in main/items.level.json the log shows 'Unable to deserialize file /levels/bgstarter_map/main/Buildings/items.level.json: Path not found'.
+- A SpawnSphere without dataBlock logs an error; official spawn spheres use SpawnSphereMarker (game install: scripts/test_level_starter_ingame.py, level bgstarter_map, game 0.41.0.0, 2026-12-19). Measured: Log: 'ShapeBase::onAdd - no datablock on shape ... SpawnSphere (spawn_default)'. Official levels: dataBlock set on all 111 SpawnSphere objects, value SpawnSphereMarker in those read.
+- A forest4 line whose type names no TSForestItemData defined in the level is skipped (game install: scripts/test_level_starter_ingame.py, level bgstarter_map, game 0.41.0.0, 2026-12-19). Measured: Log: 'unable to find forest data block: pine_large, ignored'. With a TSForestItemData pine_large in art/forest/managedItemData.json both instances were placed (getItems returned 2).
+- An object and a material with the same name clash and the object is not created (game install: scripts/test_level_starter_ingame.py, level bgstarter_map, game 0.41.0.0, 2026-12-19). Measured: Log: 'There is another object in /levels/bgstarter_map/main.materials.json with either an identical name bgstarter_ground ... expected classname: GroundPlane'.
+- BeamNGWaypoint objects named in a map.json segment appear as nodes in the AI road map (game install: scripts/test_level_starter_ingame.py, level bgstarter_map, game 0.41.0.0, 2026-12-19). Measured: map.getMap().nodes had bridge_wp_1 and bridge_wp_2 after loading.
+- A LevelInfo without globalEnviromentMap logs an error when a vehicle spawns and falls back to BNG_Sky_02_cubemap (game install: scripts/test_level_starter_ingame.py, level bgstarter_map, game 0.41.0.0, 2026-12-19). Measured: Log: 'LevelInfo dont have defined globalEnviromentMap for vehicle's static reflections' then 'Using $defaultLevelEnviromentMap: BNG_Sky_02_cubemap'.
 
 <!-- beamgraph:sources:end -->
 
@@ -6850,8 +6927,8 @@ So a part never needs to contain every node it mentions. Names are resolved afte
 ## In-Game Test Harness (ingame_test.py)
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 2 statements, last on 2026-12-19
-> 2 confirmed. 2 of them measured in a game install. Details in **the list at the end**.
+> [!success] Checked: 3 statements, last on 2026-12-19
+> 3 confirmed. 3 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 `scripts/ingame_test.py` loads a mod in the real game and reports what the game did with it: which parts it fitted, what the vehicle weighs, and what the log says about the mod. The linter checks the files; this checks whether BeamNG.drive accepted them. Written for and tested on game 0.41.0.0 (Windows, Steam).
@@ -6894,6 +6971,24 @@ The exit code is 0 when the level (and vehicle) loaded, every `--expect-part` is
 
 Two runs, one with the part and one without, show what the part adds. The Covet ballast part from the first agent evaluation added 2 nodes, 21 beams and 30.0 kg, and the log had no lines about it.
 
+## Several tests in one game start
+
+Starting the game and loading a level takes most of each run, so the starter tests share one game. `ingame_test.Session` starts the game once with the harness in serve mode. The harness then waits for jobs instead of quitting: the script writes `/bgtest/next.json`, the harness runs it and writes `/bgtest_result_<id>.json`, and it skips the level load when the job asks for the level that is already loaded. Each result carries only the log lines written during that job.
+
+```
+python scripts/test_ingame_all.py
+```
+
+This runs the vehicle, level and Flowgraph starter tests and a live reload check in one game start, in about three minutes. Each starter test also runs on its own (`scripts/test_starters_ingame.py`, `scripts/test_level_starter_ingame.py`, `scripts/test_flowgraph_starter_ingame.py`).
+
+A job can name `lua_after`, a second Lua chunk that runs after `after_wait` seconds. The Flowgraph test uses it to ask whether the mission's graph is still running a few seconds after the start.
+
+The game writes `beamng.log` in chunks. A line logged a moment before a job ends may reach the file only later, so a check that something ran is safer done in Lua than by searching the log.
+
+## Live reload
+
+Mods in `mods/unpacked/` are mounted as plain folders, and the game reads their files when it needs them. The game's mod manager skips that folder when it mounts zips for this reason. An edited JBeam file is used the next time the vehicle spawns: `Session.update_mod()` copies the changed files over the unpacked mod, and a respawn picks them up. In the live reload check the part starter got one extra node while the game ran, and the respawned Covet went from 805 to 806 nodes without a restart. In the game itself, Ctrl+R reloads the current vehicle the same way.
+
 ## Things learned while building it (game 0.41.0.0)
 
 - `-windowed` crashes the game at startup: `lua/ge/client/parseArgs.lua` calls `setFullScreen`, which does not exist in this version. The harness does not pass it.
@@ -6914,12 +7009,13 @@ Two runs, one with the part and one without, show what the part adds. The Covet 
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-19: 2 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-19: 3 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Confirmed**
 
 - Starting BeamNG.drive 0.41.0.0 with -windowed crashes at startup (parseArgs.lua calls a missing setFullScreen function) (game install: lua/ge/client/parseArgs.lua; game log of a -windowed start, game 0.41.0.0). Measured: The log shows a fatal Lua error 'attempt to call global setFullScreen (a nil value)' from parseArgs.lua, then the crash reporter.
 - The game accepts -userpath <folder>; it then uses <folder>/current/ as the user folder and loads mods placed in its mods/ and mods/unpacked/ folders (game install: game log line 'Virtual Filesystem: user path ... (Command line argument (-userpath))', game 0.41.0.0). Measured: Harness runs with a fresh -userpath folder loaded the test mods from <folder>/current/mods/unpacked/ and wrote beamng.log to <folder>/current/.
+- Files of a mod in mods/unpacked are read live: an edited JBeam part is used on the next vehicle respawn without restarting the game (game install: scripts/test_ingame_all.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: test_ingame_all.py added one node to the part starter in the unpacked mod while the game ran and respawned the Covet: 805 nodes before, 806 after, with one game start for all tests. The game's mod manager skips mods/unpacked when mounting because those folders are mounted directly.
 
 <!-- beamgraph:sources:end -->
 
@@ -7163,7 +7259,7 @@ The index and the linter check files. To see what the game itself does with a mo
 
 `python scripts/beamgraph.py snapshot` saves a small summary of the index in `_ref/snapshots/<game version>.json.gz`: vehicle, part, slot type, config, controller, electrics and level class names, with node and beam counts per part. `python scripts/beamgraph.py diff OLD NEW` compares two snapshots or index folders and lists what was added, removed or moved to another slot type. Snapshots stay in `_ref/`, like the rest of the index, because they hold names from game content.
 
-`python scripts/game_update.py` runs the whole routine after a game release: it snapshots the old index, re-extracts, diffs, reruns `verify-rules` and `lint-vanilla`, loads the three walkthrough mods in the game, re-records the log messages of the broken test mods, and writes a report with the remaining manual steps to `_ref/updates/<version>.md`. `--no-ingame` skips the game starts. The result for 0.41 is in **What Changed for Modders (0.41.0.0)**.
+`python scripts/game_update.py` runs the whole routine after a game release: it snapshots the old index, re-extracts, diffs, reruns `verify-rules` and `lint-vanilla`, loads the three walkthrough mods in the game, runs the starter tests and the live reload check in one game start, re-records the log messages of the broken test mods, and writes a report with the remaining manual steps to `_ref/updates/<version>.md`. `--no-ingame` skips the game starts. The result for 0.41 is in **What Changed for Modders (0.41.0.0)**.
 
 ## Linting with the index
 
@@ -7201,12 +7297,12 @@ Measured on game 0.40.6.0 after the 2026-12-14 review: all 125 official vehicle 
 
 ## Rule Index
 
-The 129 rules of `agent-pack/AGENTS.md`, each with a stable ID, its evidence and the claims behind it. The claims and their sources are in **Verification Ledger**, under the notes named in the last column, and in `sources/claims/`. This page and `AGENTS.md` are generated from `sources/rules.json` by `scripts/build_rules.py`.
+The 131 rules of `agent-pack/AGENTS.md`, each with a stable ID, its evidence and the claims behind it. The claims and their sources are in **Verification Ledger**, under the notes named in the last column, and in `sources/claims/`. This page and `AGENTS.md` are generated from `sources/rules.json` by `scripts/build_rules.py`.
 
 | Evidence | Meaning | Rules |
 | :--- | :--- | ---: |
 | docs | Confirmed by official docs, patch notes or BeamNG staff | 68 |
-| install | Confirmed by reading the files of a real install | 17 |
+| install | Confirmed by reading the files of a real install | 19 |
 | docs+install | Both | 29 |
 | community | Community reports only | 2 |
 | heuristic | No confirmed source; treat it as advice and check the user's install | 3 |
@@ -7322,6 +7418,8 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-LEVEL-008 | `GroundCover` scatters grass and clutter procedurally; set `reflectScale: 0` and `shapesCastShadows: false` to protect FPS. | should | docs+install | 3 | 3 confirmed | D-levels-068, D-levels-070, G-install-010 | **GroundCover & Foliage Scatter** |
 | BG-LEVEL-012 | A level subfolder's `items.level.json` is loaded only when the parent `items.level.json` has a `{"class":"SimGroup","name":"<FolderName>"}` line; the names must match exactly. | must | docs | 2 | 2 confirmed | D-levels-003, H-levels-004 | **Level Structure & items.level.json**, **Level Folder Anatomy & info.json** |
 | BG-LEVEL-013 | Forest instances in `*.forest4.json` use item types defined by `internalName` in `art/forest/managedItemData.json`. Do not write the deprecated `*.forest` or `*.forest.json` formats. | should | docs | 4 | 4 confirmed | H-levels-075, D-levels-012, D-levels-014, H-levels-077 | **World Editor Basics, Scene Objects & Lighting**, **TSStatic & Forest System** |
+| BG-LEVEL-014 | Every `items.level.json` object except `MissionGroup` SHOULD name its group in `__parent` and sit in that group's file (`main/MissionGroup/<Group>/items.level.json`). Without it the game still creates the object but logs an error for each one. | should | install | 2 | 2 confirmed | N-ingame-010, N-ingame-011 | **Starter - Level Snippets** |
+| BG-LEVEL-015 | Give each `SpawnSphere` `"dataBlock":"SpawnSphereMarker"`, and define every forest `type` as a `TSForestItemData` in the level (`art/forest/managedItemData.json`). The game skips forest instances whose type it cannot find. | should | install | 2 | 2 confirmed | N-ingame-012, N-ingame-013 | **Starter - Level Snippets** |
 
 ## Plates, decals, sky, UI and configs
 

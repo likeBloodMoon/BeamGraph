@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BeamGraph Automated QA & Loop-Engineering Validator (v1.7.0-beta)
+BeamGraph Automated QA & Loop-Engineering Validator (v1.8.0-beta)
 Checks:
   1. Zero broken [[wikilinks]] across all vault Markdown notes.
   2. Zero orphan vault notes (every note in 00-07 + 99 has >= 1 incoming or outgoing link).
@@ -59,9 +59,9 @@ def main() -> None:
             errors.append(f"[EMPTY FILE] 0-byte file detected: {rel}")
 
     # Verify dist single-file bundle exists and is non-empty
-    dist_bundle = root / "dist" / "BeamGraph-v1.7.0-beta-SingleFile.md"
+    dist_bundle = root / "dist" / "BeamGraph-v1.8.0-beta-SingleFile.md"
     if not dist_bundle.exists() or dist_bundle.stat().st_size < 10000:
-        errors.append("[MISSING/STALE BUNDLE] Run scripts/build_bundle.py to generate dist/BeamGraph-v1.7.0-beta-SingleFile.md")
+        errors.append("[MISSING/STALE BUNDLE] Run scripts/build_bundle.py to generate dist/BeamGraph-v1.8.0-beta-SingleFile.md")
 
     # Collect valid Obsidian link targets
     valid_targets: set[str] = set()

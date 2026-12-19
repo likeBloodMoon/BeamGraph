@@ -916,6 +916,26 @@
    ]
   },
   {
+   "id": "BG-LEVEL-014",
+   "section": "levels",
+   "strength": "should",
+   "text": "Every `items.level.json` object except `MissionGroup` SHOULD name its group in `__parent` and sit in that group's file (`main/MissionGroup/<Group>/items.level.json`). Without it the game still creates the object but logs an error for each one.",
+   "claims": [
+    "N-ingame-010",
+    "N-ingame-011"
+   ]
+  },
+  {
+   "id": "BG-LEVEL-015",
+   "section": "levels",
+   "strength": "should",
+   "text": "Give each `SpawnSphere` `\"dataBlock\":\"SpawnSphereMarker\"`, and define every forest `type` as a `TSForestItemData` in the level (`art/forest/managedItemData.json`). The game skips forest instances whose type it cannot find.",
+   "claims": [
+    "N-ingame-012",
+    "N-ingame-013"
+   ]
+  },
+  {
    "id": "BG-PLATE-001",
    "section": "extras",
    "strength": "must",

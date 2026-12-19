@@ -10,8 +10,8 @@ connects_to:
 # Flowgraph Files & Editor (.flow.json)
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 15 statements, last on 2026-12-14
-> 14 confirmed, 1 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+> [!success] Checked: 16 statements, last on 2026-12-19
+> 15 confirmed, 1 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
 > Researched 2026-12-14 · Game version in sources: not stated (pages last modified 2021 to 2025). Inline markers like [S1] point to the Sources list at the end of this note.
@@ -37,6 +37,10 @@ Before Flowgraph, custom level and mission logic meant understanding and extendi
 - A project does not depend on a level or scenario and can be stored in any folder [S3].
 - For missions, the `*.flow.json` sits in the mission folder `gameplay/missions/<level>/<type>/<name>/` [S11]. See [[Missions & Legacy Scenarios]].
 - Two official level `info.json` files in game 0.40.6.0 have a `flowgraphs` key ([[What Official Content Uses (game 0.40.6.0)]]). This suggests levels can list Flowgraph projects to load; the docs do not describe the key.
+
+## What a project file holds
+
+A project saved by game 0.41.0.0 is one JSON object with `name`, `description`, `authors`, `version` (0.2), `graphs`, `stateGraphId`, `variables` and `macros`. `graphs` maps graph IDs to graphs; each graph has `nodes` (keyed by node ID, each with a `type` such as `events/onUpdate` or `debug/log`, plus `dynamicMode` and `hardcodedPins` for values typed into the node) and `links`, a list of `[fromNode, outPin, toNode, inPin, ...]` entries. A new project has a "New State" graph with an On Update node and a "States" graph that enters it. [[Golden Starters Index|The Flowgraph mission starter]] is such a file, written by the game, with one Log node added.
 
 ## Core concepts
 
@@ -88,7 +92,7 @@ When you create a Flowgraph mission you pick a template [S4] (short version in [
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-14: 1 partly right, 14 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-14: 1 partly right, 15 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Partly right**
 
@@ -110,5 +114,6 @@ Checked claim by claim on 2026-12-14: 1 partly right, 14 confirmed. Anything not
 - Variable values set apply only at the end of the frame; Table and Flow types not allowed. ([official docs](https://documentation.beamng.com/modding/flowgraph/introduction-to-flowgraph/variables/))
 - Flowgraph mission templates: Empty, Barebones (Intro/Gameplay/Outro), Simple Scenario-like. ([official docs](https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions/))
 - Mission Intro starts faded to black and needs a Fade from black node. ([official docs](https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions/))
+- A project saved by the game has name, description, authors, version 0.2, graphs, stateGraphId, variables and macros; nodes carry type, dynamicMode and hardcodedPins; links are [fromNode, outPin, toNode, inPin, ...] lists (game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: core_flowgraphManager.addManager():_onSerialize() in game 0.41.0.0, with a debug/log node added through graph:createNode and createLink; the saved file loaded again with loadManager.
 
 <!-- beamgraph:sources:end -->

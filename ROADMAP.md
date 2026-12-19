@@ -75,16 +75,16 @@ Status of the exit test (2026-12-19): not run. It needs two people, and it has n
 
 Goal: the vault stays correct when the game changes.
 
-- ✅ Game-update routine: `scripts/game_update.py` snapshots the old index, re-extracts, diffs, reruns `verify-rules`, `lint-vanilla`, the walkthroughs in game and the broken-mod log collection, and writes a report with the manual steps left. Run on 0.41.0.0 on 2026-12-19; the result is the note `What Changed for Modders (0.41.0.0)`
+- ✅ Game-update routine: `scripts/game_update.py` snapshots the old index, re-extracts, diffs, reruns `verify-rules`, `lint-vanilla`, the walkthroughs and starter tests in game and the broken-mod log collection, and writes a report with the manual steps left. Run on 0.41.0.0 on 2026-12-19; the result is the note `What Changed for Modders (0.41.0.0)`
 - ✅ `beamgraph.py snapshot` and `beamgraph.py diff <old> <new>`: what changed between two game versions (vehicles, parts, slot types, configs, JBeam sections, controllers, electrics names, level classes and fields), as counts and names. Snapshots stay in `_ref/`. The first real comparison of two versions will be 0.41 to the next release, because 0.40.6.0 was gone from this machine before the tool existed
-- 🟡 Levels, UI apps and Flowgraph brought to the same standard as vehicles (install-checked, with starters): notes, sources, starters and linter checks exist; HUD apps, Vue UI mods, missions, translations and modScript loading checked against the install, and the UI and script starters tested in game; levels and Flowgraph still to check
-- 🟡 Contribution flow: `CONTRIBUTING.md`, issue form for "this claim is wrong", review rule that a claim needs a source or an install check
+- ✅ Levels, UI apps and Flowgraph brought to the same standard as vehicles (install-checked, with starters): HUD apps, Vue UI mods, missions, translations and modScript loading checked against the install. The level snippets were loaded as a small level in game 0.41.0.0; the first version never finished loading, so they were rewritten to the folder layout official levels use, and the linter now warns about the mistakes it had. A Flowgraph mission starter, saved by the game's own Flowgraph code, is listed, loads and runs as a mission
+- ✅ Contribution flow: `CONTRIBUTING.md`, issue form for "this claim is wrong", a pull request checklist, and `build_sources.py` (run in CI) refuses a claim record whose status needs a source but has no link or install path
 - ✅ Coverage report: `scripts/build_coverage.py` writes a table in the README (rules with a confirmed source, notes checked claim by claim, claims by status, claims measured in an install); CI checks that it is current. It counts notes, not note sections, because claims are recorded per note
 
 ## v1.9: release candidate
 
 - 🟡 Dogfood on a real published mod (Pillar Pod Digital Gauges): linter run and fault-injection test written up in `Case Study - Pillar Pod Digital Gauges` (0 errors; 14 of 16 injected faults noticed). Still to do: an agent adds a part using only BeamGraph, and the result is loaded in game
-- 🟡 Every starter file spawned or loaded in-game on the current game version: the UI, script and translation starters loaded on 0.40.6.0; vehicle and level starters still to do
+- 🟡 Every starter file spawned or loaded in-game on the current game version: vehicle, level and Flowgraph starters pass on 0.41.0.0 in one game start (`scripts/test_ingame_all.py`). The UI, script and translation starters were loaded on 0.40.6.0 and need a rerun on 0.41; the license plate starters are untested
 - ⬜ Tested on Windows and Linux; install detection covers Steam library folders and manual paths
 - 🟡 Docs freeze, link check, licence review of every file: wikilinks are checked by the validator, and a publish audit found no game data or personal data; external links and a per-file licence review still to do
 

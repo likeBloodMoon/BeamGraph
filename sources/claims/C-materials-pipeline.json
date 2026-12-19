@@ -356,9 +356,9 @@
    "claim": "clearCoatRoughnessFactor is a valid stage key",
    "also_in": [],
    "status": "confirmed",
-   "source_type": "none",
+   "source_type": "install",
    "source_url": null,
-   "source_section": null,
+   "source_section": "vehicles/*/main.materials.json, game 0.40.6.0 (What Official Content Uses)",
    "evidence": "Not seen in the file-format field table or examples fetched (clearCoatMap and paletteClearCoatRoughness appear instead).",
    "correction": "Install check (game 0.40.6.0, What Official Content Uses): clearCoatRoughnessFactor occurs 1,754 times in official vehicle materials files.",
    "install_check": "grep -r clearCoatRoughnessFactor in vanilla vehicles/*/main.materials.json"

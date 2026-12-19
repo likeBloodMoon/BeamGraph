@@ -16,11 +16,11 @@ connects_to:
 # Golden Starters Index
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 1 statement, last on 2026-12-19
-> 1 confirmed. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+> [!success] Checked: 2 statements, last on 2026-12-19
+> 2 confirmed. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
-Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14. The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 on 2026-12-19 by `scripts/test_starters_ingame.py`, put on the Ibishu Covet with only the slot type and model changed. The license plate starters and the level snippets have not been tested in game yet.
+Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14. The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 on 2026-12-19 by `scripts/test_starters_ingame.py`, put on the Ibishu Covet with only the slot type and model changed. The level snippets were loaded as a small level the same day by `scripts/test_level_starter_ingame.py`, after they were rewritten to the folder layout official levels use. The Flowgraph mission starter was written by the game itself and started as a mission by `scripts/test_flowgraph_starter_ingame.py`. The license plate starters have not been tested in game yet.
 
 That test found that the part starter's first node names (`h1rr`, `h1r` and so on) were also the Covet's own hood node names, so the starter silently replaced the Covet's nodes instead of adding its own. The names now start with `mycar_`. Give every node in your part a prefix of your own for the same reason; the game does not warn about a duplicate node name.
 
@@ -38,6 +38,7 @@ That test found that the part starter's first node names (`h1rr`, `h1r` and so o
 - `Starter - Vue UI Mod.vue`: a button mounted in the `mainmenu.top` slot. Tested in game: it shows at the top of the main menu and counts clicks ([[Vue UI Mods (game README, 0.40.6)]]).
 - `Starter - GE Lua Extension.lua`: the `local M = {}` module pattern with `onExtensionLoaded`, `onUpdate`, a throttled `guihooks.trigger` and a call into vehicle Lua. Tested in game: it loads and logs "loaded" ([[Lua Extensions & Script Mods]], [[Cross-VM Messaging (GELUA, VLUA & UI)]]).
 - `Starter - modScript.lua`: loads the extension at startup from `scripts/<your_mod>/modScript.lua`, with `setExtensionUnloadMode` before `extensions.load` as the game expects. Tested in game 0.40.6.0.
+- `Starter - Flowgraph Mission/` (`info.json`, `flowgraph.flow.json`): a Flowgraph mission for gridmap_v2 whose graph writes one line to the log when the mission starts. The project file was created and saved by the game's own Flowgraph code, then trimmed of the date and editor history. Tested in game 0.41.0.0: the mission is listed, its Flowgraph file loads, and starting the mission runs the graph. Copy the folder to `gameplay/missions/<level>/flowgraph/<mission_name>/` and change the level and position in `startTrigger` ([[Missions & Legacy Scenarios]], [[Flowgraph Files & Editor (.flow.json)]]).
 - `Starter - Translation en-US.json`: flat keys with a mod prefix and a `{{placeholder}}`. Ship it as `locales/translations/en-US/<yourmod>.translation.json` (the game ignores files that do not end in `.translation.json`), with the same file name in every other language folder. Tested in game: it loads without errors; nothing in the starters displays its keys ([[Translations & Locales for Mods]]).
 
 `scripts/test_beamgraph.py` lints all starters.
@@ -52,10 +53,11 @@ That test found that the part starter's first node names (`h1rr`, `h1r` and so o
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-19: 1 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-19: 2 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Confirmed**
 
 - The vehicle part, materials, vehicle Lua and config starters load in game 0.41.0.0 on the Covet with only slotType and model changed (game install: scripts/test_starters_ingame.py, covet, game 0.41.0.0, 2026-12-19). Measured: Part my_car_hood_std fitted in covet_mod, 805 nodes against 796 (its 9 nodes); electrics myShiftLight and myActiveAero present; materials my_car_main, my_car_lights, my_car_lights_on loaded; config starter loaded with its tire pressure variables. Only log lines: the placeholder mesh my_car_hood not found. Before the node names were prefixed, the part reused 9 Covet node names and the count stayed at 796.
+- The Flowgraph mission starter is listed, loads and runs in game 0.41.0.0 (game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: Mission listed, type flowgraph, fgPath its flowgraph.flow.json, loadManager ok (5 nodes); after startInstant it was the foreground mission with its manager running. Run on its own, the log showed 'my flowgraph started' once the game closed.
 
 <!-- beamgraph:sources:end -->

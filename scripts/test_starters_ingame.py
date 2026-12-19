@@ -64,18 +64,16 @@ def build_mod(dst: Path) -> dict:
     return {"default_config": index["default_config"], "config_vars": pc.get("vars", {})}
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--out", default=str(ROOT / "_ref" / "starters-ingame.json"))
-    a = ap.parse_args(argv)
-    with tempfile.TemporaryDirectory() as td:
-        mod = Path(td) / "bgstarter"
-        info = build_mod(mod)
-        res_file = Path(td) / "r.json"
-        ingame_test.main(["--mod", str(mod), "--spawn", "covet:vehicles/covet/bgstarter_part.pc",
-                          "--spawn", "covet:vehicles/covet/bgstarter_config.pc", "--lua", LUA_CHECK,
-                          "--match", "bgstarter", "--match", "my_car", "--out", str(res_file), "--timeout", "600"])
-        res = json.loads(res_file.read_text(encoding="utf-8"))
+MOD_NAME = "bgstarter"
+OUT = ROOT / "_ref" / "starters-ingame.json"
+
+
+def job(info: dict) -> dict:
+    return {"level": "gridmap_v2", "lua": LUA_CHECK, "match": ["bgstarter", "my_car"],
+            "spawns": ["covet:vehicles/covet/bgstarter_part.pc", "covet:vehicles/covet/bgstarter_config.pc"]}
+
+
+def evaluate(res: dict, info: dict) -> dict:
     spawns = {s.get("config"): s for s in res.get("spawns") or []}
     p = (spawns.get("vehicles/covet/bgstarter_part.pc") or {})
     pv, pside = p.get("vehicle") or {}, p.get("vehicle_side") or {}
@@ -88,25 +86,22 @@ def main(argv=None) -> int:
                   for k, v in info["config_vars"].items() if k.startswith("$tirepressure"))
     checks = {
         "part starter fitted in covet_mod": "my_car_hood_std" in parts,
-        "part starter nodes counted": pv.get("nodes"),
         "Lua starter electrics myShiftLight and myActiveAero exist": {"myShiftLight", "myActiveAero"} <= elec,
         "materials my_car_main, my_car_lights, my_car_lights_on loaded": all(mats.get(n) for n in ("my_car_main", "my_car_lights", "my_car_lights_on")),
         "config starter loaded": cv.get("partConfigFilename") == "vehicles/covet/bgstarter_config.pc",
         "config starter tire pressure variables used": vars_ok,
     }
     log = [f"{l['level']}|{l['src']}| {l['msg']}" for l in res.get("log_mod_lines", [])]
-    report = {"game_version": res.get("game_version"), "checks": checks, "materials": mats, "log": log[:40],
-              "changes_made": ["part slotType my_car_hood -> covet_mod", "config model my_car -> covet"]}
-    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps(report, indent=1), encoding="utf-8")
-    for k, v in checks.items():
-        print(f"  {k}: {v}")
-    print(f"  log lines matching the starters: {len(log)}")
-    for l in log[:15]:
-        print("   ", l[:200])
-    ok = all(v for k, v in checks.items() if k != "part starter nodes counted")
-    print("[OK]" if ok else "[FAIL]", "report ->", a.out)
-    return 0 if ok else 1
+    return {"game_version": res.get("game_version"), "ok": all(checks.values()), "checks": checks,
+            "part_nodes": pv.get("nodes"), "materials": mats, "log": log[:40],
+            "changes_made": ["part slotType my_car_hood -> covet_mod", "config model my_car -> covet"]}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--out", default=str(OUT))
+    a = ap.parse_args(argv)
+    return ingame_test.run_starter_tests([sys.modules[__name__]], {MOD_NAME: a.out})
 
 
 if __name__ == "__main__":

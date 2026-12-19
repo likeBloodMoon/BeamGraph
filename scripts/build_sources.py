@@ -48,6 +48,48 @@ def esc(text) -> str:
     return s.strip()
 
 
+EVIDENCE_STATUSES = {"confirmed", "partly", "contradicted", "outdated"}
+
+
+def check_claims(claims_dir: Path = None, vault: Path = None) -> list[str]:
+    """Return one message per broken claim record. A status that rests on evidence needs a source:
+    an http(s) source_url, or for source_type install a source_section naming the file or test."""
+    claims_dir = claims_dir or CLAIMS_DIR
+    vault = vault or claims_dir.parent.parent
+    errors, seen = [], {}
+    for f in sorted(claims_dir.glob("*.json")):
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError as e:
+            errors.append(f"{f.name}: not valid JSON ({e})")
+            continue
+        if not isinstance(data.get("pages_consulted", []), list):
+            errors.append(f"{f.name}: pages_consulted must be a list")
+        for c in data.get("claims", []):
+            cid = c.get("id") or "(no id)"
+            where = f"{f.name} {cid}"
+            if cid in seen:
+                errors.append(f"{where}: id also used in {seen[cid]}")
+            seen[cid] = f.name
+            status, stype = c.get("status"), c.get("source_type")
+            if status not in STATUS_LABEL:
+                errors.append(f"{where}: unknown status {status!r}")
+            if stype not in SOURCE_LABEL and stype != "install":
+                errors.append(f"{where}: unknown source_type {stype!r}")
+            if not str(c.get("claim") or "").strip() or not str(c.get("evidence") or "").strip():
+                errors.append(f"{where}: claim and evidence must not be empty")
+            if status in EVIDENCE_STATUSES:
+                if stype == "install":
+                    if not str(c.get("source_section") or "").strip():
+                        errors.append(f"{where}: install claim needs source_section (file, test or archive path)")
+                elif not str(c.get("source_url") or "").startswith(("http://", "https://")):
+                    errors.append(f"{where}: status {status} needs an http(s) source_url")
+            note = c.get("note")
+            if note and not (vault / note).exists() and not (vault / f"{note}.md").exists():
+                errors.append(f"{where}: note {note!r} not found")
+    return errors
+
+
 def load_claims() -> tuple[list[dict], list[dict], list[str]]:
     claims, pages, missing = [], [], []
     for f in sorted(CLAIMS_DIR.glob("*.json")):
@@ -152,6 +194,12 @@ def inject(note_path: Path, block: str) -> None:
 
 
 def main() -> None:
+    errors = check_claims()
+    if errors:
+        print(f"[!] {len(errors)} claim record(s) need fixing:")
+        for e in errors:
+            print("    " + e)
+        sys.exit(1)
     claims, pages, missing = load_claims()
     if not claims:
         print("[!] No claim records in sources/claims/")

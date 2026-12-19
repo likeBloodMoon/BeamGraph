@@ -1,4 +1,4 @@
-# BeamGraph (v1.7.0-beta)
+# BeamGraph (v1.8.0-beta)
 
 BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Obsidian vault that explains how mod files connect, a linter that checks a mod before you load it, copy-paste starter files, and a rule pack for AI coding agents. Each statement in the notes points to where it comes from: the official documentation, official patch notes, a BeamNG staff post, or a read-only check of a real game install (0.40.6.0). Community sources are labelled.
 
@@ -24,14 +24,14 @@ BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Ob
 <!-- beamgraph:coverage:start -->
 | What | Count | Share |
 | :--- | ---: | ---: |
-| Rules about the game with a confirmed source | 116 of 119 | 97 % |
-| Rules about the game confirmed in a game install | 46 of 119 | 39 % |
-| Rules that are heuristics (no confirmed source) | 3 of 119 | 3 % |
+| Rules about the game with a confirmed source | 118 of 121 | 98 % |
+| Rules about the game confirmed in a game install | 48 of 121 | 40 % |
+| Rules that are heuristics (no confirmed source) | 3 of 121 | 2 % |
 | Notes checked claim by claim | 81 of 94 | 86 % |
-| Claims confirmed as written | 869 of 1061 | 82 % |
-| Claims corrected after the check (partly right, contradicted, outdated) | 189 of 1061 | 18 % |
-| Claims with no source found | 3 of 1061 | under 1 % |
-| Claims measured in a game install | 142 of 1073 | 13 % |
+| Claims confirmed as written | 882 of 1074 | 82 % |
+| Claims corrected after the check (partly right, contradicted, outdated) | 189 of 1074 | 18 % |
+| Claims with no source found | 3 of 1074 | under 1 % |
+| Claims measured in a game install | 156 of 1086 | 14 % |
 <!-- beamgraph:coverage:end -->
 
 `scripts/build_coverage.py` fills in this table from the claims and rules, and CI checks that it is current. Each note opens with how many of its statements were checked and ends with its own list of sources. The full table is in `09 - Sources & Verification/Verification Ledger.md`, and the rules for AI agents, each with an ID and an evidence tag, are in `09 - Sources & Verification/Rule Index.md`.
@@ -48,7 +48,7 @@ Download or clone the repository and open the folder with **Open folder as vault
 
 ### Read it as one file
 
-`dist/BeamGraph-v1.7.0-beta-SingleFile.md` holds the whole vault in one file. Put it in your phone's Obsidian folder or attach it to an AI chat. `python scripts/build_bundle.py` rebuilds it.
+`dist/BeamGraph-v1.8.0-beta-SingleFile.md` holds the whole vault in one file. Put it in your phone's Obsidian folder or attach it to an AI chat. `python scripts/build_bundle.py` rebuilds it.
 
 ### Check a mod with the linter
 
@@ -82,6 +82,7 @@ python scripts/beamgraph.py lint-vanilla       # what the linter reports on offi
 python scripts/lint_mod.py path/to/your_mod    # checks add-on parts against their base vehicle
 python scripts/ingame_test.py --mod path/to/your_mod --model covet --config vehicles/covet/my.pc
                                                # loads the mod in the game (throw-away user folder) and reports what loaded
+python scripts/test_ingame_all.py              # all starter tests and a live reload check in one game start (about 3 minutes)
 python scripts/beamgraph.py snapshot           # saves a summary of the index, to compare with the next game version
 python scripts/beamgraph.py diff OLD NEW       # what changed between two snapshots or index folders
 python scripts/game_update.py                  # after a game update: re-extract, diff, rule checks, in-game checks, report

@@ -10,12 +10,12 @@ connects_to:
 
 # Rule Index
 
-The 129 rules of `agent-pack/AGENTS.md`, each with a stable ID, its evidence and the claims behind it. The claims and their sources are in [[Verification Ledger]], under the notes named in the last column, and in `sources/claims/`. This page and `AGENTS.md` are generated from `sources/rules.json` by `scripts/build_rules.py`.
+The 131 rules of `agent-pack/AGENTS.md`, each with a stable ID, its evidence and the claims behind it. The claims and their sources are in [[Verification Ledger]], under the notes named in the last column, and in `sources/claims/`. This page and `AGENTS.md` are generated from `sources/rules.json` by `scripts/build_rules.py`.
 
 | Evidence | Meaning | Rules |
 | :--- | :--- | ---: |
 | docs | Confirmed by official docs, patch notes or BeamNG staff | 68 |
-| install | Confirmed by reading the files of a real install | 17 |
+| install | Confirmed by reading the files of a real install | 19 |
 | docs+install | Both | 29 |
 | community | Community reports only | 2 |
 | heuristic | No confirmed source; treat it as advice and check the user's install | 3 |
@@ -131,6 +131,8 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-LEVEL-008 | `GroundCover` scatters grass and clutter procedurally; set `reflectScale: 0` and `shapesCastShadows: false` to protect FPS. | should | docs+install | 3 | 3 confirmed | D-levels-068, D-levels-070, G-install-010 | [[GroundCover & Foliage Scatter]] |
 | BG-LEVEL-012 | A level subfolder's `items.level.json` is loaded only when the parent `items.level.json` has a `{"class":"SimGroup","name":"<FolderName>"}` line; the names must match exactly. | must | docs | 2 | 2 confirmed | D-levels-003, H-levels-004 | [[Level Structure & items.level.json]], [[Level Folder Anatomy & info.json]] |
 | BG-LEVEL-013 | Forest instances in `*.forest4.json` use item types defined by `internalName` in `art/forest/managedItemData.json`. Do not write the deprecated `*.forest` or `*.forest.json` formats. | should | docs | 4 | 4 confirmed | H-levels-075, D-levels-012, D-levels-014, H-levels-077 | [[World Editor Basics, Scene Objects & Lighting]], [[TSStatic & Forest System]] |
+| BG-LEVEL-014 | Every `items.level.json` object except `MissionGroup` SHOULD name its group in `__parent` and sit in that group's file (`main/MissionGroup/<Group>/items.level.json`). Without it the game still creates the object but logs an error for each one. | should | install | 2 | 2 confirmed | N-ingame-010, N-ingame-011 | [[Starter - Level Snippets]] |
+| BG-LEVEL-015 | Give each `SpawnSphere` `"dataBlock":"SpawnSphereMarker"`, and define every forest `type` as a `TSForestItemData` in the level (`art/forest/managedItemData.json`). The game skips forest instances whose type it cannot find. | should | install | 2 | 2 confirmed | N-ingame-012, N-ingame-013 | [[Starter - Level Snippets]] |
 
 ## Plates, decals, sky, UI and configs
 

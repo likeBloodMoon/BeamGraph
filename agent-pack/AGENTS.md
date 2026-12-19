@@ -104,6 +104,8 @@ Rules that say MUST, never or always have confirmed evidence or are BeamGraph po
 - `GroundCover` scatters grass and clutter procedurally; set `reflectScale: 0` and `shapesCastShadows: false` to protect FPS. `BG-LEVEL-008` [docs+install]
 - A level subfolder's `items.level.json` is loaded only when the parent `items.level.json` has a `{"class":"SimGroup","name":"<FolderName>"}` line; the names must match exactly. `BG-LEVEL-012` [docs]
 - Forest instances in `*.forest4.json` use item types defined by `internalName` in `art/forest/managedItemData.json`. Do not write the deprecated `*.forest` or `*.forest.json` formats. `BG-LEVEL-013` [docs]
+- Every `items.level.json` object except `MissionGroup` SHOULD name its group in `__parent` and sit in that group's file (`main/MissionGroup/<Group>/items.level.json`). Without it the game still creates the object but logs an error for each one. `BG-LEVEL-014` [install]
+- Give each `SpawnSphere` `"dataBlock":"SpawnSphereMarker"`, and define every forest `type` as a `TSForestItemData` in the level (`art/forest/managedItemData.json`). The game skips forest instances whose type it cannot find. `BG-LEVEL-015` [install]
 
 ## Plates, decals, sky, UI and configs
 - Skia license plates (`version: 3`): author modern plates as `*.sktemplate.json` (`"version": 3`, `"type": "licenseplate"`, formats `30-15` `512x256` / `52-11` `1024x196`), wired with `"slotType": "licenseplate_design_2_1"` and `"licenseplate_path"`. `BG-PLATE-001` [docs+install]

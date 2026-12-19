@@ -1226,6 +1226,32 @@ def lint_mod(target: Path, ref: Path | None = None, base_from_index: bool = True
         if lvl_base.exists() and lvl_base.is_dir():
             for lvl_dir in sorted(p for p in lvl_base.iterdir() if p.is_dir()):
                 lname = lvl_dir.name
+                # Forest item types the level defines (TSForestItemData), for the forest4 type check below
+                forest_types: set[str] = set()
+                for fj in lvl_dir.rglob("*.json"):
+                    if fj.name.endswith(".forest4.json") or fj.name == "items.level.json":
+                        continue
+                    try:
+                        txt = fj.read_text(encoding="utf-8", errors="replace")
+                        if "forestitemdata" not in txt.lower():
+                            continue
+                        try:
+                            fdoc = _load_sloppy(fj)
+                        except Exception:
+                            fdoc = None
+                        if isinstance(fdoc, dict):
+                            forest_types |= {k.lower() for k, v in fdoc.items() if isinstance(v, dict) and "forestitemdata" in str(v.get("class", "")).lower()}
+                        for fl in txt.splitlines():
+                            if "forestitemdata" in fl.lower() and fl.strip().startswith("{"):
+                                try:
+                                    fo = json.loads(fl)
+                                    if isinstance(fo, dict) and fo.get("name"):
+                                        forest_types.add(str(fo["name"]).lower())
+                                except Exception:
+                                    pass
+                    except Exception:
+                        continue
+                undefined_forest: dict[str, int] = {}
                 for ld_file in list(lvl_dir.rglob("items.level.json")) + list(lvl_dir.rglob("*.forest4.json")):
                     raw = ld_file.read_text(encoding="utf-8").strip()
                     if raw.startswith("["):
@@ -1240,7 +1266,18 @@ def lint_mod(target: Path, ref: Path | None = None, base_from_index: bool = True
                             if not isinstance(obj, dict):
                                 errors.append(f"[{lname}] {ld_file.name}:{lno} line must be a JSON object (got {type(obj).__name__})")
                                 continue
-                            if ld_file.name == "items.level.json" and obj.get("class") == "MeshRoad":
+                            cls = obj.get("class")
+                            if ld_file.name == "items.level.json":
+                                oname = obj.get("name") or cls
+                                if not obj.get("__parent") and not (cls == "SimGroup" and obj.get("name") == "MissionGroup"):
+                                    warnings.append(f"[{lname}] {ld_file.relative_to(lvl_dir).as_posix()}:{lno} '{oname}' has no __parent; the game creates it but logs an error. Name the group it belongs to.")
+                                if cls == "SimGroup" and obj.get("name") and not (ld_file.parent / obj["name"] / "items.level.json").exists():
+                                    warnings.append(f"[{lname}] SimGroup '{obj['name']}' in {ld_file.relative_to(lvl_dir).as_posix()} has no {obj['name']}/items.level.json next to it; the game logs 'Path not found' for it. Harmless for a group that is meant to start empty.")
+                                if cls == "SpawnSphere" and not obj.get("dataBlock"):
+                                    warnings.append(f"[{lname}] SpawnSphere '{oname}' has no dataBlock; the game logs 'no datablock on shape'. Official levels use \"dataBlock\":\"SpawnSphereMarker\".")
+                            elif obj.get("type") and str(obj["type"]).lower() not in forest_types:
+                                undefined_forest[obj["type"]] = undefined_forest.get(obj["type"], 0) + 1
+                            if ld_file.name == "items.level.json" and cls == "MeshRoad":
                                 mnodes = obj.get("nodes", [])
                                 if not isinstance(mnodes, list):
                                     errors.append(f"[{lname}] MeshRoad '{obj.get('name')}' nodes must be a list")
@@ -1251,6 +1288,8 @@ def lint_mod(target: Path, ref: Path | None = None, base_from_index: bool = True
                         except Exception as exc:
                             errors.append(f"[{lname}] Invalid JSON at {ld_file.name}:{lno}: {exc}")
 
+                for ftype, n in sorted(undefined_forest.items()):
+                    warnings.append(f"[{lname}] forest type '{ftype}' ({n} instance(s)) is not defined as a TSForestItemData in this level (usually art/forest/managedItemData.json); the game skips those instances.")
                 for jextra in list(lvl_dir.rglob("*.sites.json")) + list(lvl_dir.rglob("signals.json")) + list(lvl_dir.rglob("managedDecalData.json")) + list(lvl_dir.rglob("*.decals.json")):
                     try:
                         json.loads(jextra.read_text(encoding="utf-8"))

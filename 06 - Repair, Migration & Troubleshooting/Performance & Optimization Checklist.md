@@ -66,6 +66,6 @@ Checked claim by claim on 2026-12-12: 4 partly right, 4 confirmed. Anything not 
 - Grayscale *.data.png / *.dataR.png cook to BC4; RGB *.data.png cooks to BC7 ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/))
 - Power-of-two, >=16x16; each resolution step multiplies VRAM by 4x; avoid unnecessary 4K ([official docs](https://documentation.beamng.com/modding/materials/texture_cooker/))
 - LODs named _a400, _a200, _a50 inside the .dae (game install: content/levels/*.zip: node names in 4,855 .dae files). Measured: 7,360 node names end in _a<N> (e.g. _a1000, _a400, _a180, _a90). The same files also have start01, detail<N> and nulldetail nodes.
-- Physics runs at 2000 Hz
+- Physics runs at 2000 Hz ([official docs](https://documentation.beamng.com/modding/programming/virtualmachines/) § Update rates)
 
 <!-- beamgraph:sources:end -->
