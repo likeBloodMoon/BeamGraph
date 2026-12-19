@@ -207,7 +207,7 @@
    "game_version_shown": null
   },
   {
-   "url": "https://documentation.beamng.com/world_editor/api_reference/gui_api",
+   "url": "https://web.archive.org/web/20230322165636/https://documentation.beamng.com/world_editor/api_reference/gui_api/",
    "title": "World Editor GUI API",
    "page_updated": "2021-12-07",
    "game_version_shown": null
@@ -1058,7 +1058,7 @@
    ],
    "status": "partly",
    "source_type": "official-docs",
-   "source_url": "https://documentation.beamng.com/world_editor/api_reference/gui_api",
+   "source_url": "https://web.archive.org/web/20230322165636/https://documentation.beamng.com/world_editor/api_reference/gui_api/",
    "source_section": null,
    "evidence": "World Editor GUI API docs reference imgui calls (ImVec2, BoolPtr, imgui.Begin). Community BeamMP docs show local im = ui_imgui. ImTextureHandler not found in any source.",
    "correction": "Cite ui_imgui binding; verify ImTextureHandler name in install.",

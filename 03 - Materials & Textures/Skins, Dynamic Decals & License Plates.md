@@ -14,8 +14,8 @@ connects_to:
 # Skins, Dynamic Decals & Skia License Plates
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 16 statements, last on 2026-12-12
-> 13 confirmed, 3 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+> [!success] Checked: 18 statements, last on 2026-12-19
+> 15 confirmed, 3 corrected after the check. 4 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
 BeamNG draws custom vehicle liveries with `UV1` + `colorPaletteMap`, plus `@DynamicTexture*` tokens for the Livery Creator. Custom license plates are rendered from Skia templates (`*.sktemplate.json`, `version: 3`).
@@ -44,7 +44,7 @@ The old HTML/JSON plate generators are deprecated. Current plate mods live under
   "version": 3,
   "type": "licenseplate",
   "vars": {
-    "plate": { "default": "AAA-{d}{d}{d}{d}" },
+    "plate": { "type": "string", "charsets": { "d": "0123456789" }, "default": "AAA-{d}{d}{d}{d}", "maxLength": 8 },
     "stickerColor": { "preset": ["#2b6cff", "#24a148", "#f1c21b"] }
   },
   "format": {
@@ -62,6 +62,8 @@ The old HTML/JSON plate generators are deprecated. Current plate mods live under
   }
 }
 ```
+- Each `{token}` in `plate.default` needs an entry in `charsets`, and the game picks one random character from it. There is no built-in `{d}`: without `charsets` the game leaves the braces in the text (game 0.41.0.0, `lua/ge/extensions/core/skiaTemplate.lua`). The official templates define `d` as `0123456789`, `c` as `A` to `Z` and sometimes `D` as `123456789`. Text outside braces, such as `AAA-`, is kept as it is.
+- A vehicle that is replaced keeps the plate text it already had. A new design changes the look of the plate, not the text on it.
 - The `stickerColor` variable follows the `preset` pattern from the docs' plate text page. No official template in 0.40.6.0 has a `stickerColor` variable, so treat it as an example name.
 - Flexbox layout (`style`): supports `flexDirection`, `justifyContent`, `width`/`height` (pixels or `"50%"`), `flexGrow` (documented; no official vehicle plate template uses it, but the game's own `art/sktemplates/multiplayer-nametag.sktemplate.json` in `gameengine.zip` does, game 0.40.6.0), `aspectRatio`, and `#rrggbb`/`rgb()`/named colours.
 - Fonts: use the built-in `"plate"`, a vector font file, or a BMFont JSON (`chars`: `id`, `x`, `y`, `width`, `height`, `xoffset`, `yoffset`, `xadvance`) together with `fontAtlas`.
@@ -75,7 +77,7 @@ The old HTML/JSON plate generators are deprecated. Current plate mods live under
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 13 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 15 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Contradicted**
 
@@ -101,5 +103,7 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 13 confirm
 - Custom format: material licenseplate-WIDTH-HEIGHT (cm) + /vehicles/common/licenseplates/default/licensePlate-default-%NEW_FORMAT%.sktemplate.json ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/) § Custom format naming)
 - v0.40.4 modded plates render with correct sRGB; v0.40.5 toned down plate normal strength ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40-4) § Vehicles / Modding)
 - Skia plate templates: *.sktemplate.json, version 3, type licenseplate, format 30-15 (game install: vehicles/common/licenseplates/*/licensePlate-default.sktemplate.json). Measured: 19 .sktemplate.json files; the sampled one has version 3, type 'licenseplate', format ['30-15'] and top-level keys format, name, preview, type, vars, version. licenseplate_path occurs as a part key in 10 parts.
+- Every {token} in a plate template's vars.plate.default needs a charsets entry; there is no built-in {d}, and an undefined token stays in the text with its braces (game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: skiaTemplate.lua generateVarText replaces a token only from vars.plate.charsets (or the vid and vname tokens) and otherwise returns '{token}'. With charsets d = 0123456789 the starter gave the text AAA-8668 on a newly spawned Covet. Official templates define c, d and sometimes D.
+- A replaced vehicle keeps its plate text; a new plate design changes the plate's look, not its text (game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: After core_vehicles.replaceVehicle with the plate part, licenseDesign was the starter's template but licenseText was still the earlier car's '33207-pi'; makeVehicleLicenseText in core/vehicles.lua returns the existing licenseText before it generates one.
 
 <!-- beamgraph:sources:end -->

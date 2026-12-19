@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased (v1.9 work)
+
+### Starters
+- The UI, script, translation and license plate starters were loaded in game 0.41.0.0 (`scripts/test_ui_starters_ingame.py`). Every starter has now been loaded on 0.41, and `scripts/test_ingame_all.py` runs all of the tests in one game start.
+- The license plate template was broken: its `{d}` token had no `charsets` entry, and the game has no built-in tokens, so the plate would have shown the braces. It now defines `d`, as the official templates do. The plate note and the plate skill say so.
+- Found on the way: a replaced vehicle keeps its plate text, and in GE Lua `core_locales.translate` reads `{{name}}` as another key while `contextTranslate` fills it in.
+- The starter files and the example mods are MIT-licensed now, so they can go into any mod. Before, the starters fell under the notes' CC BY-SA licence.
+
+### Licences
+- `LICENSE` names every folder. `scripts/check_licences.py`, run by the test suite, fails for a file that falls under no licence or under both. `eval/`, `examples/`, `sources/` and the pictures had no stated licence before.
+- The two Quartz config files carry Quartz's MIT notice.
+
+### Links
+- `scripts/check_links.py` checks every external link (340). Six pointed at pages BeamNG had moved or removed. Three now point at the new pages, one at an archived copy, and the two removed Scenario pages, which have no archived copy, are listed in `sources/link-exceptions.json` with the reason.
+
+### Dogfood
+- An agent that could use only BeamGraph added a speedometer option to Pillar Pod Digital Gauges, and the changed mod loaded in game 0.41 with no log errors (`Case Study - Pillar Pod Digital Gauges`).
+- From its report: `query <model> config` now names parts keys that match no slot (the Covet's default config has three), Walkthrough 1 explains them, and the `AGENTS.md` title no longer carries a stale version.
+
+### Install detection
+- One detector for all scripts (`build_refs.py` used its own, weaker one). It checks every drive letter, Snap and Flatpak Steam folders, the Linux `BeamNG.drive.ini`, a `userFolder` relative to the ini, and the new `BEAMNG_USER` override. The test suite checks it on made-up Windows and Linux layouts.
+
 ## v1.8.0-beta (2026-12-19): depth and upkeep
 
 ### Keeping up with game updates

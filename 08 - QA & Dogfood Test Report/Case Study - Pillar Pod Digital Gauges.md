@@ -80,9 +80,30 @@ None of these checks existed before this run. Each was added because this mod ne
 
 Re-running all 125 official vehicle folders with the new checks gave 12 errors in 7 folders on 2026-12-13. Six were unresolved node references, and six were official parts that list a controller file the game does not ship. After the warning review on 2026-12-14 the same run gave 10 error lines ([[Linter Findings on Official Content (game 0.40.6.0)]]).
 
+## An agent extends the mod (2026-12-19)
+
+A second test asked whether BeamGraph is enough to change this mod as well as check it. An agent got a copy of the mod and could use only the BeamGraph notes, the agent pack, `beamgraph.py query` and the linter. It could not read the game install, the user folder or the internet. The task was a new option for the left pod: a speedometer in km/h, in the style of the existing "Automatic Mounting" parts, plus a `.pc` a tester can spawn.
+
+What it made:
+
+| File | Change |
+| :--- | :--- |
+| `vehicles/covet/covet_pillar_pod_gauges.jbeam` | New part `covet_dbg_boost_speedo_auto`, copied from the black tachometer part, with title "SPEED", a 0 to 240 km/h scale and a new slider for the scale end |
+| `vehicles/common/pillar_pod_gauges/screen.html` | About six lines for a new `source: "speed"` that reads the `wheelspeed` electrics value (m/s) and shows km/h. The page has a fixed list of sources, so no existing setting could show speed |
+| `vehicles/covet/bg_agent_speedo.pc` | The Covet's full default config with the pods and the new part |
+
+The linter gave the same result before and after the change: no errors, and only warnings the mod already had. Loaded in game 0.41.0.0 with `scripts/ingame_test.py`, the car spawned from the new `.pc` with the new part fitted, the `dbgGauge` controller and the mod's `dbgAmbient` module loaded, `wheelspeed` was in the car's electrics, and the log had no lines from the mod. The run did not show the screen from the driver's seat, so it does not prove the digits read correctly while driving.
+
+The agent reported four gaps; two are fixed:
+
+- The official Covet default config lists three slots that are not in the 0.41 slot tree. Copying it, as the walkthrough says, made the linter warn. `query <model> config` now names such keys, and Walkthrough 1 explains them.
+- The `AGENTS.md` title still said v1.5.0-beta. The title no longer carries a version.
+- `query electrics` lists names without units, so the agent found the m/s unit for `wheelspeed` only by searching the notes. Still open.
+- The dashboard screens note does not say whether `displayData` can rename or scale an electrics value, which might have avoided the HTML change. Still open; the official docs do not say either.
+
 ## Limits
 
-- Static only. Nothing here says the gauges display correctly or the screens work in game.
+- The linter run is static. The agent test loaded a changed copy of the mod in game, but no run has read the screens from the driver's seat.
 - At the time of this run, electrics names, Lua code and HTML were not checked. Electrics names are checked now (as warnings); Lua code and HTML still are not.
 - At the time of this run, base-vehicle mesh names were not in the index, so a misspelt mesh was only a warning. The index holds them now.
 - One mod is one data point. Mods with their own nodes and beams exercise other checks.

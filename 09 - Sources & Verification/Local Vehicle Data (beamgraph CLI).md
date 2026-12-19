@@ -21,6 +21,15 @@ BeamGraph ships no game data. `scripts/beamgraph.py` reads the vehicle archives 
 - Every value records where it came from. Sources look like `content/vehicles/<model>.zip!/vehicles/<model>/<file>.jbeam`, and the index records the game version it was read from and how that version was detected.
 - The index is local only. `_ref/` derives from game content, so do not commit or publish it.
 
+## Finding the game
+
+Every script finds the game and the user folder the same way (`detect_install` and `detect_user_folder` in `scripts/beamgraph.py`):
+
+1. The game folder: `--game`, then the environment variable `BEAMNG_HOME`, then `steamapps/common/BeamNG.drive` in every Steam library. Steam itself is looked up in the registry and on every drive letter on Windows, and in `~/.steam`, `~/.local/share/Steam`, Flatpak and Snap folders on Linux. Each Steam folder's `libraryfolders.vdf` adds its other libraries.
+2. The user folder: `BEAMNG_USER`, then the `userFolder` key of `BeamNG.drive.ini` (absolute, or relative to the ini's folder; empty means the default), then the default `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current` or `~/.local/share/BeamNG/BeamNG.drive/current`.
+
+The test suite checks both on made-up Windows and Linux layouts. CI runs it on Windows and Ubuntu, but the scripts have read a real install only on Windows so far.
+
 ## Commands
 
 ```bash

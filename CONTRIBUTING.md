@@ -22,7 +22,7 @@ Word things at the strength the evidence supports. "MUST" needs a source that sa
 
 ## Checking in the game
 
-If you have BeamNG.drive installed, `python scripts/test_ingame_all.py` loads the vehicle, level and Flowgraph starters in one game start and checks that an edited mod file is picked up without a restart. It takes about three minutes and uses a throw-away user folder, so your own mods and settings are not touched. For your own mod, `python scripts/ingame_test.py --mod <folder> --model <vehicle>` spawns it and collects the log lines; see `09 - Sources & Verification/In-Game Test Harness (ingame_test.py).md`. Put the game version and the script in the claim's `source_section`.
+If you have BeamNG.drive installed, `python scripts/test_ingame_all.py` loads every starter (vehicle, level, Flowgraph, UI, script, translation and license plate) in one game start and checks that an edited mod file is picked up without a restart. It takes about four minutes and uses a throw-away user folder, so your own mods and settings are not touched. For your own mod, `python scripts/ingame_test.py --mod <folder> --model <vehicle>` spawns it and collects the log lines; see `09 - Sources & Verification/In-Game Test Harness (ingame_test.py).md`. Put the game version and the script in the claim's `source_section`.
 
 ## Game content
 
@@ -39,4 +39,4 @@ If you have BeamNG.drive installed, `python scripts/test_ingame_all.py` loads th
 
 ## Licences
 
-Notes and diagrams are CC BY-SA 4.0; scripts, agent rules and site config are MIT. By contributing you agree to those terms.
+Notes, diagrams and claim records are CC BY-SA 4.0; scripts, agent rules, site config, starter files and example mods are MIT. `LICENSE` lists every folder, and `python scripts/check_licences.py` (run by the test suite) fails for a file outside those lists. By contributing you agree to those terms.

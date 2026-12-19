@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BeamGraph End-to-End Automated Test & Regression Suite (v1.8.0-beta)
+BeamGraph End-to-End Automated Test & Regression Suite (v1.9.0-beta)
 Verifies:
   1. Vault bundle generation (build_bundle.py) & full vault validation (validate_vault.py)
   2. Dogfood mod clean pass (examples/beamgraph_kart.zip -> 0 errors, no warning about the game's occupant part)
@@ -966,6 +966,86 @@ def test_claim_records() -> None:
     print("[PASS] 14. Claim records: every real record has a source where its status needs one; 6 broken records caught")
 
 
+def test_install_detection() -> None:
+    """Game and user folder detection on made-up Windows and Linux layouts, with Steam libraries and manual paths."""
+    import tempfile
+    import beamgraph as bg
+
+    def game(at: Path) -> Path:
+        (at / "content" / "vehicles").mkdir(parents=True)
+        return at
+
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        # Windows: Steam on D:, the game in a second library on E: listed in libraryfolders.vdf
+        steam = td / "D" / "Steam"
+        (steam / "steamapps").mkdir(parents=True)
+        lib = td / "E" / "SteamLibrary"
+        g = game(lib / "steamapps" / "common" / "BeamNG.drive")
+        escaped = str(lib).replace("\\", "\\\\")
+        (steam / "steamapps" / "libraryfolders.vdf").write_text(
+            '"libraryfolders"\n{\n "0" { "path" "%s" }\n "1" { "path" "%s" }\n}\n' % (str(steam).replace("\\", "\\\\"), escaped),
+            encoding="utf-8")
+        found = bg.detect_install(platform="windows", drives=[str(td / "D"), str(td / "C")], env={})
+        assert found is not None and found.resolve() == g.resolve(), found
+        # manual path wins
+        other = game(td / "manual" / "BeamNG.drive")
+        assert bg.detect_install(platform="windows", drives=[], env={"BEAMNG_HOME": str(other)}) == other
+        assert bg.detect_install(platform="windows", drives=[], env={}) is None
+
+        # Linux: Steam in ~/.steam/steam, the game in an extra library folder
+        home = td / "home"
+        lsteam = home / ".steam" / "steam"
+        (lsteam / "steamapps").mkdir(parents=True)
+        llib = td / "games"
+        lg = game(llib / "steamapps" / "common" / "BeamNG.drive")
+        (lsteam / "steamapps" / "libraryfolders.vdf").write_text(
+            '"libraryfolders" { "0" { "path" "%s" } "1" { "path" "%s" } }' % (lsteam.as_posix(), llib.as_posix()), encoding="utf-8")
+        found = bg.detect_install(platform="posix", home=home, env={})
+        assert found is not None and found.resolve() == lg.resolve(), found
+
+        # Linux user folder: default, then a userFolder relative to the ini
+        share = home / ".local" / "share" / "BeamNG"
+        (share / "BeamNG.drive" / "current").mkdir(parents=True)
+        assert bg.detect_user_folder(platform="posix", home=home, env={}) == share / "BeamNG.drive" / "current"
+        (td / "mybeam" / "current").mkdir(parents=True)
+        rel = Path("..") / ".." / ".." / ".." / "mybeam"
+        (share / "BeamNG.drive.ini").write_text("version = 0.41\nuserFolder = %s\n" % rel.as_posix(), encoding="utf-8")
+        u = bg.detect_user_folder(platform="posix", home=home, env={})
+        assert u is not None and u.resolve() == (td / "mybeam" / "current").resolve(), u
+        (share / "BeamNG.drive.ini").write_text("userFolder =\n", encoding="utf-8")
+        assert bg.detect_user_folder(platform="posix", home=home, env={}) == share / "BeamNG.drive" / "current"
+
+        # Windows user folder: absolute userFolder in the ini, and BEAMNG_USER override
+        local = td / "LocalAppData"
+        (local / "BeamNG").mkdir(parents=True)
+        custom = td / "BeamUser"
+        (custom / "current").mkdir(parents=True)
+        (local / "BeamNG" / "BeamNG.drive.ini").write_text('userFolder = "%s"\n' % custom, encoding="utf-8")
+        assert bg.detect_user_folder(platform="windows", env={"LOCALAPPDATA": str(local)}) == custom / "current"
+        assert bg.detect_user_folder(platform="windows", env={"LOCALAPPDATA": str(local), "BEAMNG_USER": str(td)}) == td
+    print("[PASS] 15. Install detection (Windows and Linux layouts, libraryfolders.vdf, BEAMNG_HOME, BeamNG.drive.ini userFolder, BEAMNG_USER)")
+
+
+def test_licences() -> None:
+    """Every tracked file falls under exactly one licence in LICENSE; the rules sort sample paths correctly."""
+    import check_licences as cl
+    bad = cl.problems(cl.tracked())
+    assert not bad, bad[:10]
+    samples = {"07 - Golden Starters/Starter - modScript.lua": ["MIT"],
+               "07 - Golden Starters/Golden Starters Index.md": ["CC BY-SA 4.0"],
+               "02 - JBeam & Physics/x.md": ["CC BY-SA 4.0"], "examples/beamgraph_kart.zip": ["MIT"],
+               "eval/score.py": ["MIT"], "eval/TASKS.md": ["CC BY-SA 4.0"], "eval/faults/a/b.jbeam": ["MIT"],
+               "sources/rules.json": ["CC BY-SA 4.0"], "random/file.txt": []}
+    for p, want in samples.items():
+        assert cl.licence_for(p) == want, (p, cl.licence_for(p))
+    tree = {"slot": "car", "part": "car_body", "children": [{"slot": "car_engine", "part": "e", "children": []},
+                                                              {"slot": "car_seat", "part": None, "children": []}]}
+    import beamgraph as bgm
+    assert bgm._stale_config_slots({"parts": {"car_engine": "e", "car_seat": "", "car_old": "x"}}, tree) == ["car_old"]
+    print("[PASS] 16. Licences: every tracked file matches exactly one licence rule in LICENSE; stale config slot keys are found")
+
+
 if __name__ == "__main__":
     test_vault_pipeline()
     test_dogfood_mod()
@@ -981,4 +1061,6 @@ if __name__ == "__main__":
     test_generated_pages()
     test_game_diff_offline()
     test_claim_records()
-    print("\nALL BEAMGRAPH v1.8.0-beta QA TESTS PASSED.")
+    test_install_detection()
+    test_licences()
+    print("\nALL BEAMGRAPH v1.9.0-beta QA TESTS PASSED.")

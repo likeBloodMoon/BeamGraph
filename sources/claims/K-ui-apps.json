@@ -882,7 +882,7 @@
    "also_in": [],
    "status": "confirmed",
    "source_type": "official-docs",
-   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/beam_navigator/",
+   "source_url": "https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/beam_navigator/",
    "source_section": "",
    "evidence": "Beam Navigator page lists keys and defaults; needs correct material.",
    "correction": null,

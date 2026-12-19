@@ -145,7 +145,7 @@ Officially documented hook names [S1]:
 - [S2] Virtual Machines: https://documentation.beamng.com/modding/programming/virtualmachines/ (official)
 - [S3] Correctly packing mods: https://documentation.beamng.com/modding/mod-support/mod_packing/ (official)
 - [S4] Languages: https://documentation.beamng.com/modding/programming/languages/ (official)
-- [S5] Lua (developer documentation): https://documentation.beamng.com/modding/lua (official)
+- [S5] Programming (developer documentation): https://documentation.beamng.com/modding/programming/ (official)
 - [S6] Launch Arguments: https://documentation.beamng.com/modding/programming/launch_arguments/ (official)
 - [S7] "lua modScript documentation" forum thread (Aug 2025): https://www.beamng.com/posts/1879215 (community)
 - [S8] "onExtensionLoaded not being called" forum thread (2024–2025): https://www.beamng.com/posts/1783639/ (community)

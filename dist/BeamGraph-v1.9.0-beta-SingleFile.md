@@ -1,9 +1,9 @@
 ---
-title: BeamGraph v1.8.0-beta — Complete Offline Handbook
+title: BeamGraph v1.9.0-beta — Complete Offline Handbook
 sources_checked: 2026-12-12
 ---
 
-# BeamGraph v1.8.0-beta — Complete BeamNG.drive Modding Handbook
+# BeamGraph v1.9.0-beta — Complete BeamNG.drive Modding Handbook
 
 > Single-file compilation of the entire **BeamGraph** Obsidian Vault for phone reading and AI coding context.
 
@@ -14,7 +14,7 @@ sources_checked: 2026-12-12
 
 ## BeamGraph: BeamNG.drive modding knowledge graph
 
-BeamGraph (`v1.8.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see **Verification Ledger**. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see **Linter Findings on Official Content (game 0.40.6.0)**). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
+BeamGraph (`v1.9.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see **Verification Ledger**. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see **Linter Findings on Official Content (game 0.40.6.0)**). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
 
 Diagrams of how the files connect: **Pipeline Diagrams** shows all five as pictures (also on the website). In Obsidian you can open them as canvases:
 
@@ -651,6 +651,8 @@ The folder `vehicles/covet/` is the Covet's own folder. Files you put there are 
 Open the game's default Covet config and copy it. The easiest way is in the game: spawn the Covet, open the parts selector with `Ctrl+W`, and save the config under a new name. You can also run `python scripts/beamgraph.py query covet config` if you have built the local index.
 
 Copy every slot. A `.pc` file that lists only some slots does not fall back to the default config: each slot it leaves out takes that slot's own default from the JBeam files, which is often a different part. A Covet config with an empty parts list differed from the default in 17 slots when this was tested.
+
+Official configs can also list slots that no longer exist. The Covet's default config in 0.41 has `covet_shifter`, `covet_shiftlight` and `covet_strut_bar`, which are not in the current slot tree. The game reads the parts list only for slots it finds in the tree, so it never looks at them. `query covet config` names such keys under the config; leave them out of your copy, or the linter warns about a part that fits no slot.
 
 ## Step 2: change the values
 
@@ -2946,8 +2948,8 @@ Checked claim by claim on 2026-12-19: 1 partly right, 16 confirmed. Anything not
 ## Skins, Dynamic Decals & Skia License Plates
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 16 statements, last on 2026-12-12
-> 13 confirmed, 3 corrected after the check. 2 of them measured in a game install. Details in **the list at the end**.
+> [!success] Checked: 18 statements, last on 2026-12-19
+> 15 confirmed, 3 corrected after the check. 4 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 BeamNG draws custom vehicle liveries with `UV1` + `colorPaletteMap`, plus `@DynamicTexture*` tokens for the Livery Creator. Custom license plates are rendered from Skia templates (`*.sktemplate.json`, `version: 3`).
@@ -2976,7 +2978,7 @@ The old HTML/JSON plate generators are deprecated. Current plate mods live under
   "version": 3,
   "type": "licenseplate",
   "vars": {
-    "plate": { "default": "AAA-{d}{d}{d}{d}" },
+    "plate": { "type": "string", "charsets": { "d": "0123456789" }, "default": "AAA-{d}{d}{d}{d}", "maxLength": 8 },
     "stickerColor": { "preset": ["#2b6cff", "#24a148", "#f1c21b"] }
   },
   "format": {
@@ -2994,6 +2996,8 @@ The old HTML/JSON plate generators are deprecated. Current plate mods live under
   }
 }
 ```
+- Each `{token}` in `plate.default` needs an entry in `charsets`, and the game picks one random character from it. There is no built-in `{d}`: without `charsets` the game leaves the braces in the text (game 0.41.0.0, `lua/ge/extensions/core/skiaTemplate.lua`). The official templates define `d` as `0123456789`, `c` as `A` to `Z` and sometimes `D` as `123456789`. Text outside braces, such as `AAA-`, is kept as it is.
+- A vehicle that is replaced keeps the plate text it already had. A new design changes the look of the plate, not the text on it.
 - The `stickerColor` variable follows the `preset` pattern from the docs' plate text page. No official template in 0.40.6.0 has a `stickerColor` variable, so treat it as an example name.
 - Flexbox layout (`style`): supports `flexDirection`, `justifyContent`, `width`/`height` (pixels or `"50%"`), `flexGrow` (documented; no official vehicle plate template uses it, but the game's own `art/sktemplates/multiplayer-nametag.sktemplate.json` in `gameengine.zip` does, game 0.40.6.0), `aspectRatio`, and `#rrggbb`/`rgb()`/named colours.
 - Fonts: use the built-in `"plate"`, a vector font file, or a BMFont JSON (`chars`: `id`, `x`, `y`, `width`, `height`, `xoffset`, `yoffset`, `xadvance`) together with `fontAtlas`.
@@ -3007,7 +3011,7 @@ The old HTML/JSON plate generators are deprecated. Current plate mods live under
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 13 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 15 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Contradicted**
 
@@ -3033,6 +3037,8 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 13 confirm
 - Custom format: material licenseplate-WIDTH-HEIGHT (cm) + /vehicles/common/licenseplates/default/licensePlate-default-%NEW_FORMAT%.sktemplate.json ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/) § Custom format naming)
 - v0.40.4 modded plates render with correct sRGB; v0.40.5 toned down plate normal strength ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40-4) § Vehicles / Modding)
 - Skia plate templates: *.sktemplate.json, version 3, type licenseplate, format 30-15 (game install: vehicles/common/licenseplates/*/licensePlate-default.sktemplate.json). Measured: 19 .sktemplate.json files; the sampled one has version 3, type 'licenseplate', format ['30-15'] and top-level keys format, name, preview, type, vars, version. licenseplate_path occurs as a part key in 10 parts.
+- Every {token} in a plate template's vars.plate.default needs a charsets entry; there is no built-in {d}, and an undefined token stays in the text with its braces (game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: skiaTemplate.lua generateVarText replaces a token only from vars.plate.charsets (or the vid and vname tokens) and otherwise returns '{token}'. With charsets d = 0123456789 the starter gave the text AAA-8668 on a newly spawned Covet. Official templates define c, d and sometimes D.
+- A replaced vehicle keeps its plate text; a new plate design changes the plate's look, not its text (game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: After core_vehicles.replaceVehicle with the plate part, licenseDesign was the starter's template but licenseText was still the earlier car's '33207-pi'; makeVehicleLicenseText in core/vehicles.lua returns the existing licenseText before it generates one.
 
 <!-- beamgraph:sources:end -->
 
@@ -3559,7 +3565,7 @@ Checked in game 0.41.0.0 with **the Flowgraph mission starter**:
 
 ## Legacy scenarios (outdated docs)
 
-- The Scenario docs are titled "(Outdated)" and "pending changes" [S6][S7].
+- The Scenario docs were titled "(Outdated)" and "pending changes" [S6][S7]. Both pages were removed from the official docs between 2026-12-12 and 2026-12-19; the docs now point to Flowgraph missions, including a page on building a scenario-like mission in Flowgraph.
 - `levels/<levelName>/scenarios/` is separate from `gameplay/missions/`; some levels contain both [S5].
 - A scenario is a JSON file holding an array with one scenario object, an optional Lua file with the same base name that returns a module table, prefab files named in the JSON `prefabs` field and kept in the same directory, and preview images [S6].
 - Documented scenario JSON keys include `name`, `description`, `difficulty`, `prefabs`, `levelObjects`, `lapConfig`, `lapCount`, `maxTime`, `extensions`, `playerVehicle`, `vehicleList` and others [S6]. Treat this list as historical.
@@ -3591,8 +3597,8 @@ Checked in game 0.41.0.0 with **the Flowgraph mission starter**:
 - [S3] Predefined Mission Types: https://documentation.beamng.com/modding/gamemodes/missions/premadetypes/ (official)
 - [S4] Flowgraph Missions: https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions/ (official)
 - [S5] Level Gameplay Data: https://documentation.beamng.com/modding/levels/gameplay_data/ (official)
-- [S6] Scenario (Outdated): https://documentation.beamng.com/modding/gamemodes/scenario/ (official)
-- [S7] Scenario Creation (Outdated): https://documentation.beamng.com/modding/gamemodes/scenario/creation_tutorial/ (official)
+- [S6] Scenario (Outdated): https://documentation.beamng.com/modding/gamemodes/scenario/ (official; removed from the docs by 2026-12-19, no archived copy)
+- [S7] Scenario Creation (Outdated): https://documentation.beamng.com/modding/gamemodes/scenario/creation_tutorial/ (official; removed from the docs by 2026-12-19, no archived copy)
 - [I1] Game install 0.40.6.0, `gameplay/missions/<level>/<type>/<id>/info.json` (544 files; names and counts only): claims M-install-ui-012, M-install-ui-013; see **What Official Content Uses (game 0.40.6.0)** (install)
 
 <!-- beamgraph:sources:start -->
@@ -3758,7 +3764,7 @@ Checked claim by claim on 2026-12-12: 7 partly right, 5 confirmed. Anything not 
 - Vue HUD apps opt in with "vue": true in app.json ([official docs](https://documentation.beamng.com/modding/ui/app_creation/)). **Correction:** Install 0.40.6.0: 41 of 108 stock app.json files set "vue": true, while 59 ship app.vue, so not every Vue app sets it (see M-install-ui-008/009). Not in https://documentation.beamng.com/modding/ui/app_creation/; copy the pattern from a stock Vue app.
 - OnBeforeResourceLoad filters external URLs; CSP worker-src 'none'; bundle assets locally ([community](https://www.beamng.com/goto/post?id=1741404)). **Correction:** State: external resources are blocked by an allow-list (community reports); drop the CEF callback name and CSP detail unless probed.
 - CEF runs with disable-gpu/disable-gpu-compositing; WebGL unreliable; 'CEF 148' builds ([BeamNG staff (forum)](https://beamng.com/goto/post?id=1378616)). **Correction:** Only a 2021 BeamNG staff report: GPU raster was off in CEF DevTools and WebGL appeared disabled (https://beamng.com/goto/post?id=1378616). The disable-gpu flag names and CEF version remain unsourced; check on your version.
-- Developer/editor overlays use Dear ImGui via GELUA (im.ImTextureHandler) ([official docs](https://documentation.beamng.com/world_editor/api_reference/gui_api)). **Correction:** Cite ui_imgui binding; verify ImTextureHandler name in install.
+- Developer/editor overlays use Dear ImGui via GELUA (im.ImTextureHandler) ([official docs](https://web.archive.org/web/20230322165636/https://documentation.beamng.com/world_editor/api_reference/gui_api/)). **Correction:** Cite ui_imgui binding; verify ImTextureHandler name in install.
 
 **Confirmed**
 
@@ -6456,11 +6462,11 @@ Fix: A config's `info_<name>.json` is strict JSON. Check it with a JSON validato
 ## Golden Starters Index
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 2 statements, last on 2026-12-19
-> 2 confirmed. 2 of them measured in a game install. Details in **the list at the end**.
+> [!success] Checked: 3 statements, last on 2026-12-19
+> 3 confirmed. 3 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
-Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14. The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 on 2026-12-19 by `scripts/test_starters_ingame.py`, put on the Ibishu Covet with only the slot type and model changed. The level snippets were loaded as a small level the same day by `scripts/test_level_starter_ingame.py`, after they were rewritten to the folder layout official levels use. The Flowgraph mission starter was written by the game itself and started as a mission by `scripts/test_flowgraph_starter_ingame.py`. The license plate starters have not been tested in game yet.
+Minimal starter files to copy into a new mod. The starter files are MIT-licensed, so you can use them in any mod, open or closed; this note and the other notes are CC BY-SA 4.0. Every starter here was loaded in game 0.41.0.0 on 2026-12-19; `scripts/test_ingame_all.py` runs all of the tests in one game start. The UI, script and translation starters had been loaded in 0.40.6.0 before, and `scripts/test_ui_starters_ingame.py` loads them again on 0.41 together with the license plate starters. The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 on 2026-12-19 by `scripts/test_starters_ingame.py`, put on the Ibishu Covet with only the slot type and model changed. The level snippets were loaded as a small level the same day by `scripts/test_level_starter_ingame.py`, after they were rewritten to the folder layout official levels use. The Flowgraph mission starter was written by the game itself and started as a mission by `scripts/test_flowgraph_starter_ingame.py`. That plate test found that the template's `{d}` token had no `charsets` entry, so the game would have printed the braces on the plate. The template now defines `d`.
 
 That test found that the part starter's first node names (`h1rr`, `h1r` and so on) were also the Covet's own hood node names, so the starter silently replaced the Covet's nodes instead of adding its own. The names now start with `mycar_`. Give every node in your part a prefix of your own for the same reason; the game does not warn about a duplicate node name.
 
@@ -6470,16 +6476,16 @@ That test found that the part starter's first node names (`h1rr`, `h1r` and so o
 - `Starter - PBR 1.5 Paint & Lights.materials.json`: 2-layer paint with an unmasked base, `metallicFactor: 1`/`clearCoatFactor: 1`, and a pair of v0.39+ light materials using `emissiveIntensityNits` (**main.materials.json (PBR 1.5)**).
 - `Starter - Vehicle Lua Electrics.lua`: a safe `vlua` module with `onInit`/`onReset`/`updateGFX` (the hooks the game calls for files in `vehicles/<name>/lua/`) that publishes custom `electrics.values` (**Vehicle Lua (vlua) & Electrics**).
 - `Starter - Vehicle Config.pc`: a Format 2 `.pc` configuration with `parts`, `$vars` and the 3-slot `paints` (**Vehicle Configs (.pc & info.json)**). Its tire pressures (30) are psi: each `$var` must fall inside the range your vehicle's `variables` section defines.
-- `Starter - Skia License Plate.sktemplate.json` and `Starter - License Plate Part.jbeam`: a `version: 3` Skia plate template and its `licenseplate_design_2_1` part (**Skins, Dynamic Decals & License Plates**).
+- `Starter - Skia License Plate.sktemplate.json` and `Starter - License Plate Part.jbeam`: a `version: 3` Skia plate template and its `licenseplate_design_2_1` part (**Skins, Dynamic Decals & License Plates**). Tested in game 0.41.0.0 on the Covet, whose main part has the `licenseplate_design_2_1` slot: with the part in `vehicles/common/` the car uses the template, and a newly spawned car gets plate text such as `AAA-8668`. The template names a background picture (`my_custom_plate_bg_d.png`, 512 × 256 for the `30-15` format) that you draw yourself.
 
 ## UI, script and translation starters
 
-- `Starter - Vue HUD App/` (`app.json`, `app.vue`, `app.png`): a digital speed and gear readout that reads the `electrics` stream through `useStreams`, as the official Vue HUD apps do on 0.40.6. Tested in game: it appears under Dashboard and shows live speed and gear. Copy the folder to `ui/modules/apps/<YourAppName>/` (**HUD Apps (UI Apps) - Structure & app.json**).
-- `Starter - Vue UI Mod.vue`: a button mounted in the `mainmenu.top` slot. Tested in game: it shows at the top of the main menu and counts clicks (**Vue UI Mods (game README, 0.40.6)**).
-- `Starter - GE Lua Extension.lua`: the `local M = {}` module pattern with `onExtensionLoaded`, `onUpdate`, a throttled `guihooks.trigger` and a call into vehicle Lua. Tested in game: it loads and logs "loaded" (**Lua Extensions & Script Mods**, **Cross-VM Messaging (GELUA, VLUA & UI)**).
-- `Starter - modScript.lua`: loads the extension at startup from `scripts/<your_mod>/modScript.lua`, with `setExtensionUnloadMode` before `extensions.load` as the game expects. Tested in game 0.40.6.0.
+- `Starter - Vue HUD App/` (`app.json`, `app.vue`, `app.png`): a digital speed and gear readout that reads the `electrics` stream through `useStreams`, as the official Vue HUD apps do on 0.40.6. Tested in game: it appears under Dashboard and shows live speed and gear (0.40.6.0); on 0.41.0.0 it is in the game's app list under Dashboard. Copy the folder to `ui/modules/apps/<YourAppName>/` (**HUD Apps (UI Apps) - Structure & app.json**).
+- `Starter - Vue UI Mod.vue`: a button mounted in the `mainmenu.top` slot. Tested in game: it shows at the top of the main menu and counts clicks (0.40.6.0); on 0.41.0.0 the game finds it as a Vue mod (**Vue UI Mods (game README, 0.40.6)**).
+- `Starter - GE Lua Extension.lua`: the `local M = {}` module pattern with `onExtensionLoaded`, `onUpdate`, a throttled `guihooks.trigger` and a call into vehicle Lua. Tested in game: it loads and logs "loaded" (0.40.6.0); on 0.41.0.0 the modScript starter loaded it at startup (**Lua Extensions & Script Mods**, **Cross-VM Messaging (GELUA, VLUA & UI)**).
+- `Starter - modScript.lua`: loads the extension at startup from `scripts/<your_mod>/modScript.lua`, with `setExtensionUnloadMode` before `extensions.load` as the game expects. Tested in game 0.40.6.0 and 0.41.0.0.
 - `Starter - Flowgraph Mission/` (`info.json`, `flowgraph.flow.json`): a Flowgraph mission for gridmap_v2 whose graph writes one line to the log when the mission starts. The project file was created and saved by the game's own Flowgraph code, then trimmed of the date and editor history. Tested in game 0.41.0.0: the mission is listed, its Flowgraph file loads, and starting the mission runs the graph. Copy the folder to `gameplay/missions/<level>/flowgraph/<mission_name>/` and change the level and position in `startTrigger` (**Missions & Legacy Scenarios**, **Flowgraph Files & Editor (.flow.json)**).
-- `Starter - Translation en-US.json`: flat keys with a mod prefix and a `{{placeholder}}`. Ship it as `locales/translations/en-US/<yourmod>.translation.json` (the game ignores files that do not end in `.translation.json`), with the same file name in every other language folder. Tested in game: it loads without errors; nothing in the starters displays its keys (**Translations & Locales for Mods**).
+- `Starter - Translation en-US.json`: flat keys with a mod prefix and a `{{placeholder}}`. Ship it as `locales/translations/en-US/<yourmod>.translation.json` (the game ignores files that do not end in `.translation.json`), with the same file name in every other language folder. Tested in game: it loads without errors, and on 0.41.0.0 its keys resolve in GE Lua, the placeholder through `core_locales.contextTranslate` (**Translations & Locales for Mods**).
 
 `scripts/test_beamgraph.py` lints all starters.
 
@@ -6493,12 +6499,13 @@ That test found that the part starter's first node names (`h1rr`, `h1r` and so o
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-19: 2 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-19: 3 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Confirmed**
 
 - The vehicle part, materials, vehicle Lua and config starters load in game 0.41.0.0 on the Covet with only slotType and model changed (game install: scripts/test_starters_ingame.py, covet, game 0.41.0.0, 2026-12-19). Measured: Part my_car_hood_std fitted in covet_mod, 805 nodes against 796 (its 9 nodes); electrics myShiftLight and myActiveAero present; materials my_car_main, my_car_lights, my_car_lights_on loaded; config starter loaded with its tire pressure variables. Only log lines: the placeholder mesh my_car_hood not found. Before the node names were prefixed, the part reused 9 Covet node names and the count stayed at 796.
 - The Flowgraph mission starter is listed, loads and runs in game 0.41.0.0 (game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: Mission listed, type flowgraph, fgPath its flowgraph.flow.json, loadManager ok (5 nodes); after startInstant it was the foreground mission with its manager running. Run on its own, the log showed 'my flowgraph started' once the game closed.
+- The Vue HUD app, Vue UI mod, GE Lua extension, modScript, translation and license plate starters load in game 0.41.0.0 (game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: In one game start: the HUD app was in ui_apps.getUIAppsData() under Dashboard, ui_uiMods.getVueMods() listed the Vue mod, extensions.isExtensionLoaded('myhandle_hello') was true after the modScript ran, the translation keys resolved, and the Covet used the plate template. No log line named the mod.
 
 <!-- beamgraph:sources:end -->
 
@@ -6804,9 +6811,30 @@ None of these checks existed before this run. Each was added because this mod ne
 
 Re-running all 125 official vehicle folders with the new checks gave 12 errors in 7 folders on 2026-12-13. Six were unresolved node references, and six were official parts that list a controller file the game does not ship. After the warning review on 2026-12-14 the same run gave 10 error lines (**Linter Findings on Official Content (game 0.40.6.0)**).
 
+## An agent extends the mod (2026-12-19)
+
+A second test asked whether BeamGraph is enough to change this mod as well as check it. An agent got a copy of the mod and could use only the BeamGraph notes, the agent pack, `beamgraph.py query` and the linter. It could not read the game install, the user folder or the internet. The task was a new option for the left pod: a speedometer in km/h, in the style of the existing "Automatic Mounting" parts, plus a `.pc` a tester can spawn.
+
+What it made:
+
+| File | Change |
+| :--- | :--- |
+| `vehicles/covet/covet_pillar_pod_gauges.jbeam` | New part `covet_dbg_boost_speedo_auto`, copied from the black tachometer part, with title "SPEED", a 0 to 240 km/h scale and a new slider for the scale end |
+| `vehicles/common/pillar_pod_gauges/screen.html` | About six lines for a new `source: "speed"` that reads the `wheelspeed` electrics value (m/s) and shows km/h. The page has a fixed list of sources, so no existing setting could show speed |
+| `vehicles/covet/bg_agent_speedo.pc` | The Covet's full default config with the pods and the new part |
+
+The linter gave the same result before and after the change: no errors, and only warnings the mod already had. Loaded in game 0.41.0.0 with `scripts/ingame_test.py`, the car spawned from the new `.pc` with the new part fitted, the `dbgGauge` controller and the mod's `dbgAmbient` module loaded, `wheelspeed` was in the car's electrics, and the log had no lines from the mod. The run did not show the screen from the driver's seat, so it does not prove the digits read correctly while driving.
+
+The agent reported four gaps; two are fixed:
+
+- The official Covet default config lists three slots that are not in the 0.41 slot tree. Copying it, as the walkthrough says, made the linter warn. `query <model> config` now names such keys, and Walkthrough 1 explains them.
+- The `AGENTS.md` title still said v1.5.0-beta. The title no longer carries a version.
+- `query electrics` lists names without units, so the agent found the m/s unit for `wheelspeed` only by searching the notes. Still open.
+- The dashboard screens note does not say whether `displayData` can rename or scale an electrics value, which might have avoided the HTML change. Still open; the official docs do not say either.
+
 ## Limits
 
-- Static only. Nothing here says the gauges display correctly or the screens work in game.
+- The linter run is static. The agent test loaded a changed copy of the mod in game, but no run has read the screens from the driver's seat.
 - At the time of this run, electrics names, Lua code and HTML were not checked. Electrics names are checked now (as warnings); Lua code and HTML still are not.
 - At the time of this run, base-vehicle mesh names were not in the index, so a misspelt mesh was only a warning. The index holds them now.
 - One mod is one data point. Mods with their own nodes and beams exercise other checks.
@@ -6979,7 +7007,7 @@ Starting the game and loading a level takes most of each run, so the starter tes
 python scripts/test_ingame_all.py
 ```
 
-This runs the vehicle, level and Flowgraph starter tests and a live reload check in one game start, in about three minutes. Each starter test also runs on its own (`scripts/test_starters_ingame.py`, `scripts/test_level_starter_ingame.py`, `scripts/test_flowgraph_starter_ingame.py`).
+This runs the vehicle, level, Flowgraph and UI starter tests and a live reload check in one game start, in about four minutes. Each starter test also runs on its own (`scripts/test_starters_ingame.py`, `scripts/test_level_starter_ingame.py`, `scripts/test_flowgraph_starter_ingame.py`, `scripts/test_ui_starters_ingame.py`).
 
 A job can name `lua_after`, a second Lua chunk that runs after `after_wait` seconds. The Flowgraph test uses it to ask whether the mission's graph is still running a few seconds after the start.
 
@@ -7120,6 +7148,15 @@ BeamGraph ships no game data. `scripts/beamgraph.py` reads the vehicle archives 
 - It is read-only. Archives are opened in read mode. Nothing is created, changed or deleted in the game folder or the user folder, and `extract` refuses to write its index there. The test suite checks this by hashing a mock install before and after.
 - Every value records where it came from. Sources look like `content/vehicles/<model>.zip!/vehicles/<model>/<file>.jbeam`, and the index records the game version it was read from and how that version was detected.
 - The index is local only. `_ref/` derives from game content, so do not commit or publish it.
+
+## Finding the game
+
+Every script finds the game and the user folder the same way (`detect_install` and `detect_user_folder` in `scripts/beamgraph.py`):
+
+1. The game folder: `--game`, then the environment variable `BEAMNG_HOME`, then `steamapps/common/BeamNG.drive` in every Steam library. Steam itself is looked up in the registry and on every drive letter on Windows, and in `~/.steam`, `~/.local/share/Steam`, Flatpak and Snap folders on Linux. Each Steam folder's `libraryfolders.vdf` adds its other libraries.
+2. The user folder: `BEAMNG_USER`, then the `userFolder` key of `BeamNG.drive.ini` (absolute, or relative to the ini's folder; empty means the default), then the default `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current` or `~/.local/share/BeamNG/BeamNG.drive/current`.
+
+The test suite checks both on made-up Windows and Linux layouts. CI runs it on Windows and Ubuntu, but the scripts have read a real install only on Windows so far.
 
 ## Commands
 
@@ -8031,7 +8068,7 @@ Officially documented hook names [S1]:
 - [S2] Virtual Machines: https://documentation.beamng.com/modding/programming/virtualmachines/ (official)
 - [S3] Correctly packing mods: https://documentation.beamng.com/modding/mod-support/mod_packing/ (official)
 - [S4] Languages: https://documentation.beamng.com/modding/programming/languages/ (official)
-- [S5] Lua (developer documentation): https://documentation.beamng.com/modding/lua (official)
+- [S5] Programming (developer documentation): https://documentation.beamng.com/modding/programming/ (official)
 - [S6] Launch Arguments: https://documentation.beamng.com/modding/programming/launch_arguments/ (official)
 - [S7] "lua modScript documentation" forum thread (Aug 2025): https://www.beamng.com/posts/1879215 (community)
 - [S8] "onExtensionLoaded not being called" forum thread (2024–2025): https://www.beamng.com/posts/1783639/ (community)
@@ -8674,8 +8711,8 @@ Checked claim by claim on 2026-12-14: 3 partly right, 31 confirmed. Anything not
 ## Translations & Locales for Mods
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 18 statements, last on 2026-12-14
-> 16 confirmed, 2 corrected after the check. 3 of them measured in a game install. Details in **the list at the end**.
+> [!success] Checked: 19 statements, last on 2026-12-19
+> 17 confirmed, 2 corrected after the check. 4 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 > Researched 2026-12-14 · Game version in sources: per-language folder system introduced in 0.39; older behaviour from 2021–2025 forum posts. Inline markers like [S1] point to the Sources list at the end of this note.
@@ -8690,6 +8727,7 @@ BeamNG shows UI text through translation keys: short dotted IDs such as `levels.
 - Main key prefixes in that file include `ui.vehicleconfig.*`, `ui.career.*`, `ui.inputActions.*`, `ui.options.*`, `ui.apps.*`, `missions.<level>.*`, `levels.<level>.*`, `vehiclesData.*` and `vehicle.*` [S1].
 - HUD app keys follow `ui.apps.<app_id>.name` and `ui.apps.<app_id>.description`. Selector categories are `ui.apps.categories.<category>` (e.g. `dashboard`, `telemetry`, `debug`, `vehicle_info`, `racing`) [S1].
 - Many values hold placeholders in double braces, `{{variable}}` [S1][S2].
+- In GE Lua, fill a placeholder with `core_locales.contextTranslate(key, {variable = value})`. Plain `core_locales.translate(key)` treats `{{variable}}` as another key to translate, so `"Lap time: {{time}}"` comes back as `"Lap time: time"` when no key `time` exists. Both were checked in game 0.41.0.0 with the translation starter; the code is in `lua/ge/extensions/core/locales.lua`.
 - Level `info.json` should normally use translation IDs for `title` and `description`, e.g. `levels.west_coast_usa.info.title` [S3].
 
 ## Shipping translations in a mod (0.39 and later)
@@ -8769,7 +8807,7 @@ These describe pre-0.39 behaviour. The 0.39 notes do not state whether the old s
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-14: 2 partly right, 16 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-14: 2 partly right, 17 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
@@ -8794,6 +8832,7 @@ Checked claim by claim on 2026-12-14: 2 partly right, 16 confirmed. Anything not
 - The game loads only files ending in .translation.json or .translations.json from /locales/translations/<lang>/; <lang>.json is a legacy fallback used only when a folder has no such file (game install: lua/ge/extensions/core/locales.lua). Measured: isTranslationFile() matches the two suffixes; loadLocaleFiles() falls back to <id>.json only when none match.
 - Official translation files are named <name>.translation.json (main, discover, celestial, vehicleSystems, vehiclesGenerated) plus careerTutorial.translations.json (game install: locales/translations/en-US/). Measured: File listing; other language folders hold main.translation.json.
 - Official language folders on 0.40.6.0: de_DE, en-US, es_419, es_ES, fr_FR, ja_JP, ko_KR, pl_PL, pt_BR, pt_PT, ru_RU, zh_Hans, zh_Hant (game install: locales/translations/). Measured: Folder listing.
+- In GE Lua, core_locales.contextTranslate(key, vars) fills {{name}} placeholders, while core_locales.translate(key) translates {{name}} as a nested key (game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: With the translation starter: translate('myhandle.mymod.lapTime') returned 'Lap time: time'; contextTranslate('myhandle.mymod.lapTime', {time = '1:23.4'}) returned 'Lap time: 1:23.4'.
 
 <!-- beamgraph:sources:end -->
 
@@ -8876,7 +8915,7 @@ The post does not say which game version shipped this, and the official docs do 
 
 ## Sources
 - [S1] ETK Gauges: https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/etk_gauges/ (official)
-- [S2] Beam Navigator: https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/beam_navigator/ (official)
+- [S2] Beam Navigator: https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/beam_navigator/ (official)
 - [S3] Unified dashboards / genericGauges (forum, Diamondback, BeamNG Team, Sep 2021): https://www.beamng.com/posts/1375164/ (staff-post)
 - [S4] BeamNG.drive v0.39 Release Notes: https://beamng.com/game/news/patch/beamng-drive-v0-39/ (patch-notes)
 - [S5] BeamNG.drive v0.40 Release Notes: https://beamng.com/game/news/patch/beamng-drive-v0-40/ (patch-notes)
@@ -8899,7 +8938,7 @@ Checked claim by claim on 2026-12-14: 2 partly right, 4 confirmed. Anything not 
 **Confirmed**
 
 - etkGauges controller keys: materialName, htmlPath, unitType, textureWidth 512, textureHeight 256. ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/etk_gauges/))
-- beamNavigator keys: screenMaterialName, htmlFilePath, textureWidth, textureHeight, textureFPS. ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/beam_navigator/))
+- beamNavigator keys: screenMaterialName, htmlFilePath, textureWidth, textureHeight, textureFPS. ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/beam_navigator/))
 - Dashboard screens only receive requested values; per-screen JS stays specific. ([BeamNG staff (forum)](https://www.beamng.com/posts/1375164/))
 - Stock car dashboards changed in 0.40 (e.g. Covet race dash common digital gauges). ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40/))
 

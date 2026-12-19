@@ -4,7 +4,12 @@
   "type": "licenseplate",
   "vars": {
     "plate": {
-      "default": "AAA-{d}{d}{d}{d}"
+      "type": "string",
+      "charsets": {
+        "d": "0123456789"
+      },
+      "default": "AAA-{d}{d}{d}{d}",
+      "maxLength": 8
     },
     "stickerColor": {
       "preset": [

@@ -66,7 +66,7 @@ Starting the game and loading a level takes most of each run, so the starter tes
 python scripts/test_ingame_all.py
 ```
 
-This runs the vehicle, level and Flowgraph starter tests and a live reload check in one game start, in about three minutes. Each starter test also runs on its own (`scripts/test_starters_ingame.py`, `scripts/test_level_starter_ingame.py`, `scripts/test_flowgraph_starter_ingame.py`).
+This runs the vehicle, level, Flowgraph and UI starter tests and a live reload check in one game start, in about four minutes. Each starter test also runs on its own (`scripts/test_starters_ingame.py`, `scripts/test_level_starter_ingame.py`, `scripts/test_flowgraph_starter_ingame.py`, `scripts/test_ui_starters_ingame.py`).
 
 A job can name `lua_after`, a second Lua chunk that runs after `after_wait` seconds. The Flowgraph test uses it to ask whether the mission's graph is still running a few seconds after the start.
 

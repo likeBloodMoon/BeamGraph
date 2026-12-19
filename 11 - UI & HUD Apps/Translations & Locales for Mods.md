@@ -10,8 +10,8 @@ connects_to:
 # Translations & Locales for Mods
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 18 statements, last on 2026-12-14
-> 16 confirmed, 2 corrected after the check. 3 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+> [!success] Checked: 19 statements, last on 2026-12-19
+> 17 confirmed, 2 corrected after the check. 4 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
 > Researched 2026-12-14 · Game version in sources: per-language folder system introduced in 0.39; older behaviour from 2021–2025 forum posts. Inline markers like [S1] point to the Sources list at the end of this note.
@@ -26,6 +26,7 @@ BeamNG shows UI text through translation keys: short dotted IDs such as `levels.
 - Main key prefixes in that file include `ui.vehicleconfig.*`, `ui.career.*`, `ui.inputActions.*`, `ui.options.*`, `ui.apps.*`, `missions.<level>.*`, `levels.<level>.*`, `vehiclesData.*` and `vehicle.*` [S1].
 - HUD app keys follow `ui.apps.<app_id>.name` and `ui.apps.<app_id>.description`. Selector categories are `ui.apps.categories.<category>` (e.g. `dashboard`, `telemetry`, `debug`, `vehicle_info`, `racing`) [S1].
 - Many values hold placeholders in double braces, `{{variable}}` [S1][S2].
+- In GE Lua, fill a placeholder with `core_locales.contextTranslate(key, {variable = value})`. Plain `core_locales.translate(key)` treats `{{variable}}` as another key to translate, so `"Lap time: {{time}}"` comes back as `"Lap time: time"` when no key `time` exists. Both were checked in game 0.41.0.0 with the translation starter; the code is in `lua/ge/extensions/core/locales.lua`.
 - Level `info.json` should normally use translation IDs for `title` and `description`, e.g. `levels.west_coast_usa.info.title` [S3].
 
 ## Shipping translations in a mod (0.39 and later)
@@ -105,7 +106,7 @@ These describe pre-0.39 behaviour. The 0.39 notes do not state whether the old s
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-14: 2 partly right, 16 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-14: 2 partly right, 17 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Partly right**
 
@@ -130,5 +131,6 @@ Checked claim by claim on 2026-12-14: 2 partly right, 16 confirmed. Anything not
 - The game loads only files ending in .translation.json or .translations.json from /locales/translations/<lang>/; <lang>.json is a legacy fallback used only when a folder has no such file (game install: lua/ge/extensions/core/locales.lua). Measured: isTranslationFile() matches the two suffixes; loadLocaleFiles() falls back to <id>.json only when none match.
 - Official translation files are named <name>.translation.json (main, discover, celestial, vehicleSystems, vehiclesGenerated) plus careerTutorial.translations.json (game install: locales/translations/en-US/). Measured: File listing; other language folders hold main.translation.json.
 - Official language folders on 0.40.6.0: de_DE, en-US, es_419, es_ES, fr_FR, ja_JP, ko_KR, pl_PL, pt_BR, pt_PT, ru_RU, zh_Hans, zh_Hant (game install: locales/translations/). Measured: Folder listing.
+- In GE Lua, core_locales.contextTranslate(key, vars) fills {{name}} placeholders, while core_locales.translate(key) translates {{name}} as a nested key (game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: With the translation starter: translate('myhandle.mymod.lapTime') returned 'Lap time: time'; contextTranslate('myhandle.mymod.lapTime', {time = '1:23.4'}) returned 'Lap time: 1:23.4'.
 
 <!-- beamgraph:sources:end -->

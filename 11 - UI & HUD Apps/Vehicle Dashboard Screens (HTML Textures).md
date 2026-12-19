@@ -85,7 +85,7 @@ The post does not say which game version shipped this, and the official docs do 
 
 ## Sources
 - [S1] ETK Gauges: https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/etk_gauges/ (official)
-- [S2] Beam Navigator: https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/beam_navigator/ (official)
+- [S2] Beam Navigator: https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/beam_navigator/ (official)
 - [S3] Unified dashboards / genericGauges (forum, Diamondback, BeamNG Team, Sep 2021): https://www.beamng.com/posts/1375164/ (staff-post)
 - [S4] BeamNG.drive v0.39 Release Notes: https://beamng.com/game/news/patch/beamng-drive-v0-39/ (patch-notes)
 - [S5] BeamNG.drive v0.40 Release Notes: https://beamng.com/game/news/patch/beamng-drive-v0-40/ (patch-notes)
@@ -108,7 +108,7 @@ Checked claim by claim on 2026-12-14: 2 partly right, 4 confirmed. Anything not 
 **Confirmed**
 
 - etkGauges controller keys: materialName, htmlPath, unitType, textureWidth 512, textureHeight 256. ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/etk_gauges/))
-- beamNavigator keys: screenMaterialName, htmlFilePath, textureWidth, textureHeight, textureFPS. ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/beam_navigator/))
+- beamNavigator keys: screenMaterialName, htmlFilePath, textureWidth, textureHeight, textureFPS. ([official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/beam_navigator/))
 - Dashboard screens only receive requested values; per-screen JS stays specific. ([BeamNG staff (forum)](https://www.beamng.com/posts/1375164/))
 - Stock car dashboards changed in 0.40 (e.g. Covet race dash common digital gauges). ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40/))
 

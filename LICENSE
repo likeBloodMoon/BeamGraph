@@ -1,14 +1,30 @@
 BeamGraph Dual License
 ======================
 
-1. Documentation, Guides, Diagrams, and Markdown Vault Content
-   (*.md, *.canvas, 00 - Start Here/ through 99 - Templates & Canvases/, dist/)
+Every file in this repository falls under one of the two licences below.
+`scripts/check_licences.py` checks that each tracked file matches one of the paths listed here.
+
+1. Notes, diagrams, data and pictures: CC BY-SA 4.0
+
+   - the Markdown notes and canvases in `00 - Start Here/` through `99 - Templates & Canvases/`,
+     except the starter files listed under 2
+   - `dist/` (the single-file bundle of those notes)
+   - `README.md`, `CHANGELOG.md`, `ROADMAP.md`, `CONTRIBUTING.md`
+   - `sources/` (claim records, rules, install-check counts, log message records)
+   - `eval/` task descriptions and results (`*.md`, `*.json` directly in `eval/`)
+   - `images/` and `docs/images/`
+
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
    Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
-2. Scripts, Tooling, Agent Rules, and Web Deployment Configs
-   (scripts/, agent-pack/, web-quartz/)
-   Licensed under the MIT License:
+2. Code, starter files and example mods: MIT
+
+   - `scripts/`, `agent-pack/`, `web-quartz/`, `.github/`, `.obsidian/`, `.gitattributes`, `.gitignore`
+   - the starter files in `07 - Golden Starters/` that are not Markdown notes
+     (`*.jbeam`, `*.lua`, `*.vue`, `*.json`, `*.pc`, `*.png` and the files in the starter folders),
+     so they can be copied into any mod
+   - `examples/` (the example kart and the walkthrough mods)
+   - `eval/` scripts (`*.py`) and test mods (`eval/faults/`, `eval/input/`)
 
    MIT License
    Copyright (c) 2026 BeamGraph Contributors
@@ -30,3 +46,15 @@ BeamGraph Dual License
    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
    SOFTWARE.
+
+Third-party code
+----------------
+
+`web-quartz/quartz.config.ts` and `web-quartz/quartz.layout.ts` are adapted from the
+example configuration of Quartz 4 (https://github.com/jackyzha0/quartz), used under its
+MIT License, Copyright (c) 2021 jackyzha0. The site build fetches Quartz itself and does
+not include it in this repository.
+
+BeamNG.drive game files are not part of this repository and are not covered by these
+licences. BeamGraph is an unofficial community project, not affiliated with or endorsed
+by BeamNG GmbH. BeamNG.drive is a trademark of BeamNG GmbH.

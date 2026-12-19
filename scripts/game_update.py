@@ -87,7 +87,7 @@ def walkthrough_checks() -> list[dict]:
 
 
 STARTER_REPORTS = ("starters-ingame.json", "level-starter-ingame.json", "flowgraph-starter-ingame.json",
-                   "live-reload-ingame.json")
+                   "ui-starters-ingame.json", "live-reload-ingame.json")
 
 
 def starter_checks() -> dict:

@@ -38,6 +38,8 @@ Open the game's default Covet config and copy it. The easiest way is in the game
 
 Copy every slot. A `.pc` file that lists only some slots does not fall back to the default config: each slot it leaves out takes that slot's own default from the JBeam files, which is often a different part. A Covet config with an empty parts list differed from the default in 17 slots when this was tested.
 
+Official configs can also list slots that no longer exist. The Covet's default config in 0.41 has `covet_shifter`, `covet_shiftlight` and `covet_strut_bar`, which are not in the current slot tree. The game reads the parts list only for slots it finds in the tree, so it never looks at them. `query covet config` names such keys under the config; leave them out of your copy, or the linter warns about a part that fits no slot.
+
 ## Step 2: change the values
 
 A `.pc` file is JSON with three main keys:

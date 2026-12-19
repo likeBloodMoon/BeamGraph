@@ -270,6 +270,54 @@
    "evidence": "test_ingame_all.py added one node to the part starter in the unpacked mod while the game ran and respawned the Covet: 805 nodes before, 806 after, with one game start for all tests. The game's mod manager skips mods/unpacked when mounting because those folders are mounted directly.",
    "correction": null,
    "install_check": null
+  },
+  {
+   "id": "N-ingame-023",
+   "note": "07 - Golden Starters/Golden Starters Index.md",
+   "claim": "The Vue HUD app, Vue UI mod, GE Lua extension, modScript, translation and license plate starters load in game 0.41.0.0",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19",
+   "evidence": "In one game start: the HUD app was in ui_apps.getUIAppsData() under Dashboard, ui_uiMods.getVueMods() listed the Vue mod, extensions.isExtensionLoaded('myhandle_hello') was true after the modScript ran, the translation keys resolved, and the Covet used the plate template. No log line named the mod.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "N-ingame-024",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "Every {token} in a plate template's vars.plate.default needs a charsets entry; there is no built-in {d}, and an undefined token stays in the text with its braces",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19",
+   "evidence": "skiaTemplate.lua generateVarText replaces a token only from vars.plate.charsets (or the vid and vname tokens) and otherwise returns '{token}'. With charsets d = 0123456789 the starter gave the text AAA-8668 on a newly spawned Covet. Official templates define c, d and sometimes D.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "N-ingame-025",
+   "note": "03 - Materials & Textures/Skins, Dynamic Decals & License Plates.md",
+   "claim": "A replaced vehicle keeps its plate text; a new plate design changes the plate's look, not its text",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19",
+   "evidence": "After core_vehicles.replaceVehicle with the plate part, licenseDesign was the starter's template but licenseText was still the earlier car's '33207-pi'; makeVehicleLicenseText in core/vehicles.lua returns the existing licenseText before it generates one.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "N-ingame-026",
+   "note": "11 - UI & HUD Apps/Translations & Locales for Mods.md",
+   "claim": "In GE Lua, core_locales.contextTranslate(key, vars) fills {{name}} placeholders, while core_locales.translate(key) translates {{name}} as a nested key",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19",
+   "evidence": "With the translation starter: translate('myhandle.mymod.lapTime') returned 'Lap time: time'; contextTranslate('myhandle.mymod.lapTime', {time = '1:23.4'}) returned 'Lap time: 1:23.4'.",
+   "correction": null,
+   "install_check": null
   }
  ]
 }

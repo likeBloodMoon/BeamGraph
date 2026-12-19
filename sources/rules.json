@@ -1,5 +1,5 @@
 {
- "title": "BeamNG.drive Engineering Guardrails (BeamGraph v1.5.0-beta)",
+ "title": "BeamNG.drive Engineering Guardrails (BeamGraph)",
  "intro": "Rules for AI agents editing BeamNG.drive vehicles, materials, Lua scripts and levels. They were checked against official docs and patch notes up to v0.41 and against a 0.40.6.0 install; `verify-rules` gives the same results on 0.41.0.0. Follow them, and never assume Unity, Unreal or DirectX conventions.",
  "sections": [
   {

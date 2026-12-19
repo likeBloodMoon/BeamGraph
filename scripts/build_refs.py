@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BeamGraph Local Reference Generator (v1.8.0-beta)
+BeamGraph Local Reference Generator (v1.9.0-beta)
 Scans a user's local BeamNG.drive installation to build offline Obsidian & AI
 grounding notes inside `_ref/` without redistributing copyrighted game files.
 
@@ -61,45 +61,20 @@ def strip_json_comments(text: str) -> str:
     return re.sub(r",(\s*[}\]])", r"\1", "".join(out))
 
 
+def _beamgraph():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import beamgraph
+    return beamgraph
+
+
 def detect_beamng_install() -> Path | None:
-    candidates = [
-        Path("C:/Program Files (x86)/Steam/steamapps/common/BeamNG.drive"),
-        Path("C:/Program Files/Steam/steamapps/common/BeamNG.drive"),
-        Path("D:/SteamLibrary/steamapps/common/BeamNG.drive"),
-        Path("E:/SteamLibrary/steamapps/common/BeamNG.drive"),
-        Path.home() / ".local/share/Steam/steamapps/common/BeamNG.drive",
-        Path.home() / ".steam/steam/steamapps/common/BeamNG.drive",
-    ]
-    for path in candidates:
-        if path.exists() and (path / "lua").exists():
-            return path
-    try:  # Steam registry + libraryfolders.vdf lookup (finds custom Steam library locations)
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        import beamgraph
-        return beamgraph.detect_install()
-    except Exception:
-        return None
+    """Same detection as `beamgraph.py`: BEAMNG_HOME, then every Steam library (libraryfolders.vdf)."""
+    return _beamgraph().detect_install()
 
 
 def detect_user_folder() -> Path | None:
-    if os.name == "nt":
-        local_app = os.environ.get("LOCALAPPDATA")
-        if local_app:
-            ini = Path(local_app) / "BeamNG" / "BeamNG.drive.ini"
-            if ini.exists():
-                m = re.search(r"(?m)^\s*userFolder\s*=\s*(.+)$", ini.read_text(encoding="utf-8", errors="ignore"))
-                if m:
-                    custom = Path(m.group(1).strip().strip('"'))
-                    if custom.exists():
-                        return custom
-            default_win = Path(local_app) / "BeamNG" / "BeamNG.drive" / "current"
-            if default_win.exists():
-                return default_win
-    else:
-        default_linux = Path.home() / ".local/share/BeamNG/BeamNG.drive/current"
-        if default_linux.exists():
-            return default_linux
-    return None
+    """Same detection as `beamgraph.py`: BEAMNG_USER, then BeamNG.drive.ini, then the default folder."""
+    return _beamgraph().detect_user_folder()
 
 
 def build_lua_module_index(beamng_dir: Path, out_dir: Path) -> tuple[int, int]:

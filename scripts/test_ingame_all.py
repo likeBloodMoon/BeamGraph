@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the in-game starter tests (vehicle starters, level snippets, Flowgraph mission) in one game start.
+"""Run the in-game starter tests (vehicle, level, Flowgraph, UI, script, translation and plate starters) in one game start.
 
 The harness stays in the game between tests (session mode). At the end it checks live reloading: it adds a
 node to the part starter's copy in mods/unpacked/, spawns the car again in the same game and expects one
@@ -21,6 +21,7 @@ import ingame_test  # noqa: E402
 import test_flowgraph_starter_ingame  # noqa: E402
 import test_level_starter_ingame  # noqa: E402
 import test_starters_ingame  # noqa: E402
+import test_ui_starters_ingame  # noqa: E402
 
 
 def live_reload(ses, dirs, infos) -> dict:
@@ -48,7 +49,8 @@ def live_reload(ses, dirs, infos) -> dict:
 
 
 def main() -> int:
-    return ingame_test.run_starter_tests([test_starters_ingame, test_level_starter_ingame, test_flowgraph_starter_ingame],
+    return ingame_test.run_starter_tests([test_starters_ingame, test_level_starter_ingame, test_flowgraph_starter_ingame,
+                                          test_ui_starters_ingame],
                                          extra=live_reload)
 
 

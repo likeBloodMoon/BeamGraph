@@ -1,3 +1,5 @@
+// Adapted from the example configuration of Quartz 4 (https://github.com/jackyzha0/quartz),
+// MIT License, Copyright (c) 2021 jackyzha0. BeamGraph changes: MIT, see LICENSE.
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 

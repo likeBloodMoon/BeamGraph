@@ -80,7 +80,7 @@ Checked claim by claim on 2026-12-12: 7 partly right, 5 confirmed. Anything not 
 - Vue HUD apps opt in with "vue": true in app.json ([official docs](https://documentation.beamng.com/modding/ui/app_creation/)). **Correction:** Install 0.40.6.0: 41 of 108 stock app.json files set "vue": true, while 59 ship app.vue, so not every Vue app sets it (see M-install-ui-008/009). Not in https://documentation.beamng.com/modding/ui/app_creation/; copy the pattern from a stock Vue app.
 - OnBeforeResourceLoad filters external URLs; CSP worker-src 'none'; bundle assets locally ([community](https://www.beamng.com/goto/post?id=1741404)). **Correction:** State: external resources are blocked by an allow-list (community reports); drop the CEF callback name and CSP detail unless probed.
 - CEF runs with disable-gpu/disable-gpu-compositing; WebGL unreliable; 'CEF 148' builds ([BeamNG staff (forum)](https://beamng.com/goto/post?id=1378616)). **Correction:** Only a 2021 BeamNG staff report: GPU raster was off in CEF DevTools and WebGL appeared disabled (https://beamng.com/goto/post?id=1378616). The disable-gpu flag names and CEF version remain unsourced; check on your version.
-- Developer/editor overlays use Dear ImGui via GELUA (im.ImTextureHandler) ([official docs](https://documentation.beamng.com/world_editor/api_reference/gui_api)). **Correction:** Cite ui_imgui binding; verify ImTextureHandler name in install.
+- Developer/editor overlays use Dear ImGui via GELUA (im.ImTextureHandler) ([official docs](https://web.archive.org/web/20230322165636/https://documentation.beamng.com/world_editor/api_reference/gui_api/)). **Correction:** Cite ui_imgui binding; verify ImTextureHandler name in install.
 
 **Confirmed**
 

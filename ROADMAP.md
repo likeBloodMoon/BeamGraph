@@ -83,10 +83,10 @@ Goal: the vault stays correct when the game changes.
 
 ## v1.9: release candidate
 
-- 🟡 Dogfood on a real published mod (Pillar Pod Digital Gauges): linter run and fault-injection test written up in `Case Study - Pillar Pod Digital Gauges` (0 errors; 14 of 16 injected faults noticed). Still to do: an agent adds a part using only BeamGraph, and the result is loaded in game
-- 🟡 Every starter file spawned or loaded in-game on the current game version: vehicle, level and Flowgraph starters pass on 0.41.0.0 in one game start (`scripts/test_ingame_all.py`). The UI, script and translation starters were loaded on 0.40.6.0 and need a rerun on 0.41; the license plate starters are untested
-- ⬜ Tested on Windows and Linux; install detection covers Steam library folders and manual paths
-- 🟡 Docs freeze, link check, licence review of every file: wikilinks are checked by the validator, and a publish audit found no game data or personal data; external links and a per-file licence review still to do
+- ✅ Dogfood on a real published mod (Pillar Pod Digital Gauges): linter run and fault-injection test written up in `Case Study - Pillar Pod Digital Gauges` (0 errors; 14 of 16 injected faults noticed). An agent with only BeamGraph added a speedometer option to the mod; it loaded in game 0.41 with the part fitted and no log errors. Two of the four gaps it found are fixed
+- ✅ Every starter file spawned or loaded in-game on the current game version: all starters pass on 0.41.0.0 in one game start (`scripts/test_ingame_all.py`, about four minutes). The license plate test found a template token the game could not fill, now fixed
+- 🟡 Tested on Windows and Linux; install detection covers Steam library folders and manual paths: one detector for all scripts covers every Steam library (`libraryfolders.vdf`), every drive letter, Flatpak and Snap Steam, `BEAMNG_HOME`, `BEAMNG_USER` and the ini's `userFolder`, and the test suite checks it on made-up Windows and Linux layouts. CI runs the offline suite on Windows and Ubuntu. Still to do: run the extractor and the in-game tests against a real Linux install
+- ✅ Docs freeze, link check, licence review of every file: wikilinks are checked by the validator; `scripts/check_links.py` checks all 340 external links (6 moved or removed pages fixed or listed); `LICENSE` names every folder and `scripts/check_licences.py` checks each file against it; a privacy audit of every pushed commit, tag and release (2026-12-19) found no personal data, secrets or game files
 
 ## v2.0: definition of done
 

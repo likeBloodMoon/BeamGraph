@@ -15,7 +15,7 @@ Paths: `python scripts/...` commands, `_ref/` and note paths such as `07 - Golde
    - `52-11` (EU): `1024 × 196` px.
    - Optional normal map (`_n.png`): keep the relief subtle for `v0.40.5+` lighting.
 3. Write `<plate_name>.sktemplate.json`:
-   - Set `"version": 3`, `"type": "licenseplate"`, `"vars"` (a `plate.default` pattern such as `"AAA-{d}{d}{d}{d}"`, optional `charsets` and optional `preset` colors), and `"format"` keyed by `"30-15"` and/or `"52-11"` with flexbox `style` and `{plate}` text nodes.
+   - Set `"version": 3`, `"type": "licenseplate"`, `"vars"` (a `plate.default` pattern such as `"AAA-{d}{d}{d}{d}"` with a `charsets` entry for every `{token}` in it, for example `"d": "0123456789"`, and optional `preset` colors), and `"format"` keyed by `"30-15"` and/or `"52-11"` with flexbox `style` and `{plate}` text nodes.
    - Use relative mod VFS paths, never Windows drive paths.
 4. Write the companion JBeam part:
    - Set `"slotType": "licenseplate_design_2_1"` and `"licenseplate_path": "vehicles/common/licenseplates/<plate_name>/<plate_name>.sktemplate.json"`.

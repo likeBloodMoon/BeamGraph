@@ -80,7 +80,7 @@ Checked in game 0.41.0.0 with [[Golden Starters Index|the Flowgraph mission star
 
 ## Legacy scenarios (outdated docs)
 
-- The Scenario docs are titled "(Outdated)" and "pending changes" [S6][S7].
+- The Scenario docs were titled "(Outdated)" and "pending changes" [S6][S7]. Both pages were removed from the official docs between 2026-12-12 and 2026-12-19; the docs now point to Flowgraph missions, including a page on building a scenario-like mission in Flowgraph.
 - `levels/<levelName>/scenarios/` is separate from `gameplay/missions/`; some levels contain both [S5].
 - A scenario is a JSON file holding an array with one scenario object, an optional Lua file with the same base name that returns a module table, prefab files named in the JSON `prefabs` field and kept in the same directory, and preview images [S6].
 - Documented scenario JSON keys include `name`, `description`, `difficulty`, `prefabs`, `levelObjects`, `lapConfig`, `lapCount`, `maxTime`, `extensions`, `playerVehicle`, `vehicleList` and others [S6]. Treat this list as historical.
@@ -112,8 +112,8 @@ Checked in game 0.41.0.0 with [[Golden Starters Index|the Flowgraph mission star
 - [S3] Predefined Mission Types: https://documentation.beamng.com/modding/gamemodes/missions/premadetypes/ (official)
 - [S4] Flowgraph Missions: https://documentation.beamng.com/modding/gamemodes/missions/flowgraphmissions/ (official)
 - [S5] Level Gameplay Data: https://documentation.beamng.com/modding/levels/gameplay_data/ (official)
-- [S6] Scenario (Outdated): https://documentation.beamng.com/modding/gamemodes/scenario/ (official)
-- [S7] Scenario Creation (Outdated): https://documentation.beamng.com/modding/gamemodes/scenario/creation_tutorial/ (official)
+- [S6] Scenario (Outdated): https://documentation.beamng.com/modding/gamemodes/scenario/ (official; removed from the docs by 2026-12-19, no archived copy)
+- [S7] Scenario Creation (Outdated): https://documentation.beamng.com/modding/gamemodes/scenario/creation_tutorial/ (official; removed from the docs by 2026-12-19, no archived copy)
 - [I1] Game install 0.40.6.0, `gameplay/missions/<level>/<type>/<id>/info.json` (544 files; names and counts only): claims M-install-ui-012, M-install-ui-013; see [[What Official Content Uses (game 0.40.6.0)]] (install)
 
 <!-- beamgraph:sources:start -->

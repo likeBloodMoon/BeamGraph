@@ -14,13 +14,13 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 
 | Status | Meaning | Claims |
 | :--- | :--- | ---: |
-| Confirmed | A primary source states it | 882 |
+| Confirmed | A primary source states it | 886 |
 | Partly right | Right idea, wrong detail; see correction | 169 |
 | Contradicted | The source says otherwise | 19 |
 | Outdated | Was true for an older game version | 1 |
 | No source found | Could not be confirmed online; test against an install | 3 |
 | Advice | A recommendation, not a checkable fact | 12 |
-| **Total** | | **1086** |
+| **Total** | | **1090** |
 
 ## [[Hotkeys & Debug Overlays]]
 
@@ -461,6 +461,8 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Custom format: material licenseplate-WIDTH-HEIGHT (cm) + /vehicles/common/licenseplates/default/licensePlate-default-%NEW_FORMAT%.sktemplate.json | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/) § Custom format naming | Both confirmed; optional 1-2 letter country code allowed only when needed. |
 | v0.40.4 modded plates render with correct sRGB; v0.40.5 toned down plate normal strength | Confirmed | [patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40-4) § Vehicles / Modding | 0.40.4: plates fixed to use sRGB profile; modded plates should render right colours. 0.40.5: plate normals strength reduced to fix lighting. |
 | Skia plate templates: *.sktemplate.json, version 3, type licenseplate, format 30-15 | Confirmed | game install: vehicles/common/licenseplates/*/licensePlate-default.sktemplate.json | 19 .sktemplate.json files; the sampled one has version 3, type 'licenseplate', format ['30-15'] and top-level keys format, name, preview, type, vars, version. licenseplate_path occurs as a part key in 10 parts. |
+| Every {token} in a plate template's vars.plate.default needs a charsets entry; there is no built-in {d}, and an undefined token stays in the text with its braces | Confirmed | game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19 | skiaTemplate.lua generateVarText replaces a token only from vars.plate.charsets (or the vid and vname tokens) and otherwise returns '{token}'. With charsets d = 0123456789 the starter gave the text AAA-8668 on a newly spawned Covet. Official templates define c, d and sometimes D. |
+| A replaced vehicle keeps its plate text; a new plate design changes the plate's look, not its text | Confirmed | game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19 | After core_vehicles.replaceVehicle with the plate part, licenseDesign was the starter's template but licenseText was still the earlier car's '33207-pi'; makeVehicleLicenseText in core/vehicles.lua returns the existing licenseText before it generates one. |
 
 ## [[Texture Suffixes & DDS Cooking]]
 
@@ -611,7 +613,7 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Vue HUD apps opt in with "vue": true in app.json | Partly right | [official docs](https://documentation.beamng.com/modding/ui/app_creation/) | App creation docs (2025-08-25) list app.json keys name, author, version, description, directive, domElement, css (+preserveAspectRatio) only; no 'vue' key. v0.39/v0.40 notes and the Anna's Toolbox example page don't mention it. **Correction:** Install 0.40.6.0: 41 of 108 stock app.json files set "vue": true, while 59 ship app.vue, so not every Vue app sets it (see M-install-ui-008/009). Not in https://documentation.beamng.com/modding/ui/app_creation/; copy the pattern from a stock Vue app. |
 | OnBeforeResourceLoad filters external URLs; CSP worker-src 'none'; bundle assets locally | Partly right | [community](https://www.beamng.com/goto/post?id=1741404) | Forum users (2024, not staff-badged) say the UI has a strict whitelist of allowed URLs/IPs, LAN exempt, only steamstatic works. No source names OnBeforeResourceLoad or the CSP worker-src value. **Correction:** State: external resources are blocked by an allow-list (community reports); drop the CEF callback name and CSP detail unless probed. |
 | CEF runs with disable-gpu/disable-gpu-compositing; WebGL unreliable; 'CEF 148' builds | Partly right | [BeamNG staff (forum)](https://beamng.com/goto/post?id=1378616) | No official source found for CEF version or GPU flags; v0.39 notes only say CEF was updated, no version. **Correction:** Only a 2021 BeamNG staff report: GPU raster was off in CEF DevTools and WebGL appeared disabled (https://beamng.com/goto/post?id=1378616). The disable-gpu flag names and CEF version remain unsourced; check on your version. |
-| Developer/editor overlays use Dear ImGui via GELUA (im.ImTextureHandler) | Partly right | [official docs](https://documentation.beamng.com/world_editor/api_reference/gui_api) | World Editor GUI API docs reference imgui calls (ImVec2, BoolPtr, imgui.Begin). Community BeamMP docs show local im = ui_imgui. ImTextureHandler not found in any source. **Correction:** Cite ui_imgui binding; verify ImTextureHandler name in install. |
+| Developer/editor overlays use Dear ImGui via GELUA (im.ImTextureHandler) | Partly right | [official docs](https://web.archive.org/web/20230322165636/https://documentation.beamng.com/world_editor/api_reference/gui_api/) | World Editor GUI API docs reference imgui calls (ImVec2, BoolPtr, imgui.Begin). Community BeamMP docs show local im = ui_imgui. ImTextureHandler not found in any source. **Correction:** Cite ui_imgui binding; verify ImTextureHandler name in install. |
 | AngularJS 1.5.8 legacy stack kept for backwards compatibility | Confirmed | [official docs](https://documentation.beamng.com/modding/ui/app_creation/) | App creation docs: apps are AngularJS 1.5.8 directives in beamng.apps module, placed in <Userfolder>/ui/modules/apps. v0.39 notes: legacy Angular screens remain supported via an Angular host while being migrated. |
 | UI app app.json structure | Confirmed | [official docs](https://documentation.beamng.com/modding/ui/app_creation/) | Required files app.js, app.json, app.png (250x120). app.json required keys: name, author, version, description, directive, domElement, css; optional preserveAspectRatio; optional settings.json. v0.40 adds mock data snapshot (mockdata/snapshot.json) for layout editor. |
 | UI->GELUA via bngApi.engineLua; GELUA->UI via guihooks.trigger; GELUA->VLUA via be:getPlayerVehicle(0):queueLuaCommand | Confirmed | [official docs](https://documentation.beamng.com/modding/programming/virtualmachines/) | Virtual Machines page: bngApi.engineLua('...'), guihooks.trigger('myEvent'), be:getPlayerVehicle(0):queueLuaCommand, be:queueAllObjectLua, obj:queueGameEngineLua, mailboxes be:sendToMailbox / obj:getLastMailbox. beamng.sendEngineLua and be:executeJS not mentioned. |
@@ -1093,6 +1095,7 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | :--- | :--- | :--- | :--- |
 | The vehicle part, materials, vehicle Lua and config starters load in game 0.41.0.0 on the Covet with only slotType and model changed | Confirmed | game install: scripts/test_starters_ingame.py, covet, game 0.41.0.0, 2026-12-19 | Part my_car_hood_std fitted in covet_mod, 805 nodes against 796 (its 9 nodes); electrics myShiftLight and myActiveAero present; materials my_car_main, my_car_lights, my_car_lights_on loaded; config starter loaded with its tire pressure variables. Only log lines: the placeholder mesh my_car_hood not found. Before the node names were prefixed, the part reused 9 Covet node names and the count stayed at 796. |
 | The Flowgraph mission starter is listed, loads and runs in game 0.41.0.0 | Confirmed | game install: scripts/test_flowgraph_starter_ingame.py, gridmap_v2, game 0.41.0.0, 2026-12-19 | Mission listed, type flowgraph, fgPath its flowgraph.flow.json, loadManager ok (5 nodes); after startInstant it was the foreground mission with its manager running. Run on its own, the log showed 'my flowgraph started' once the game closed. |
+| The Vue HUD app, Vue UI mod, GE Lua extension, modScript, translation and license plate starters load in game 0.41.0.0 | Confirmed | game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19 | In one game start: the HUD app was in ui_apps.getUIAppsData() under Dashboard, ui_uiMods.getVueMods() listed the Vue mod, extensions.isExtensionLoaded('myhandle_hello') was true after the modScript ran, the translation keys resolved, and the Covet used the plate template. No log line named the mod. |
 
 ## [[Starter - Level Snippets]]
 
@@ -1347,6 +1350,7 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | The game loads only files ending in .translation.json or .translations.json from /locales/translations/<lang>/; <lang>.json is a legacy fallback used only when a folder has no such file | Confirmed | game install: lua/ge/extensions/core/locales.lua | isTranslationFile() matches the two suffixes; loadLocaleFiles() falls back to <id>.json only when none match. |
 | Official translation files are named <name>.translation.json (main, discover, celestial, vehicleSystems, vehiclesGenerated) plus careerTutorial.translations.json | Confirmed | game install: locales/translations/en-US/ | File listing; other language folders hold main.translation.json. |
 | Official language folders on 0.40.6.0: de_DE, en-US, es_419, es_ES, fr_FR, ja_JP, ko_KR, pl_PL, pt_BR, pt_PT, ru_RU, zh_Hans, zh_Hant | Confirmed | game install: locales/translations/ | Folder listing. |
+| In GE Lua, core_locales.contextTranslate(key, vars) fills {{name}} placeholders, while core_locales.translate(key) translates {{name}} as a nested key | Confirmed | game install: scripts/test_ui_starters_ingame.py, covet on gridmap_v2, game 0.41.0.0, 2026-12-19 | With the translation starter: translate('myhandle.mymod.lapTime') returned 'Lap time: time'; contextTranslate('myhandle.mymod.lapTime', {time = '1:23.4'}) returned 'Lap time: 1:23.4'. |
 
 ## [[Vehicle Dashboard Screens (HTML Textures)]]
 
@@ -1355,7 +1359,7 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | genericGauges controller uses configuration (materialName, htmlPath, displayWidth, displayHeight) and displayData (electrics, powertrain, customModules). | Partly right | [BeamNG staff (forum)](https://www.beamng.com/posts/1375164/) | Diamondback (BeamNG Team) 2021 describes these keys. |
 | In 2021 the CEF UI ran without GPU rasterisation, disabling WebGL. | Partly right | [BeamNG staff (forum)](https://beamng.com/goto/post?id=1378616) | angelo234 (BeamNG Team) said hardware acceleration off, WebGL disabled. |
 | etkGauges controller keys: materialName, htmlPath, unitType, textureWidth 512, textureHeight 256. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/etk_gauges/) | ETK Gauges page lists keys and defaults. |
-| beamNavigator keys: screenMaterialName, htmlFilePath, textureWidth, textureHeight, textureFPS. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/beam_navigator/) | Beam Navigator page lists keys and defaults; needs correct material. |
+| beamNavigator keys: screenMaterialName, htmlFilePath, textureWidth, textureHeight, textureFPS. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/beam_navigator/) | Beam Navigator page lists keys and defaults; needs correct material. |
 | Dashboard screens only receive requested values; per-screen JS stays specific. | Confirmed | [BeamNG staff (forum)](https://www.beamng.com/posts/1375164/) | Post: aim is performance; screen JS stays specific. |
 | Stock car dashboards changed in 0.40 (e.g. Covet race dash common digital gauges). | Confirmed | [patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40/) | 0.40 notes list dashboard changes for Covet, Cherrier FCV. |
 
@@ -1659,7 +1663,6 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [Coupler System](https://documentation.beamng.com/modding/vehicle/sections/nodes/couplers/) | 2026-10-19 | — |
 | [Nodes - Fire Simulation](https://documentation.beamng.com/modding/vehicle/sections/nodes/fire/) | 2025-01-24 | — |
 | [Occupant Slots](https://documentation.beamng.com/modding/vehicle/sections/occupantslots/) | 2026-10-19 | 0.40.2.0 |
-| [Powertrain (section, TODO stub)](https://documentation.beamng.com/modding/vehicle/sections/powertrain) | 2021-07-26 | — |
 | [Props](https://documentation.beamng.com/modding/vehicle/sections/props/) | 2026-10-19 | — |
 | [Slidenodes and Rails](https://documentation.beamng.com/modding/vehicle/sections/rails/) | 2026-10-19 | — |
 | [Refnodes](https://documentation.beamng.com/modding/vehicle/sections/refnodes/) | 2026-10-19 | 0.40.2.0 |
@@ -1711,7 +1714,6 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [Create an Editor Tool Extension](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) | 2025-01-24 | — |
 | [Extending Editor API](https://documentation.beamng.com/world_editor/api_reference/extending_editor/) | 2021-12-07 | — |
 | [Extension Event Hooks](https://documentation.beamng.com/world_editor/api_reference/extension_event_hooks/) | 2021-12-07 | — |
-| [World Editor GUI API](https://documentation.beamng.com/world_editor/api_reference/gui_api) | 2021-12-07 | — |
 | [Tool Extensions](https://documentation.beamng.com/world_editor/api_reference/tool_extensions/) | 2021-12-07 | — |
 | [World Editor overview](https://documentation.beamng.com/world_editor/overview) | 2021-12-07 | — |
 | [Audio Ribbon Editor - Interface](https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/interface/) | 2025-12-03 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
@@ -1724,6 +1726,8 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [BeamNG/Blender-JBeam-Editor (GitHub README)](https://github.com/BeamNG/Blender-JBeam-Editor) | — | — |
 | [Grille/Blender_BeamNG_CDAE (GitHub README)](https://github.com/Grille/Blender_BeamNG_CDAE) | — | — |
 | [likeBloodMoon/blender5-collada (GitHub)](https://github.com/likeBloodMoon/blender5-collada) | — | — |
+| [World Editor GUI API](https://web.archive.org/web/20230322165636/https://documentation.beamng.com/world_editor/api_reference/gui_api/) | 2021-12-07 | — |
+| [Powertrain (section, TODO stub)](https://web.archive.org/web/20240324062239/https://documentation.beamng.com/modding/vehicle/sections/powertrain/) | 2021-07-26 | — |
 | [Forum: Anything called more often than updateGfx (staff Diamondback)](https://www.beamng.com/goto/post?id=1107989) | 2020-01-17 | — |
 | [Forum thread: PBR terrain texture format?](https://www.beamng.com/goto/post?id=1365536) | — | — |
 | [Forum: Powertrain won't put power to wheels (staff Agent_Y)](https://www.beamng.com/goto/post?id=1437593) | 2022-04-08 | — |

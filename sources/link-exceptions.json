@@ -1,0 +1,5 @@
+{
+ "_note": "Links the link check reports separately instead of as broken: pages that were sources when a claim was written and have since been removed, with no archived copy. Each value says why.",
+ "https://documentation.beamng.com/modding/gamemodes/scenario/": "Scenario page, marked outdated by BeamNG, read 2026-12-12; removed from the docs by 2026-12-19.",
+ "https://documentation.beamng.com/modding/gamemodes/scenario/creation_tutorial/": "Scenario creation tutorial, marked outdated by BeamNG, read 2026-12-12; removed from the docs by 2026-12-19."
+}

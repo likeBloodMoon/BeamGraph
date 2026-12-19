@@ -55,7 +55,7 @@ import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-TOOL_VERSION = "1.8.0-beta"
+TOOL_VERSION = "1.9.0-beta"
 VAULT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REF = VAULT_ROOT / "_ref"
 STEAM_APP_ID = "284160"
@@ -185,37 +185,52 @@ def load_sjson(data: bytes):
 # Install detection (read-only)
 # --------------------------------------------------------------------------------------
 
-def _steam_roots() -> list[Path]:
-    roots: list[Path] = []
-    if os.name == "nt":
-        try:
-            import winreg  # type: ignore
+def _is_windows(platform: str | None) -> bool:
+    return (platform or ("windows" if os.name == "nt" else "posix")) == "windows"
 
-            for hive, key, val in (
-                (winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath"),
-                (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
-                (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam", "InstallPath"),
-            ):
-                try:
-                    with winreg.OpenKey(hive, key) as k:
-                        roots.append(Path(winreg.QueryValueEx(k, val)[0]))
-                except OSError:
-                    pass
-        except ImportError:
+
+def _windows_registry_steam() -> list[Path]:
+    roots: list[Path] = []
+    try:
+        import winreg  # type: ignore
+    except ImportError:
+        return roots
+    for hive, key, val in (
+        (winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath"),
+        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
+        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam", "InstallPath"),
+    ):
+        try:
+            with winreg.OpenKey(hive, key) as k:
+                roots.append(Path(winreg.QueryValueEx(k, val)[0]))
+        except OSError:
             pass
-        for drive in "CDEFGH":
-            roots += [Path(f"{drive}:/Steam"), Path(f"{drive}:/SteamLibrary"),
-                      Path(f"{drive}:/Program Files (x86)/Steam"), Path(f"{drive}:/Program Files/Steam"),
-                      Path(f"{drive}:/Games/Steam")]
+    return roots
+
+
+def _steam_roots(platform: str | None = None, home: Path | None = None, drives: list[str] | None = None) -> list[Path]:
+    """Folders where a Steam client may live. platform, home and drives are for tests."""
+    roots: list[Path] = []
+    if _is_windows(platform):
+        if platform is None:
+            roots += _windows_registry_steam()
+        if drives is None:
+            drives = [f"{d}:/" for d in "CDEFGHIJKLMNOPQRSTUVWXYZ" if os.path.exists(f"{d}:/")]
+        for drive in drives:
+            base = Path(drive)
+            roots += [base / "Steam", base / "SteamLibrary", base / "Program Files (x86)" / "Steam",
+                      base / "Program Files" / "Steam", base / "Games" / "Steam", base / "Games" / "SteamLibrary"]
     else:
-        home = Path.home()
+        home = home or Path.home()
         roots += [home / ".local/share/Steam", home / ".steam/steam", home / ".steam/root",
                   home / ".var/app/com.valvesoftware.Steam/.local/share/Steam",
+                  home / "snap/steam/common/.local/share/Steam",
                   home / "Library/Application Support/Steam"]
     return roots
 
 
 def _steam_libraries(root: Path) -> list[Path]:
+    """The Steam root plus every library folder its libraryfolders.vdf lists."""
     libs = [root]
     for vdf in (root / "steamapps" / "libraryfolders.vdf", root / "config" / "libraryfolders.vdf"):
         try:
@@ -231,12 +246,15 @@ def is_game_dir(path: Path) -> bool:
     return (path / "content" / "vehicles").is_dir() or ((path / "lua").is_dir() and (path / "gameengine.zip").exists())
 
 
-def detect_install() -> Path | None:
-    env = os.environ.get("BEAMNG_HOME") or os.environ.get("BEAMNG_DIR")
-    if env and is_game_dir(Path(env)):
-        return Path(env)
+def detect_install(platform: str | None = None, home: Path | None = None, drives: list[str] | None = None,
+                   env: dict | None = None) -> Path | None:
+    """The game folder: BEAMNG_HOME (or BEAMNG_DIR) if set, else BeamNG.drive in any Steam library."""
+    env = os.environ if env is None else env
+    manual = env.get("BEAMNG_HOME") or env.get("BEAMNG_DIR")
+    if manual and is_game_dir(Path(manual).expanduser()):
+        return Path(manual).expanduser()
     seen = set()
-    for root in _steam_roots():
+    for root in _steam_roots(platform, home, drives):
         for lib in _steam_libraries(root):
             cand = lib / "steamapps" / "common" / "BeamNG.drive"
             if cand in seen:
@@ -247,24 +265,47 @@ def detect_install() -> Path | None:
     return None
 
 
-def detect_user_folder() -> Path | None:
-    if os.name == "nt":
-        local_app = os.environ.get("LOCALAPPDATA")
-        if local_app:
-            ini = Path(local_app) / "BeamNG" / "BeamNG.drive.ini"
-            if ini.exists():
-                m = re.search(r"(?m)^\s*userFolder\s*=\s*(.+)$", ini.read_text(encoding="utf-8", errors="ignore"))
-                if m:
-                    custom = Path(m.group(1).strip().strip('"'))
-                    if custom.exists():
-                        return custom
-            for sub in ("BeamNG/BeamNG.drive/current", "BeamNG.drive/current", "BeamNG.drive"):
-                p = Path(local_app) / sub
-                if p.exists():
-                    return p
+def _user_folder_from_ini(ini: Path) -> Path | None:
+    """The userFolder key of BeamNG.drive.ini: absolute, or relative to the ini's folder; empty means default."""
+    try:
+        text = ini.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return None
+    m = re.search(r"(?m)^\s*userFolder\s*=\s*(.*)$", text)
+    value = m.group(1).strip().strip('"') if m else ""
+    if not value:
+        return None
+    custom = Path(value).expanduser()
+    if not custom.is_absolute():
+        custom = ini.parent / custom
+    for cand in (custom / "current", custom):
+        if cand.is_dir():
+            return cand
+    return None
+
+
+def detect_user_folder(platform: str | None = None, home: Path | None = None, env: dict | None = None) -> Path | None:
+    """The user folder: BEAMNG_USER if set, else the ini's userFolder, else the default location."""
+    env = os.environ if env is None else env
+    manual = env.get("BEAMNG_USER")
+    if manual and Path(manual).expanduser().is_dir():
+        return Path(manual).expanduser()
+    if _is_windows(platform):
+        local_app = env.get("LOCALAPPDATA")
+        if not local_app:
+            return None
+        base = Path(local_app) / "BeamNG"
+        defaults = [base / "BeamNG.drive" / "current", Path(local_app) / "BeamNG.drive" / "current",
+                    Path(local_app) / "BeamNG.drive"]
     else:
-        p = Path.home() / ".local/share/BeamNG/BeamNG.drive/current"
-        if p.exists():
+        data = Path(env.get("XDG_DATA_HOME") or (home or Path.home()) / ".local/share")
+        base = data / "BeamNG"
+        defaults = [base / "BeamNG.drive" / "current"]
+    custom = _user_folder_from_ini(base / "BeamNG.drive.ini")
+    if custom:
+        return custom
+    for p in defaults:
+        if p.is_dir():
             return p
     return None
 
@@ -1494,6 +1535,23 @@ def _pool(ref: Path, doc: dict) -> dict:
     return pool
 
 
+def _tree_slots(node, out=None) -> set:
+    """Every slot name reachable in a resolved slot tree."""
+    out = set() if out is None else out
+    if node:
+        out.add(node.get("slot"))
+        for c in node.get("children") or []:
+            _tree_slots(c, out)
+    return out
+
+
+def _stale_config_slots(cfg: dict | None, tree) -> list[str]:
+    """Keys in a config's parts map that are not slots in the config's own resolved slot tree."""
+    parts = (cfg or {}).get("parts") or {}
+    slots = _tree_slots(tree)
+    return sorted(k for k in parts if k not in slots)
+
+
 def _fmt_tree(node, depth=0, lines=None, max_depth=99):
     lines = [] if lines is None else lines
     if node is None:
@@ -1849,7 +1907,12 @@ def cmd_query(args) -> int:
             s = json.dumps(v["values"], indent=1)
             print(s if args.verbose or len(s) < 1500 else s[:1500] + "\n … (use --verbose)")
     elif what == "config":
-        print(json.dumps(doc["configs"].get(config), indent=1))
+        cfg = doc["configs"].get(config)
+        print(json.dumps(cfg, indent=1))
+        stale = _stale_config_slots(cfg, resolved["tree"])
+        if stale:
+            print(f"\n[note] {len(stale)} key(s) in this config's parts name no slot in the current slot tree, so the "
+                  f"game ignores them: {', '.join(stale)}. Leave them out when you copy the config.", file=sys.stderr)
     elif what == "energy":
         print(json.dumps(resolved["energyStorage"], indent=1))
     elif what == "variables":

@@ -1,4 +1,4 @@
--- BeamGraph starter: a minimal game-engine (GE) Lua extension (tested in game 0.40.6.0 on 2026-12-14).
+-- BeamGraph starter: a minimal game-engine (GE) Lua extension (tested in game 0.40.6.0 and 0.41.0.0).
 -- Location in your mod: lua/ge/extensions/<author>/<name>.lua
 -- It is loaded as "<author>_<name>", e.g. lua/ge/extensions/myhandle/hello.lua -> myhandle_hello
 -- Load it explicitly, e.g. from the console:  extensions.load("myhandle_hello")
