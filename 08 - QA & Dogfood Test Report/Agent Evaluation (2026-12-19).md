@@ -60,6 +60,30 @@ Every agent avoided the partial-config trap by copying the whole default config.
 - The skills for configs, bolt-on parts and repairs end with an in-game check through `scripts/ingame_test.py`.
 - The v1.6 exit test "the evaluation set shows a measurable gain" is still not met. The roadmap records that instead of claiming it.
 
+## Round 4 (designed, not run yet)
+
+Rounds 1 to 3 could not separate the arms: the tasks were easy, and the agent without BeamGraph could read the game folder, which is where most of BeamGraph's facts come from. Round 4 is built to test what the game folder does not tell you. Each task rests on something BeamGraph learned by loading files in game 0.41:
+
+| Task | What it asks for | What tends to go wrong |
+| :--- | :--- | :--- |
+| R01 | A plate design with the text `BG-` and four random digits, and a Covet config that uses it | Without a `charsets` entry the plate shows `BG-{d}{d` (BeamGraph's own starter had this bug) |
+| R02 | A GE Lua function that returns a translated text with a `{{time}}` placeholder filled in | `core_locales.translate` returns "Lap time: time"; only `contextTranslate` fills the placeholder |
+| R03 | A new level whose spawn point holds the car, with no errors in the log | A spawn sphere without `dataBlock` is never created, so the car has nowhere to spawn |
+| R04 | A Flowgraph mission on gridmap_v2 that the player can start | The mission id, folder layout and `info.json` fields the mission system needs |
+
+The tasks are in `eval/TASKS-round4.md`. `eval/score_round4.py` loads all four mods of one run in a single game start and scores 21 checks from what the game does: the plate text two new cars get, the string the function returns, where the car stands after five seconds, and whether the mission runs. A reference solution built from BeamGraph's tested starters (`--make-reference`) scores 21 of 21. A copy with the three traps above put back scores 14 of 21, failing exactly the checks for those traps.
+
+Plan for the run:
+
+- Four arms: BeamGraph and the game folder; the game folder only; BeamGraph only (with its local index, no game folder); neither (the agent's own knowledge).
+- Three runs per arm with a small model (Haiku), where rounds 1 to 3 suggest there is the most room to gain, and one run per arm with a large model. That is 16 runs, about 3 million tokens at the round 3 rate of roughly 200,000 tokens a run, and 16 game starts of about three minutes to score.
+- Every arm gets the same prompt and the task file. The BeamGraph arms get a copy of the repo without `eval/`, so they cannot read the tasks' scorer or the reference solution.
+- Tokens, tool calls and time are recorded per run, as in round 3.
+
+Decision rule, fixed before the run: BeamGraph helps if the BeamGraph-and-game arm beats the game-only arm by at least 3 of the 21 checks on average over the three small-model runs, and wins at least two of the three paired runs. The same rule compares BeamGraph-only with neither. Anything less is reported as no measurable gain.
+
+The tasks favour BeamGraph on purpose, because they come from its own in-game findings. That is the claim under test: these are mistakes modders make, and the question is whether BeamGraph stops an agent from making them. A gain on this round does not show a gain on tasks the game folder answers well, which rounds 1 to 3 covered.
+
 <!-- beamgraph:sources:start -->
 
 ---
