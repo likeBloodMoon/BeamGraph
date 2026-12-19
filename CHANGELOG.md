@@ -20,7 +20,8 @@
 - From its report: `query <model> config` now names parts keys that match no slot (the Covet's default config has three), Walkthrough 1 explains them, and the `AGENTS.md` title no longer carries a stale version.
 
 ### Evaluation
-- Round 4 is designed but not run: four tasks built on in-game findings (plate charsets, translation placeholders, spawn sphere datablock, Flowgraph missions), scored in game by `eval/score_round4.py`. A reference solution scores 21 of 21, and a copy with the traps put back scores 14.
+- Round 4: four tasks built on in-game findings (plate charsets, translation placeholders, spawn sphere datablock, Flowgraph missions), scored in game by `eval/score_round4.py`. A reference solution scores 21 of 21, and a copy with the traps put back scores 14.
+- Round 4 was run with 16 agents. Every BeamGraph run scored 21 of 21. Small-model runs with the game folder alone averaged 18.7 and with no resources 6.0. The rule set before the run is met for BeamGraph without the game folder and not met with it (a 2.3-check gain against a 3-check threshold). Results in `eval/results-2026-12-19-round4.json`.
 
 ### Install detection
 - One detector for all scripts (`build_refs.py` used its own, weaker one). It checks every drive letter, Snap and Flatpak Steam folders, the Linux `BeamNG.drive.ini`, a `userFolder` relative to the ini, and the new `BEAMNG_USER` override. The test suite checks it on made-up Windows and Linux layouts.

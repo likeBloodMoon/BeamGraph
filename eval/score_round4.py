@@ -21,6 +21,7 @@ import ingame_test  # noqa: E402
 
 PLATE_PC = "vehicles/covet/bgeval_plate.pc"
 MISSION_ID = "gridmap_v2/flowgraph/bgeval_fg"
+OTHER_TASKS = re.compile(r"bgeval_lap|bgeval\.lap|bgeval_plate|bgeval_fg", re.I)
 ALWAYS = re.compile(r"online service provider|NGX init|track_builder_pieces", re.I)
 
 LUA_R01 = """
@@ -159,7 +160,9 @@ def score_arm(out: Path, timeout=300) -> dict:
                 r = ses.run({"level": "bgeval_r4", "model": "covet", "lua": LUA_R03, "lua_after": LUA_R03_AFTER,
                              "after_wait": 5, "match": ["bgeval_r4", "spawn_default"]}, timeout)
                 lr, la = r.get("lua_result") or {}, r.get("lua_after_result") or {}
-                load_errs = [f"{l['src']}| {l['msg']}" for l in r.get("log_all") or [] if l["level"] == "E" and not ALWAYS.search(l["msg"])]
+                load_errs = [f"{l['src']}| {l['msg']}" for l in r.get("log_all") or [] if l["level"] == "E" and not ALWAYS.search(l["msg"])
+                             # all four mods share one game session: skip lines about the other tasks
+                             and not OTHER_TASKS.search(l["msg"] + l["src"])]
                 sp, car2 = lr.get("spawn"), la.get("car")
                 res["R03"] = {KEYS["R03"][0]: bool(r.get("ok")) and "bgeval_r4" in str(lr.get("level") or ""),
                               KEYS["R03"][1]: bool(sp), KEYS["R03"][2]: near(sp, lr.get("car"), 3),

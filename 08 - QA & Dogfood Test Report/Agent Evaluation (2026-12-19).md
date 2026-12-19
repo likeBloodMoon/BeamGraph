@@ -60,7 +60,7 @@ Every agent avoided the partial-config trap by copying the whole default config.
 - The skills for configs, bolt-on parts and repairs end with an in-game check through `scripts/ingame_test.py`.
 - The v1.6 exit test "the evaluation set shows a measurable gain" is still not met. The roadmap records that instead of claiming it.
 
-## Round 4 (designed, not run yet)
+## Round 4 (run 2026-12-19)
 
 Rounds 1 to 3 could not separate the arms: the tasks were easy, and the agent without BeamGraph could read the game folder, which is where most of BeamGraph's facts come from. Round 4 is built to test what the game folder does not tell you. Each task rests on something BeamGraph learned by loading files in game 0.41:
 
@@ -73,16 +73,44 @@ Rounds 1 to 3 could not separate the arms: the tasks were easy, and the agent wi
 
 The tasks are in `eval/TASKS-round4.md`. `eval/score_round4.py` loads all four mods of one run in a single game start and scores 21 checks from what the game does: the plate text two new cars get, the string the function returns, where the car stands after five seconds, and whether the mission runs. A reference solution built from BeamGraph's tested starters (`--make-reference`) scores 21 of 21. A copy with the three traps above put back scores 14 of 21, failing exactly the checks for those traps.
 
-Plan for the run:
+How it was run:
 
 - Four arms: BeamGraph and the game folder; the game folder only; BeamGraph only (with its local index, no game folder); neither (the agent's own knowledge).
-- Three runs per arm with a small model (Haiku), where rounds 1 to 3 suggest there is the most room to gain, and one run per arm with a large model. That is 16 runs, about 3 million tokens at the round 3 rate of roughly 200,000 tokens a run, and 16 game starts of about three minutes to score.
-- Every arm gets the same prompt and the task file. The BeamGraph arms get a copy of the repo without `eval/`, so they cannot read the tasks' scorer or the reference solution.
-- Tokens, tool calls and time are recorded per run, as in round 3.
+- Three runs per arm with a small model (Haiku), where rounds 1 to 3 suggest there is the most room to gain, and one run per arm with a large model: 16 runs, 3.0 million tokens in all, and 16 game starts to score.
+- Every arm got the same prompt and the task file. The BeamGraph arms got a copy of the repo as of the v1.9 commit, without `eval/`, so they could not read the tasks, the scorer, this section or the reference solution. Agents were told not to read anything else; nothing enforced it.
+- Tokens, tool calls and time were recorded per run, as in round 3.
 
 Decision rule, fixed before the run: BeamGraph helps if the BeamGraph-and-game arm beats the game-only arm by at least 3 of the 21 checks on average over the three small-model runs, and wins at least two of the three paired runs. The same rule compares BeamGraph-only with neither. Anything less is reported as no measurable gain.
 
 The tasks favour BeamGraph on purpose, because they come from its own in-game findings. That is the claim under test: these are mistakes modders make, and the question is whether BeamGraph stops an agent from making them. A gain on this round does not show a gain on tasks the game folder answers well, which rounds 1 to 3 covered.
+
+### Round 4 result
+
+Checks passed out of 21, scored in game 0.41.0.0 (`eval/results-2026-12-19-round4.json`):
+
+| Arm | Small model, runs 1 to 3 | Mean | Large model | Mean tokens (small) | Mean tool calls (small) | Mean time (small) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| A: BeamGraph and game folder | 21, 21, 21 | 21.0 | 21 | 201,975 | 34 | 189 s |
+| B: game folder only | 19, 17, 20 | 18.7 | 21 | 235,650 | 60 | 324 s |
+| C: BeamGraph only | 21, 21, 21 | 21.0 | 21 | 189,478 | 40 | 188 s |
+| D: neither | 9, 4, 5 | 6.0 | 12 | 116,632 | 11 | 69 s |
+
+Against the rule fixed before the run:
+
+- BeamGraph without the game folder (C) against neither (D): 15 checks better on average, and better in all three pairs. Met.
+- BeamGraph with the game folder (A) against the game folder alone (B): 2.3 checks better on average, better in all three pairs. Not met, because the rule asked for 3 checks. By the rule's own terms this is no measurable gain, even though A never lost a pair.
+
+What the failures were:
+
+- Every BeamGraph run, small or large, passed every check. The small game-only runs each failed something real: two levels without `globalEnviromentMap` (the game logs an error when a car spawns), one level whose ground material does not exist, one extension saved as `bgeval_lap.lua` where the game looks for `bgeval/lap.lua`, and one mission that makes the game's own `missions.lua` throw an exception when it starts.
+- The no-resources runs failed in the ways the tasks were built to catch: plates that use the game's default design instead of their own, extensions the game cannot find, level files that are not valid JSON, a spawn sphere without `dataBlock`, and missions the mission system does not list. Every run had an empty or partial `parts` list in its config.
+- The large model did as well with the game folder alone as with BeamGraph. The gap is in the small model.
+
+Efficiency: with BeamGraph and the game folder, the small model used 14% fewer tokens, 43% fewer tool calls and 42% less time than with the game folder alone, for a better score. BeamGraph alone cost about the same as BeamGraph with the game folder.
+
+One scorer fix after the run: all four mods of a run share one game session, and the first version of the scorer counted R02's "extension unavailable" lines against R03 when they landed in R03's log window. The fixed scorer ignores lines about the other tasks. This changed one run, B2, from 16 to 17, in the game-only arm's favour.
+
+What this shows: BeamGraph can stand in for the game folder. An agent with BeamGraph and no game install did as well as any arm. With the game folder present, BeamGraph made a small model perfect and cheaper, but the gain is under the threshold that was set. The no-errors checks pass for a mod that does nothing, so the no-resources scores are slightly flattering.
 
 <!-- beamgraph:sources:start -->
 

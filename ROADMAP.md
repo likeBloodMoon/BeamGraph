@@ -53,7 +53,7 @@ Goal: an agent can be pointed at the repo and work correctly without a human exp
 
 Exit test: the evaluation set shows a measurable gain, and a fresh agent session completes "add a bolt-on part to a vanilla car" using only the repo.
 
-Status of the exit test (2026-12-19): the first half is not met. Neither evaluation round showed a gain, and the second round's tasks were too easy to separate the arms. The second half is met: a fresh agent added a ballast part to the Covet's `covet_mod` slot using only the repo and the local index, and the part loads in game 0.41.0.0 (+2 nodes, +21 beams, +30.0 kg, no log lines). v1.6 ships with the first half open. Round 4 (designed 2026-12-19, not run) targets facts the game folder does not reveal; its tasks, scorer and decision rule are in `Agent Evaluation (2026-12-19)`.
+Status of the exit test (2026-12-19): the first half is not met. Neither evaluation round showed a gain, and the second round's tasks were too easy to separate the arms. The second half is met: a fresh agent added a ballast part to the Covet's `covet_mod` slot using only the repo and the local index, and the part loads in game 0.41.0.0 (+2 nodes, +21 beams, +30.0 kg, no log lines). v1.6 ships with the first half open. Round 4 (2026-12-19, tasks the game folder does not answer well) met the rule for BeamGraph without the game folder (21.0 of 21 against 6.0 with no resources) but not with it (21.0 against 18.7, under the 3-check threshold); details in `Agent Evaluation (2026-12-19)`.
 
 ## v1.7: for people
 

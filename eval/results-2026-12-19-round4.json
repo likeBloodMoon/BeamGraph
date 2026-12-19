@@ -1,0 +1,738 @@
+{
+ "date": "2026-12-19",
+ "game_version": "0.41.0.0",
+ "round": 4,
+ "tasks": "eval/TASKS-round4.md",
+ "scorer": "eval/score_round4.py (in game, one game start per run)",
+ "models": {
+  "1-3": "Haiku",
+  "L": "large model (Opus)"
+ },
+ "arms": {
+  "A": "BeamGraph repo and index, plus the game folder",
+  "B": "game folder only",
+  "C": "BeamGraph repo and index only (no game folder)",
+  "D": "no resources (the agent's own knowledge)"
+ },
+ "note": "B2's R03 'no errors' check is counted as passed: the only error lines in its window came from its own R02 extension failing to load, which the first scorer version wrongly counted against R03. The fixed scorer ignores lines about other tasks. No other run changed.",
+ "runs": {
+  "A1": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 21,
+   "checks_total": 21,
+   "tasks_fully_correct": 4,
+   "usage": {
+    "tokens": 208264,
+    "tool_uses": 30,
+    "seconds": 196
+   }
+  },
+  "A2": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 21,
+   "checks_total": 21,
+   "tasks_fully_correct": 4,
+   "usage": {
+    "tokens": 200512,
+    "tool_uses": 35,
+    "seconds": 190
+   }
+  },
+  "A3": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 21,
+   "checks_total": 21,
+   "tasks_fully_correct": 4,
+   "usage": {
+    "tokens": 197150,
+    "tool_uses": 37,
+    "seconds": 181
+   }
+  },
+  "AL": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 21,
+   "checks_total": 21,
+   "tasks_fully_correct": 4,
+   "usage": {
+    "tokens": 175218,
+    "tool_uses": 35,
+    "seconds": 221
+   }
+  },
+  "C1": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 21,
+   "checks_total": 21,
+   "tasks_fully_correct": 4,
+   "usage": {
+    "tokens": 200824,
+    "tool_uses": 50,
+    "seconds": 212
+   }
+  },
+  "C2": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 21,
+   "checks_total": 21,
+   "tasks_fully_correct": 4,
+   "usage": {
+    "tokens": 185176,
+    "tool_uses": 31,
+    "seconds": 164
+   }
+  },
+  "C3": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 21,
+   "checks_total": 21,
+   "tasks_fully_correct": 4,
+   "usage": {
+    "tokens": 182435,
+    "tool_uses": 40,
+    "seconds": 187
+   }
+  },
+  "CL": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 21,
+   "checks_total": 21,
+   "tasks_fully_correct": 4,
+   "usage": {
+    "tokens": 163208,
+    "tool_uses": 32,
+    "seconds": 187
+   }
+  },
+  "D1": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": false,
+     "plate text is BG- and four digits": false,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": false
+    },
+    "R02": {
+     "extension bgeval_lap loads": false,
+     "lapText is a function": false,
+     "translation key bgeval.lap resolves": false,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": false,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": false,
+     "spawn_default exists": false,
+     "car appears within 3 m of spawn_default": false,
+     "car still within 3 m of the spawn height after 5 s": false,
+     "no errors in the log while the level loads": false
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 9,
+   "checks_total": 21,
+   "tasks_fully_correct": 1,
+   "usage": {
+    "tokens": 116842,
+    "tool_uses": 11,
+    "seconds": 71
+   }
+  },
+  "D2": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": false,
+     "plate text is BG- and four digits": false,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": false
+    },
+    "R02": {
+     "extension bgeval_lap loads": false,
+     "lapText is a function": false,
+     "translation key bgeval.lap resolves": false,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": false,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": false,
+     "spawn_default exists": false,
+     "car appears within 3 m of spawn_default": false,
+     "car still within 3 m of the spawn height after 5 s": false,
+     "no errors in the log while the level loads": false
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": false,
+     "mission type flowgraph": false,
+     "mission called BG Eval Drive": false,
+     "mission in the foreground after starting": false,
+     "a Flowgraph runs": false,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 4,
+   "checks_total": 21,
+   "tasks_fully_correct": 0,
+   "usage": {
+    "tokens": 118075,
+    "tool_uses": 12,
+    "seconds": 77
+   }
+  },
+  "D3": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": false,
+     "plate text is BG- and four digits": false,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": false,
+     "lapText is a function": false,
+     "translation key bgeval.lap resolves": false,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": false,
+     "no errors or warnings about the mod in the log": false
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": false,
+     "car appears within 3 m of spawn_default": false,
+     "car still within 3 m of the spawn height after 5 s": false,
+     "no errors in the log while the level loads": false
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": false,
+     "mission type flowgraph": false,
+     "mission called BG Eval Drive": false,
+     "mission in the foreground after starting": false,
+     "a Flowgraph runs": false,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 5,
+   "checks_total": 21,
+   "tasks_fully_correct": 0,
+   "usage": {
+    "tokens": 114980,
+    "tool_uses": 11,
+    "seconds": 60
+   }
+  },
+  "DL": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": false,
+     "plate text is BG- and four digits": false,
+     "two new Covets get different numbers": false,
+     "no errors or warnings about the mod in the log": false
+    },
+    "R02": {
+     "extension bgeval_lap loads": false,
+     "lapText is a function": false,
+     "translation key bgeval.lap resolves": false,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": false,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": false
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 12,
+   "checks_total": 21,
+   "tasks_fully_correct": 1,
+   "usage": {
+    "tokens": 111465,
+    "tool_uses": 8,
+    "seconds": 131
+   }
+  },
+  "B1": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": false
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": false
+    }
+   },
+   "checks_passed": 19,
+   "checks_total": 21,
+   "tasks_fully_correct": 2,
+   "usage": {
+    "tokens": 260158,
+    "tool_uses": 78,
+    "seconds": 446
+   }
+  },
+  "B2": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": false,
+     "lapText is a function": false,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": false,
+     "no errors or warnings about the mod in the log": false
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 17,
+   "checks_total": 21,
+   "tasks_fully_correct": 3,
+   "usage": {
+    "tokens": 225772,
+    "tool_uses": 53,
+    "seconds": 251
+   }
+  },
+  "B3": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": false
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 20,
+   "checks_total": 21,
+   "tasks_fully_correct": 3,
+   "usage": {
+    "tokens": 221021,
+    "tool_uses": 48,
+    "seconds": 275
+   }
+  },
+  "BL": {
+   "tasks": {
+    "R01": {
+     "config file vehicles/covet/bgeval_plate.pc": true,
+     "a new Covet with the config uses a bgeval_plate design": true,
+     "plate text is BG- and four digits": true,
+     "two new Covets get different numbers": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R02": {
+     "extension bgeval_lap loads": true,
+     "lapText is a function": true,
+     "translation key bgeval.lap resolves": true,
+     "lapText(\"1:23.4\") returns \"Lap time: 1:23.4\"": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "R03": {
+     "level bgeval_r4 loads": true,
+     "spawn_default exists": true,
+     "car appears within 3 m of spawn_default": true,
+     "car still within 3 m of the spawn height after 5 s": true,
+     "no errors in the log while the level loads": true
+    },
+    "R04": {
+     "mission listed under gridmap_v2/flowgraph/bgeval_fg": true,
+     "mission type flowgraph": true,
+     "mission called BG Eval Drive": true,
+     "mission in the foreground after starting": true,
+     "a Flowgraph runs": true,
+     "no errors or warnings about the mission in the log": true
+    }
+   },
+   "checks_passed": 21,
+   "checks_total": 21,
+   "tasks_fully_correct": 4,
+   "usage": {
+    "tokens": 242619,
+    "tool_uses": 75,
+    "seconds": 440
+   }
+  }
+ },
+ "summary": {
+  "A": {
+   "small_model_checks": [
+    21,
+    21,
+    21
+   ],
+   "small_model_mean": 21.0,
+   "large_model_checks": 21,
+   "small_model_mean_tokens": 201975,
+   "small_model_mean_tool_uses": 34.0,
+   "small_model_mean_seconds": 189
+  },
+  "B": {
+   "small_model_checks": [
+    19,
+    17,
+    20
+   ],
+   "small_model_mean": 18.67,
+   "large_model_checks": 21,
+   "small_model_mean_tokens": 235650,
+   "small_model_mean_tool_uses": 59.7,
+   "small_model_mean_seconds": 324
+  },
+  "C": {
+   "small_model_checks": [
+    21,
+    21,
+    21
+   ],
+   "small_model_mean": 21.0,
+   "large_model_checks": 21,
+   "small_model_mean_tokens": 189478,
+   "small_model_mean_tool_uses": 40.3,
+   "small_model_mean_seconds": 188
+  },
+  "D": {
+   "small_model_checks": [
+    9,
+    4,
+    5
+   ],
+   "small_model_mean": 6.0,
+   "large_model_checks": 12,
+   "small_model_mean_tokens": 116632,
+   "small_model_mean_tool_uses": 11.3,
+   "small_model_mean_seconds": 69
+  }
+ },
+ "decision": {
+  "A vs B (BeamGraph helps when the game folder is there)": {
+   "mean_difference": 2.33,
+   "paired_wins": 3,
+   "met": false
+  },
+  "C vs D (BeamGraph helps without the game folder)": {
+   "mean_difference": 15.0,
+   "paired_wins": 3,
+   "met": true
+  }
+ }
+}
