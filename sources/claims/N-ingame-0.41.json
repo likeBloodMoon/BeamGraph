@@ -318,6 +318,30 @@
    "evidence": "With the translation starter: translate('myhandle.mymod.lapTime') returned 'Lap time: time'; contextTranslate('myhandle.mymod.lapTime', {time = '1:23.4'}) returned 'Lap time: 1:23.4'.",
    "correction": null,
    "install_check": null
+  },
+  {
+   "id": "N-ingame-027",
+   "note": "02 - JBeam & Physics/Occupant Slots & Split-Screen.md",
+   "claim": "Two seats with the same $seatID merge into one occupant slot without a log line, the merged slot takes the later seat's settings, and the car stays stable",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "In-game test, covet on gridmap_v2, game 0.41.0.0, 2026-12-19",
+   "evidence": "Covet default config with a copy of the front-right seat part set to $seatID FL: occupant slots FL, RL, RR (default: FL, FR, RL, RR); FL default permission passenger (default: driver); no warning or error in the log; 0 m moved and under 0.001 m/s after 30 s, like the default car.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "N-ingame-028",
+   "note": "00 - Start Here/Mod Folder Anatomy & VFS.md",
+   "claim": "A material texture given as a bare file name next to the materials file loads in game 0.41 but logs a D3D12 streaming warning; the full VFS path logs nothing",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "In-game test, level ground material, game 0.41.0.0, 2026-12-19",
+   "evidence": "Same test level twice, ground texture 'bgtest_red.color.png' vs '/levels/bgtest_full/bgtest_red.color.png': both imported and drew the ground red. The bare name logged 'D3D12 streaming [processCompletedStreamInRequests]: dds load keeps failing for texture , pinning it at mip 3' in two of two runs; the full path in none.",
+   "correction": null,
+   "install_check": null
   }
  ]
 }

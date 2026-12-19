@@ -354,8 +354,8 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 2 partly right, 7 confirme
 ## Mod Folder Anatomy & VFS
 
 <!-- beamgraph:status:start -->
-> [!warning] Checked: 7 statements, last on 2026-12-12
-> 4 confirmed, 2 corrected after the check, 1 still without a source. Details in **the list at the end**.
+> [!success] Checked: 8 statements, last on 2026-12-19
+> 5 confirmed, 3 corrected after the check. 2 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 See also: **Packing & Shipping a Mod** · **Avoiding Overwrites & Mod Conflicts** · **User Folder, Mods Manager & Troubleshooting**
@@ -426,7 +426,7 @@ my_level_mod.zip                      # typical layout, not exhaustive
 | Unpacked (dev) | `<UserFolder>/mods/unpacked/<mod_name>/vehicles/my_car/` | Quick iteration with `Ctrl + R` (vehicle reload) and `Ctrl + L` (GELUA reload). |
 | Packed (release) | `<UserFolder>/mods/<mod_name>.zip` | Distribution. Ship the cooked `.dds` textures and leave out the source PNGs (the JSON keeps its `.png` references), so players do not have to cook textures locally. |
 
-> Use full VFS paths, as all official doc examples do (for example `/vehicles/my_car/my_car_main_b.color.png` or `/levels/my_map/art/shapes/...`), instead of bare file names without folders. This is best practice.
+> Use full VFS paths, as all official doc examples do (for example `/vehicles/my_car/my_car_main_b.color.png` or `/levels/my_map/art/shapes/...`), instead of bare file names without folders. Official 0.41 materials use a full path 31,337 times and a bare name 96 times. A bare name still loads in game 0.41 when the file sits next to the materials file, but it logs a D3D12 streaming warning ("dds load keeps failing for texture , pinning it at mip 3"); the full path logs nothing.
 
 <!-- beamgraph:sources:start -->
 
@@ -434,16 +434,13 @@ my_level_mod.zip                      # typical layout, not exhaustive
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 partly right, 1 no source found, 4 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 3 partly right, 5 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Partly right**
 
 - ZIP root must be vehicles/ or levels/ directly, never a wrapper folder ([official docs](https://documentation.beamng.com/modding/mod-support/mod_packing/)). **Correction:** Top level must be the game's root folders; the official packing guide lists vehicles, levels, art, assets, lua, scripts, ui, gameplay, settings, trackEditor, vehicleGroups. Lint should not error on ui/ or lua/ only mods. Source: https://documentation.beamng.com/modding/mod-support/mod_packing/
+- v0.38+ explicit full VFS paths required instead of bare filenames (game install: In-game test, level material with a bare vs a full texture path, game 0.41.0.0, 2026-12-19; official content count). Measured: Two copies of a test level whose ground material uses a red texture next to main.materials.json: as 'bgtest_red.color.png' and as '/levels/bgtest_full/bgtest_red.color.png'. Both imported the texture and drew the ground red. The bare name logged 'D3D12 streaming ... dds load keeps failing for texture , pinning it at mip 3' in both of two runs; the full path logged nothing. Official 0.41 materials use a full path 31,337 times and a bare name 96 times, only in old level art.. **Correction:** Bare file names still load in 0.41 when the file sits next to the materials file, but they log a D3D12 streaming warning. Use full VFS paths, as almost all official content does. No version rule from 0.38 was found.
 - Config info file info_<config>.json and 16:9 thumbnail <config>.png ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** Thumbnails can be .jpg (recommended smaller); aspect ratio not documented.
-
-**No source found**
-
-- v0.38+ explicit full VFS paths required instead of bare filenames ([source](https://beamng.com/game/news/patch/beamng-drive-v0-38)). Check in your install: In-game test on 0.40: a material with a bare texture filename vs a full /vehicles/... path, then check beamng.log for warnings or missing textures.
 
 **Confirmed**
 
@@ -451,6 +448,7 @@ Checked claim by claim on 2026-12-12: 2 partly right, 1 no source found, 4 confi
 - Custom path via BeamNG.drive.ini (userFolder = ...); registry no longer used ([official docs](https://beamng.com/game/support/portal/user-files/userfolder/))
 - After major updates caches cleared and mods disabled ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-38) § Game Engine)
 - Unpacked dev mods at <UserFolder>/mods/unpacked/<mod_name>/ ([official docs](https://documentation.beamng.com/modding/mod-support/mod_packing/))
+- A material texture given as a bare file name next to the materials file loads in game 0.41 but logs a D3D12 streaming warning; the full VFS path logs nothing (game install: In-game test, level ground material, game 0.41.0.0, 2026-12-19). Measured: Same test level twice, ground texture 'bgtest_red.color.png' vs '/levels/bgtest_full/bgtest_red.color.png': both imported and drew the ground red. The bare name logged 'D3D12 streaming [processCompletedStreamInRequests]: dds load keeps failing for texture , pinning it at mip 3' in two of two runs; the full path in none.
 
 <!-- beamgraph:sources:end -->
 
@@ -1843,8 +1841,8 @@ Checked claim by claim on 2026-12-19: 2 partly right, 7 confirmed. Anything not 
 ## Occupant Slots & Split-Screen
 
 <!-- beamgraph:status:start -->
-> [!warning] Checked: 15 statements, last on 2026-12-12
-> 10 confirmed, 4 corrected after the check, 1 still without a source. 2 of them measured in a game install. Details in **the list at the end**.
+> [!success] Checked: 16 statements, last on 2026-12-19
+> 11 confirmed, 5 corrected after the check. 4 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 BeamNG.drive v0.40 added the occupant system. It puts physical driver and passenger characters (or test dummies, up to 6 seats per vehicle) into the seats. Local split-screen multiplayer, interior camera alignment, appearance sync with walking mode and occupant mass distribution all depend on it. Modders do not write an `occupantSlots` section: that is an advanced internal section of the default `occupant_generic` part in `vehicles/common/passengers`. Instead, add one `seat_occupant` `slots2` row per seat, plus `"occupantSystem": {"enabled": true, "version": 1}`.
@@ -1898,7 +1896,7 @@ In the seat part's `slots2`, add a `seat_occupant` slot (default part `occupant_
 
 - The vehicle will not drive from the occupant camera (v0.40+): the seat slot is missing driver-seat metadata. Set `"$isDriver": "LHD"` or `"RHD"` in the variables of the parent driver-seat slot; the docs say that without it the vehicle cannot be driven from the occupant camera. The game Lua (0.40.6.0) explains both symptoms: a seat gets the "driver" permission only when `$isDriver` marks it, every other seat gets "passenger", and driving input is blocked while the player sits in a "passenger" seat. When no seat is marked as driver, the game looks for a seat with ID `FL` (or `FR` for right-hand drive) and otherwise picks the nearest free seat, which can be a passenger seat. Copy a vanilla `v0.40.4+` body/interior driver-seat `slots2` entry.
 - The occupant docs list these pitfalls: seat attachment too weak (the seat shakes), the added occupant weight, the vehicle pulling to one side, and occupant nodes fighting the seat triangles.
-- Unconfirmed: a `.pc` config with duplicate driver and passenger seat parts is said to cause spawn instability (**Vehicle Configs (.pc & info.json)**). No docs page or patch note says so. Official configs do this on purpose: measured on game 0.40.6.0, 71 of 1,767 official `.pc` files put the same seat part (for example one vintage or race seat, or `occupant_generic`) in both the driver and the passenger seat slot. What the game Lua does flag is two occupant slots with the same seat ID: the loader logs "Duplicate occupant slot id" and drops the second one. So give every seat a unique `$seatID`.
+- Duplicate seats do not make a car unstable. Reusing one seat part in the driver and passenger slots is normal: measured on game 0.40.6.0, 71 of 1,767 official `.pc` files put the same seat part (for example one vintage or race seat, or `occupant_generic`) in both seat slots. Two seats with the same `$seatID` are a real problem, though. In a test on game 0.41.0.0, a Covet whose front-right seat was set to `$seatID` "FL" stood as still as the default car for 30 s, but it had three occupant slots instead of four, and the FL slot's default permission was passenger instead of driver: the merged slot took the later seat's settings. Nothing was logged; the loader's "Duplicate occupant slot id" error did not fire, because the slots merged before that check. Give every seat its own `$seatID`.
 
 <!-- beamgraph:sources:start -->
 
@@ -1906,21 +1904,18 @@ In the seat part's `slots2`, add a `seat_occupant` slot (default part `occupant_
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 1 no source found, 10 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 3 contradicted, 2 partly right, 11 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Contradicted**
 
 - Mods author an 'occupantSlots' section (and AGENTS: 'mount occupantSlots in body/frame JBeam') ([official docs](https://documentation.beamng.com/modding/vehicle/sections/occupantslots/) § Advanced: occupantSlots). **Correction:** Modders add a slots2 row allowTypes ["seat_occupant"] default "occupant_generic" per seat, plus "occupantSystem":{"enabled":true,"version":1}. Never write occupantSlots.
 - Example slots2 row uses allowTypes ["occupant_seat_FL"], default "occupant_seat_FL" ([official docs](https://documentation.beamng.com/modding/vehicle/sections/occupantslots/) § Example). **Correction:** Use allowTypes ["seat_occupant"] and default part "occupant_generic".
+- Pitfall: duplicate driver and passenger seat parts in .pc cause spawn instability (game install: In-game test, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: A copy of the Covet's default front-right seat part with $seatID set to FL, in the default config, next to the default config. Both cars stood 30 s without moving (0 m, under 0.001 m/s); no warning or error was logged. With the duplicate, the car had three occupant slots instead of four (FL, RL, RR), and the FL slot's default permission was passenger instead of driver. Game Lua (occupantSlots.lua) has a 'Duplicate occupant slot id' error, but it was not logged: the two slots merged before that check.. **Correction:** Duplicate seats do not make a car unstable (game 0.41). Two seats with the same $seatID merge into one occupant slot without a log line; in the test the merged slot took the later seat's settings and its default permission became passenger. Reusing one seat part in driver and passenger slots is normal in official configs.
 
 **Partly right**
 
 - v0.40.4: occupant definitions live in body/frame JBeam, never root main, so pre-0.40 mods stay compatible ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40-4) § Occupants). **Correction:** What moved is the occupantSystem section (vanilla now puts it in frame/body). 'Never main' is not stated. Linter should look for occupantSystem, not occupantSlots.
 - Driver-seat requirement / vehicle refuses to drive without driver metadata ([official docs](https://documentation.beamng.com/modding/vehicle/sections/occupantslots/) § Driver seat). **Correction:** Add $isDriver: "LHD"\|"RHD" on the driver seat slot variables.
-
-**No source found**
-
-- Pitfall: duplicate driver and passenger seat parts in .pc cause spawn instability. **Correction:** Reusing one seat part in driver and passenger slots is normal in official configs. Duplicate $seatID values log 'Duplicate occupant slot id' and drop the second slot. Spawn instability from duplicate seats is unconfirmed.
 
 **Confirmed**
 
@@ -1934,6 +1929,7 @@ Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 1 no sourc
 - Split-screen in v0.40 ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40/) § Split-screen)
 - Mods do not author occupantSlots; vehicles declare occupantSystem (game install: vehicles/common/passengers/occupant_generic.jbeam). Measured: occupantSlots appears in exactly 1 official part (occupant_generic in common.zip); occupantSystem appears in 98 parts.
 - Seat variables for occupants (game install: vehicle JBeam files). Measured: $TriggerHighlightMesh (370 uses), $occupantDragCoef (377), $occupant_camPitch (391), $seatAttachmentStrength (316), $seatID (1,436), $occupant_attachnode* (2,600), $isDriver (136), seat_occupant (765), occupant_generic (231), $occupant_camNodeRef (15).
+- Two seats with the same $seatID merge into one occupant slot without a log line, the merged slot takes the later seat's settings, and the car stays stable (game install: In-game test, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: Covet default config with a copy of the front-right seat part set to $seatID FL: occupant slots FL, RL, RR (default: FL, FR, RL, RR); FL default permission passenger (default: driver); no warning or error in the log; 0 m moved and under 0.001 m/s after 30 s, like the default car.
 
 <!-- beamgraph:sources:end -->
 
@@ -5942,7 +5938,7 @@ See also: **User Folder, Mods Manager & Troubleshooting** (Safe Mode, Clear Cach
 | Vehicle explodes or jitters on spawn | `beamSpring`/`beamDamp` too high for `nodeWeight`, zero-length beams, or `torsionbars` whose lever angle is far from 90° (the docs say stability drops the further it is from 90°). | Test in zero gravity and cycle the physics skeleton debug modes with `Ctrl+B` (one is beam stress). Look for zero-length beams: the docs list no message, but game 0.40.6.0 logs a warning "zero size beam between nodes" (`jbeam.pushToPhysics`) when both nodes sit at the same position, and an error "beam has same node at both ends" (the beam is then disabled) from `lua/vehicle/jbeam/stage2.lua`. Then lower spring/damp or raise `nodeWeight`. |
 | Torsionbar or rail does not detach when the part breaks | `breakGroup` does not break `torsionbars`, `torsionHydros` or `rails` directly. | Add a zero-spring dummy beam (`breakGroupType: 1`) between 2 consecutive nodes of the torsionbar or rail (**Hydros, Torsionbars & Deformation**). |
 | Vehicle spawns in the passenger seat / won't drive (v0.40+) | The driver seat is not marked on its occupant slot. The game Lua (0.40.6.0) gives every unmarked seat "passenger" permission, blocks driving input in it, and seats the player in `FL`/`FR` or the nearest free seat when no seat is marked as driver. | Set `$isDriver` to `"LHD"` or `"RHD"` on the driver's `seat_occupant` slot (**Occupant Slots & Split-Screen**). |
-| Spawn instability with duplicate seats (unconfirmed, not in the docs or patch notes) | Unclear. Reusing one seat part in the driver and passenger slots is normal: 71 official `.pc` files do it (game 0.40.6.0). Two occupant slots with the same seat ID do log "Duplicate occupant slot id". | Give every seat a unique `$seatID`, then test the config with and without the extra seat (**Vehicle Configs (.pc & info.json)**). |
+| A seat slot is missing, or the driver seat acts as a passenger seat | Two seats share one `$seatID`. They merge into one occupant slot without a log line, and the merged slot takes the later seat's settings (tested on game 0.41.0.0). Duplicate seats do not make the car unstable. | Give every seat a unique `$seatID` (**Occupant Slots & Split-Screen**). |
 | GPU VRAM OOM crash on Intel D3D12 (v0.39.3+) | Known issue listed in the v0.39.3 notes: some Intel D3D12 drivers use excessive VRAM. | Temporary workaround, not a fix: switch the renderer to Vulkan or D3D11 in Graphics settings. |
 | Mod doesn't appear in the Vehicle/Level Selector | An extra wrapper folder inside the ZIP (`my_mod/vehicles/...`), or the mod was placed in the deprecated `0.36` folder. | Make sure the game's top-level folders (`vehicles/`, `levels/`, `art/`, `lua/`, `ui/` ...; full list in **Packing & Shipping a Mod**) sit at the ZIP root, and that the zip is installed unextracted in `.../BeamNG/BeamNG.drive/current/mods/` (**Mod Folder Anatomy & VFS**). |
 
@@ -5990,8 +5986,8 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 5 partly right, 4 confirme
 ## Mod Migration Guide (`v0.37` → `v0.40`)
 
 <!-- beamgraph:status:start -->
-> [!warning] Checked: 19 statements, last on 2026-12-12
-> 10 confirmed, 8 corrected after the check, 1 still without a source. 1 of them measured in a game install. Details in **the list at the end**.
+> [!success] Checked: 19 statements, last on 2026-12-12
+> 10 confirmed, 9 corrected after the check. 2 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 Breaking changes and upgrade checklists for repairing older BeamNG mods so they run on v0.40.x.
@@ -6020,7 +6016,7 @@ From the official Pressure Wheels docs (not in the v0.38 release notes):
 
 Unconfirmed (not in the v0.38 notes or any v0.37 to v0.40 notes):
 
-- A deprecation warning for `.dae` and texture references that lack explicit VFS paths. No source for the warning text was found; check your own `beamng.log` before relying on it.
+- No deprecation warning for references without full VFS paths exists in game 0.41: the often-quoted "file dependency ... will be depreciated soon" text is not in the game's Lua or executables. A bare texture name logs a D3D12 streaming warning instead ("dds load keeps failing for texture , pinning it at mip 3"). Use full paths.
 
 What to do:
 
@@ -6070,10 +6066,11 @@ Game 0.41 changed nothing a mod has to follow; see **What Changed for Modders (0
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 1 no source found, 10 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 2 contradicted, 7 partly right, 10 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Contradicted**
 
+- v0.38: deprecation warning 'Warning, file dependency for location will be depreciated soon' for .dae/texture refs lacking explicit VFS paths (game install: Game 0.41.0.0 lua/ and Bin64 binaries; in-game bare-path test, 2026-12-19). Measured: The text 'file dependency' and 'depreciated soon' appears nowhere in the 0.41 game Lua or in the game's executables and DLLs. A material with a bare texture name did not log it in game 0.41. The v0.38 patch notes do not mention it. Whether 0.38 itself logged it cannot be checked here.. **Correction:** Game 0.41 has no such warning. A bare texture name logs a D3D12 streaming warning instead ('dds load keeps failing for texture , pinning it at mip 3').
 - v0.39 Camera Rings: vehicle cameras and freeroam cameras split into two rings switched with Ctrl+C (game install: lua/ge/extensions/core/camera*.lua and cameraModes/ (no ring code); settings/inputmaps/keyboard.json (no ctrl c); core/input/actions/camera.json). Measured: No camera ring logic or Ctrl+C camera action exists in 0.40.6.0; matches absence from v0.39 notes.. **Correction:** There is no camera ring feature switched with Ctrl+C; the documented change is v0.40 renaming dash to driver.
 
 **Partly right**
@@ -6085,10 +6082,6 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 1 no sourc
 - v0.39: vanilla vehicles moved to shared light-bulb parts (slots2 bulb parts) ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-39))
 - Mount occupantSlots inside the body/frame JBeam (not main) with driver-seat slots2 metadata ([official docs](https://documentation.beamng.com/modding/vehicle/sections/occupantslots/)). **Correction:** Distinguish occupantSystem (vehicle-level, body/frame since 0.40.4) from occupantSlots (only inside occupant_generic files). Driver seat is marked with $isDriver. Lint rule checking occupantSlots placement is mis-targeted.
 - v0.40: official vehicles unified parking brake, ESC mode and headlight triggers into shared generic triggers ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40) § Vehicles). **Correction:** Parking brake triggers added to all vehicles in v0.40; generic headlight trigger and ESC trigger were per-vehicle changes, not a global unification.
-
-**No source found**
-
-- v0.38: deprecation warning 'Warning, file dependency for location will be depreciated soon' for .dae/texture refs lacking explicit VFS paths ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-38)). Check in your install: Install check: grep lua/ and a real beamng.log for 'depreciated soon' / 'file dependency'.
 
 **Confirmed**
 
@@ -6741,7 +6734,7 @@ The tasks are in `eval/TASKS-round4.md`. `eval/score_round4.py` loads all four m
 How it was run:
 
 - Four arms: BeamGraph and the game folder; the game folder only; BeamGraph only (with its local index, no game folder); neither (the agent's own knowledge).
-- Three runs per arm with a small model (Haiku), where rounds 1 to 3 suggest there is the most room to gain, and one run per arm with a large model: 16 runs, 3.0 million tokens in all, and 16 game starts to score.
+- Three runs per arm with a small model (Claude Haiku 5.5), where rounds 1 to 3 suggest there is the most room to gain, and one run per arm with a large model (Claude Opus 5.5): 16 runs, 3.0 million tokens in all, and 16 game starts to score.
 - Every arm got the same prompt and the task file. The BeamGraph arms got a copy of the repo as of the v1.9 commit, without `eval/`, so they could not read the tasks, the scorer, this section or the reference solution. Agents were told not to read anything else; nothing enforced it.
 - Tokens, tool calls and time were recorded per run, as in round 3.
 
@@ -7391,10 +7384,10 @@ The 131 rules of `agent-pack/AGENTS.md`, each with a stable ID, its evidence and
 | Evidence | Meaning | Rules |
 | :--- | :--- | ---: |
 | docs | Confirmed by official docs, patch notes or BeamNG staff | 68 |
-| install | Confirmed by reading the files of a real install | 19 |
+| install | Confirmed by reading the files of a real install | 20 |
 | docs+install | Both | 29 |
 | community | Community reports only | 2 |
-| heuristic | No confirmed source; treat it as advice and check the user's install | 3 |
+| heuristic | No confirmed source; treat it as advice and check the user's install | 2 |
 | policy | How to work with BeamGraph, not a claim about the game | 10 |
 
 Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended) or `advice`. A claim counts as evidence when it is confirmed. A correction is a claim the source corrected; it counts when the rule states the corrected form.
@@ -7418,7 +7411,7 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-VFS-001 | Vehicle axes: `-Y` = forward, `+Y` = backward, `+X` = left, `-X` = right, `+Z` = up. Forward is **NOT** `+X`. | must | docs | 2 | 2 confirmed | A-jbeam-structure-024, C-materials-pipeline-059 | **RefNodes & Cameras**, **Blender Setup & Export Rules** |
 | BG-VFS-002 | User folder (v0.37+): Windows `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\`, Linux `~/.local/share/BeamNG/BeamNG.drive/current/`. | must | docs | 4 | 4 confirmed | C-materials-pipeline-076, E-versions-ui-gameplay-003, E-versions-ui-gameplay-004, L-publishing-060 | **Mod Folder Anatomy & VFS**, **Mod Migration Guide (v0.37 to v0.40)**, **User Folder, Mods Manager & Troubleshooting** |
 | BG-VFS-003 | Packed mods MUST place the game's root folders (`vehicles/`, `levels/`, `art/`, `ui/`, `lua/`, `scripts/`, ...) directly at ZIP root, never inside an extra wrapper folder. | must | docs | 7 | 6 confirmed, 1 partly | L-publishing-001, L-publishing-003, L-publishing-006, J-lua-mods-004, K-ui-apps-051, H-levels-019, C-materials-pipeline-079 (correction) | **Packing & Shipping a Mod**, **Lua Extensions & Script Mods**, **Worked Example - Digital Gauge HUD App**, **Level Folder Anatomy & info.json**, **Mod Folder Anatomy & VFS** |
-| BG-VFS-004 | Best practice: write full virtual paths (`/vehicles/<name>/...` or `/levels/<name>/...`). | advice | heuristic | 2 | 1 unverified, 1 advice | C-materials-pipeline-081, E-versions-ui-gameplay-007 | **Mod Folder Anatomy & VFS** |
+| BG-VFS-004 | Best practice: write full virtual paths (`/vehicles/<name>/...` or `/levels/<name>/...`). | advice | heuristic | 2 | 1 partly, 1 advice | C-materials-pipeline-081, E-versions-ui-gameplay-007 | **Mod Folder Anatomy & VFS** |
 
 ## 2. JBeam (`*.jbeam`)
 
@@ -7450,7 +7443,7 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-JBEAM-024 | v0.40 occupants: never write `occupantSlots` (it is internal to `occupant_generic`). | must | docs+install | 3 | 1 confirmed, 1 partly, 1 contradicted | F-install-004, A-jbeam-structure-070 (correction), E-versions-ui-gameplay-020 (correction) | **Occupant Slots & Split-Screen**, **Mod Migration Guide (v0.37 to v0.40)** |
 | BG-JBEAM-025 | Add a `slots2` row per seat with `allowTypes` `["seat_occupant"]` and default `"occupant_generic"`, plus `"occupantSystem": {"enabled": true, "version": 1}`. The docs put `occupantSystem` in the vehicle's main JBeam; vanilla 0.40.6.0 has it in body/frame parts. Either works as long as the part is loaded. | must | docs+install | 6 | 3 confirmed, 2 partly, 1 contradicted | F-install-004, G-install-020, E-versions-ui-gameplay-019, A-jbeam-structure-071 (correction), A-jbeam-structure-074 (correction), E-versions-ui-gameplay-020 (correction) | **Occupant Slots & Split-Screen**, **Mod Migration Guide (v0.37 to v0.40)** |
 | BG-JBEAM-026 | Pass the seat variables (`$seatID`, `$TriggerHighlightMesh`, 7 `$occupant_attachnode*` nodes) and set `$isDriver` (`"LHD"`/`"RHD"`) on the driver seat only. Without it the vehicle cannot be driven from that seat's camera (docs); only the driver's seat occupant controls steering and throttle (v0.40 notes). | must | docs+install | 5 | 2 confirmed, 3 partly | A-jbeam-structure-073, G-install-020, A-jbeam-structure-075 (correction), E-versions-ui-gameplay-021 (correction), E-versions-ui-gameplay-020 (correction) | **Occupant Slots & Split-Screen**, **Console Error & Symptom Index**, **Mod Migration Guide (v0.37 to v0.40)** |
-| BG-JBEAM-027 | Reusing one seat part in the driver and passenger slots of a `.pc` config is normal in official configs. Duplicate `$seatID` values log `Duplicate occupant slot id` and drop the second slot (spawn instability from duplicate seats is unconfirmed). | advice | heuristic | 1 | 1 unverified | A-jbeam-structure-080 | **Occupant Slots & Split-Screen** |
+| BG-JBEAM-027 | Reusing one seat part in the driver and passenger slots of a `.pc` config is normal in official configs. Give every seat its own `$seatID`: two seats with the same ID merge into one occupant slot without a log line, and in game 0.41 the merged slot took the later seat's settings (a driver slot became a passenger slot). Duplicate seats did not make the car unstable. | advice | install | 2 | 1 confirmed, 1 contradicted | N-ingame-027, A-jbeam-structure-080 (correction) | **Occupant Slots & Split-Screen** |
 | BG-JBEAM-028 | `triggers2` supports unique `"mesh"` highlighting, `*.interaction.json` and `actionsEnabled`. | should | docs+install | 4 | 4 confirmed | E-versions-ui-gameplay-034, E-versions-ui-gameplay-038, E-versions-ui-gameplay-039, F-install-017 | **Triggers2 & Interaction Maps** |
 | BG-JBEAM-029 | Couplers: `couplerLock: true` blocks manual detach (L key) but keeps discovery; `couplerWeld: true` blocks reattach and excludes the coupler from discovery. | should | docs+install | 3 | 3 confirmed | A-jbeam-structure-084, A-jbeam-structure-085, G-install-024 | **Couplers & Cargo Storage** |
 | BG-JBEAM-030 | Career freight `cargoStorage` parts should include `"cargo_load_"` in their JBeam part name (this sets the shop purchase category). | should | docs+install | 2 | 1 confirmed, 1 partly | G-install-024, A-jbeam-structure-088 (correction) | **Couplers & Cargo Storage** |

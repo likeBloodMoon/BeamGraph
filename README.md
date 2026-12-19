@@ -24,14 +24,14 @@ BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Ob
 <!-- beamgraph:coverage:start -->
 | What | Count | Share |
 | :--- | ---: | ---: |
-| Rules about the game with a confirmed source | 118 of 121 | 98 % |
-| Rules about the game confirmed in a game install | 48 of 121 | 40 % |
-| Rules that are heuristics (no confirmed source) | 3 of 121 | 2 % |
+| Rules about the game with a confirmed source | 119 of 121 | 98 % |
+| Rules about the game confirmed in a game install | 49 of 121 | 40 % |
+| Rules that are heuristics (no confirmed source) | 2 of 121 | 2 % |
 | Notes checked claim by claim | 81 of 94 | 86 % |
-| Claims confirmed as written | 886 of 1078 | 82 % |
-| Claims corrected after the check (partly right, contradicted, outdated) | 189 of 1078 | 18 % |
-| Claims with no source found | 3 of 1078 | under 1 % |
-| Claims measured in a game install | 160 of 1090 | 15 % |
+| Claims confirmed as written | 888 of 1080 | 82 % |
+| Claims corrected after the check (partly right, contradicted, outdated) | 192 of 1080 | 18 % |
+| Claims with no source found | 0 of 1080 | 0 % |
+| Claims measured in a game install | 165 of 1092 | 15 % |
 <!-- beamgraph:coverage:end -->
 
 `scripts/build_coverage.py` fills in this table from the claims and rules, and CI checks that it is current. Each note opens with how many of its statements were checked and ends with its own list of sources. The full table is in `09 - Sources & Verification/Verification Ledger.md`, and the rules for AI agents, each with an ID and an evidence tag, are in `09 - Sources & Verification/Rule Index.md`.
@@ -42,16 +42,16 @@ This is a beta. The three walkthroughs and every starter file were tested in gam
 
 ## Does it help AI agents?
 
-In the fourth evaluation round (2026-12-19), AI agents did four modding tasks: a license plate design, a translated Lua function, a new level and a Flowgraph mission. Each task rests on something the game files do not make obvious. Every result was loaded in BeamNG.drive 0.41.0.0 and scored on 21 checks from what the game did with it.
+In the fourth evaluation round (2026-12-19), AI agents did four modding tasks: a license plate design, a translated Lua function, a new level and a Flowgraph mission. Each task rests on something the game files do not make obvious. The agents were Claude Haiku 5.5 (the small model, three runs per row) and Claude Opus 5.5 (the large model, one run per row), started fresh with the same prompt. Every result was loaded in BeamNG.drive 0.41.0.0 and scored on 21 checks from what the game did with it.
 
-| Agents had | Small model, 3 runs | Mean | Large model |
+| Agents had | Claude Haiku 5.5, 3 runs | Mean | Claude Opus 5.5, 1 run |
 | :--- | :--- | ---: | ---: |
 | BeamGraph + game folder | 21, 21, 21 | 21.0 | 21 |
 | Game folder only | 19, 17, 20 | 18.7 | 21 |
 | BeamGraph only | 21, 21, 21 | 21.0 | 21 |
 | Nothing | 9, 4, 5 | 6.0 | 12 |
 
-With BeamGraph, the small model was right every time and used 14% fewer tokens than with the game folder alone. The tasks were chosen from BeamGraph's own in-game findings, so they favour it. The first three rounds, on tasks the game folder answers well, showed no difference. Against the rule set before the run, the gain over the game folder alone (2.3 checks) is below the 3-check threshold. Details: `08 - QA & Dogfood Test Report/Agent Evaluation (2026-12-19).md`.
+With BeamGraph, Haiku was right every time and used 14% fewer tokens than with the game folder alone. The tasks were chosen from BeamGraph's own in-game findings, so they favour it. The first three rounds, on tasks the game folder answers well, showed no difference. Against the rule set before the run, the gain over the game folder alone (2.3 checks) is below the 3-check threshold. Details: `08 - QA & Dogfood Test Report/Agent Evaluation (2026-12-19).md`.
 
 ## Ways to use it
 

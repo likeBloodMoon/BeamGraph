@@ -459,8 +459,11 @@
    "id": "BG-JBEAM-027",
    "section": "jbeam",
    "strength": "advice",
-   "text": "Reusing one seat part in the driver and passenger slots of a `.pc` config is normal in official configs. Duplicate `$seatID` values log `Duplicate occupant slot id` and drop the second slot (spawn instability from duplicate seats is unconfirmed).",
+   "text": "Reusing one seat part in the driver and passenger slots of a `.pc` config is normal in official configs. Give every seat its own `$seatID`: two seats with the same ID merge into one occupant slot without a log line, and in game 0.41 the merged slot took the later seat's settings (a driver slot became a passenger slot). Duplicate seats did not make the car unstable.",
    "claims": [
+    "N-ingame-027"
+   ],
+   "corrections": [
     "A-jbeam-structure-080"
    ]
   },

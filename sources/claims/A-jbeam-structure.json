@@ -1310,14 +1310,14 @@
     "AGENTS.md",
     "lint_mod.py"
    ],
-   "status": "unverified",
-   "source_type": "none",
+   "status": "contradicted",
+   "source_type": "install",
    "source_url": null,
-   "source_section": null,
-   "evidence": "Not in occupant docs or 0.40.x patch notes. Docs list other pitfalls: seat attachment stiffness/shake, added weight, pulling to one side, occupant nodes fighting seat triangles.",
-   "correction": "Reusing one seat part in driver and passenger slots is normal in official configs. Duplicate $seatID values log 'Duplicate occupant slot id' and drop the second slot. Spawn instability from duplicate seats is unconfirmed.",
-   "install_check": "In-game test: spawn a config with two seat parts that create occupant slots with the same seatID, and one with two different driver-marked seats; watch the console and vehicle stability for 30 s.",
-   "rechecked_on": "2026-12-14"
+   "source_section": "In-game test, covet on gridmap_v2, game 0.41.0.0, 2026-12-19",
+   "evidence": "A copy of the Covet's default front-right seat part with $seatID set to FL, in the default config, next to the default config. Both cars stood 30 s without moving (0 m, under 0.001 m/s); no warning or error was logged. With the duplicate, the car had three occupant slots instead of four (FL, RL, RR), and the FL slot's default permission was passenger instead of driver. Game Lua (occupantSlots.lua) has a 'Duplicate occupant slot id' error, but it was not logged: the two slots merged before that check.",
+   "correction": "Duplicate seats do not make a car unstable (game 0.41). Two seats with the same $seatID merge into one occupant slot without a log line; in the test the merged slot took the later seat's settings and its default permission became passenger. Reusing one seat part in driver and passenger slots is normal in official configs.",
+   "install_check": null,
+   "rechecked_on": "2026-12-19"
   },
   {
    "id": "A-jbeam-structure-081",

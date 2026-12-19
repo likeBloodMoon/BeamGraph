@@ -5,8 +5,8 @@
  "tasks": "eval/TASKS-round4.md",
  "scorer": "eval/score_round4.py (in game, one game start per run)",
  "models": {
-  "1-3": "Haiku",
-  "L": "large model (Opus)"
+  "1-3": "Claude Haiku 5.5 (claude-haiku-5-5)",
+  "L": "Claude Opus 5.5 (claude-opus-5-5)"
  },
  "arms": {
   "A": "BeamGraph repo and index, plus the game folder",

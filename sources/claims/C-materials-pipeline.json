@@ -1448,14 +1448,14 @@
    "also_in": [
     "AGENTS.md"
    ],
-   "status": "unverified",
-   "source_type": "none",
+   "status": "partly",
+   "source_type": "install",
    "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-38",
-   "source_section": null,
-   "evidence": "v0.38 notes mention asset dedup (.link files) but no explicit-path rule. Full paths are good practice (all doc examples use /vehicles/... paths) but no version rule found.",
-   "correction": null,
-   "install_check": "In-game test on 0.40: a material with a bare texture filename vs a full /vehicles/... path, then check beamng.log for warnings or missing textures.",
-   "rechecked_on": "2026-12-14"
+   "source_section": "In-game test, level material with a bare vs a full texture path, game 0.41.0.0, 2026-12-19; official content count",
+   "evidence": "Two copies of a test level whose ground material uses a red texture next to main.materials.json: as 'bgtest_red.color.png' and as '/levels/bgtest_full/bgtest_red.color.png'. Both imported the texture and drew the ground red. The bare name logged 'D3D12 streaming ... dds load keeps failing for texture , pinning it at mip 3' in both of two runs; the full path logged nothing. Official 0.41 materials use a full path 31,337 times and a bare name 96 times, only in old level art.",
+   "correction": "Bare file names still load in 0.41 when the file sits next to the materials file, but they log a D3D12 streaming warning. Use full VFS paths, as almost all official content does. No version rule from 0.38 was found.",
+   "install_check": null,
+   "rechecked_on": "2026-12-19"
   },
   {
    "id": "C-materials-pipeline-082",

@@ -23,6 +23,12 @@
 - Round 4: four tasks built on in-game findings (plate charsets, translation placeholders, spawn sphere datablock, Flowgraph missions), scored in game by `eval/score_round4.py`. A reference solution scores 21 of 21, and a copy with the traps put back scores 14.
 - Round 4 was run with 16 agents. Every BeamGraph run scored 21 of 21. Small-model runs with the game folder alone averaged 18.7 and with no resources 6.0. The rule set before the run is met for BeamGraph without the game folder and not met with it (a 2.3-check gain against a 3-check threshold). Results in `eval/results-2026-12-19-round4.json`.
 
+### Claims without a source
+- The last three claims with no source were checked in game 0.41 and in the game files, so none is left without one:
+  - Duplicate seats do not make a car unstable. Two seats with the same `$seatID` merge into one occupant slot without a log line, and in the test the driver slot became a passenger slot. Rule BG-JBEAM-027 says so now.
+  - Bare texture file names still load, but they log a D3D12 streaming warning that full paths do not.
+  - The quoted "file dependency ... depreciated soon" warning does not exist in 0.41.
+
 ### Install detection
 - One detector for all scripts (`build_refs.py` used its own, weaker one). It checks every drive letter, Snap and Flatpak Steam folders, the Linux `BeamNG.drive.ini`, a `userFolder` relative to the ini, and the new `BEAMNG_USER` override. The test suite checks it on made-up Windows and Linux layouts.
 

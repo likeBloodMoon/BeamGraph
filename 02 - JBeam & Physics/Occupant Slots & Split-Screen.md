@@ -15,8 +15,8 @@ connects_to:
 # Occupant Slots & Split-Screen
 
 <!-- beamgraph:status:start -->
-> [!warning] Checked: 15 statements, last on 2026-12-12
-> 10 confirmed, 4 corrected after the check, 1 still without a source. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+> [!success] Checked: 16 statements, last on 2026-12-19
+> 11 confirmed, 5 corrected after the check. 4 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
 BeamNG.drive v0.40 added the occupant system. It puts physical driver and passenger characters (or test dummies, up to 6 seats per vehicle) into the seats. Local split-screen multiplayer, interior camera alignment, appearance sync with walking mode and occupant mass distribution all depend on it. Modders do not write an `occupantSlots` section: that is an advanced internal section of the default `occupant_generic` part in `vehicles/common/passengers`. Instead, add one `seat_occupant` `slots2` row per seat, plus `"occupantSystem": {"enabled": true, "version": 1}`.
@@ -70,7 +70,7 @@ In the seat part's `slots2`, add a `seat_occupant` slot (default part `occupant_
 
 - The vehicle will not drive from the occupant camera (v0.40+): the seat slot is missing driver-seat metadata. Set `"$isDriver": "LHD"` or `"RHD"` in the variables of the parent driver-seat slot; the docs say that without it the vehicle cannot be driven from the occupant camera. The game Lua (0.40.6.0) explains both symptoms: a seat gets the "driver" permission only when `$isDriver` marks it, every other seat gets "passenger", and driving input is blocked while the player sits in a "passenger" seat. When no seat is marked as driver, the game looks for a seat with ID `FL` (or `FR` for right-hand drive) and otherwise picks the nearest free seat, which can be a passenger seat. Copy a vanilla `v0.40.4+` body/interior driver-seat `slots2` entry.
 - The occupant docs list these pitfalls: seat attachment too weak (the seat shakes), the added occupant weight, the vehicle pulling to one side, and occupant nodes fighting the seat triangles.
-- Unconfirmed: a `.pc` config with duplicate driver and passenger seat parts is said to cause spawn instability ([[Vehicle Configs (.pc & info.json)]]). No docs page or patch note says so. Official configs do this on purpose: measured on game 0.40.6.0, 71 of 1,767 official `.pc` files put the same seat part (for example one vintage or race seat, or `occupant_generic`) in both the driver and the passenger seat slot. What the game Lua does flag is two occupant slots with the same seat ID: the loader logs "Duplicate occupant slot id" and drops the second one. So give every seat a unique `$seatID`.
+- Duplicate seats do not make a car unstable. Reusing one seat part in the driver and passenger slots is normal: measured on game 0.40.6.0, 71 of 1,767 official `.pc` files put the same seat part (for example one vintage or race seat, or `occupant_generic`) in both seat slots. Two seats with the same `$seatID` are a real problem, though. In a test on game 0.41.0.0, a Covet whose front-right seat was set to `$seatID` "FL" stood as still as the default car for 30 s, but it had three occupant slots instead of four, and the FL slot's default permission was passenger instead of driver: the merged slot took the later seat's settings. Nothing was logged; the loader's "Duplicate occupant slot id" error did not fire, because the slots merged before that check. Give every seat its own `$seatID`.
 
 <!-- beamgraph:sources:start -->
 
@@ -78,21 +78,18 @@ In the seat part's `slots2`, add a `seat_occupant` slot (default part `occupant_
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 1 no source found, 10 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 3 contradicted, 2 partly right, 11 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Contradicted**
 
 - Mods author an 'occupantSlots' section (and AGENTS: 'mount occupantSlots in body/frame JBeam') ([official docs](https://documentation.beamng.com/modding/vehicle/sections/occupantslots/) § Advanced: occupantSlots). **Correction:** Modders add a slots2 row allowTypes ["seat_occupant"] default "occupant_generic" per seat, plus "occupantSystem":{"enabled":true,"version":1}. Never write occupantSlots.
 - Example slots2 row uses allowTypes ["occupant_seat_FL"], default "occupant_seat_FL" ([official docs](https://documentation.beamng.com/modding/vehicle/sections/occupantslots/) § Example). **Correction:** Use allowTypes ["seat_occupant"] and default part "occupant_generic".
+- Pitfall: duplicate driver and passenger seat parts in .pc cause spawn instability (game install: In-game test, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: A copy of the Covet's default front-right seat part with $seatID set to FL, in the default config, next to the default config. Both cars stood 30 s without moving (0 m, under 0.001 m/s); no warning or error was logged. With the duplicate, the car had three occupant slots instead of four (FL, RL, RR), and the FL slot's default permission was passenger instead of driver. Game Lua (occupantSlots.lua) has a 'Duplicate occupant slot id' error, but it was not logged: the two slots merged before that check.. **Correction:** Duplicate seats do not make a car unstable (game 0.41). Two seats with the same $seatID merge into one occupant slot without a log line; in the test the merged slot took the later seat's settings and its default permission became passenger. Reusing one seat part in driver and passenger slots is normal in official configs.
 
 **Partly right**
 
 - v0.40.4: occupant definitions live in body/frame JBeam, never root main, so pre-0.40 mods stay compatible ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40-4) § Occupants). **Correction:** What moved is the occupantSystem section (vanilla now puts it in frame/body). 'Never main' is not stated. Linter should look for occupantSystem, not occupantSlots.
 - Driver-seat requirement / vehicle refuses to drive without driver metadata ([official docs](https://documentation.beamng.com/modding/vehicle/sections/occupantslots/) § Driver seat). **Correction:** Add $isDriver: "LHD"\|"RHD" on the driver seat slot variables.
-
-**No source found**
-
-- Pitfall: duplicate driver and passenger seat parts in .pc cause spawn instability. **Correction:** Reusing one seat part in driver and passenger slots is normal in official configs. Duplicate $seatID values log 'Duplicate occupant slot id' and drop the second slot. Spawn instability from duplicate seats is unconfirmed.
 
 **Confirmed**
 
@@ -106,5 +103,6 @@ Checked claim by claim on 2026-12-12: 2 contradicted, 2 partly right, 1 no sourc
 - Split-screen in v0.40 ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40/) § Split-screen)
 - Mods do not author occupantSlots; vehicles declare occupantSystem (game install: vehicles/common/passengers/occupant_generic.jbeam). Measured: occupantSlots appears in exactly 1 official part (occupant_generic in common.zip); occupantSystem appears in 98 parts.
 - Seat variables for occupants (game install: vehicle JBeam files). Measured: $TriggerHighlightMesh (370 uses), $occupantDragCoef (377), $occupant_camPitch (391), $seatAttachmentStrength (316), $seatID (1,436), $occupant_attachnode* (2,600), $isDriver (136), seat_occupant (765), occupant_generic (231), $occupant_camNodeRef (15).
+- Two seats with the same $seatID merge into one occupant slot without a log line, the merged slot takes the later seat's settings, and the car stays stable (game install: In-game test, covet on gridmap_v2, game 0.41.0.0, 2026-12-19). Measured: Covet default config with a copy of the front-right seat part set to $seatID FL: occupant slots FL, RL, RR (default: FL, FR, RL, RR); FL default permission passenger (default: driver); no warning or error in the log; 0 m moved and under 0.001 m/s after 30 s, like the default car.
 
 <!-- beamgraph:sources:end -->

@@ -19,8 +19,8 @@ connects_to:
 # Mod Folder Anatomy & VFS
 
 <!-- beamgraph:status:start -->
-> [!warning] Checked: 7 statements, last on 2026-12-12
-> 4 confirmed, 2 corrected after the check, 1 still without a source. Details in [[#Sources & verification status|the list at the end]].
+> [!success] Checked: 8 statements, last on 2026-12-19
+> 5 confirmed, 3 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
 See also: [[Packing & Shipping a Mod]] · [[Avoiding Overwrites & Mod Conflicts]] · [[User Folder, Mods Manager & Troubleshooting]]
@@ -91,7 +91,7 @@ my_level_mod.zip                      # typical layout, not exhaustive
 | Unpacked (dev) | `<UserFolder>/mods/unpacked/<mod_name>/vehicles/my_car/` | Quick iteration with `Ctrl + R` (vehicle reload) and `Ctrl + L` (GELUA reload). |
 | Packed (release) | `<UserFolder>/mods/<mod_name>.zip` | Distribution. Ship the cooked `.dds` textures and leave out the source PNGs (the JSON keeps its `.png` references), so players do not have to cook textures locally. |
 
-> Use full VFS paths, as all official doc examples do (for example `/vehicles/my_car/my_car_main_b.color.png` or `/levels/my_map/art/shapes/...`), instead of bare file names without folders. This is best practice.
+> Use full VFS paths, as all official doc examples do (for example `/vehicles/my_car/my_car_main_b.color.png` or `/levels/my_map/art/shapes/...`), instead of bare file names without folders. Official 0.41 materials use a full path 31,337 times and a bare name 96 times. A bare name still loads in game 0.41 when the file sits next to the materials file, but it logs a D3D12 streaming warning ("dds load keeps failing for texture , pinning it at mip 3"); the full path logs nothing.
 
 <!-- beamgraph:sources:start -->
 
@@ -99,16 +99,13 @@ my_level_mod.zip                      # typical layout, not exhaustive
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 partly right, 1 no source found, 4 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 3 partly right, 5 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Partly right**
 
 - ZIP root must be vehicles/ or levels/ directly, never a wrapper folder ([official docs](https://documentation.beamng.com/modding/mod-support/mod_packing/)). **Correction:** Top level must be the game's root folders; the official packing guide lists vehicles, levels, art, assets, lua, scripts, ui, gameplay, settings, trackEditor, vehicleGroups. Lint should not error on ui/ or lua/ only mods. Source: https://documentation.beamng.com/modding/mod-support/mod_packing/
+- v0.38+ explicit full VFS paths required instead of bare filenames (game install: In-game test, level material with a bare vs a full texture path, game 0.41.0.0, 2026-12-19; official content count). Measured: Two copies of a test level whose ground material uses a red texture next to main.materials.json: as 'bgtest_red.color.png' and as '/levels/bgtest_full/bgtest_red.color.png'. Both imported the texture and drew the ground red. The bare name logged 'D3D12 streaming ... dds load keeps failing for texture , pinning it at mip 3' in both of two runs; the full path logged nothing. Official 0.41 materials use a full path 31,337 times and a bare name 96 times, only in old level art.. **Correction:** Bare file names still load in 0.41 when the file sits next to the materials file, but they log a D3D12 streaming warning. Use full VFS paths, as almost all official content does. No version rule from 0.38 was found.
 - Config info file info_<config>.json and 16:9 thumbnail <config>.png ([official docs](https://documentation.beamng.com/modding/vehicle/tutorials/configs/)). **Correction:** Thumbnails can be .jpg (recommended smaller); aspect ratio not documented.
-
-**No source found**
-
-- v0.38+ explicit full VFS paths required instead of bare filenames ([source](https://beamng.com/game/news/patch/beamng-drive-v0-38)). Check in your install: In-game test on 0.40: a material with a bare texture filename vs a full /vehicles/... path, then check beamng.log for warnings or missing textures.
 
 **Confirmed**
 
@@ -116,5 +113,6 @@ Checked claim by claim on 2026-12-12: 2 partly right, 1 no source found, 4 confi
 - Custom path via BeamNG.drive.ini (userFolder = ...); registry no longer used ([official docs](https://beamng.com/game/support/portal/user-files/userfolder/))
 - After major updates caches cleared and mods disabled ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-38) § Game Engine)
 - Unpacked dev mods at <UserFolder>/mods/unpacked/<mod_name>/ ([official docs](https://documentation.beamng.com/modding/mod-support/mod_packing/))
+- A material texture given as a bare file name next to the materials file loads in game 0.41 but logs a D3D12 streaming warning; the full VFS path logs nothing (game install: In-game test, level ground material, game 0.41.0.0, 2026-12-19). Measured: Same test level twice, ground texture 'bgtest_red.color.png' vs '/levels/bgtest_full/bgtest_red.color.png': both imported and drew the ground red. The bare name logged 'D3D12 streaming [processCompletedStreamInRequests]: dds load keeps failing for texture , pinning it at mip 3' in two of two runs; the full path in none.
 
 <!-- beamgraph:sources:end -->

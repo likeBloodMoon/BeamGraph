@@ -18,8 +18,8 @@ connects_to:
 # Mod Migration Guide (`v0.37` → `v0.40`)
 
 <!-- beamgraph:status:start -->
-> [!warning] Checked: 19 statements, last on 2026-12-12
-> 10 confirmed, 8 corrected after the check, 1 still without a source. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+> [!success] Checked: 19 statements, last on 2026-12-12
+> 10 confirmed, 9 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
 Breaking changes and upgrade checklists for repairing older BeamNG mods so they run on v0.40.x.
@@ -48,7 +48,7 @@ From the official Pressure Wheels docs (not in the v0.38 release notes):
 
 Unconfirmed (not in the v0.38 notes or any v0.37 to v0.40 notes):
 
-- A deprecation warning for `.dae` and texture references that lack explicit VFS paths. No source for the warning text was found; check your own `beamng.log` before relying on it.
+- No deprecation warning for references without full VFS paths exists in game 0.41: the often-quoted "file dependency ... will be depreciated soon" text is not in the game's Lua or executables. A bare texture name logs a D3D12 streaming warning instead ("dds load keeps failing for texture , pinning it at mip 3"). Use full paths.
 
 What to do:
 
@@ -98,10 +98,11 @@ Game 0.41 changed nothing a mod has to follow; see [[What Changed for Modders (0
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 1 no source found, 10 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 2 contradicted, 7 partly right, 10 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Contradicted**
 
+- v0.38: deprecation warning 'Warning, file dependency for location will be depreciated soon' for .dae/texture refs lacking explicit VFS paths (game install: Game 0.41.0.0 lua/ and Bin64 binaries; in-game bare-path test, 2026-12-19). Measured: The text 'file dependency' and 'depreciated soon' appears nowhere in the 0.41 game Lua or in the game's executables and DLLs. A material with a bare texture name did not log it in game 0.41. The v0.38 patch notes do not mention it. Whether 0.38 itself logged it cannot be checked here.. **Correction:** Game 0.41 has no such warning. A bare texture name logs a D3D12 streaming warning instead ('dds load keeps failing for texture , pinning it at mip 3').
 - v0.39 Camera Rings: vehicle cameras and freeroam cameras split into two rings switched with Ctrl+C (game install: lua/ge/extensions/core/camera*.lua and cameraModes/ (no ring code); settings/inputmaps/keyboard.json (no ctrl c); core/input/actions/camera.json). Measured: No camera ring logic or Ctrl+C camera action exists in 0.40.6.0; matches absence from v0.39 notes.. **Correction:** There is no camera ring feature switched with Ctrl+C; the documented change is v0.40 renaming dash to driver.
 
 **Partly right**
@@ -113,10 +114,6 @@ Checked claim by claim on 2026-12-12: 1 contradicted, 7 partly right, 1 no sourc
 - v0.39: vanilla vehicles moved to shared light-bulb parts (slots2 bulb parts) ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-39))
 - Mount occupantSlots inside the body/frame JBeam (not main) with driver-seat slots2 metadata ([official docs](https://documentation.beamng.com/modding/vehicle/sections/occupantslots/)). **Correction:** Distinguish occupantSystem (vehicle-level, body/frame since 0.40.4) from occupantSlots (only inside occupant_generic files). Driver seat is marked with $isDriver. Lint rule checking occupantSlots placement is mis-targeted.
 - v0.40: official vehicles unified parking brake, ESC mode and headlight triggers into shared generic triggers ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40) § Vehicles). **Correction:** Parking brake triggers added to all vehicles in v0.40; generic headlight trigger and ESC trigger were per-vehicle changes, not a global unification.
-
-**No source found**
-
-- v0.38: deprecation warning 'Warning, file dependency for location will be depreciated soon' for .dae/texture refs lacking explicit VFS paths ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-38)). Check in your install: Install check: grep lua/ and a real beamng.log for 'depreciated soon' / 'file dependency'.
 
 **Confirmed**
 

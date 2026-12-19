@@ -374,14 +374,14 @@
    "also_in": [
     "AGENTS.md (Explicit VFS Paths v0.38+)"
    ],
-   "status": "unverified",
-   "source_type": "patch-notes",
+   "status": "contradicted",
+   "source_type": "install",
    "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-38",
-   "source_section": null,
-   "evidence": "v0.38 notes (2025-12-10) contain no 'depreca', 'dependency' (except SDL) or path-warning text. Staff asset-management thread (2025-09) only mentions .link files pointing to a central assets/ folder. Warning string not found anywhere.",
-   "correction": null,
-   "install_check": "Install check: grep lua/ and a real beamng.log for 'depreciated soon' / 'file dependency'.",
-   "rechecked_on": "2026-12-14"
+   "source_section": "Game 0.41.0.0 lua/ and Bin64 binaries; in-game bare-path test, 2026-12-19",
+   "evidence": "The text 'file dependency' and 'depreciated soon' appears nowhere in the 0.41 game Lua or in the game's executables and DLLs. A material with a bare texture name did not log it in game 0.41. The v0.38 patch notes do not mention it. Whether 0.38 itself logged it cannot be checked here.",
+   "correction": "Game 0.41 has no such warning. A bare texture name logs a D3D12 streaming warning instead ('dds load keeps failing for texture , pinning it at mip 3').",
+   "install_check": null,
+   "rechecked_on": "2026-12-19"
   },
   {
    "id": "E-versions-ui-gameplay-007",

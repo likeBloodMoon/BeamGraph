@@ -76,7 +76,7 @@ The tasks are in `eval/TASKS-round4.md`. `eval/score_round4.py` loads all four m
 How it was run:
 
 - Four arms: BeamGraph and the game folder; the game folder only; BeamGraph only (with its local index, no game folder); neither (the agent's own knowledge).
-- Three runs per arm with a small model (Haiku), where rounds 1 to 3 suggest there is the most room to gain, and one run per arm with a large model: 16 runs, 3.0 million tokens in all, and 16 game starts to score.
+- Three runs per arm with a small model (Claude Haiku 5.5), where rounds 1 to 3 suggest there is the most room to gain, and one run per arm with a large model (Claude Opus 5.5): 16 runs, 3.0 million tokens in all, and 16 game starts to score.
 - Every arm got the same prompt and the task file. The BeamGraph arms got a copy of the repo as of the v1.9 commit, without `eval/`, so they could not read the tasks, the scorer, this section or the reference solution. Agents were told not to read anything else; nothing enforced it.
 - Tokens, tool calls and time were recorded per run, as in round 3.
 
