@@ -867,6 +867,58 @@ def test_generated_pages() -> None:
     print("[PASS] 12. Generated pages (pipeline SVGs, log lookup note, fault mods present)")
 
 
+def test_game_diff_offline() -> None:
+    """Snapshot and diff on two small made-up indexes; coverage table and update report helpers."""
+    import importlib.util, tempfile
+    spec = importlib.util.spec_from_file_location("game_diff", ROOT / "scripts" / "game_diff.py")
+    gd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gd)
+
+    def make(ref: Path, version: str, parts: dict, configs: list, controllers: list, extra_vehicle: bool):
+        (ref / "vehicles").mkdir(parents=True)
+        (ref / "manifest.json").write_text(json.dumps({"game_version": version, "tool_version": "t"}), encoding="utf-8")
+        doc = {"model": "car", "origin": "vanilla", "default_config": configs[0],
+               "configs": {c: {} for c in configs},
+               "parts": {n: {"slotType": st, "nodes": "4", "beams": "6", "sections": {"nodes": 4, "beams": 6}}
+                         for n, st in parts.items()}}
+        (ref / "vehicles" / "car.json").write_text(json.dumps(doc), encoding="utf-8")
+        if extra_vehicle:
+            (ref / "vehicles" / "truck.json").write_text(json.dumps({"model": "truck", "parts": {}, "configs": {}}), encoding="utf-8")
+        (ref / "controllers.json").write_text(json.dumps(controllers), encoding="utf-8")
+        (ref / "electrics.json").write_text(json.dumps({"names": ["rpm", "wheelspeed"]}), encoding="utf-8")
+        (ref / "levels.json").write_text(json.dumps({"classes": {"TSStatic": 3}, "fields": {"TSStatic": {"shapeName": 3}}}), encoding="utf-8")
+
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        make(td / "old", "1.0", {"car_body": "car_body", "car_hood": "car_hood"}, ["base"], ["a"], False)
+        make(td / "new", "1.1", {"car_body": "car_body", "car_hood": ["car_hood", "car_hood_alt"], "car_wing": "car_wing"},
+             ["base", "sport"], ["a", "b"], True)
+        snap = gd.write_snapshot(td / "old")
+        assert snap.name == "1.0.json.gz" and gd.load(snap)["game_version"] == "1.0"
+        d = gd.diff(gd.load(snap), gd.load(td / "new"))
+        t = d["totals"]
+        assert d["vehicles"]["added"] == ["truck"], d["vehicles"]
+        assert t["parts_added"] == 1 and t["parts_slot_type_changed"] == 1 and t["configs_added"] == 1, t
+        assert d["controllers"]["added"] == ["b"]
+        assert "car_wing" in d["changed_vehicles"]["car"]["slot_types"]["added"]
+        text = gd.render(d)
+        assert "1.0 to 1.1" in text and "truck" in text
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "beamgraph.py"), "diff", str(snap), str(td / "new"), "--json"],
+                           capture_output=True, text=True)
+        assert r.returncode == 0 and json.loads(r.stdout)["new"] == "1.1", r.stderr
+    spec = importlib.util.spec_from_file_location("game_update", ROOT / "scripts" / "game_update.py")
+    gu = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gu)
+    before = {"records": [{"id": "x", "title": "X", "messages": [{"message": "table: 0x1234 took 12 ms"}]}]}
+    after = {"records": [{"id": "x", "title": "X", "messages": [{"message": "table: 0x9999 took 15 ms"}]}]}
+    assert gu.log_message_change(before, after) == []
+    after["records"][0]["messages"].append({"message": "new error"})
+    assert gu.log_message_change(before, after) == ["x (X)"]
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_coverage.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    print("[PASS] 13. Game diff and update routine offline checks (snapshot, diff, CLI, log comparison, coverage table)")
+
+
 if __name__ == "__main__":
     test_vault_pipeline()
     test_dogfood_mod()
@@ -880,4 +932,5 @@ if __name__ == "__main__":
     test_electrics_names()
     test_ingame_harness_offline()
     test_generated_pages()
+    test_game_diff_offline()
     print("\nALL BEAMGRAPH v1.7.0-beta QA TESTS PASSED.")

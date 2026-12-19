@@ -21,19 +21,19 @@
       {"collision": true, "selfCollision": true},
       {"nodeWeight": 1.4},
       {"group": "my_car_hood_group"},
-      ["h1rr", -0.72, -0.95, 0.88],
-      ["h1r",  -0.35, -0.95, 0.90],
-      ["h1l",   0.35, -0.95, 0.90],
-      ["h1ll",  0.72, -0.95, 0.88],
-      ["h2rr", -0.68, -1.95, 0.72],
-      ["h2r",  -0.32, -1.98, 0.74],
-      ["h2l",   0.32, -1.98, 0.74],
-      ["h2ll",  0.68, -1.95, 0.72],
+      ["mycar_h1rr", -0.72, -0.95, 0.88],
+      ["mycar_h1r",  -0.35, -0.95, 0.90],
+      ["mycar_h1l",   0.35, -0.95, 0.90],
+      ["mycar_h1ll",  0.72, -0.95, 0.88],
+      ["mycar_h2rr", -0.68, -1.95, 0.72],
+      ["mycar_h2r",  -0.32, -1.98, 0.74],
+      ["mycar_h2l",   0.32, -1.98, 0.74],
+      ["mycar_h2ll",  0.68, -1.95, 0.72],
       // Rigidifier node (non-colliding)
       {"collision": false, "selfCollision": false},
       {"group": ""},
       {"nodeWeight": 1.2},
-      ["h3", 0.0, -1.45, 0.55]
+      ["mycar_h3", 0.0, -1.45, 0.55]
     ],
     "beams": [
       ["id1:", "id2:"],
@@ -41,14 +41,14 @@
       {"beamSpring": 751000, "beamDamp": 55},
       {"beamDeform": 18000, "beamStrength": "FLT_MAX"},
       // Perimeter & cross bracing
-      ["h1rr", "h1r"], ["h1r", "h1l"], ["h1l", "h1ll"],
-      ["h2rr", "h2r"], ["h2r", "h2l"], ["h2l", "h2ll"],
-      ["h1rr", "h2rr"], ["h1r", "h2r"], ["h1l", "h2l"], ["h1ll", "h2ll"],
-      ["h1rr", "h2r"], ["h1r", "h2rr"], ["h1r", "h2l"], ["h1l", "h2r"], ["h1l", "h2ll"], ["h1ll", "h2l"],
+      ["mycar_h1rr", "mycar_h1r"], ["mycar_h1r", "mycar_h1l"], ["mycar_h1l", "mycar_h1ll"],
+      ["mycar_h2rr", "mycar_h2r"], ["mycar_h2r", "mycar_h2l"], ["mycar_h2l", "mycar_h2ll"],
+      ["mycar_h1rr", "mycar_h2rr"], ["mycar_h1r", "mycar_h2r"], ["mycar_h1l", "mycar_h2l"], ["mycar_h1ll", "mycar_h2ll"],
+      ["mycar_h1rr", "mycar_h2r"], ["mycar_h1r", "mycar_h2rr"], ["mycar_h1r", "mycar_h2l"], ["mycar_h1l", "mycar_h2r"], ["mycar_h1l", "mycar_h2ll"], ["mycar_h1ll", "mycar_h2l"],
       // Rigidifier ties
       {"beamSpring": 451000, "beamDamp": 45, "beamDeform": 9000},
-      ["h3", "h1rr"], ["h3", "h1r"], ["h3", "h1l"], ["h3", "h1ll"],
-      ["h3", "h2rr"], ["h3", "h2r"], ["h3", "h2l"], ["h3", "h2ll"],
+      ["mycar_h3", "mycar_h1rr"], ["mycar_h3", "mycar_h1r"], ["mycar_h3", "mycar_h1l"], ["mycar_h3", "mycar_h1ll"],
+      ["mycar_h3", "mycar_h2rr"], ["mycar_h3", "mycar_h2r"], ["mycar_h3", "mycar_h2l"], ["mycar_h3", "mycar_h2ll"],
       // Always reset scope modifiers at end of section
       {"beamPrecompression": 1, "beamType": "|NORMAL", "beamLongBound": 1.0, "beamShortBound": 1.0},
       {"deformGroup": "", "deformationTriggerRatio": "", "breakGroup": "", "breakGroupType": 0}
@@ -58,12 +58,12 @@
       {"groundModel": "metal"},
       {"group": "my_car_hood_group"},
       {"dragCoef": 8},
-      ["h1rr", "h2rr", "h2r"],
-      ["h1rr", "h2r",  "h1r"],
-      ["h1r",  "h2r",  "h2l"],
-      ["h1r",  "h2l",  "h1l"],
-      ["h1l",  "h2l",  "h2ll"],
-      ["h1l",  "h2ll", "h1ll"],
+      ["mycar_h1rr", "mycar_h2rr", "mycar_h2r"],
+      ["mycar_h1rr", "mycar_h2r",  "mycar_h1r"],
+      ["mycar_h1r",  "mycar_h2r",  "mycar_h2l"],
+      ["mycar_h1r",  "mycar_h2l",  "mycar_h1l"],
+      ["mycar_h1l",  "mycar_h2l",  "mycar_h2ll"],
+      ["mycar_h1l",  "mycar_h2ll", "mycar_h1ll"],
       {"group": ""}
     ]
   }

@@ -75,11 +75,11 @@ Status of the exit test (2026-12-19): not run. It needs two people, and it has n
 
 Goal: the vault stays correct when the game changes.
 
-- ⬜ Game-update routine: on each BeamNG release, re-run `extract` and `verify-rules`, read the patch notes and update claims, then publish a short "what changed for modders" note
-- ⬜ `beamgraph.py diff <old_ref> <new_ref>`: what changed between two game versions (sections, keys, slot types, parts), as counts and names
+- ✅ Game-update routine: `scripts/game_update.py` snapshots the old index, re-extracts, diffs, reruns `verify-rules`, `lint-vanilla`, the walkthroughs in game and the broken-mod log collection, and writes a report with the manual steps left. Run on 0.41.0.0 on 2026-12-19; the result is the note `What Changed for Modders (0.41.0.0)`
+- ✅ `beamgraph.py snapshot` and `beamgraph.py diff <old> <new>`: what changed between two game versions (vehicles, parts, slot types, configs, JBeam sections, controllers, electrics names, level classes and fields), as counts and names. Snapshots stay in `_ref/`. The first real comparison of two versions will be 0.41 to the next release, because 0.40.6.0 was gone from this machine before the tool existed
 - 🟡 Levels, UI apps and Flowgraph brought to the same standard as vehicles (install-checked, with starters): notes, sources, starters and linter checks exist; HUD apps, Vue UI mods, missions, translations and modScript loading checked against the install, and the UI and script starters tested in game; levels and Flowgraph still to check
 - 🟡 Contribution flow: `CONTRIBUTING.md`, issue form for "this claim is wrong", review rule that a claim needs a source or an install check
-- ⬜ Coverage report: share of rules and note sections that have evidence, shown in the README
+- ✅ Coverage report: `scripts/build_coverage.py` writes a table in the README (rules with a confirmed source, notes checked claim by claim, claims by status, claims measured in an install); CI checks that it is current. It counts notes, not note sections, because claims are recorded per note
 
 ## v1.9: release candidate
 

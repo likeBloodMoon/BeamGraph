@@ -14,13 +14,13 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 
 | Status | Meaning | Claims |
 | :--- | :--- | ---: |
-| Confirmed | A primary source states it | 865 |
+| Confirmed | A primary source states it | 869 |
 | Partly right | Right idea, wrong detail; see correction | 169 |
 | Contradicted | The source says otherwise | 19 |
 | Outdated | Was true for an older game version | 1 |
 | No source found | Could not be confirmed online; test against an install | 3 |
 | Advice | A recommendation, not a checkable fact | 12 |
-| **Total** | | **1069** |
+| **Total** | | **1073** |
 
 ## [[Hotkeys & Debug Overlays]]
 
@@ -1075,6 +1075,20 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | LODs named _a400, _a200, _a50 inside the .dae | Confirmed | game install: content/levels/*.zip: node names in 4,855 .dae files | 7,360 node names end in _a<N> (e.g. _a1000, _a400, _a180, _a90). The same files also have start01, detail<N> and nulldetail nodes. |
 | Physics runs at 2000 Hz | Confirmed | no link | Not checked in this task (other agent area). |
 
+## [[What Changed for Modders (0.41.0.0)]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| The 0.41 release notes (2026-12-15) list no change to vehicle or game Lua, shaders, UI modding, file formats, mod loading, the repository or the user folder | Confirmed | [patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-41/) § BeamNG.drive v0.41 patch notes | Read 2026-12-19. Items cover new vehicles (Hirochi Starlander, mobile car crusher), the North Cascades map and missions, a WL-40 mast superstructure, a Washington US plate design, planar reflections off by default, coupler camera modifier limited to towing couplers, and input and console items. None names JBeam, Lua, materials, UI apps, file formats or mod loading. |
+| Planar reflections are disabled by default from 0.41 | Confirmed | [patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-41/) § BeamNG.drive v0.41 patch notes, graphics | Patch note: planar reflections disabled by default. |
+| Game 0.41.0.0 has 127 official vehicle folders (125 in 0.40.6.0) and one more level archive, all read without a parse error, and the rule checks give the same results as on 0.40.6.0 | Confirmed | game install: sources/install-checks/0.40.6.0.json and 0.41.0.0.json; scripts/game_update.py run 2026-12-19 | extract: 127 vehicles from 128 archives, 0 parse errors; verify-rules: 27 of 33 hold, the same kinds fail as on 0.40.6.0; levels: 22 archives against 21. |
+
+## [[Golden Starters Index]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| The vehicle part, materials, vehicle Lua and config starters load in game 0.41.0.0 on the Covet with only slotType and model changed | Confirmed | game install: scripts/test_starters_ingame.py, covet, game 0.41.0.0, 2026-12-19 | Part my_car_hood_std fitted in covet_mod, 805 nodes against 796 (its 9 nodes); electrics myShiftLight and myActiveAero present; materials my_car_main, my_car_lights, my_car_lights_on loaded; config starter loaded with its tire pressure variables. Only log lines: the placeholder mesh my_car_hood not found. Before the node names were prefixed, the part reused 9 Covet node names and the count stayed at 796. |
+
 ## [[Starter - Level Snippets]]
 
 | Claim | Status | Source | What the source says / correction |
@@ -1525,6 +1539,7 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [v0.40.5 release notes](https://beamng.com/game/news/patch/beamng-drive-v0-40-5) | 2026-11-06 | 0.40.5 |
 | [v0.40.6 release notes](https://beamng.com/game/news/patch/beamng-drive-v0-40-6) | 2026-11-19 | 0.40.6 |
 | [BeamNG.drive v0.40 release notes](https://beamng.com/game/news/patch/beamng-drive-v0-40/) | 2026-10-19 | 0.40 |
+| [BeamNG.drive v0.41 patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-41/) | 2026-12-15 | 0.41 |
 | [User Files - userfolder (support portal)](https://beamng.com/game/support/portal/user-files/userfolder/) | 2025-09-18 | — |
 | [0.22 missing textures thread (staff reply Nadeox1)](https://beamng.com/posts/1309668/) | 2021-04-17 | 0.22 |
 | [Forum: DSE Traction System](https://beamng.com/posts/1694896) | 2024-03-09 | — |

@@ -16,11 +16,13 @@ connects_to:
 # Golden Starters Index
 
 <!-- beamgraph:status:start -->
-> [!note] Not checked claim by claim
-> No statement on this page has been checked against a source yet. See [[Verification Ledger]] for what has been.
+> [!success] Checked: 1 statement, last on 2026-12-19
+> 1 confirmed. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
-Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14; the vehicle and level starters have not been tested in game yet.
+Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14. The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 on 2026-12-19 by `scripts/test_starters_ingame.py`, put on the Ibishu Covet with only the slot type and model changed. The license plate starters and the level snippets have not been tested in game yet.
+
+That test found that the part starter's first node names (`h1rr`, `h1r` and so on) were also the Covet's own hood node names, so the starter silently replaced the Covet's nodes instead of adding its own. The names now start with `mycar_`. Give every node in your part a prefix of your own for the same reason; the game does not warn about a duplicate node name.
 
 ## Vehicle starters (in `07 - Golden Starters/`)
 
@@ -43,3 +45,17 @@ Minimal starter files to copy into a new mod. The UI, script and translation sta
 ## Level starters
 
 - [[Starter - Level Snippets]]: line-delimited `items.level.json`, 8-value `MeshRoad`, `map.json` and `*.forest4.json` blocks to copy.
+
+<!-- beamgraph:sources:start -->
+
+---
+
+## Sources & verification status
+
+Checked claim by claim on 2026-12-19: 1 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+
+**Confirmed**
+
+- The vehicle part, materials, vehicle Lua and config starters load in game 0.41.0.0 on the Covet with only slotType and model changed (game install: scripts/test_starters_ingame.py, covet, game 0.41.0.0, 2026-12-19). Measured: Part my_car_hood_std fitted in covet_mod, 805 nodes against 796 (its 9 nodes); electrics myShiftLight and myActiveAero present; materials my_car_main, my_car_lights, my_car_lights_on loaded; config starter loaded with its tire pressure variables. Only log lines: the placeholder mesh my_car_hood not found. Before the node names were prefixed, the part reused 9 Covet node names and the count stayed at 796.
+
+<!-- beamgraph:sources:end -->

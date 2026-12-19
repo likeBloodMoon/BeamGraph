@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased (v1.8 work)
+
+### Keeping up with game updates
+- `beamgraph.py snapshot` saves a summary of the local index in `_ref/snapshots/`, and `beamgraph.py diff OLD NEW` lists what changed between two game versions: vehicles, parts, slot types, configs, JBeam sections, controllers, electrics names, level classes and fields.
+- `scripts/game_update.py` runs the routine after a game release: snapshot, re-extract, diff, rule checks, linter on official vehicles, the walkthroughs in game and the broken-mod log collection, then a report with the steps left to do by hand.
+- New note `What Changed for Modders (0.41.0.0)`, from the 0.41 release notes and the routine's first run. 0.41 changed nothing a mod has to follow.
+
+### Coverage
+- The README's claim table is generated now (`scripts/build_coverage.py`) and checked in CI. It shows rules with a confirmed source, notes checked claim by claim and claims by status.
+
+### Starters
+- The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 (`scripts/test_starters_ingame.py`). The part starter's node names clashed with the Covet's hood nodes and silently replaced them; they now start with `mycar_`.
+
+### Log messages
+- The log collector gives a line that names no mod to the mod named on the line before it, and leaves out Lua table dumps, so reruns give the same result.
+
 ## v1.7.0-beta (2026-12-19): for people
 
 ### Walkthroughs

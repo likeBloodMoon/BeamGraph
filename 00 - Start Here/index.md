@@ -102,6 +102,7 @@ Diagrams of how the files connect: [[Pipeline Diagrams]] shows all five as pictu
 - [[Console Error & Symptom Index]]: a lookup table from symptom to cause to fix.
 - [[Why Is It Broken (Log Messages)]]: the real log lines game 0.41.0.0 writes for 22 common mistakes, each with its fix.
 - [[Mod Migration Guide (v0.37 to v0.40)]]: breaking changes to the user folder, DAE paths, PBR lighting in nits, CEF screens and occupants.
+- [[What Changed for Modders (0.41.0.0)]]: what 0.41 changed for mods (almost nothing), what was checked, and how to check the next version.
 - [[Performance & Optimization Checklist]]: texture VRAM (BC4), `pressureWheels` flags, `Colmesh-1` and `deformGroup` budgets.
 
 ## 07 - Golden starters and templates

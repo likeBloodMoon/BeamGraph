@@ -2188,6 +2188,24 @@ def _is_number(tok: str) -> bool:
         return False
 
 
+def cmd_snapshot(args) -> int:
+    import game_diff
+    ref = Path(args.ref)
+    if not (ref / "manifest.json").exists():
+        print(f"No index in {ref}. Run 'extract' first.")
+        return 1
+    out = game_diff.write_snapshot(ref)
+    print(f"[OK] snapshot -> {out}")
+    return 0
+
+
+def cmd_diff(args) -> int:
+    import game_diff
+    d = game_diff.diff(game_diff.load(args.old), game_diff.load(args.new))
+    print(json.dumps(d, indent=1) if args.json else game_diff.render(d))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="beamgraph", description=__doc__.split("\n\n")[0])
     ap.add_argument("--ref", default=str(DEFAULT_REF), help="index folder (default: <vault>/_ref)")
@@ -2234,6 +2252,13 @@ def main(argv: list[str] | None = None) -> int:
     lv = sub.add_parser("lint-vanilla", help="run lint_mod.py over official vehicles")
     lv.add_argument("--game"), lv.add_argument("--vehicles")
     lv.set_defaults(fn=cmd_lint_vanilla)
+
+    sn = sub.add_parser("snapshot", help="save a small summary of the index in <ref>/snapshots/ for later diffs")
+    sn.set_defaults(fn=cmd_snapshot)
+
+    df = sub.add_parser("diff", help="what changed between two game versions (snapshot files or index folders)")
+    df.add_argument("old"), df.add_argument("new"), df.add_argument("--json", action="store_true")
+    df.set_defaults(fn=cmd_diff)
 
     args = ap.parse_args(_positionals_first(sys.argv[1:] if argv is None else list(argv)))
     return args.fn(args)

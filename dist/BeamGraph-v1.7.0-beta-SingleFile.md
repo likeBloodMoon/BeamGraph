@@ -107,6 +107,7 @@ Diagrams of how the files connect: **Pipeline Diagrams** shows all five as pictu
 - **Console Error & Symptom Index**: a lookup table from symptom to cause to fix.
 - **Why Is It Broken (Log Messages)**: the real log lines game 0.41.0.0 writes for 22 common mistakes, each with its fix.
 - **Mod Migration Guide (v0.37 to v0.40)**: breaking changes to the user folder, DAE paths, PBR lighting in nits, CEF screens and occupants.
+- **What Changed for Modders (0.41.0.0)**: what 0.41 changed for mods (almost nothing), what was checked, and how to check the next version.
 - **Performance & Optimization Checklist**: texture VRAM (BC4), `pressureWheels` flags, `Colmesh-1` and `deformGroup` budgets.
 
 ## 07 - Golden starters and templates
@@ -6036,6 +6037,10 @@ Repair checklist for v0.40:
 2. Replace custom legacy Lua scripts for parking brake, ESC and headlight clicks with standard `triggers2` hooks (**Flowgraph & Missions**).
 3. If your custom license plate textures compensated for darkened output, re-check them under the v0.40.4+ sRGB rendering.
 
+## After 0.40
+
+Game 0.41 changed nothing a mod has to follow; see **What Changed for Modders (0.41.0.0)**.
+
 <!-- beamgraph:sources:start -->
 
 ---
@@ -6138,6 +6143,66 @@ Checked claim by claim on 2026-12-12: 4 partly right, 4 confirmed. Anything not 
 
 ---
 
+## What changed for modders (0.41.0.0)
+
+<!-- beamgraph:status:start -->
+> [!success] Checked: 3 statements, last on 2026-12-19
+> 3 confirmed. 1 of them measured in a game install. Details in **the list at the end**.
+<!-- beamgraph:status:end -->
+
+BeamNG.drive 0.41 came out on 2026-12-15. For a mod that worked on 0.40.6.0, nothing in it requires a change: the release notes list no change to JBeam, Lua, materials, UI apps, file formats, mod loading or the user folder, and reading the installed game found none either. This page lists what was checked and the few things that did change.
+
+## What the release notes say
+
+The [0.41 release notes](https://beamng.com/game/news/patch/beamng-drive-v0-41/) add two vehicles (the Hirochi Starlander and a mobile car crusher trailer), a work-in-progress 4 km by 4 km map called North Cascades with six missions, a mission on Jungle Rock Island, and a telescoping mast superstructure for the Hirochi WL-40. Other items that sit close to modding:
+
+- US-size license plates get a Washington design.
+- Planar reflections are off by default, so players see water without them unless they turn the option back on. Water objects and their reflection fields are in **Water Objects (WaterPlane, WaterBlock & River)**.
+- The coupler camera modifier only applies to real towing couplers.
+
+There are no items about vehicle Lua, game Lua, shaders, UI modding, Flowgraph, file formats, the repository or the user folder.
+
+## What the installed game shows
+
+Measured by reading game 0.41.0.0 and comparing with the counts recorded for 0.40.6.0:
+
+- 127 official vehicle folders instead of 125 (the two new vehicles), all read without a parse error.
+- One more level archive.
+- The rule checks give the same results as on 0.40.6.0: 27 of 33 hold, and the ones that do not hold are the same kinds.
+- Official vehicles dropped most of their placeholder materials for glowMap keys. Collada material slots with no entry in a `materials.json` rose from 137 to about 1,400, nearly all of them glowMap key names. The game generates those materials itself, so this is not a problem in a mod; the linter now treats glowMap keys as defined. See **GlowMaps & Vehicle Lighting**.
+
+## Checked in the game
+
+These were loaded in 0.41.0.0 with **In-Game Test Harness (ingame_test.py)**. None of them depends on something that changed in 0.41, but they are the behaviour a mod meets on this version:
+
+- The three walkthrough mods load as written.
+- A `.pc` file that lists only some slots fills the others with each slot's own JBeam default, not with the default config. See **Vehicle Configs (.pc & info.json)**.
+- A part's controller file is looked up in `vehicles/<model>/lua/controller/` and the game's controller folders, not in the part's subfolder. See **Vehicle Lua (vlua) & Electrics**.
+- The log lines for 22 common mistakes are in **Why Is It Broken (Log Messages)**.
+- The start option `-windowed` crashes 0.41 at startup.
+
+## Checking the next version
+
+`python scripts/game_update.py` repeats these checks for a new release: it re-reads the install, compares vehicles, parts, slot types, configs, controllers, electrics names and level classes with the previous version, reruns the rule checks, the linter on official vehicles, the walkthroughs and the broken-mod log collection, and writes a report with what is left to do by hand. The comparison needs a snapshot of the previous version's index, which the routine keeps in `_ref/snapshots/`. 0.40.6.0 was replaced on this machine before the routine existed, so this page compares recorded counts, not names.
+
+<!-- beamgraph:sources:start -->
+
+---
+
+## Sources & verification status
+
+Checked claim by claim on 2026-12-19: 3 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+
+**Confirmed**
+
+- The 0.41 release notes (2026-12-15) list no change to vehicle or game Lua, shaders, UI modding, file formats, mod loading, the repository or the user folder ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-41/) § BeamNG.drive v0.41 patch notes)
+- Planar reflections are disabled by default from 0.41 ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-41/) § BeamNG.drive v0.41 patch notes, graphics)
+- Game 0.41.0.0 has 127 official vehicle folders (125 in 0.40.6.0) and one more level archive, all read without a parse error, and the rule checks give the same results as on 0.40.6.0 (game install: sources/install-checks/0.40.6.0.json and 0.41.0.0.json; scripts/game_update.py run 2026-12-19). Measured: extract: 127 vehicles from 128 archives, 0 parse errors; verify-rules: 27 of 33 hold, the same kinds fail as on 0.40.6.0; levels: 22 archives against 21.
+
+<!-- beamgraph:sources:end -->
+
+---
+
 ## Why is it broken? (log messages)
 
 <!-- beamgraph:status:start -->
@@ -6216,13 +6281,13 @@ The config did not load; the game spawned something else.
 
 ```
 E|GELua.jsonDecode| unable to decode JSON: /vehicles/covet/bgfault_v07/bgfault_v07.pc
+E|GELua.jsonDecode| JSON decoding error: JSON error (line 1, col 71): '' - Expected end character: '}'
 E|GELua.core_vehicles.vehicles| invalid PC file, ignoring: /vehicles/covet/bgfault_v07/bgfault_v07.pc
 E|GELua.jsonDecode| unable to decode JSON: vehicles/covet/bgfault_v07/bgfault_v07.pc
 E|GELua.| Unable to recognize opt.config "vehicles/covet/bgfault_v07/bgfault_v07.pc" for vehicle "covet"
 W|GELua.core_vehicle_partmgmt.| Unable to read json contents for configData file path: "vehicles/covet/bgfault_v07/bgfault_v07.pc"
 W|GELua.core_vehicle_partmgmt.| Problems reading requested configuration: "vehicles/covet/bgfault_v07/bgfault_v07.pc"
 W|GELua.core_vehicle_partmgmt.main| Supplied config file: "vehicles/covet/bgfault_v07/bgfault_v07.pc" not found. Using default config instead.
-E|GELua.jsonDecode| JSON decoding error: JSON error (line 1, col 71): '' - Expected end character: '}'
 ```
 
 Fix: A `.pc` file is strict JSON: no comments and no trailing commas. Check it with any JSON validator.
@@ -6242,7 +6307,7 @@ E|libbeamng.controller.init:33207| no file 'lua/vehicle/controller/bgfault_noctr
 E|libbeamng.controller.init:33207| no file 'controller/bgfault_noctrl.lua'
 ```
 
-The log has 4 more lines for this mistake (the data of the broken row, or more search paths).
+The log has 26 more lines for this mistake (a dump of the Lua data involved, or more search paths).
 
 Fix: Put the controller in `vehicles/<model>/lua/controller/<name>.lua` and write `<name>` without `.lua` in the part's `controller` row. The log lists every place the game looked.
 
@@ -6253,11 +6318,14 @@ The config loaded and the part was fitted (802 nodes).
 ```
 E|libbeamng.controller.init:33207| Can't load controller 'bgfault_badctrl' at '/controller/bgfault_badctrl.lua', further info below:
 E|libbeamng.controller.init:33207| /vehicles/covet//lua/controller/bgfault_badctrl.lua:4: attempt to index local 'x' (a nil value)
+E|libbeamng.controller.init:33207| (2) Lua global 'initSystems' at file 'lua/vehicle/main.lua:158'
+E|libbeamng.controller.init:33207| (3) Lua function 'init' at file 'lua/vehicle/main.lua:315' (best guess)
+E|libbeamng.controller.init:33207| --------------- << END <<
 E|libbeamng.controller.init:33207| =============== Stack Traceback >> START >>
 E|libbeamng.controller.init:33207| (1) Lua field 'init' at file 'lua/vehicle/controller.lua:528'
 ```
 
-The log has 8 more lines for this mistake (the data of the broken row, or more search paths).
+The log has 22 more lines for this mistake (a dump of the Lua data involved, or more search paths).
 
 Fix: Read the Lua error line: it names the file and line number. Fix the error and reload with `Ctrl+R`.
 
@@ -6269,7 +6337,7 @@ The config loaded and the part was fitted (802 nodes).
 E|libbeamng.jbeam.pushToPhysics:33207| beam has same node at both ends v101l and v101l, beam details are:
 ```
 
-The log has 11 more lines for this mistake (the data of the broken row, or more search paths).
+The log has 22 more lines for this mistake (a dump of the Lua data involved, or more search paths).
 
 Fix: Remove the beam, or point one end at a different node.
 
@@ -6281,7 +6349,7 @@ The config loaded and the part was fitted (802 nodes).
 W|libbeamng.jbeam.pushToPhysics:33207| zero size beam between nodes v111l and v111r, beam details are:
 ```
 
-The log has 11 more lines for this mistake (the data of the broken row, or more search paths).
+The log has 22 more lines for this mistake (a dump of the Lua data involved, or more search paths).
 
 Fix: Move one of the two nodes. A beam needs a length above zero.
 
@@ -6371,11 +6439,13 @@ Fix: A config's `info_<name>.json` is strict JSON. Check it with a JSON validato
 ## Golden Starters Index
 
 <!-- beamgraph:status:start -->
-> [!note] Not checked claim by claim
-> No statement on this page has been checked against a source yet. See **Verification Ledger** for what has been.
+> [!success] Checked: 1 statement, last on 2026-12-19
+> 1 confirmed. 1 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
-Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14; the vehicle and level starters have not been tested in game yet.
+Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14. The vehicle part, materials, vehicle Lua and config starters were loaded in game 0.41.0.0 on 2026-12-19 by `scripts/test_starters_ingame.py`, put on the Ibishu Covet with only the slot type and model changed. The license plate starters and the level snippets have not been tested in game yet.
+
+That test found that the part starter's first node names (`h1rr`, `h1r` and so on) were also the Covet's own hood node names, so the starter silently replaced the Covet's nodes instead of adding its own. The names now start with `mycar_`. Give every node in your part a prefix of your own for the same reason; the game does not warn about a duplicate node name.
 
 ## Vehicle starters (in `07 - Golden Starters/`)
 
@@ -6398,6 +6468,20 @@ Minimal starter files to copy into a new mod. The UI, script and translation sta
 ## Level starters
 
 - **Starter - Level Snippets**: line-delimited `items.level.json`, 8-value `MeshRoad`, `map.json` and `*.forest4.json` blocks to copy.
+
+<!-- beamgraph:sources:start -->
+
+---
+
+## Sources & verification status
+
+Checked claim by claim on 2026-12-19: 1 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+
+**Confirmed**
+
+- The vehicle part, materials, vehicle Lua and config starters load in game 0.41.0.0 on the Covet with only slotType and model changed (game install: scripts/test_starters_ingame.py, covet, game 0.41.0.0, 2026-12-19). Measured: Part my_car_hood_std fitted in covet_mod, 805 nodes against 796 (its 9 nodes); electrics myShiftLight and myActiveAero present; materials my_car_main, my_car_lights, my_car_lights_on loaded; config starter loaded with its tire pressure variables. Only log lines: the placeholder mesh my_car_hood not found. Before the node names were prefixed, the part reused 9 Covet node names and the count stayed at 796.
+
+<!-- beamgraph:sources:end -->
 
 ---
 
@@ -7074,6 +7158,12 @@ In Lua the tool recognises four patterns:
 ## Loading a mod in the game
 
 The index and the linter check files. To see what the game itself does with a mod, load it with `python scripts/ingame_test.py`: see **In-Game Test Harness (ingame_test.py)**.
+
+## After a game update
+
+`python scripts/beamgraph.py snapshot` saves a small summary of the index in `_ref/snapshots/<game version>.json.gz`: vehicle, part, slot type, config, controller, electrics and level class names, with node and beam counts per part. `python scripts/beamgraph.py diff OLD NEW` compares two snapshots or index folders and lists what was added, removed or moved to another slot type. Snapshots stay in `_ref/`, like the rest of the index, because they hold names from game content.
+
+`python scripts/game_update.py` runs the whole routine after a game release: it snapshots the old index, re-extracts, diffs, reruns `verify-rules` and `lint-vanilla`, loads the three walkthrough mods in the game, re-records the log messages of the broken test mods, and writes a report with the remaining manual steps to `_ref/updates/<version>.md`. `--no-ingame` skips the game starts. The result for 0.41 is in **What Changed for Modders (0.41.0.0)**.
 
 ## Linting with the index
 

@@ -88,6 +88,10 @@ Repair checklist for v0.40:
 2. Replace custom legacy Lua scripts for parking brake, ESC and headlight clicks with standard `triggers2` hooks ([[Flowgraph & Missions]]).
 3. If your custom license plate textures compensated for darkened output, re-check them under the v0.40.4+ sRGB rendering.
 
+## After 0.40
+
+Game 0.41 changed nothing a mod has to follow; see [[What Changed for Modders (0.41.0.0)]].
+
 <!-- beamgraph:sources:start -->
 
 ---

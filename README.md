@@ -21,20 +21,24 @@ BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Ob
 
 ## How much is checked
 
-| Status                                                        | Claims |
-| :------------------------------------------------------------ | -----: |
-| Confirmed by a primary source or the install                  |    699 |
-| Partly right (corrected in the notes)                         |    151 |
-| Contradicted (corrected)                                      |     21 |
-| Outdated (corrected)                                          |      1 |
-| Advice (a recommendation, not something that is true or false) |      4 |
-| No source found (each says what would settle it)              |      4 |
+<!-- beamgraph:coverage:start -->
+| What | Count | Share |
+| :--- | ---: | ---: |
+| Rules about the game with a confirmed source | 116 of 119 | 97 % |
+| Rules about the game confirmed in a game install | 46 of 119 | 39 % |
+| Rules that are heuristics (no confirmed source) | 3 of 119 | 3 % |
+| Notes checked claim by claim | 81 of 94 | 86 % |
+| Claims confirmed as written | 869 of 1061 | 82 % |
+| Claims corrected after the check (partly right, contradicted, outdated) | 189 of 1061 | 18 % |
+| Claims with no source found | 3 of 1061 | under 1 % |
+| Claims measured in a game install | 142 of 1073 | 13 % |
+<!-- beamgraph:coverage:end -->
 
-That is 880 claims, checked on 2026-12-12 and 2026-12-14. Each note ends with its own list of sources, and the full table is in `09 - Sources & Verification/Verification Ledger.md`. The rules for AI agents carry IDs and an evidence tag each; see `09 - Sources & Verification/Rule Index.md`.
+`scripts/build_coverage.py` fills in this table from the claims and rules, and CI checks that it is current. Each note opens with how many of its statements were checked and ends with its own list of sources. The full table is in `09 - Sources & Verification/Verification Ledger.md`, and the rules for AI agents, each with an ID and an evidence tag, are in `09 - Sources & Verification/Rule Index.md`.
 
-On game 0.40.6.0 the extractor reads all 125 official vehicle folders without a parse error, including all 373 mesh files. The linter reports 10 error lines and 1,521 warning lines across the official vehicles. The errors are leftovers in the official files, and every kind of warning is explained in `09 - Sources & Verification/Linter Findings on Official Content (game 0.40.6.0).md`. On game 0.41.0.0 (released 2026-12-15) the extractor reads all 127 official vehicle folders without a parse error and `verify-rules` gives the same results; the one modding-relevant change found is that official vehicles dropped most dummy glowMap-key materials, which the linter now handles. Notes measured on 0.40.6.0 say so.
+On game 0.41.0.0 the extractor reads all 127 official vehicle folders without a parse error, and the linter's findings on official vehicles are explained in `09 - Sources & Verification/Linter Findings on Official Content (game 0.40.6.0).md`. After each game release, `scripts/game_update.py` re-reads the install, compares it with the previous version and reruns the in-game checks.
 
-This is a beta. The UI, script and translation starters were tested in game 0.40.6.0. Unless a note says otherwise, the rest has not been tested in game yet. A first evaluation with AI agents showed no gain from BeamGraph on ten small tasks (`08 - QA & Dogfood Test Report/Agent Evaluation (2026-12-14).md`). If you find something wrong, open an issue with the "statement is wrong or outdated" form.
+This is a beta. The three walkthroughs and the UI, script and translation starters were tested in game; unless a note says otherwise, the rest has not been. Two evaluations with AI agents showed no gain from BeamGraph (`08 - QA & Dogfood Test Report/Agent Evaluation (2026-12-19).md`). If you find something wrong, open an issue with the "statement is wrong or outdated" form.
 
 ## Ways to use it
 
@@ -78,6 +82,9 @@ python scripts/beamgraph.py lint-vanilla       # what the linter reports on offi
 python scripts/lint_mod.py path/to/your_mod    # checks add-on parts against their base vehicle
 python scripts/ingame_test.py --mod path/to/your_mod --model covet --config vehicles/covet/my.pc
                                                # loads the mod in the game (throw-away user folder) and reports what loaded
+python scripts/beamgraph.py snapshot           # saves a summary of the index, to compare with the next game version
+python scripts/beamgraph.py diff OLD NEW       # what changed between two snapshots or index folders
+python scripts/game_update.py                  # after a game update: re-extract, diff, rule checks, in-game checks, report
 ```
 
 With the index, the linter also checks a mod's mesh names, powertrain inputs and electrics names against the game, and reports files that would replace game files.

@@ -155,6 +155,12 @@ In Lua the tool recognises four patterns:
 
 The index and the linter check files. To see what the game itself does with a mod, load it with `python scripts/ingame_test.py`: see [[In-Game Test Harness (ingame_test.py)]].
 
+## After a game update
+
+`python scripts/beamgraph.py snapshot` saves a small summary of the index in `_ref/snapshots/<game version>.json.gz`: vehicle, part, slot type, config, controller, electrics and level class names, with node and beam counts per part. `python scripts/beamgraph.py diff OLD NEW` compares two snapshots or index folders and lists what was added, removed or moved to another slot type. Snapshots stay in `_ref/`, like the rest of the index, because they hold names from game content.
+
+`python scripts/game_update.py` runs the whole routine after a game release: it snapshots the old index, re-extracts, diffs, reruns `verify-rules` and `lint-vanilla`, loads the three walkthrough mods in the game, re-records the log messages of the broken test mods, and writes a report with the remaining manual steps to `_ref/updates/<version>.md`. `--no-ingame` skips the game starts. The result for 0.41 is in [[What Changed for Modders (0.41.0.0)]].
+
 ## Linting with the index
 
 `python scripts/lint_mod.py <mod folder or zip>` uses `_ref/` automatically when it exists. Use `--ref <folder>` for another location, or `--no-ref` to ignore it.

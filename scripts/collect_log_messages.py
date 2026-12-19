@@ -30,6 +30,10 @@ BASE_NOISE = re.compile(r"online service provider|NGX init failed|track_builder_
                         r"maximum of \d+ logs|D3D12MA|bgtest|extension is quite slow", re.I)
 
 
+# Lua table dumps that follow some errors ("key = value," lines, braces); their order changes between runs
+DUMP = re.compile(r"^\s*([{}],?|[\w\[\]\"'()* ]+ = .*)$")
+
+
 def clean(msg: str) -> str:
     msg = re.sub(r"[A-Za-z]:[\\/][^ \"']*?bgtest_[^\\/]+[\\/]user[\\/]current[\\/]?", "<user folder>/", msg)
     msg = re.sub(r"[A-Za-z]:[\\/]Users[\\/][^\\/ ]+", "<home>", msg)
@@ -73,6 +77,15 @@ def main() -> int:
             args.append("--keep")
         ingame_test.main(args)
         res = json.loads(out.read_text(encoding="utf-8"))
+    # A line that names no fault but follows one that does, from the same source, belongs to that fault
+    # (for example the "JSON decoding error" line after "unable to decode JSON: .../bgfault_v13.jbeam").
+    prev_ids, prev_src = [], None
+    for l in res.get("log_all", []):
+        ids = re.findall(r"bgfault_(\w\d\d)\b", l["msg"] + l["src"])
+        if not ids and prev_ids and l["src"] == prev_src and l["level"] in "EW":
+            l["msg"] += f"  [bgfault_{prev_ids[0]}]"
+            l["inherited"] = True
+        prev_ids, prev_src = (ids or (prev_ids if l["src"] == prev_src else [])), l["src"]
     lines = [l for l in res.get("log_all", []) if l["level"] in "EW" or "bgtest" in l["src"]]
     seg = segments(res.get("log_all", []))
     spawned = {s.get("config"): s for s in res.get("spawns", []) or []}
@@ -96,14 +109,19 @@ def main() -> int:
                        "nodes": v.get("nodes") if loaded else None}
         else:
             outcome = {}
-        seen, msgs = set(), []
+        seen, msgs, dumped = set(), [], 0
         for l in hits:
+            if DUMP.match(l["msg"]):
+                dumped += 1
+                continue
             key = (l["level"], l["src"], clean(l["msg"]))
             if key in seen or BASE_NOISE.search(l["msg"]):
                 continue
             seen.add(key)
-            msgs.append({"level": l["level"], "source": l["src"], "message": clean(l["msg"])[:600]})
-        records.append({"id": f["id"], "title": f["title"], "messages": msgs[:12], "outcome": outcome})
+            msg = re.sub(r"  \[bgfault_\w\d\d\]$", "", l["msg"]) if l.get("inherited") else l["msg"]
+            msgs.append({"level": l["level"], "source": l["src"], "message": clean(msg)[:600]})
+        records.append({"id": f["id"], "title": f["title"], "messages": msgs[:12], "dump_lines": dumped,
+                        "outcome": outcome})
         print(f"{f['id']}: {len(msgs)} message(s) {outcome}")
     OUT.mkdir(parents=True, exist_ok=True)
     gv = res.get("game_version") or spec.get("game_version")

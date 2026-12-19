@@ -98,12 +98,13 @@ def render(data: dict) -> str:
             if o:
                 out += [o, ""]
             msgs, hidden = shown(r["messages"])
+            hidden += r.get("dump_lines", 0)
             out += ["```"]
             for m in msgs:
                 out.append(f"{m['level']}|{m['source']}| {m['message']}")
             out += ["```", ""]
             if hidden:
-                out += [f"The log has {hidden} more lines for this mistake (the data of the broken row, or more search paths).", ""]
+                out += [f"The log has {hidden} more lines for this mistake (a dump of the Lua data involved, or more search paths).", ""]
         else:
             out += [("No error or warning in the log. " + o).strip(), ""]
         fix = FIX.get(r["id"])

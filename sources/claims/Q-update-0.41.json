@@ -1,0 +1,54 @@
+{
+ "agent": "Q-update-0.41",
+ "fetched_on": "2026-12-19",
+ "game_version": "0.41.0.0",
+ "method": "0.41 release notes read on beamng.com; counts from scripts/game_update.py and the recorded install checks for 0.40.6.0 and 0.41.0.0. No game files copied.",
+ "pages_consulted": [
+  {
+   "url": "https://beamng.com/game/news/patch/beamng-drive-v0-41/",
+   "title": "BeamNG.drive v0.41 patch notes",
+   "page_updated": "2026-12-15",
+   "game_version_shown": "0.41"
+  }
+ ],
+ "missing_topics": [],
+ "notes": "",
+ "claims": [
+  {
+   "id": "Q-041-001",
+   "note": "06 - Repair, Migration & Troubleshooting/What Changed for Modders (0.41.0.0).md",
+   "claim": "The 0.41 release notes (2026-12-15) list no change to vehicle or game Lua, shaders, UI modding, file formats, mod loading, the repository or the user folder",
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-41/",
+   "source_section": "BeamNG.drive v0.41 patch notes",
+   "evidence": "Read 2026-12-19. Items cover new vehicles (Hirochi Starlander, mobile car crusher), the North Cascades map and missions, a WL-40 mast superstructure, a Washington US plate design, planar reflections off by default, coupler camera modifier limited to towing couplers, and input and console items. None names JBeam, Lua, materials, UI apps, file formats or mod loading.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "Q-041-002",
+   "note": "06 - Repair, Migration & Troubleshooting/What Changed for Modders (0.41.0.0).md",
+   "claim": "Planar reflections are disabled by default from 0.41",
+   "status": "confirmed",
+   "source_type": "patch-notes",
+   "source_url": "https://beamng.com/game/news/patch/beamng-drive-v0-41/",
+   "source_section": "BeamNG.drive v0.41 patch notes, graphics",
+   "evidence": "Patch note: planar reflections disabled by default.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "Q-041-003",
+   "note": "06 - Repair, Migration & Troubleshooting/What Changed for Modders (0.41.0.0).md",
+   "claim": "Game 0.41.0.0 has 127 official vehicle folders (125 in 0.40.6.0) and one more level archive, all read without a parse error, and the rule checks give the same results as on 0.40.6.0",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "sources/install-checks/0.40.6.0.json and 0.41.0.0.json; scripts/game_update.py run 2026-12-19",
+   "evidence": "extract: 127 vehicles from 128 archives, 0 parse errors; verify-rules: 27 of 33 hold, the same kinds fail as on 0.40.6.0; levels: 22 archives against 21.",
+   "correction": null,
+   "install_check": null
+  }
+ ]
+}

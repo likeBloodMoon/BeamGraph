@@ -88,13 +88,13 @@ The config did not load; the game spawned something else.
 
 ```
 E|GELua.jsonDecode| unable to decode JSON: /vehicles/covet/bgfault_v07/bgfault_v07.pc
+E|GELua.jsonDecode| JSON decoding error: JSON error (line 1, col 71): '' - Expected end character: '}'
 E|GELua.core_vehicles.vehicles| invalid PC file, ignoring: /vehicles/covet/bgfault_v07/bgfault_v07.pc
 E|GELua.jsonDecode| unable to decode JSON: vehicles/covet/bgfault_v07/bgfault_v07.pc
 E|GELua.| Unable to recognize opt.config "vehicles/covet/bgfault_v07/bgfault_v07.pc" for vehicle "covet"
 W|GELua.core_vehicle_partmgmt.| Unable to read json contents for configData file path: "vehicles/covet/bgfault_v07/bgfault_v07.pc"
 W|GELua.core_vehicle_partmgmt.| Problems reading requested configuration: "vehicles/covet/bgfault_v07/bgfault_v07.pc"
 W|GELua.core_vehicle_partmgmt.main| Supplied config file: "vehicles/covet/bgfault_v07/bgfault_v07.pc" not found. Using default config instead.
-E|GELua.jsonDecode| JSON decoding error: JSON error (line 1, col 71): '' - Expected end character: '}'
 ```
 
 Fix: A `.pc` file is strict JSON: no comments and no trailing commas. Check it with any JSON validator.
@@ -114,7 +114,7 @@ E|libbeamng.controller.init:33207| no file 'lua/vehicle/controller/bgfault_noctr
 E|libbeamng.controller.init:33207| no file 'controller/bgfault_noctrl.lua'
 ```
 
-The log has 4 more lines for this mistake (the data of the broken row, or more search paths).
+The log has 26 more lines for this mistake (a dump of the Lua data involved, or more search paths).
 
 Fix: Put the controller in `vehicles/<model>/lua/controller/<name>.lua` and write `<name>` without `.lua` in the part's `controller` row. The log lists every place the game looked.
 
@@ -125,11 +125,14 @@ The config loaded and the part was fitted (802 nodes).
 ```
 E|libbeamng.controller.init:33207| Can't load controller 'bgfault_badctrl' at '/controller/bgfault_badctrl.lua', further info below:
 E|libbeamng.controller.init:33207| /vehicles/covet//lua/controller/bgfault_badctrl.lua:4: attempt to index local 'x' (a nil value)
+E|libbeamng.controller.init:33207| (2) Lua global 'initSystems' at file 'lua/vehicle/main.lua:158'
+E|libbeamng.controller.init:33207| (3) Lua function 'init' at file 'lua/vehicle/main.lua:315' (best guess)
+E|libbeamng.controller.init:33207| --------------- << END <<
 E|libbeamng.controller.init:33207| =============== Stack Traceback >> START >>
 E|libbeamng.controller.init:33207| (1) Lua field 'init' at file 'lua/vehicle/controller.lua:528'
 ```
 
-The log has 8 more lines for this mistake (the data of the broken row, or more search paths).
+The log has 22 more lines for this mistake (a dump of the Lua data involved, or more search paths).
 
 Fix: Read the Lua error line: it names the file and line number. Fix the error and reload with `Ctrl+R`.
 
@@ -141,7 +144,7 @@ The config loaded and the part was fitted (802 nodes).
 E|libbeamng.jbeam.pushToPhysics:33207| beam has same node at both ends v101l and v101l, beam details are:
 ```
 
-The log has 11 more lines for this mistake (the data of the broken row, or more search paths).
+The log has 22 more lines for this mistake (a dump of the Lua data involved, or more search paths).
 
 Fix: Remove the beam, or point one end at a different node.
 
@@ -153,7 +156,7 @@ The config loaded and the part was fitted (802 nodes).
 W|libbeamng.jbeam.pushToPhysics:33207| zero size beam between nodes v111l and v111r, beam details are:
 ```
 
-The log has 11 more lines for this mistake (the data of the broken row, or more search paths).
+The log has 22 more lines for this mistake (a dump of the Lua data involved, or more search paths).
 
 Fix: Move one of the two nodes. A beam needs a length above zero.
 

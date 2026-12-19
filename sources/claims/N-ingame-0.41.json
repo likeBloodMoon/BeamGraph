@@ -102,6 +102,18 @@
    "claim": "The walkthrough skin (paint_design part with globalSkin myfirst, material covet.skin.myfirst) shows on the Covet in game 0.41.0.0",
    "source_section": "in-game test (scripts/ingame_test.py --screenshot --lua), covet, game 0.41.0.0, 2026-12-19",
    "evidence": "paint_design = covet_skin_myfirst active; scenetree material covet.skin.myfirst found with activeLayers 2 and baseColorMap /vehicles/covet/myfirst_skin/myfirst_skin_b.color.png; screenshot shows the blue and yellow design."
+  },
+  {
+   "id": "N-ingame-009",
+   "note": "07 - Golden Starters/Golden Starters Index.md",
+   "claim": "The vehicle part, materials, vehicle Lua and config starters load in game 0.41.0.0 on the Covet with only slotType and model changed",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "scripts/test_starters_ingame.py, covet, game 0.41.0.0, 2026-12-19",
+   "evidence": "Part my_car_hood_std fitted in covet_mod, 805 nodes against 796 (its 9 nodes); electrics myShiftLight and myActiveAero present; materials my_car_main, my_car_lights, my_car_lights_on loaded; config starter loaded with its tire pressure variables. Only log lines: the placeholder mesh my_car_hood not found. Before the node names were prefixed, the part reused 9 Covet node names and the count stayed at 796.",
+   "correction": null,
+   "install_check": null
   }
  ]
 }

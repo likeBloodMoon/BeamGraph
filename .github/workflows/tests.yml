@@ -33,3 +33,4 @@ jobs:
         run: |
           python scripts/canvas_to_svg.py --check
           python scripts/build_log_lookup.py --check
+          python scripts/build_coverage.py --check
