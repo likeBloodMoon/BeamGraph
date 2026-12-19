@@ -123,7 +123,8 @@ def status_box(claims: list[dict]) -> str:
     kind = "warning" if counts["unverified"] else "success"
     installs = sum(1 for c in claims if c.get("source_type") == "install")
     extra = f" {installs} of them measured in a game install." if installs else ""
-    return "\n".join([S_START, f"> [!{kind}] Checked: {checked} statement{"" if checked == 1 else "s"}, last on {when}",
+    word = "statement" if checked == 1 else "statements"
+    return "\n".join([S_START, f"> [!{kind}] Checked: {checked} {word}, last on {when}",
                        f"> {', '.join(parts)}.{extra} Details in "
                        f"[[#Sources & verification status|the list at the end]].", S_END])
 
