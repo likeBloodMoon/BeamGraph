@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (v1.9 work)
+## v1.9.0-beta (2026-12-19): every starter tested in game
 
 ### Starters
 - The UI, script, translation and license plate starters were loaded in game 0.41.0.0 (`scripts/test_ui_starters_ingame.py`). Every starter has now been loaded on 0.41, and `scripts/test_ingame_all.py` runs all of the tests in one game start.
