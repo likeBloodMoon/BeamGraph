@@ -1,0 +1,17 @@
+{
+"bgfault_v02": {
+    "information": {"authors": "bgfault", "name": "bgfault_v02", "value": 10},
+    "slotType": "covet_mod",
+    "nodes": [
+        ["id", "posX", "posY", "posZ"],
+        {"nodeWeight": 5}, {"collision": false},
+        ["v021l", 0.20, 1.50, 0.55],
+        ["v021r", -0.20, 1.50, 0.55]
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamSpring": 1001000, "beamDamp": 100}, {"beamDeform": 60000, "beamStrength": "FLT_MAX"},
+        ["v021l", "v021r"], ["v021l", "nosuchnode"], ["v021r", "r3r"], ["v021l", "r3l"]
+    ]
+}
+}

@@ -15,6 +15,7 @@ connects_to:
   - "[[User Folder, Mods Manager & Troubleshooting]]"
   - "[[Packing & Shipping a Mod]]"
   - "[[Avoiding Overwrites & Mod Conflicts]]"
+  - "[[Why Is It Broken (Log Messages)]]"
 ---
 
 # Console Error & Symptom Index
@@ -23,6 +24,8 @@ connects_to:
 > [!success] Checked: 10 statements, last on 2026-12-12
 > 4 confirmed, 6 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
+
+To match an exact line from your own `beamng.log`, see [[Why Is It Broken (Log Messages)]]: it lists what game 0.41.0.0 really writes for 22 common mistakes.
 
 Quick lookup from common in-game bugs and console (`~`) errors to their causes and fixes.
 

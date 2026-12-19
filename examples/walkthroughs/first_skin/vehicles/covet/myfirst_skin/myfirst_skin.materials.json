@@ -1,0 +1,33 @@
+{
+ "covet.skin.myfirst": {
+  "name": "covet.skin.myfirst",
+  "mapTo": "covet.skin.myfirst",
+  "class": "Material",
+  "version": 1.5,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "dynamicCubemap": true,
+  "activeLayers": 2,
+  "Stages": [
+   {
+    "baseColorMap": "/vehicles/covet/covet_main_b.color.png",
+    "normalMap": "/vehicles/covet/covet_main_nm.normal.png",
+    "metallicMap": "/vehicles/covet/covet_main_m.data.png",
+    "roughnessMap": "/vehicles/covet/covet_main_r.data.png",
+    "ambientOcclusionMap": "/vehicles/covet/covet_main_ao.data.png",
+    "metallicFactor": 1
+   },
+   {
+    "baseColorMap": "/vehicles/covet/myfirst_skin/myfirst_skin_b.color.png",
+    "diffuseMapUseUV": 1,
+    "opacityMap": "/vehicles/covet/covet_main_c.data.png",
+    "normalMap": "/vehicles/covet/covet_main_nm.normal.png",
+    "ambientOcclusionMap": "/vehicles/covet/covet_main_ao.data.png",
+    "clearCoatFactor": 1,
+    "clearCoatRoughnessFactor": 0.07
+   },
+   {},
+   {}
+  ]
+ }
+}

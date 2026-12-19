@@ -1,0 +1,561 @@
+{
+ "game_version": "0.41.0.0",
+ "game_version_reported": "0.41.0.0.332972",
+ "method": "scripts/collect_log_messages.py: each mod in eval/faults/ loaded in one game start with a fresh user folder; vehicle faults spawned on the Covet one after another on gridmap_v2",
+ "records": [
+  {
+   "id": "v00",
+   "title": "Control: a correct part (should log nothing)",
+   "messages": [],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": true,
+    "nodes": 802
+   }
+  },
+  {
+   "id": "v01",
+   "title": "Missing comma between two rows (JBeam allows it)",
+   "messages": [],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": true,
+    "nodes": 802
+   }
+  },
+  {
+   "id": "v02",
+   "title": "Beam to a node that does not exist",
+   "messages": [
+    {
+     "level": "W",
+     "source": "GELua.jbeam.prepareLinksDestructive",
+     "message": "link target not found: beams/5093 > nodes/nosuchnode id1:nil, id2:nil, partPath: /covet_mod/bgfault_v02 - DATA DISCARDED"
+    }
+   ],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": true,
+    "nodes": 802
+   }
+  },
+  {
+   "id": "v03",
+   "title": "Flexbody names a mesh that no .dae contains",
+   "messages": [
+    {
+     "level": "W",
+     "source": "engine::VehicleResourceContainer::getTSMeshByName",
+     "message": "Mesh 'bgfault_nomesh' not found"
+    },
+    {
+     "level": "E",
+     "source": "GELua.jbeam.pushToPhysics",
+     "message": "unable to create flexmesh: bgfault_nomesh"
+    }
+   ],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": true,
+    "nodes": 802
+   }
+  },
+  {
+   "id": "v04",
+   "title": "Part's slotType is one the vehicle does not offer",
+   "messages": [
+    {
+     "level": "E",
+     "source": "GELua.slotSystem",
+     "message": "Chosen part has wrong slot type. Required is nil provided by part bgfault_v04 is \"covet_nosuchslot\". Resetting to default"
+    }
+   ],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": false,
+    "nodes": 800
+   }
+  },
+  {
+   "id": "v05",
+   "title": "Config names a part that does not exist",
+   "messages": [
+    {
+     "level": "E",
+     "source": "GELua.jbeam.fillSlots",
+     "message": "slot \"covet_mod\" reset to default part \"\" as the wished part \"bgfault_doesnotexist\" was not found"
+    }
+   ],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": false,
+    "nodes": 800
+   }
+  },
+  {
+   "id": "v06",
+   "title": "Part defines a node id the body already has",
+   "messages": [],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": true,
+    "nodes": 801
+   }
+  },
+  {
+   "id": "v07",
+   "title": "Config file is not valid JSON",
+   "messages": [
+    {
+     "level": "E",
+     "source": "GELua.jsonDecode",
+     "message": "unable to decode JSON: /vehicles/covet/bgfault_v07/bgfault_v07.pc"
+    },
+    {
+     "level": "E",
+     "source": "GELua.core_vehicles.vehicles",
+     "message": "invalid PC file, ignoring: /vehicles/covet/bgfault_v07/bgfault_v07.pc"
+    },
+    {
+     "level": "E",
+     "source": "GELua.jsonDecode",
+     "message": "unable to decode JSON: vehicles/covet/bgfault_v07/bgfault_v07.pc"
+    },
+    {
+     "level": "E",
+     "source": "GELua.",
+     "message": "Unable to recognize opt.config \"vehicles/covet/bgfault_v07/bgfault_v07.pc\" for vehicle \"covet\""
+    },
+    {
+     "level": "W",
+     "source": "GELua.core_vehicle_partmgmt.",
+     "message": "Unable to read json contents for configData file path: \"vehicles/covet/bgfault_v07/bgfault_v07.pc\""
+    },
+    {
+     "level": "W",
+     "source": "GELua.core_vehicle_partmgmt.",
+     "message": "Problems reading requested configuration: \"vehicles/covet/bgfault_v07/bgfault_v07.pc\""
+    },
+    {
+     "level": "W",
+     "source": "GELua.core_vehicle_partmgmt.main",
+     "message": "Supplied config file: \"vehicles/covet/bgfault_v07/bgfault_v07.pc\" not found. Using default config instead."
+    },
+    {
+     "level": "E",
+     "source": "GELua.jsonDecode",
+     "message": "JSON decoding error: JSON error (line 1, col 71): '' - Expected end character: '}'"
+    }
+   ],
+   "outcome": {
+    "config_loaded": false,
+    "part_active": false,
+    "nodes": null
+   }
+  },
+  {
+   "id": "v08",
+   "title": "Vehicle controller file that does not exist",
+   "messages": [
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "Can't load controller 'bgfault_noctrl' at '/controller/bgfault_noctrl.lua', further info below:"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "lua/common/luaCore.lua:23: module 'controller/bgfault_noctrl' not found:"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "no field package.preload['controller/bgfault_noctrl']"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "no file '/vehicles/covet//lua/controller/bgfault_noctrl.lua'"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "no file 'lua/common/extensions/controller/bgfault_noctrl.lua'"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "no file 'lua/vehicle/extensions/controller/bgfault_noctrl.lua'"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "no file 'lua/vehicle/controller/bgfault_noctrl.lua'"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "no file 'controller/bgfault_noctrl.lua'"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "no file 'lua/common/controller/bgfault_noctrl.lua'"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "no file 'lua/common/libs/luasocket/controller/bgfault_noctrl.lua'"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "no file 'lua/controller/bgfault_noctrl.lua'"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "controllers = table: 0x…  {vehicleController:table: 0x…, door_R_coupler:table: 0x…, hPattern:table: 0x…, door_L_coupler:table: 0x…, analogOdometer:table: 0x…, tailgateCoupler:table: 0x…, bgfault_noctrl:table: 0x…, hoodCatchCoupler:table: 0x…, hoodLatchCoupler:table: 0x…}"
+    }
+   ],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": true,
+    "nodes": 802
+   }
+  },
+  {
+   "id": "v09",
+   "title": "Vehicle controller that raises a Lua error when it starts",
+   "messages": [
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "Can't load controller 'bgfault_badctrl' at '/controller/bgfault_badctrl.lua', further info below:"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "/vehicles/covet//lua/controller/bgfault_badctrl.lua:4: attempt to index local 'x' (a nil value)"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "controllers = table: 0x…  {vehicleController:table: 0x…, door_R_coupler:table: 0x…, hPattern:table: 0x…, door_L_coupler:table: 0x…, analogOdometer:table: 0x…, tailgateCoupler:table: 0x…, bgfault_badctrl:table: 0x…, hoodCatchCoupler:table: 0x…, hoodLatchCoupler:table: 0x…}"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "(for state) = table: 0x…  {vehicleController:table: 0x…, door_R_coupler:table: 0x…, hPattern:table: 0x…, door_L_coupler:table: 0x…, analogOdometer:table: 0x…, tailgateCoupler:table: 0x…, bgfault_badctrl:table: 0x…, hoodCatchCoupler:table: 0x…, hoodLatchCoupler:table: 0x…}"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "k = string[15]: \"bgfault_badctrl\""
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "c = table: 0x…  {partPath:/covet_mod/bgfault_v09, name:bgfault_badctrl, partName:covet, partOrigin:bgfault_v09, fileName:bgfault_badctrl, cid:8, slotType:main}"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "filePath = string[26]: \"controller/bgfault_badctrl\""
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "errorStr = string[95]: \"/vehicles/covet//lua/controller/bgfault_badctrl.lua:4: attempt to index local 'x' (a nil value)\""
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "=============== Stack Traceback >> START >>"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "(1) Lua field 'init' at file 'lua/vehicle/controller.lua:528'"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "mt = table: 0x…  {__index:function: 0x…, __metatable:false, __call:function: 0x…, __newindex:function: 0x…}"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.controller.init:33207",
+     "message": "jbeamControllers = table: 0x…  {0:table: 0x…, 1:table: 0x…, 2:table: 0x…, 3:table: 0x…, 4:table: 0x…, 5:table: 0x…, 6:table: 0x…, 7:table: 0x…, 8:table: 0x…}"
+    }
+   ],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": true,
+    "nodes": 802
+   }
+  },
+  {
+   "id": "v10",
+   "title": "Beam with the same node at both ends",
+   "messages": [
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beam has same node at both ends v101l and v101l, beam details are:"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "partOrigin = \"bgfault_v10\","
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "partPath = \"/covet_mod/bgfault_v10\","
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "{"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamDamp = 100,"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamDeform = 60000,"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamLimitDamp = 8000,"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamLimitSpring = 201000,"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamLongBound = 1,"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamShortBound = 1,"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamSpring = 1001000,"
+    },
+    {
+     "level": "E",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamStrength = inf,"
+    }
+   ],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": true,
+    "nodes": 802
+   }
+  },
+  {
+   "id": "v11",
+   "title": "Two nodes at the same position joined by a beam (zero length)",
+   "messages": [
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "zero size beam between nodes v111l and v111r, beam details are:"
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "partOrigin = \"bgfault_v11\","
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "partPath = \"/covet_mod/bgfault_v11\","
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "{"
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamDamp = 100,"
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamDeform = 60000,"
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamLimitDamp = 8000,"
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamLimitSpring = 201000,"
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamLongBound = 1,"
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamShortBound = 1,"
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamSpring = 1001000,"
+    },
+    {
+     "level": "W",
+     "source": "libbeamng.jbeam.pushToPhysics:33207",
+     "message": "beamStrength = inf,"
+    }
+   ],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": true,
+    "nodes": 802
+   }
+  },
+  {
+   "id": "v13",
+   "title": "JBeam syntax error (a closing bracket is missing)",
+   "messages": [
+    {
+     "level": "E",
+     "source": "GELua.jsonDecode",
+     "message": "unable to decode JSON: /vehicles/covet/bgfault_v13/bgfault_v13.jbeam"
+    },
+    {
+     "level": "E",
+     "source": "GELua.jsonDecode",
+     "message": "JSON decoding error: JSON error (line 11, col 12): ': [' - Invalid comment"
+    },
+    {
+     "level": "E",
+     "source": "GELua.jbeam.parseFile",
+     "message": "unable to read file: /vehicles/covet/bgfault_v13/bgfault_v13.jbeam"
+    },
+    {
+     "level": "E",
+     "source": "GELua.jbeam.fillSlots",
+     "message": "slot \"covet_mod\" reset to default part \"\" as the wished part \"bgfault_v13\" was not found"
+    }
+   ],
+   "outcome": {
+    "config_loaded": true,
+    "part_active": false,
+    "nodes": 800
+   }
+  },
+  {
+   "id": "g01",
+   "title": "GE Lua extension with a syntax error, loaded by modScript.lua",
+   "messages": [
+    {
+     "level": "E",
+     "source": "GELua.",
+     "message": "Unable to load extension 'bgfault/broken':"
+    },
+    {
+     "level": "E",
+     "source": "GELua.extensions",
+     "message": "extension unavailable: \"bgfault_broken\" at location: \"bgfault/broken\""
+    }
+   ],
+   "outcome": {}
+  },
+  {
+   "id": "g02",
+   "title": "modScript.lua loads an extension that does not exist",
+   "messages": [
+    {
+     "level": "E",
+     "source": "GELua.extensions",
+     "message": "extension unavailable: \"bgfault_missing\" at location: \"bgfault/missing\""
+    }
+   ],
+   "outcome": {}
+  },
+  {
+   "id": "g03",
+   "title": "modScript.lua loads an extension without setExtensionUnloadMode",
+   "messages": [
+    {
+     "level": "W",
+     "source": "GELua.core_modmanager.initDB.modScript",
+     "message": "Please make sure to call setExtensionUnloadMode(\"bgfault_nomode\", \"manual\") to have this extension loaded properly. Script: /scripts/bgfault_g03/modScript.lua"
+    }
+   ],
+   "outcome": {}
+  },
+  {
+   "id": "g04",
+   "title": "GE Lua extension that raises an error when it loads",
+   "messages": [
+    {
+     "level": "E",
+     "source": "GELua.core_modmanager.initDB.modScript",
+     "message": "'[string \"lua/ge/extensions/bgfault/raises.lua\"]:2: bgfault raises on purpose'"
+    }
+   ],
+   "outcome": {}
+  },
+  {
+   "id": "u01",
+   "title": "HUD app whose app.json is not valid JSON",
+   "messages": [],
+   "outcome": {}
+  },
+  {
+   "id": "u02",
+   "title": "Translation file not named *.translation.json",
+   "messages": [],
+   "outcome": {}
+  },
+  {
+   "id": "u03",
+   "title": "Translation file that is not valid JSON",
+   "messages": [],
+   "outcome": {}
+  },
+  {
+   "id": "l01",
+   "title": "Level info.json that is not valid JSON",
+   "messages": [
+    {
+     "level": "E",
+     "source": "GELua.core_levels.",
+     "message": "No entry point for level found: /levels/bgfault_level. Ignoring level."
+    }
+   ],
+   "outcome": {}
+  },
+  {
+   "id": "p01",
+   "title": "Vehicle info.json that is not valid JSON (new config's info file)",
+   "messages": [],
+   "outcome": {}
+  }
+ ]
+}

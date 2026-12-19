@@ -9,9 +9,9 @@ beamng_latest_at_check: "0.41.0"
 
 # BeamGraph: BeamNG.drive modding knowledge graph
 
-BeamGraph (`v1.6.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see [[Verification Ledger]]. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see [[Linter Findings on Official Content (game 0.40.6.0)]]). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
+BeamGraph (`v1.7.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see [[Verification Ledger]]. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see [[Linter Findings on Official Content (game 0.40.6.0)]]). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
 
-Obsidian canvases (diagrams of how the files connect):
+Diagrams of how the files connect: [[Pipeline Diagrams]] shows all five as pictures (also on the website). In Obsidian you can open them as canvases:
 
 - [[Vehicle Pipeline.canvas]]: the whole vehicle chain, from the 3D model through JBeam and the powertrain to materials and Lua.
 - [[Level Pipeline.canvas]]: terrain, roads, `TSStatic`, `Forest` and tire groundmodels.
@@ -28,6 +28,7 @@ Obsidian canvases (diagrams of how the files connect):
 
 - [[New to BeamNG Modding]]: a reading path for people. What a mod is made of and what to learn first.
 - [[Glossary]]: short definitions of the terms used across the notes.
+- [[Walkthrough 1 - First Config]], [[Walkthrough 2 - First Bolt-On Part]] and [[Walkthrough 3 - First Skin]]: three small mods for the Covet, each tested in game 0.41.0.0.
 - [[BeamNG's Own Rules for Modders]]: a summary of the `NOTE_FOR_MODDERS.md` file that ships in the game folder.
 - [[Using BeamGraph with AI Agents]]: setup for Claude Code, Cursor and others (rulebook, local index, MCP server).
 - [[Mod Folder Anatomy & VFS]]: the Virtual File System (VFS) layout, the v0.37+ user folder (`current`) and ZIP packaging rules.
@@ -99,6 +100,7 @@ Obsidian canvases (diagrams of how the files connect):
 ## 06 - Repair, migration and troubleshooting
 
 - [[Console Error & Symptom Index]]: a lookup table from symptom to cause to fix.
+- [[Why Is It Broken (Log Messages)]]: the real log lines game 0.41.0.0 writes for 22 common mistakes, each with its fix.
 - [[Mod Migration Guide (v0.37 to v0.40)]]: breaking changes to the user folder, DAE paths, PBR lighting in nits, CEF screens and occupants.
 - [[Performance & Optimization Checklist]]: texture VRAM (BC4), `pressureWheels` flags, `Colmesh-1` and `deformGroup` budgets.
 

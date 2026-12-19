@@ -13,7 +13,7 @@ connects_to:
 # Agent Evaluation (2026-12-19)
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 1 statements, last on 2026-12-19
+> [!success] Checked: 1 statement, last on 2026-12-19
 > 1 confirmed. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 

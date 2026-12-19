@@ -1,9 +1,9 @@
 ---
-title: BeamGraph v1.6.0-beta — Complete Offline Handbook
+title: BeamGraph v1.7.0-beta — Complete Offline Handbook
 sources_checked: 2026-12-12
 ---
 
-# BeamGraph v1.6.0-beta — Complete BeamNG.drive Modding Handbook
+# BeamGraph v1.7.0-beta — Complete BeamNG.drive Modding Handbook
 
 > Single-file compilation of the entire **BeamGraph** Obsidian Vault for phone reading and AI coding context.
 
@@ -14,9 +14,9 @@ sources_checked: 2026-12-12
 
 ## BeamGraph: BeamNG.drive modding knowledge graph
 
-BeamGraph (`v1.6.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see **Verification Ledger**. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see **Linter Findings on Official Content (game 0.40.6.0)**). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
+BeamGraph (`v1.7.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see **Verification Ledger**. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see **Linter Findings on Official Content (game 0.40.6.0)**). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
 
-Obsidian canvases (diagrams of how the files connect):
+Diagrams of how the files connect: **Pipeline Diagrams** shows all five as pictures (also on the website). In Obsidian you can open them as canvases:
 
 - **Vehicle Pipeline.canvas**: the whole vehicle chain, from the 3D model through JBeam and the powertrain to materials and Lua.
 - **Level Pipeline.canvas**: terrain, roads, `TSStatic`, `Forest` and tire groundmodels.
@@ -33,6 +33,7 @@ Obsidian canvases (diagrams of how the files connect):
 
 - **New to BeamNG Modding**: a reading path for people. What a mod is made of and what to learn first.
 - **Glossary**: short definitions of the terms used across the notes.
+- **Walkthrough 1 - First Config**, **Walkthrough 2 - First Bolt-On Part** and **Walkthrough 3 - First Skin**: three small mods for the Covet, each tested in game 0.41.0.0.
 - **BeamNG's Own Rules for Modders**: a summary of the `NOTE_FOR_MODDERS.md` file that ships in the game folder.
 - **Using BeamGraph with AI Agents**: setup for Claude Code, Cursor and others (rulebook, local index, MCP server).
 - **Mod Folder Anatomy & VFS**: the Virtual File System (VFS) layout, the v0.37+ user folder (`current`) and ZIP packaging rules.
@@ -104,6 +105,7 @@ Obsidian canvases (diagrams of how the files connect):
 ## 06 - Repair, migration and troubleshooting
 
 - **Console Error & Symptom Index**: a lookup table from symptom to cause to fix.
+- **Why Is It Broken (Log Messages)**: the real log lines game 0.41.0.0 writes for 22 common mistakes, each with its fix.
 - **Mod Migration Guide (v0.37 to v0.40)**: breaking changes to the user folder, DAE paths, PBR lighting in nits, CEF screens and occupants.
 - **Performance & Optimization Checklist**: texture VRAM (BC4), `pressureWheels` flags, `Colmesh-1` and `deformGroup` budgets.
 
@@ -492,6 +494,8 @@ More in **Hotkeys & Debug Overlays**.
 
 ## An order to learn in
 
+Three walkthroughs, each tested in the game, take you through the first steps: **Walkthrough 1 - First Config**, **Walkthrough 2 - First Bolt-On Part** and **Walkthrough 3 - First Skin**.
+
 1. Change an existing car's configuration and save it as a new `.pc`. Nothing can break. See **Vehicle Configs (.pc & info.json)**.
 2. Read the JBeam of a simple official part alongside **JBeam Anatomy & Slots**. To see what a real car contains without unpacking it by hand, use the tool in **Local Vehicle Data (beamgraph CLI)**.
 3. Make a small bolt-on part for an existing slot.
@@ -504,6 +508,50 @@ When something goes wrong, start with **Console Error & Symptom Index**.
 ## How far to trust these notes
 
 Each note ends with a list of its checked claims and their sources. Statements outside that list have not been checked yet. Step-by-step tutorials tested in the game are planned but not written; for now, use the official tutorials at documentation.beamng.com.
+
+---
+
+## Pipeline Diagrams
+
+Five pictures of how a mod's files connect. Each box is a note; click through to it from the list under each picture. The pictures are drawn from the Obsidian canvases in `99 - Templates & Canvases/` by `scripts/canvas_to_svg.py`, so they show the same boxes and arrows. In Obsidian you can open the canvas itself and move things around.
+
+An arrow's label names what passes from one file to the next: for example, the Blender object name that a JBeam `flexbodies` row binds to, or the `electrics` value that lights a glow map.
+
+## Vehicle
+
+From the 3D model through JBeam and the powertrain to materials and Lua.
+
+!**Vehicle Pipeline.svg**
+
+Notes: **Blender Setup & Export Rules**, **blender5-collada Workflow**, **JBeam Anatomy & Slots**, **Flexbodies & Props Binding**, **Powertrain Architecture**, **main.materials.json (PBR 1.5)**, **Vehicle Lua (vlua) & Electrics**. Canvas: **Vehicle Pipeline.canvas**.
+
+## Level
+
+Terrain, roads, static meshes, forests and the tire groundmodels.
+
+!**Level Pipeline.svg**
+
+Notes: **Terrain & Heightmap Import**, **DecalRoad vs MeshRoad**, **TSStatic & Forest System**, **Terrain Materials & Groundmodels**. Canvas: **Level Pipeline.canvas**.
+
+## Lights and electrics
+
+How a value in `electrics.values` drives glow maps and bulbs.
+
+!**Lighting & Electrics Flow.svg**
+
+Notes: **Vehicle Lua (vlua) & Electrics**, **GlowMaps & Vehicle Lighting**. Canvas: **Lighting & Electrics Flow.canvas**.
+
+## Seats, triggers and cargo
+
+!**Occupants, Triggers & Cargo Flow.svg**
+
+Notes: **Occupant Slots & Split-Screen**, **Triggers2 & Interaction Maps**, **Couplers & Cargo Storage**. Canvas: **Occupants, Triggers & Cargo Flow.canvas**.
+
+## Powertrain, sound and driving aids
+
+!**Powertrain, Audio & DSE Flow.svg**
+
+Notes: **Powertrain Architecture**, **Forced Induction, Rotators & DSE**, **Engine & Exhaust Audio (soundConfig)**, **Pressure Wheels & Hubs**. Canvas: **Powertrain, Audio & DSE Flow.canvas**.
 
 ---
 
@@ -572,6 +620,297 @@ The linter also checks the parts of a mod that are not vehicles: zip layout, HUD
 - The rules were checked against documentation on 2026-12-12; see **Verification Ledger** for what is confirmed and what is not. Checks against real installs are in progress (**Install Cross-Check List**).
 - The linter is static. It cannot tell you how the mod drives.
 - Node and beam counts exclude the wheel geometry the game generates at spawn.
+
+---
+
+## Walkthrough 1: first config
+
+<!-- beamgraph:status:start -->
+> [!success] Checked: 1 statement, last on 2026-12-19
+> 1 confirmed. 1 of them measured in a game install. Details in **the list at the end**.
+<!-- beamgraph:status:end -->
+
+A config is a saved choice of parts and tuning values for a car that already exists. You change no car files, so nothing can break. In this walkthrough you make the Ibishu Covet's default config with 30 psi in all four tires and give it its own name in the vehicle selector.
+
+The finished mod is in `examples/walkthroughs/first_config/`. It was loaded in BeamNG.drive 0.41.0.0 on 2026-12-19: the config appears, spawns with 796 nodes and 1016.21 kg, and the front and rear tire pressure variables read 30.
+
+## What you make
+
+```
+first_config/
+  vehicles/covet/
+    myfirst_config.pc
+    info_myfirst_config.json
+```
+
+The folder `vehicles/covet/` is the Covet's own folder. Files you put there are added to the car; they do not replace the game's files as long as their names are new. See **Mod Folder Anatomy & VFS** for where a mod folder goes.
+
+## Step 1: start from the full default config
+
+Open the game's default Covet config and copy it. The easiest way is in the game: spawn the Covet, open the parts selector with `Ctrl+W`, and save the config under a new name. You can also run `python scripts/beamgraph.py query covet config` if you have built the local index.
+
+Copy every slot. A `.pc` file that lists only some slots does not fall back to the default config: each slot it leaves out takes that slot's own default from the JBeam files, which is often a different part. A Covet config with an empty parts list differed from the default in 17 slots when this was tested.
+
+## Step 2: change the values
+
+A `.pc` file is JSON with three main keys:
+
+```json
+{
+  "format": 2,
+  "model": "covet",
+  "parts": { "covet_body": "covet_body", "...": "..." },
+  "vars": { "$tirepressure_F": 30, "$tirepressure_R": 30 }
+}
+```
+
+`parts` maps each slot to the part fitted in it. `vars` holds the tuning values, the same ones you see as sliders in the Tuning menu. Tire pressures are in psi. Keep every other variable that the default config has, such as `$headlightPitchComp` on the Covet.
+
+## Step 3: give it a name
+
+`info_myfirst_config.json` sits next to the `.pc` and has the same name after `info_`. The vehicle selector shows its `Configuration` text:
+
+```json
+{
+  "Configuration": "My First Config",
+  "Description": "The DXi with 30 psi in all four tires.",
+  "Value": 4500
+}
+```
+
+## Step 4: test it
+
+Put the `first_config` folder in `mods/unpacked/` in your user folder, start the game and find "My First Config" under the Covet. Or let BeamGraph start the game for you and report what it loaded:
+
+```
+python scripts/ingame_test.py --mod examples/walkthroughs/first_config --model covet --config vehicles/covet/myfirst_config.pc
+```
+
+The report lists the parts the game chose and the variables it used. If a slot holds a part you did not expect, check that your `parts` list has every slot of the default config.
+
+## Next
+
+**Walkthrough 2 - First Bolt-On Part** adds a part of your own to the same car. The format of `.pc` and `info` files in full is in **Vehicle Configs (.pc & info.json)**.
+
+<!-- beamgraph:sources:start -->
+
+---
+
+## Sources & verification status
+
+Checked claim by claim on 2026-12-19: 1 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+
+**Confirmed**
+
+- The walkthrough config myfirst_config (full DXi_M parts, 30 psi front and rear) loads in game 0.41.0.0 (game install: in-game test (scripts/ingame_test.py --spawn), covet, game 0.41.0.0, 2026-12-19). Measured: Config loaded: 796 nodes, 1016.21 kg, $tirepressure_F and $tirepressure_R read 30.
+
+<!-- beamgraph:sources:end -->
+
+---
+
+## Walkthrough 2: first bolt-on part
+
+<!-- beamgraph:status:start -->
+> [!success] Checked: 1 statement, last on 2026-12-19
+> 1 confirmed. 1 of them measured in a game install. Details in **the list at the end**.
+<!-- beamgraph:status:end -->
+
+A part is a piece of JBeam that fits into a slot the car already offers. Here you make a 20 kg weight for the Covet's trunk: two nodes of 10 kg each, held to the body by beams. It has no mesh, so you will not see it, but the car gets heavier and the game lists it in the parts selector.
+
+The finished mod is in `examples/walkthroughs/first_part/`. It was loaded in BeamNG.drive 0.41.0.0 on 2026-12-19. With the part fitted the Covet had 798 nodes and 4817 beams and weighed 1036.21 kg, 20.0 kg more than the same config without it, and the log had no lines about the part.
+
+## What you make
+
+```
+first_part/
+  vehicles/covet/
+    myfirst/myfirst_covet_mod.jbeam
+    myfirst_weight.pc
+    info_myfirst_weight.json
+```
+
+## Step 1: find a free slot
+
+Each car offers slots, and each slot accepts parts with a matching `slotType`. The Covet has a slot called `covet_mod` that is empty in its default config and is meant for add-ons. To list a car's slots, open the parts selector with `Ctrl+W`, or run `python scripts/beamgraph.py query covet slots` with the local index.
+
+## Step 2: write the part
+
+```json
+{
+"myfirst_covet_mod": {
+    "information": { "authors": "myfirst", "name": "Trunk Weight (20 kg)", "value": 50 },
+    "slotType": "covet_mod",
+    "nodes": [
+        ["id", "posX", "posY", "posZ"],
+        {"nodeMaterial": "|NM_METAL"},
+        {"collision": false, "selfCollision": false},
+        {"nodeWeight": 10},
+        ["myfirst1l",  0.20, 1.50, 0.55],
+        ["myfirst1r", -0.20, 1.50, 0.55]
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamSpring": 1001000, "beamDamp": 100},
+        {"beamDeform": 60000, "beamStrength": "FLT_MAX"},
+        ["myfirst1l", "myfirst1r"],
+        ["myfirst1l", "r3l"], ["myfirst1l", "r3r"], ["myfirst1l", "r4l"], ["myfirst1l", "r4"],
+        ["myfirst1r", "r3l"], ["myfirst1r", "r3r"], ["myfirst1r", "r4r"], ["myfirst1r", "r4"]
+    ]
+}
+}
+```
+
+The file in the example folder has a few more setting rows; the ones above are what matters.
+
+- The outer key `myfirst_covet_mod` is the part's name. Start it with a prefix of your own so it never clashes with another mod.
+- `slotType` must match the slot exactly.
+- Node positions are in metres. On a vehicle, `-Y` is forward, `+X` is left and `+Z` is up, so `posY` 1.50 is towards the rear.
+- A row like `{"nodeWeight": 10}` applies to every node below it. Both nodes weigh 10 kg.
+- Every node needs beams to the car, or it falls through the body. `r3l`, `r3r`, `r4l`, `r4r` and `r4` are nodes of the Covet's body near the trunk floor. Pick at least three body nodes that are not in a line, so the part cannot swing. You can see node names in game with the node overlay (`Ctrl+B`) or list them with `python scripts/beamgraph.py query covet nodes`.
+
+## Step 3: a config with the part fitted
+
+Copy the Covet's full default config, as in **Walkthrough 1 - First Config**, and set one slot:
+
+```json
+"covet_mod": "myfirst_covet_mod"
+```
+
+Add `info_myfirst_weight.json` with a `Configuration` name so you can find it.
+
+## Step 4: test it
+
+```
+python scripts/ingame_test.py --mod examples/walkthroughs/first_part --model covet --config vehicles/covet/myfirst_weight.pc --expect-part myfirst_covet_mod
+```
+
+The report says whether the part is active and lists the node count, beam count and mass. Compare them with the default config: two more nodes, nine more beams and 20 kg more. If the part is missing, check `slotType`. If the log names a missing node, one of your beams points at a node the car does not have.
+
+You can also check by hand: put the folder in `mods/unpacked/`, spawn the config, open `Ctrl+W` and look for "Trunk Weight (20 kg)" in the slot.
+
+## Next
+
+**Walkthrough 3 - First Skin** changes how the car looks. More on JBeam sections and slots in **JBeam Anatomy & Slots**.
+
+<!-- beamgraph:sources:start -->
+
+---
+
+## Sources & verification status
+
+Checked claim by claim on 2026-12-19: 1 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+
+**Confirmed**
+
+- The walkthrough part myfirst_covet_mod fits the covet_mod slot and adds 2 nodes and 20.0 kg in game 0.41.0.0 (game install: in-game test (scripts/ingame_test.py --spawn), covet, game 0.41.0.0, 2026-12-19). Measured: myfirst_weight config: covet_mod = myfirst_covet_mod, 798 nodes, 4817 beams, 1036.21 kg against 1016.21 kg without; no log lines naming myfirst.
+
+<!-- beamgraph:sources:end -->
+
+---
+
+## Walkthrough 3: first skin
+
+<!-- beamgraph:status:start -->
+> [!success] Checked: 1 statement, last on 2026-12-19
+> 1 confirmed. 1 of them measured in a game install. Details in **the list at the end**.
+<!-- beamgraph:status:end -->
+
+A skin is a picture painted over a car's body. In BeamNG it is three things: an image, a material that lays the image over the car's paint, and a small part that the player picks in the paint design slot. Here you make a blue Covet with yellow stripes.
+
+The finished mod is in `examples/walkthroughs/first_skin/`. It was loaded in BeamNG.drive 0.41.0.0 on 2026-12-19: the part `covet_skin_myfirst` was active, the game had loaded the material `covet.skin.myfirst` with the mod's image, and the car looked like this:
+
+!**walkthrough-first-skin.png**
+
+## What you make
+
+```
+first_skin/
+  vehicles/covet/
+    myfirst_skin/myfirst_skin_b.color.png
+    myfirst_skin/myfirst_skin.materials.json
+    myfirst_skin/myfirst_skin.jbeam
+    myfirst_skin.pc
+    info_myfirst_skin.json
+```
+
+## Step 1: the image
+
+The skin image is laid over the car using the body's second UV map (UV1), the same layout the official skins use. The example image is 1024 by 1024 pixels: blue with yellow bands. Its name ends in `.color.png` so the game treats it as a colour texture; see **Texture Suffixes & DDS Cooking**. Sizes must be powers of two.
+
+To paint a real design you need the car's UV1 layout. Open an official skin image from the Covet's folder to see where the doors, roof and bonnet are.
+
+## Step 2: the material
+
+The material is named `<car>.skin.<skin name>`, here `covet.skin.myfirst`. It has two layers. The first is the car's normal body material. The second is your image, shown only where the car's skin mask allows:
+
+```json
+{
+ "covet.skin.myfirst": {
+  "name": "covet.skin.myfirst",
+  "mapTo": "covet.skin.myfirst",
+  "class": "Material",
+  "version": 1.5,
+  "activeLayers": 2,
+  "Stages": [
+   { "baseColorMap": "/vehicles/covet/covet_main_b.color.png", "...": "the body's own maps" },
+   {
+    "baseColorMap": "/vehicles/covet/myfirst_skin/myfirst_skin_b.color.png",
+    "diffuseMapUseUV": 1,
+    "opacityMap": "/vehicles/covet/covet_main_c.data.png",
+    "clearCoatFactor": 1,
+    "clearCoatRoughnessFactor": 0.07
+   },
+   {}, {}
+  ]
+ }
+}
+```
+
+`diffuseMapUseUV: 1` tells the second layer to use UV1. The `opacityMap` is the Covet's own mask, which keeps the skin off windows and trim. The full file in the example folder copies the first layer from the official Covet skins.
+
+## Step 3: the part
+
+```json
+{
+"covet_skin_myfirst": {
+    "information": { "authors": "myfirst", "name": "My First Skin", "value": 100 },
+    "slotType": "paint_design",
+    "globalSkin": "myfirst"
+}
+}
+```
+
+`paint_design` is the slot the Covet offers for skins. `globalSkin` is the skin name. When this part is fitted, the body uses the material whose name ends in `.skin.myfirst`, so the material name has to follow the pattern in step 2.
+
+## Step 4: test it
+
+Make a config from the full default config with `"paint_design": "covet_skin_myfirst"`, as in **Walkthrough 1 - First Config**, then:
+
+```
+python scripts/ingame_test.py --mod examples/walkthroughs/first_skin --model covet --config vehicles/covet/myfirst_skin.pc --expect-part covet_skin_myfirst --screenshot
+```
+
+The screenshot is saved next to the report. In the game you can also pick the skin from the parts selector (`Ctrl+W`) under the paint design slot. If the car stays plain, check the material name against `globalSkin`. If the skin covers the windows, the `opacityMap` is missing.
+
+The linter gives two warnings on this mod: it has no `.dds` files, which the game makes from the `.png` itself, and it cannot find `covet_shifter_M` from the copied config in the index. Neither stops the skin from working.
+
+## Next
+
+The JBeam keys for skins and plates are in **Skins & License Plates in JBeam (globalSkin, skinType, licenseplateFormat)**. Paint, clear coat and the other material fields are in **main.materials.json (PBR 1.5)**.
+
+<!-- beamgraph:sources:start -->
+
+---
+
+## Sources & verification status
+
+Checked claim by claim on 2026-12-19: 1 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+
+**Confirmed**
+
+- The walkthrough skin (paint_design part with globalSkin myfirst, material covet.skin.myfirst) shows on the Covet in game 0.41.0.0 (game install: in-game test (scripts/ingame_test.py --screenshot --lua), covet, game 0.41.0.0, 2026-12-19). Measured: paint_design = covet_skin_myfirst active; scenetree material covet.skin.myfirst found with activeLayers 2 and baseColorMap /vehicles/covet/myfirst_skin/myfirst_skin_b.color.png; screenshot shows the blue and yellow design.
+
+<!-- beamgraph:sources:end -->
 
 ---
 
@@ -3504,8 +3843,8 @@ Checked claim by claim on 2026-12-12: 1 outdated, 6 partly right, 5 confirmed. A
 ## Vehicle Lua (`vlua`) & Electrics
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 10 statements, last on 2026-12-14
-> 7 confirmed, 3 corrected after the check. 6 of them measured in a game install. Details in **the list at the end**.
+> [!success] Checked: 11 statements, last on 2026-12-19
+> 8 confirmed, 3 corrected after the check. 7 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
 See also: **Lua Extensions & Script Mods**, **Custom Input Actions & Key Bindings**, **HUD App Data Flow (Streams, bngApi & guihooks)** (electrics keys and units for gauges).
@@ -3520,6 +3859,8 @@ There are two ways to drive the global `electrics.values` vehicle signal bus: de
 ## Custom vehicle Lua that loads automatically (`/vehicles/<name>/lua/*.lua`)
 
 Any `.lua` file under `/vehicles/<vehiclename>/lua/` loads automatically for that vehicle and can export functions that `*.interaction.json` / `input_actions.json` call directly (**Custom Input Actions & Key Bindings**). In game 0.41.0.0, `lua/vehicle/main.lua` loads these files as vehicle extensions (`extensions.loadModulesInDirectory`, skipping the `controller/`, `powertrain/` and `energyStorage/` subfolders) and then calls the extension hooks on them: `onInit` once, `updateGFX(dt)` every frame and `onReset` when the vehicle resets. That matches the [Vehicle-Specific Bindings docs](https://documentation.beamng.com/modding/input/vehicle-specific-bindings/) (`M.onInit()`, `M.onReset()`, `M.updateGFX(dt)`). The `init` / `reset` names in the 2014 [first-vehicle-Lua-mod blog](https://beamng.com/game/news/blog/first-vehicle-lua-mod) and in the game's controller template are controller hooks; a file in `vehicles/<name>/lua/` that only exports them never gets them called.
+
+A controller file for a part goes in `vehicles/<model>/lua/controller/`, even when the part's JBeam sits in a subfolder. When game 0.41.0.0 cannot find a controller named in a part's `controller` section, its log lists where it looked: `/vehicles/<model>//lua/controller/<name>.lua`, then `lua/common/extensions/controller/`, `lua/vehicle/extensions/controller/` and `lua/vehicle/controller/`. A file in `vehicles/<model>/<part folder>/lua/controller/` is not on that list and is not loaded.
 
 ```lua
 local M = {}
@@ -3549,7 +3890,7 @@ return M
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 contradicted, 1 partly right, 7 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
+Checked claim by claim on 2026-12-12: 2 contradicted, 1 partly right, 8 confirmed. Anything not listed here has not been checked yet. Full table: **Verification Ledger**.
 
 **Contradicted**
 
@@ -3569,6 +3910,7 @@ Checked claim by claim on 2026-12-12: 2 contradicted, 1 partly right, 7 confirme
 - Vehicle-folder lua uses callbacks M.onInit / M.onReset / M.updateGFX (game install: lua/vehicle/main.lua). Measured: Game 0.41.0.0: files in vehicles/<v>/lua/ load as vehicle extensions (main.lua init). main.lua then calls extensions.hook('onInit'), extensions.hook('updateGFX', dt) every frame and extensions.hook('onReset') on reset. Nothing calls init or reset on these modules: those are controller hooks (controller.lua). This matches the Vehicle-Specific Bindings docs; the 2014 blog example (init/updateGFX) is outdated.
 - Put most logic in updateGFX(dt), which runs per graphics frame ([BeamNG staff (forum)](https://www.beamng.com/goto/post?id=1107989))
 - A vehicle extension receives the physics step by calling enablePhysicsStepHook() and exporting onPhysicsStep(dt) (game install: lua/vehicle/main.lua). Measured: main.lua defines enablePhysicsStepHook() and an onPhysicsStep(dtPhys) that calls extensionsHook('onPhysicsStep', dtPhys). controller.lua: fixedStepTime = 1/100, so updateFixedStep is 100 Hz.
+- A part's controller file is looked up in vehicles/<model>/lua/controller/ and the game's controller folders, not in the part's own subfolder (game install: game log from scripts/collect_log_messages.py (fault v08), game 0.41.0.0). Measured: Log for a missing controller 'bgfault_noctrl': no file '/vehicles/covet//lua/controller/bgfault_noctrl.lua', 'lua/common/extensions/controller/...', 'lua/vehicle/extensions/controller/...', 'lua/vehicle/controller/...'. A controller placed in vehicles/covet/bgfault_v09/lua/controller/ was reported as not found the same way.
 
 <!-- beamgraph:sources:end -->
 
@@ -5555,6 +5897,8 @@ Checked claim by claim on 2026-12-14: 3 partly right, 15 confirmed. Anything not
 > 4 confirmed, 6 corrected after the check. 2 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 
+To match an exact line from your own `beamng.log`, see **Why Is It Broken (Log Messages)**: it lists what game 0.41.0.0 really writes for 22 common mistakes.
+
 Quick lookup from common in-game bugs and console (`~`) errors to their causes and fixes.
 
 See also: **User Folder, Mods Manager & Troubleshooting** (Safe Mode, Clear Cache, `beamng.log`), **Packing & Shipping a Mod**, **Avoiding Overwrites & Mod Conflicts** ("duplicate files found").
@@ -5794,6 +6138,233 @@ Checked claim by claim on 2026-12-12: 4 partly right, 4 confirmed. Anything not 
 
 ---
 
+## Why is it broken? (log messages)
+
+<!-- beamgraph:status:start -->
+> [!note] Not checked claim by claim
+> No statement on this page has been checked against a source yet. See **Verification Ledger** for what has been.
+<!-- beamgraph:status:end -->
+
+Each section below is one common mistake. A mod with exactly that mistake was loaded in BeamNG.drive 0.41.0.0, and the lines are what the game wrote to `beamng.log` in the user folder. Search this page for a phrase from your own log.
+
+Paths are shortened to `<user folder>`. Lines that a clean start without mods also has are left out. When a mistake produced no line at all, the section says so: some mistakes fail without a word, and those are the ones to check by hand.
+
+This page is generated by `scripts/build_log_lookup.py` from `sources/log-messages/0.41.0.0.json`. `scripts/collect_log_messages.py` re-records it on a new game version.
+
+## Control: a correct part (should log nothing)
+
+No error or warning in the log. The config loaded and the part was fitted (802 nodes).
+
+Fix: Nothing to fix. This is the control: a correct part, to show which lines a clean spawn has.
+
+## Missing comma between two rows (JBeam allows it)
+
+No error or warning in the log. The config loaded and the part was fitted (802 nodes).
+
+Fix: Nothing to fix: JBeam allows a missing comma between two rows, and the part loads. A missing bracket is a real error; see the section on a missing closing bracket.
+
+## Beam to a node that does not exist
+
+The config loaded and the part was fitted (802 nodes).
+
+```
+W|GELua.jbeam.prepareLinksDestructive| link target not found: beams/5093 > nodes/nosuchnode id1:nil, id2:nil, partPath: /covet_mod/bgfault_v02 - DATA DISCARDED
+```
+
+Fix: Rename the node in the beam row to one that exists. List the car's nodes with `beamgraph.py query <model> nodes` or the node overlay (`Ctrl+B`).
+
+## Flexbody names a mesh that no .dae contains
+
+The config loaded and the part was fitted (802 nodes).
+
+```
+W|engine::VehicleResourceContainer::getTSMeshByName| Mesh 'bgfault_nomesh' not found
+E|GELua.jbeam.pushToPhysics| unable to create flexmesh: bgfault_nomesh
+```
+
+Fix: The flexbody's mesh name must match an object name inside one of the vehicle's `.dae` files, letter for letter. Check the name in Blender or with `beamgraph.py query <model> meshes`.
+
+## Part's slotType is one the vehicle does not offer
+
+The config loaded but the part was not fitted (800 nodes).
+
+```
+E|GELua.slotSystem| Chosen part has wrong slot type. Required is nil provided by part bgfault_v04 is "covet_nosuchslot". Resetting to default
+```
+
+Fix: Use a `slotType` the car offers. `beamgraph.py query <model> slots` lists them.
+
+## Config names a part that does not exist
+
+The config loaded but the part was not fitted (800 nodes).
+
+```
+E|GELua.jbeam.fillSlots| slot "covet_mod" reset to default part "" as the wished part "bgfault_doesnotexist" was not found
+```
+
+Fix: Correct the part name in the `.pc` file, or make sure the mod that defines that part is installed.
+
+## Part defines a node id the body already has
+
+No error or warning in the log. The config loaded and the part was fitted (801 nodes).
+
+Fix: Give every node in your part a name with your own prefix. Node names are shared across all parts of a vehicle.
+
+## Config file is not valid JSON
+
+The config did not load; the game spawned something else.
+
+```
+E|GELua.jsonDecode| unable to decode JSON: /vehicles/covet/bgfault_v07/bgfault_v07.pc
+E|GELua.core_vehicles.vehicles| invalid PC file, ignoring: /vehicles/covet/bgfault_v07/bgfault_v07.pc
+E|GELua.jsonDecode| unable to decode JSON: vehicles/covet/bgfault_v07/bgfault_v07.pc
+E|GELua.| Unable to recognize opt.config "vehicles/covet/bgfault_v07/bgfault_v07.pc" for vehicle "covet"
+W|GELua.core_vehicle_partmgmt.| Unable to read json contents for configData file path: "vehicles/covet/bgfault_v07/bgfault_v07.pc"
+W|GELua.core_vehicle_partmgmt.| Problems reading requested configuration: "vehicles/covet/bgfault_v07/bgfault_v07.pc"
+W|GELua.core_vehicle_partmgmt.main| Supplied config file: "vehicles/covet/bgfault_v07/bgfault_v07.pc" not found. Using default config instead.
+E|GELua.jsonDecode| JSON decoding error: JSON error (line 1, col 71): '' - Expected end character: '}'
+```
+
+Fix: A `.pc` file is strict JSON: no comments and no trailing commas. Check it with any JSON validator.
+
+## Vehicle controller file that does not exist
+
+The config loaded and the part was fitted (802 nodes).
+
+```
+E|libbeamng.controller.init:33207| Can't load controller 'bgfault_noctrl' at '/controller/bgfault_noctrl.lua', further info below:
+E|libbeamng.controller.init:33207| lua/common/luaCore.lua:23: module 'controller/bgfault_noctrl' not found:
+E|libbeamng.controller.init:33207| no field package.preload['controller/bgfault_noctrl']
+E|libbeamng.controller.init:33207| no file '/vehicles/covet//lua/controller/bgfault_noctrl.lua'
+E|libbeamng.controller.init:33207| no file 'lua/common/extensions/controller/bgfault_noctrl.lua'
+E|libbeamng.controller.init:33207| no file 'lua/vehicle/extensions/controller/bgfault_noctrl.lua'
+E|libbeamng.controller.init:33207| no file 'lua/vehicle/controller/bgfault_noctrl.lua'
+E|libbeamng.controller.init:33207| no file 'controller/bgfault_noctrl.lua'
+```
+
+The log has 4 more lines for this mistake (the data of the broken row, or more search paths).
+
+Fix: Put the controller in `vehicles/<model>/lua/controller/<name>.lua` and write `<name>` without `.lua` in the part's `controller` row. The log lists every place the game looked.
+
+## Vehicle controller that raises a Lua error when it starts
+
+The config loaded and the part was fitted (802 nodes).
+
+```
+E|libbeamng.controller.init:33207| Can't load controller 'bgfault_badctrl' at '/controller/bgfault_badctrl.lua', further info below:
+E|libbeamng.controller.init:33207| /vehicles/covet//lua/controller/bgfault_badctrl.lua:4: attempt to index local 'x' (a nil value)
+E|libbeamng.controller.init:33207| =============== Stack Traceback >> START >>
+E|libbeamng.controller.init:33207| (1) Lua field 'init' at file 'lua/vehicle/controller.lua:528'
+```
+
+The log has 8 more lines for this mistake (the data of the broken row, or more search paths).
+
+Fix: Read the Lua error line: it names the file and line number. Fix the error and reload with `Ctrl+R`.
+
+## Beam with the same node at both ends
+
+The config loaded and the part was fitted (802 nodes).
+
+```
+E|libbeamng.jbeam.pushToPhysics:33207| beam has same node at both ends v101l and v101l, beam details are:
+```
+
+The log has 11 more lines for this mistake (the data of the broken row, or more search paths).
+
+Fix: Remove the beam, or point one end at a different node.
+
+## Two nodes at the same position joined by a beam (zero length)
+
+The config loaded and the part was fitted (802 nodes).
+
+```
+W|libbeamng.jbeam.pushToPhysics:33207| zero size beam between nodes v111l and v111r, beam details are:
+```
+
+The log has 11 more lines for this mistake (the data of the broken row, or more search paths).
+
+Fix: Move one of the two nodes. A beam needs a length above zero.
+
+## JBeam syntax error (a closing bracket is missing)
+
+The config loaded but the part was not fitted (800 nodes).
+
+```
+E|GELua.jsonDecode| unable to decode JSON: /vehicles/covet/bgfault_v13/bgfault_v13.jbeam
+E|GELua.jsonDecode| JSON decoding error: JSON error (line 11, col 12): ': [' - Invalid comment
+E|GELua.jbeam.parseFile| unable to read file: /vehicles/covet/bgfault_v13/bgfault_v13.jbeam
+E|GELua.jbeam.fillSlots| slot "covet_mod" reset to default part "" as the wished part "bgfault_v13" was not found
+```
+
+Fix: Run `lint_mod.py` or open the file in an editor that shows JSON errors, and close the bracket the message points to.
+
+## GE Lua extension with a syntax error, loaded by modScript.lua
+
+```
+E|GELua.| Unable to load extension 'bgfault/broken':
+E|GELua.extensions| extension unavailable: "bgfault_broken" at location: "bgfault/broken"
+```
+
+Fix: The extension file has a Lua syntax error. An editor with Lua support marks it. Fix it and reload Lua with `Ctrl+L`.
+
+## modScript.lua loads an extension that does not exist
+
+```
+E|GELua.extensions| extension unavailable: "bgfault_missing" at location: "bgfault/missing"
+```
+
+Fix: The name in `extensions.load` must match the file path under `lua/ge/extensions/`, with `_` in place of `/`.
+
+## modScript.lua loads an extension without setExtensionUnloadMode
+
+```
+W|GELua.core_modmanager.initDB.modScript| Please make sure to call setExtensionUnloadMode("bgfault_nomode", "manual") to have this extension loaded properly. Script: /scripts/bgfault_g03/modScript.lua
+```
+
+Fix: Call `setExtensionUnloadMode("<name>", "manual")` before `extensions.load("<name>")` in `modScript.lua`, or the extension may be unloaded again.
+
+## GE Lua extension that raises an error when it loads
+
+```
+E|GELua.core_modmanager.initDB.modScript| '[string "lua/ge/extensions/bgfault/raises.lua"]:2: bgfault raises on purpose'
+```
+
+Fix: Read the error and stack trace, fix the code in the named function and reload Lua with `Ctrl+L`.
+
+## HUD app whose app.json is not valid JSON
+
+No error or warning in the log.
+
+Fix: `app.json` is strict JSON. Check it with a JSON validator.
+
+## Translation file not named *.translation.json
+
+No error or warning in the log.
+
+Fix: Translation files must end in `.translation.json` and sit in `locales/`. See **Translations & Locales for Mods**.
+
+## Translation file that is not valid JSON
+
+No error or warning in the log.
+
+Fix: Translation files are strict JSON. Check it with a JSON validator.
+
+## Level info.json that is not valid JSON
+
+```
+E|GELua.core_levels.| No entry point for level found: /levels/bgfault_level. Ignoring level.
+```
+
+Fix: A level's `info.json` is strict JSON. Check it with a JSON validator.
+
+## Vehicle info.json that is not valid JSON (new config's info file)
+
+No error or warning in the log.
+
+Fix: A config's `info_<name>.json` is strict JSON. Check it with a JSON validator.
+
+---
+
 
 # Section: 07 - Golden Starters
 
@@ -5939,7 +6510,7 @@ The one failed check was in the BeamGraph arm, task 5. The agent wrote a control
 ## Agent Evaluation (2026-12-19)
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 1 statements, last on 2026-12-19
+> [!success] Checked: 1 statement, last on 2026-12-19
 > 1 confirmed. 1 of them measured in a game install. Details in **the list at the end**.
 <!-- beamgraph:status:end -->
 

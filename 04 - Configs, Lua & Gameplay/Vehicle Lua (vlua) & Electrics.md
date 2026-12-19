@@ -24,8 +24,8 @@ connects_to:
 # Vehicle Lua (`vlua`) & Electrics
 
 <!-- beamgraph:status:start -->
-> [!success] Checked: 10 statements, last on 2026-12-14
-> 7 confirmed, 3 corrected after the check. 6 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+> [!success] Checked: 11 statements, last on 2026-12-19
+> 8 confirmed, 3 corrected after the check. 7 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
 <!-- beamgraph:status:end -->
 
 See also: [[Lua Extensions & Script Mods]], [[Custom Input Actions & Key Bindings]], [[HUD App Data Flow (Streams, bngApi & guihooks)]] (electrics keys and units for gauges).
@@ -40,6 +40,8 @@ There are two ways to drive the global `electrics.values` vehicle signal bus: de
 ## Custom vehicle Lua that loads automatically (`/vehicles/<name>/lua/*.lua`)
 
 Any `.lua` file under `/vehicles/<vehiclename>/lua/` loads automatically for that vehicle and can export functions that `*.interaction.json` / `input_actions.json` call directly ([[Custom Input Actions & Key Bindings]]). In game 0.41.0.0, `lua/vehicle/main.lua` loads these files as vehicle extensions (`extensions.loadModulesInDirectory`, skipping the `controller/`, `powertrain/` and `energyStorage/` subfolders) and then calls the extension hooks on them: `onInit` once, `updateGFX(dt)` every frame and `onReset` when the vehicle resets. That matches the [Vehicle-Specific Bindings docs](https://documentation.beamng.com/modding/input/vehicle-specific-bindings/) (`M.onInit()`, `M.onReset()`, `M.updateGFX(dt)`). The `init` / `reset` names in the 2014 [first-vehicle-Lua-mod blog](https://beamng.com/game/news/blog/first-vehicle-lua-mod) and in the game's controller template are controller hooks; a file in `vehicles/<name>/lua/` that only exports them never gets them called.
+
+A controller file for a part goes in `vehicles/<model>/lua/controller/`, even when the part's JBeam sits in a subfolder. When game 0.41.0.0 cannot find a controller named in a part's `controller` section, its log lists where it looked: `/vehicles/<model>//lua/controller/<name>.lua`, then `lua/common/extensions/controller/`, `lua/vehicle/extensions/controller/` and `lua/vehicle/controller/`. A file in `vehicles/<model>/<part folder>/lua/controller/` is not on that list and is not loaded.
 
 ```lua
 local M = {}
@@ -69,7 +71,7 @@ return M
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 2 contradicted, 1 partly right, 7 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 2 contradicted, 1 partly right, 8 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Contradicted**
 
@@ -89,5 +91,6 @@ Checked claim by claim on 2026-12-12: 2 contradicted, 1 partly right, 7 confirme
 - Vehicle-folder lua uses callbacks M.onInit / M.onReset / M.updateGFX (game install: lua/vehicle/main.lua). Measured: Game 0.41.0.0: files in vehicles/<v>/lua/ load as vehicle extensions (main.lua init). main.lua then calls extensions.hook('onInit'), extensions.hook('updateGFX', dt) every frame and extensions.hook('onReset') on reset. Nothing calls init or reset on these modules: those are controller hooks (controller.lua). This matches the Vehicle-Specific Bindings docs; the 2014 blog example (init/updateGFX) is outdated.
 - Put most logic in updateGFX(dt), which runs per graphics frame ([BeamNG staff (forum)](https://www.beamng.com/goto/post?id=1107989))
 - A vehicle extension receives the physics step by calling enablePhysicsStepHook() and exporting onPhysicsStep(dt) (game install: lua/vehicle/main.lua). Measured: main.lua defines enablePhysicsStepHook() and an onPhysicsStep(dtPhys) that calls extensionsHook('onPhysicsStep', dtPhys). controller.lua: fixedStepTime = 1/100, so updateFixedStep is 100 Hz.
+- A part's controller file is looked up in vehicles/<model>/lua/controller/ and the game's controller folders, not in the part's own subfolder (game install: game log from scripts/collect_log_messages.py (fault v08), game 0.41.0.0). Measured: Log for a missing controller 'bgfault_noctrl': no file '/vehicles/covet//lua/controller/bgfault_noctrl.lua', 'lua/common/extensions/controller/...', 'lua/vehicle/extensions/controller/...', 'lua/vehicle/controller/...'. A controller placed in vehicles/covet/bgfault_v09/lua/controller/ was reported as not found the same way.
 
 <!-- beamgraph:sources:end -->

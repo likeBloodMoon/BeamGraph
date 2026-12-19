@@ -61,13 +61,15 @@ Goal: someone who has never opened a `.jbeam` file can find their way.
 
 - ✅ Reader path: `New to BeamNG Modding` (what a mod is made of, where files live, what to read in which order)
 - ✅ `Glossary` of the terms used across the notes, each linked to its note and sources
-- ⬜ Three tested walkthroughs: first config (`.pc`), first bolt-on part, first skin. Each one is done in game before it is published
-- ⬜ "Why is it broken?" lookup rebuilt from real log messages collected from an install
-- 🟡 Website: the workflow `.github/workflows/pages.yml` builds the vault with Quartz 4 (search, backlinks, interactive graph) and publishes it to GitHub Pages at https://likebloodmoon.github.io/BeamGraph/. Each note opens with its verification status (added in v1.6)
-- 🟡 Screenshots and diagrams for the five pipelines (own images only): the README has a link-graph picture of the vault, and the Obsidian graph view is set up to show only vault notes with a colour per folder; pipeline diagrams still to do
+- ✅ Three tested walkthroughs: first config (`.pc`), first bolt-on part, first skin (`Walkthrough 1` to `3`, mods in `examples/walkthroughs/`). Each one was loaded in game 0.41.0.0 with `ingame_test.py` before it was published; the skin with a screenshot
+- ✅ "Why is it broken?" lookup rebuilt from real log messages: `collect_log_messages.py` loads 22 deliberately broken mods (`eval/faults/`) in game 0.41.0.0 and records the log, `build_log_lookup.py` turns it into the note `Why Is It Broken (Log Messages)`. Five of the mistakes write nothing to the log, and the note says so
+- ✅ Website: the workflow `.github/workflows/pages.yml` builds the vault with Quartz 4 (search, backlinks, interactive graph) and publishes it to GitHub Pages at https://likebloodmoon.github.io/BeamGraph/. Each note opens with its verification status
+- ✅ Screenshots and diagrams for the five pipelines (own images only): `canvas_to_svg.py` draws the five canvases as SVG images for the page `Pipeline Diagrams`, which the website can show; CI checks that they match the canvases. The README has a link-graph picture of the vault, and the skin walkthrough has an in-game screenshot
 - ✅ Plain-language pass over the notes and docs: shorter sentences, fewer stacked terms, no decoration (2026-12-14). Putting examples before rules was not part of this pass
 
 Exit test: two people who have not modded BeamNG complete a walkthrough without outside help.
+
+Status of the exit test (2026-12-19): not run. It needs two people, and it has not been tried with any yet. v1.7 ships with the walkthroughs tested in game but not yet tested on readers.
 
 ## v1.8: depth and upkeep
 

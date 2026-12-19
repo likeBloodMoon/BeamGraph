@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BeamGraph End-to-End Automated Test & Regression Suite (v1.6.0-beta)
+BeamGraph End-to-End Automated Test & Regression Suite (v1.7.0-beta)
 Verifies:
   1. Vault bundle generation (build_bundle.py) & full vault validation (validate_vault.py)
   2. Dogfood mod clean pass (examples/beamgraph_kart.zip -> 0 errors, no warning about the game's occupant part)
@@ -856,6 +856,17 @@ def test_ingame_harness_offline() -> None:
     print("[PASS] 11. In-game harness offline checks (log parsing, harness mod layout, job file, screenshot wait)")
 
 
+def test_generated_pages() -> None:
+    """Pipeline diagram images and the log lookup note match their sources."""
+    for script in ("canvas_to_svg.py", "build_log_lookup.py"):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / script), "--check"], capture_output=True, text=True)
+        assert r.returncode == 0, f"{script} --check failed: {r.stdout}{r.stderr}"
+    faults = json.loads((ROOT / "eval" / "faults" / "faults.json").read_text(encoding="utf-8"))["faults"]
+    for f in faults:
+        assert (ROOT / "eval" / "faults" / f["mod"]).is_dir(), f["mod"]
+    print("[PASS] 12. Generated pages (pipeline SVGs, log lookup note, fault mods present)")
+
+
 if __name__ == "__main__":
     test_vault_pipeline()
     test_dogfood_mod()
@@ -868,4 +879,5 @@ if __name__ == "__main__":
     test_index_aware_linting()
     test_electrics_names()
     test_ingame_harness_offline()
-    print("\nALL BEAMGRAPH v1.6.0-beta QA TESTS PASSED.")
+    test_generated_pages()
+    print("\nALL BEAMGRAPH v1.7.0-beta QA TESTS PASSED.")

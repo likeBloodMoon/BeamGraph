@@ -1,4 +1,4 @@
-# BeamGraph (v1.6.0-beta)
+# BeamGraph (v1.7.0-beta)
 
 BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Obsidian vault that explains how mod files connect, a linter that checks a mod before you load it, copy-paste starter files, and a rule pack for AI coding agents. Each statement in the notes points to where it comes from: the official documentation, official patch notes, a BeamNG staff post, or a read-only check of a real game install (0.40.6.0). Community sources are labelled.
 
@@ -40,11 +40,11 @@ This is a beta. The UI, script and translation starters were tested in game 0.40
 
 ### Read it in Obsidian
 
-Download or clone the repository and open the folder with **Open folder as vault**. Start at `00 - Start Here/index.md`, or open one of the five `.canvas` diagrams in `99 - Templates & Canvases/`. `Ctrl + G` (`Cmd + G` on macOS) opens the graph view. No community plugins are needed.
+Download or clone the repository and open the folder with **Open folder as vault**. Start at `00 - Start Here/index.md`. If you are new to modding, `New to BeamNG Modding` and the three walkthroughs (first config, first part, first skin) are the place to begin. The five `.canvas` diagrams in `99 - Templates & Canvases/` are also on the page `Pipeline Diagrams` as images. `Ctrl + G` (`Cmd + G` on macOS) opens the graph view. No community plugins are needed.
 
 ### Read it as one file
 
-`dist/BeamGraph-v1.6.0-beta-SingleFile.md` holds the whole vault in one file. Put it in your phone's Obsidian folder or attach it to an AI chat. `python scripts/build_bundle.py` rebuilds it.
+`dist/BeamGraph-v1.7.0-beta-SingleFile.md` holds the whole vault in one file. Put it in your phone's Obsidian folder or attach it to an AI chat. `python scripts/build_bundle.py` rebuilds it.
 
 ### Check a mod with the linter
 
@@ -96,7 +96,7 @@ Copy `agent-pack/AGENTS.md`, `agent-pack/CLAUDE.md`, `agent-pack/.cursor/rules/*
 
 ## Website
 
-The vault is also built as a website with Quartz 4: search, backlinks and an interactive graph of the notes. `.github/workflows/pages.yml` builds and publishes it to GitHub Pages on every push. Setup is in `web-quartz/README.md`.
+The vault is also built as a website with Quartz 4 at https://likebloodmoon.github.io/BeamGraph/: search, backlinks and an interactive graph of the notes. Each note opens with how many of its statements were checked. `.github/workflows/pages.yml` builds and publishes it to GitHub Pages on every push. Setup is in `web-quartz/README.md`.
 
 ## License
 

@@ -54,6 +54,54 @@
    "evidence": "With the part: 802 nodes, 4,846 beams, 1,049.47 kg; without: 800 nodes, 4,825 beams, 1,019.47 kg; no error or warning about the part in the log.",
    "correction": null,
    "install_check": null
+  },
+  {
+   "id": "N-ingame-005",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Lua (vlua) & Electrics.md",
+   "claim": "A part's controller file is looked up in vehicles/<model>/lua/controller/ and the game's controller folders, not in the part's own subfolder",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "game log from scripts/collect_log_messages.py (fault v08), game 0.41.0.0",
+   "evidence": "Log for a missing controller 'bgfault_noctrl': no file '/vehicles/covet//lua/controller/bgfault_noctrl.lua', 'lua/common/extensions/controller/...', 'lua/vehicle/extensions/controller/...', 'lua/vehicle/controller/...'. A controller placed in vehicles/covet/bgfault_v09/lua/controller/ was reported as not found the same way.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "correction": null,
+   "install_check": null,
+   "id": "N-ingame-006",
+   "note": "00 - Start Here/Walkthrough 1 - First Config.md",
+   "claim": "The walkthrough config myfirst_config (full DXi_M parts, 30 psi front and rear) loads in game 0.41.0.0",
+   "source_section": "in-game test (scripts/ingame_test.py --spawn), covet, game 0.41.0.0, 2026-12-19",
+   "evidence": "Config loaded: 796 nodes, 1016.21 kg, $tirepressure_F and $tirepressure_R read 30."
+  },
+  {
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "correction": null,
+   "install_check": null,
+   "id": "N-ingame-007",
+   "note": "00 - Start Here/Walkthrough 2 - First Bolt-On Part.md",
+   "claim": "The walkthrough part myfirst_covet_mod fits the covet_mod slot and adds 2 nodes and 20.0 kg in game 0.41.0.0",
+   "source_section": "in-game test (scripts/ingame_test.py --spawn), covet, game 0.41.0.0, 2026-12-19",
+   "evidence": "myfirst_weight config: covet_mod = myfirst_covet_mod, 798 nodes, 4817 beams, 1036.21 kg against 1016.21 kg without; no log lines naming myfirst."
+  },
+  {
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "correction": null,
+   "install_check": null,
+   "id": "N-ingame-008",
+   "note": "00 - Start Here/Walkthrough 3 - First Skin.md",
+   "claim": "The walkthrough skin (paint_design part with globalSkin myfirst, material covet.skin.myfirst) shows on the Covet in game 0.41.0.0",
+   "source_section": "in-game test (scripts/ingame_test.py --screenshot --lua), covet, game 0.41.0.0, 2026-12-19",
+   "evidence": "paint_design = covet_skin_myfirst active; scenetree material covet.skin.myfirst found with activeLayers 2 and baseColorMap /vehicles/covet/myfirst_skin/myfirst_skin_b.color.png; screenshot shows the blue and yellow design."
   }
  ]
 }

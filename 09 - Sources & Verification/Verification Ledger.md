@@ -14,13 +14,13 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 
 | Status | Meaning | Claims |
 | :--- | :--- | ---: |
-| Confirmed | A primary source states it | 861 |
+| Confirmed | A primary source states it | 865 |
 | Partly right | Right idea, wrong detail; see correction | 169 |
 | Contradicted | The source says otherwise | 19 |
 | Outdated | Was true for an older game version | 1 |
 | No source found | Could not be confirmed online; test against an install | 3 |
 | Advice | A recommendation, not a checkable fact | 12 |
-| **Total** | | **1065** |
+| **Total** | | **1069** |
 
 ## [[Hotkeys & Debug Overlays]]
 
@@ -48,6 +48,24 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Custom path via BeamNG.drive.ini (userFolder = ...); registry no longer used | Confirmed | [official docs](https://beamng.com/game/support/portal/user-files/userfolder/) | Support portal: edit BeamNG.drive.ini in %LOCALAPPDATA%/BeamNG and add userFolder = path. Announcement: Windows no longer uses registry. |
 | After major updates caches cleared and mods disabled | Confirmed | [patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-38) § Game Engine | 0.37 announcement + 0.38 notes: after a major update mods are deactivated and a cache clean runs; unknown files moved to a dated backup next to current/. |
 | Unpacked dev mods at <UserFolder>/mods/unpacked/<mod_name>/ | Confirmed | [official docs](https://documentation.beamng.com/modding/mod-support/mod_packing/) | Example path /mods/unpacked/my_new_config/vehicles/... |
+
+## [[Walkthrough 1 - First Config]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| The walkthrough config myfirst_config (full DXi_M parts, 30 psi front and rear) loads in game 0.41.0.0 | Confirmed | game install: in-game test (scripts/ingame_test.py --spawn), covet, game 0.41.0.0, 2026-12-19 | Config loaded: 796 nodes, 1016.21 kg, $tirepressure_F and $tirepressure_R read 30. |
+
+## [[Walkthrough 2 - First Bolt-On Part]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| The walkthrough part myfirst_covet_mod fits the covet_mod slot and adds 2 nodes and 20.0 kg in game 0.41.0.0 | Confirmed | game install: in-game test (scripts/ingame_test.py --spawn), covet, game 0.41.0.0, 2026-12-19 | myfirst_weight config: covet_mod = myfirst_covet_mod, 798 nodes, 4817 beams, 1036.21 kg against 1016.21 kg without; no log lines naming myfirst. |
+
+## [[Walkthrough 3 - First Skin]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| The walkthrough skin (paint_design part with globalSkin myfirst, material covet.skin.myfirst) shows on the Covet in game 0.41.0.0 | Confirmed | game install: in-game test (scripts/ingame_test.py --screenshot --lua), covet, game 0.41.0.0, 2026-12-19 | paint_design = covet_skin_myfirst active; scenetree material covet.skin.myfirst found with activeLayers 2 and baseColorMap /vehicles/covet/myfirst_skin/myfirst_skin_b.color.png; screenshot shows the blue and yellow design. |
 
 ## [[Blender Setup & Export Rules]]
 
@@ -627,6 +645,7 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Vehicle-folder lua uses callbacks M.onInit / M.onReset / M.updateGFX | Confirmed | game install: lua/vehicle/main.lua | Game 0.41.0.0: files in vehicles/<v>/lua/ load as vehicle extensions (main.lua init). main.lua then calls extensions.hook('onInit'), extensions.hook('updateGFX', dt) every frame and extensions.hook('onReset') on reset. Nothing calls init or reset on these modules: those are controller hooks (controller.lua). This matches the Vehicle-Specific Bindings docs; the 2014 blog example (init/updateGFX) is outdated. |
 | Put most logic in updateGFX(dt), which runs per graphics frame | Confirmed | [BeamNG staff (forum)](https://www.beamng.com/goto/post?id=1107989) | Staff warned that running code each 2000 Hz physics step easily causes performance issues; updateGFX runs once per graphics frame (graphics >= 20 Hz per official VM page). |
 | A vehicle extension receives the physics step by calling enablePhysicsStepHook() and exporting onPhysicsStep(dt) | Confirmed | game install: lua/vehicle/main.lua | main.lua defines enablePhysicsStepHook() and an onPhysicsStep(dtPhys) that calls extensionsHook('onPhysicsStep', dtPhys). controller.lua: fixedStepTime = 1/100, so updateFixedStep is 100 Hz. |
+| A part's controller file is looked up in vehicles/<model>/lua/controller/ and the game's controller folders, not in the part's own subfolder | Confirmed | game install: game log from scripts/collect_log_messages.py (fault v08), game 0.41.0.0 | Log for a missing controller 'bgfault_noctrl': no file '/vehicles/covet//lua/controller/bgfault_noctrl.lua', 'lua/common/extensions/controller/...', 'lua/vehicle/extensions/controller/...', 'lua/vehicle/controller/...'. A controller placed in vehicles/covet/bgfault_v09/lua/controller/ was reported as not found the same way. |
 
 ## [[Virtual Machines (VLUA, GELUA & UI)]]
 

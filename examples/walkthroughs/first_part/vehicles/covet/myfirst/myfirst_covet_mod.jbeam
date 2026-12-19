@@ -1,0 +1,29 @@
+{
+"myfirst_covet_mod": {
+    "information": {
+        "authors": "myfirst",
+        "name": "Trunk Weight (20 kg)",
+        "value": 50
+    },
+    "slotType": "covet_mod",
+    "nodes": [
+        ["id", "posX", "posY", "posZ"],
+        {"nodeMaterial": "|NM_METAL"},
+        {"frictionCoef": 0.5},
+        {"collision": false, "selfCollision": false},
+        {"group": ""},
+        {"nodeWeight": 10},
+        ["myfirst1l",  0.20, 1.50, 0.55],
+        ["myfirst1r", -0.20, 1.50, 0.55]
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamSpring": 1001000, "beamDamp": 100},
+        {"beamDeform": 60000, "beamStrength": "FLT_MAX"},
+        ["myfirst1l", "myfirst1r"],
+        ["myfirst1l", "r3l"], ["myfirst1l", "r3r"], ["myfirst1l", "r4l"], ["myfirst1l", "r4"],
+        ["myfirst1r", "r3l"], ["myfirst1r", "r3r"], ["myfirst1r", "r4r"], ["myfirst1r", "r4"],
+        {"beamPrecompression": 1, "beamType": "|NORMAL", "beamLongBound": 1.0, "beamShortBound": 1.0}
+    ]
+}
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-650 -210 1280 625" width="1280" height="625" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Occupants, Triggers &amp; Cargo Flow">
+<title>Occupants, Triggers &amp; Cargo Flow</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="-650" y="-210" width="1280" height="625" fill="#ffffff"/>
+<text x="-620" y="-178" font-size="22" font-weight="700" fill="#222">Occupants, Triggers &amp; Cargo Flow</text>
+<path d="M-310,-62.5 C-250,-62.5 -240,67.5 -180,67.5" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-356.0" y="-8.5" width="222" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="-245.0" y="6.5" font-size="12" text-anchor="middle" fill="#333">slots2 in body/frame (v0.40.4)</text>
+<path d="M-310,172.5 C-250,172.5 -240,67.5 -180,67.5" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-324.5" y="109.0" width="159" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="-245.0" y="124.0" font-size="12" text-anchor="middle" fill="#333">$TriggerHighlightMesh</text>
+<path d="M150,67.5 C210,67.5 220,-60.0 280,-60.0" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="125.0" y="-7.25" width="180" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="215.0" y="7.75" font-size="12" text-anchor="middle" fill="#333">[seatId]Occupant (89 kg)</text>
+<path d="M150,67.5 C210,67.5 220,172.5 280,172.5" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="146.0" y="109.0" width="138" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="215.0" y="124.0" font-size="12" text-anchor="middle" fill="#333">$occupant_camPitch</text>
+<path d="M-15.0,240 C-15.0,180 -15.0,215 -15.0,155" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-84.0" y="186.5" width="138" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="-15.0" y="201.5" font-size="12" text-anchor="middle" fill="#333">No duplicate seats</text>
+<rect x="-620" y="-140" width="310" height="155" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="-465.0" y="-65.5" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">JBeam Anatomy &amp; Slots</text>
+<text x="-465.0" y="-42.5" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+<rect x="-620" y="95" width="310" height="155" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="-465.0" y="169.5" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Triggers2 &amp; Interaction Maps</text>
+<text x="-465.0" y="192.5" font-size="12" text-anchor="middle" fill="#666">Configs, Lua &amp; Gameplay</text>
+<rect x="-180" y="-20" width="330" height="175" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="-15.0" y="64.5" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Occupant Slots &amp; Split-Screen</text>
+<text x="-15.0" y="87.5" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+<rect x="280" y="-140" width="320" height="160" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="440.0" y="-63.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Couplers &amp; Cargo Storage</text>
+<text x="440.0" y="-40.0" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+<rect x="280" y="95" width="320" height="155" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="440.0" y="169.5" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">RefNodes &amp; Cameras</text>
+<text x="440.0" y="192.5" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+<rect x="-180" y="240" width="330" height="145" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="-15.0" y="309.5" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Vehicle Configs (.pc &amp; info.json)</text>
+<text x="-15.0" y="332.5" font-size="12" text-anchor="middle" fill="#666">Configs, Lua &amp; Gameplay</text>
+</svg>

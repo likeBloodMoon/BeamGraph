@@ -1,0 +1,260 @@
+{
+ "game_version": "0.41.0.0",
+ "faults": [
+  {
+   "id": "v00",
+   "title": "Control: a correct part (should log nothing)",
+   "mod": "bgfault_v00",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v00/bgfault_v00.pc"
+   ],
+   "match": [
+    "bgfault_v00",
+    "v00"
+   ]
+  },
+  {
+   "id": "v01",
+   "title": "Missing comma between two rows (JBeam allows it)",
+   "mod": "bgfault_v01",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v01/bgfault_v01.pc"
+   ],
+   "match": [
+    "bgfault_v01",
+    "v01"
+   ]
+  },
+  {
+   "id": "v02",
+   "title": "Beam to a node that does not exist",
+   "mod": "bgfault_v02",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v02/bgfault_v02.pc"
+   ],
+   "match": [
+    "bgfault_v02",
+    "v02"
+   ]
+  },
+  {
+   "id": "v03",
+   "title": "Flexbody names a mesh that no .dae contains",
+   "mod": "bgfault_v03",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v03/bgfault_v03.pc"
+   ],
+   "match": [
+    "bgfault_v03",
+    "v03"
+   ]
+  },
+  {
+   "id": "v04",
+   "title": "Part's slotType is one the vehicle does not offer",
+   "mod": "bgfault_v04",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v04/bgfault_v04.pc"
+   ],
+   "match": [
+    "bgfault_v04",
+    "v04"
+   ]
+  },
+  {
+   "id": "v05",
+   "title": "Config names a part that does not exist",
+   "mod": "bgfault_v05",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v05/bgfault_v05.pc"
+   ],
+   "match": [
+    "bgfault_doesnotexist"
+   ]
+  },
+  {
+   "id": "v06",
+   "title": "Part defines a node id the body already has",
+   "mod": "bgfault_v06",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v06/bgfault_v06.pc"
+   ],
+   "match": [
+    "bgfault_v06",
+    "r3l",
+    "duplicate"
+   ]
+  },
+  {
+   "id": "v07",
+   "title": "Config file is not valid JSON",
+   "mod": "bgfault_v07",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v07/bgfault_v07.pc"
+   ],
+   "match": [
+    "bgfault_v07"
+   ]
+  },
+  {
+   "id": "v08",
+   "title": "Vehicle controller file that does not exist",
+   "mod": "bgfault_v08",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v08/bgfault_v08.pc"
+   ],
+   "match": [
+    "bgfault_v08",
+    "bgfault_noctrl"
+   ]
+  },
+  {
+   "id": "v09",
+   "title": "Vehicle controller that raises a Lua error when it starts",
+   "mod": "bgfault_v09",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v09/bgfault_v09.pc"
+   ],
+   "match": [
+    "bgfault_v09",
+    "bgfault_badctrl"
+   ]
+  },
+  {
+   "id": "v10",
+   "title": "Beam with the same node at both ends",
+   "mod": "bgfault_v10",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v10/bgfault_v10.pc"
+   ],
+   "match": [
+    "bgfault_v10",
+    "v10"
+   ]
+  },
+  {
+   "id": "v11",
+   "title": "Two nodes at the same position joined by a beam (zero length)",
+   "mod": "bgfault_v11",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v11/bgfault_v11.pc"
+   ],
+   "match": [
+    "bgfault_v11",
+    "v11"
+   ]
+  },
+  {
+   "id": "v13",
+   "title": "JBeam syntax error (a closing bracket is missing)",
+   "mod": "bgfault_v13",
+   "spawn": [
+    "covet",
+    "vehicles/covet/bgfault_v13/bgfault_v13.pc"
+   ],
+   "match": [
+    "bgfault_v13",
+    "v13"
+   ]
+  },
+  {
+   "id": "g01",
+   "title": "GE Lua extension with a syntax error, loaded by modScript.lua",
+   "mod": "bgfault_g01",
+   "spawn": null,
+   "match": [
+    "bgfault_broken",
+    "bgfault/broken"
+   ]
+  },
+  {
+   "id": "g02",
+   "title": "modScript.lua loads an extension that does not exist",
+   "mod": "bgfault_g02",
+   "spawn": null,
+   "match": [
+    "bgfault_missing"
+   ]
+  },
+  {
+   "id": "g03",
+   "title": "modScript.lua loads an extension without setExtensionUnloadMode",
+   "mod": "bgfault_g03",
+   "spawn": null,
+   "match": [
+    "bgfault_nomode",
+    "bgfault/nomode"
+   ]
+  },
+  {
+   "id": "g04",
+   "title": "GE Lua extension that raises an error when it loads",
+   "mod": "bgfault_g04",
+   "spawn": null,
+   "match": [
+    "bgfault_raises",
+    "bgfault raises"
+   ]
+  },
+  {
+   "id": "u01",
+   "title": "HUD app whose app.json is not valid JSON",
+   "mod": "bgfault_u01",
+   "spawn": null,
+   "match": [
+    "BgFaultApp",
+    "bgFaultApp"
+   ]
+  },
+  {
+   "id": "u02",
+   "title": "Translation file not named *.translation.json",
+   "mod": "bgfault_u02",
+   "spawn": null,
+   "match": [
+    "bgfault.json",
+    "bgfault.hello",
+    "bgfault_u02"
+   ]
+  },
+  {
+   "id": "u03",
+   "title": "Translation file that is not valid JSON",
+   "mod": "bgfault_u03",
+   "spawn": null,
+   "match": [
+    "bgfault_u03"
+   ]
+  },
+  {
+   "id": "l01",
+   "title": "Level info.json that is not valid JSON",
+   "mod": "bgfault_l01",
+   "spawn": null,
+   "match": [
+    "bgfault_level"
+   ]
+  },
+  {
+   "id": "p01",
+   "title": "Vehicle info.json that is not valid JSON (new config's info file)",
+   "mod": "bgfault_p01",
+   "spawn": null,
+   "match": [
+    "bgfault_p01"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+"covet_skin_myfirst": {
+    "information": {
+        "authors": "myfirst",
+        "name": "My First Skin",
+        "value": 100
+    },
+    "slotType": "paint_design",
+    "globalSkin": "myfirst"
+}
+}

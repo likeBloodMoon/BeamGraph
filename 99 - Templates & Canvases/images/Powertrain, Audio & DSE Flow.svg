@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-650 -350 1280 625" width="1280" height="625" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Powertrain, Audio &amp; DSE Flow">
+<title>Powertrain, Audio &amp; DSE Flow</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="-650" y="-350" width="1280" height="625" fill="#ffffff"/>
+<text x="-620" y="-318" font-size="22" font-weight="700" fill="#222">Powertrain, Audio &amp; DSE Flow</text>
+<path d="M-15.0,-130 C-15.0,-70 -15.0,-100 -15.0,-40" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-126.0" y="-96.0" width="222" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="-15.0" y="-81.0" font-size="12" text-anchor="middle" fill="#333">energyStorage (fuel / battery)</text>
+<path d="M-300,-77.5 C-240,-77.5 -240,45.0 -180,45.0" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-361.5" y="-27.25" width="243" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="-240.0" y="-12.25" font-size="12" text-anchor="middle" fill="#333">turbocharger / supercharger / DSE</text>
+<path d="M-300,160.0 C-240,160.0 -240,45.0 -180,45.0" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-351.0" y="91.5" width="222" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="-240.0" y="106.5" font-size="12" text-anchor="middle" fill="#333">vehicleController / shiftLogic</text>
+<path d="M150,45.0 C210,45.0 220,-80.0 280,-80.0" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="121.5" y="-28.5" width="187" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="215.0" y="-13.5" font-size="12" text-anchor="middle" fill="#333">connectedWheel / rotators</text>
+<path d="M150,45.0 C210,45.0 220,162.5 280,162.5" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="128.5" y="92.75" width="173" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="215.0" y="107.75" font-size="12" text-anchor="middle" fill="#333">soundConfig + isExhaust</text>
+<path d="M-460.0,5 C-460.0,65 220,162.5 280,162.5" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-220.0" y="95.25" width="215" height="20" rx="4" fill="#fff" fill-opacity="0.92" stroke="#ccc"/>
+<text x="-112.5" y="110.25" font-size="12" text-anchor="middle" fill="#333">Spool / BOV / Whine under mix</text>
+<rect x="-180" y="-40" width="330" height="170" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="-15.0" y="42.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Powertrain Architecture</text>
+<text x="-15.0" y="65.0" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+<rect x="-620" y="-160" width="320" height="165" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="-460.0" y="-80.5" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Forced Induction, Rotators &amp; DSE</text>
+<text x="-460.0" y="-57.5" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+<rect x="-620" y="80" width="320" height="160" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="-460.0" y="157.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Slidenodes, Rails &amp; Controllers</text>
+<text x="-460.0" y="180.0" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+<rect x="-180" y="-280" width="330" height="150" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="-15.0" y="-208.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Energy Storage &amp; Fire Simulation</text>
+<text x="-15.0" y="-185.0" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+<rect x="280" y="-160" width="320" height="160" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="440.0" y="-83.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Pressure Wheels &amp; Hubs</text>
+<text x="440.0" y="-60.0" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+<rect x="280" y="80" width="320" height="165" rx="10" fill="#fbfbfd" stroke="#4a4a5a" stroke-width="1.5"/>
+<text x="440.0" y="149.5" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">Engine &amp; Exhaust Audio</text>
+<text x="440.0" y="169.5" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1d28">(soundConfig)</text>
+<text x="440.0" y="192.5" font-size="12" text-anchor="middle" fill="#666">JBeam &amp; Physics</text>
+</svg>

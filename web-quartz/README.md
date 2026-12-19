@@ -34,5 +34,5 @@ Then open `http://localhost:8080`. The `quartz-build` folder is ignored by git.
 
 ## Limits
 
-- Obsidian `.canvas` diagrams are not shown on the website; open them in Obsidian.
+- Obsidian `.canvas` files are not shown on the website. The page `Pipeline Diagrams` shows the same five diagrams as SVG images, made by `scripts/canvas_to_svg.py`.
 - The graph on the website is Quartz's own. It does not use the folder colours of the Obsidian graph view.

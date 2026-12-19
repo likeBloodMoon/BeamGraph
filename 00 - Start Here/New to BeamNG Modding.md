@@ -48,6 +48,8 @@ More in [[Hotkeys & Debug Overlays]].
 
 ## An order to learn in
 
+Three walkthroughs, each tested in the game, take you through the first steps: [[Walkthrough 1 - First Config]], [[Walkthrough 2 - First Bolt-On Part]] and [[Walkthrough 3 - First Skin]].
+
 1. Change an existing car's configuration and save it as a new `.pc`. Nothing can break. See [[Vehicle Configs (.pc & info.json)]].
 2. Read the JBeam of a simple official part alongside [[JBeam Anatomy & Slots]]. To see what a real car contains without unpacking it by hand, use the tool in [[Local Vehicle Data (beamgraph CLI)]].
 3. Make a small bolt-on part for an existing slot.

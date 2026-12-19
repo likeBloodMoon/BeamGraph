@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.7.0-beta (2026-12-19): for people
+
+### Walkthroughs
+- Three walkthroughs for people new to modding: first config, first bolt-on part and first skin, all on the Ibishu Covet. The finished mods are in `examples/walkthroughs/`, and each was loaded in game 0.41.0.0 before it was written up. The skin walkthrough shows an in-game screenshot of the result.
+- `New to BeamNG Modding` and the index point to them.
+
+### Why is it broken?
+- New note `Why Is It Broken (Log Messages)`: the log lines game 0.41.0.0 writes for 22 common mistakes, each with its fix. They come from a real run: `scripts/collect_log_messages.py` loads the broken mods in `eval/faults/` and records the log, and `scripts/build_log_lookup.py` builds the note. Five mistakes log nothing at all (a duplicate node name, three UI and translation file errors, a bad config info file), and the note says so.
+- Found on the way: a part's controller file is loaded from `vehicles/<model>/lua/controller/`, never from the part's own subfolder. The vehicle Lua note has the search list from the log.
+- JBeam accepts a missing comma between two rows; a missing bracket makes the whole file fail to load.
+
+### Diagrams and website
+- `scripts/canvas_to_svg.py` draws the five pipeline canvases as SVG images. The new page `Pipeline Diagrams` shows them, also on the website, where canvases do not render.
+- CI checks that the diagram images and the log lookup note match their sources.
+
+### Fixes
+- The in-game harness waits for the screenshot file instead of a fixed time and reports `screenshot_ok`.
+- Status boxes say "1 statement" instead of "1 statements".
+
 ## v1.6.0-beta (2026-12-19): agent toolkit, tested in game
 
 ### In-game testing
