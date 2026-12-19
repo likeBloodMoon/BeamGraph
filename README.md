@@ -1,4 +1,4 @@
-# BeamGraph (v1.5.0-beta)
+# BeamGraph (v1.6.0-beta)
 
 BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Obsidian vault that explains how mod files connect, a linter that checks a mod before you load it, copy-paste starter files, and a rule pack for AI coding agents. Each statement in the notes points to where it comes from: the official documentation, official patch notes, a BeamNG staff post, or a read-only check of a real game install (0.40.6.0). Community sources are labelled.
 
@@ -44,7 +44,7 @@ Download or clone the repository and open the folder with **Open folder as vault
 
 ### Read it as one file
 
-`dist/BeamGraph-v1.5.0-beta-SingleFile.md` holds the whole vault in one file. Put it in your phone's Obsidian folder or attach it to an AI chat. `python scripts/build_bundle.py` rebuilds it.
+`dist/BeamGraph-v1.6.0-beta-SingleFile.md` holds the whole vault in one file. Put it in your phone's Obsidian folder or attach it to an AI chat. `python scripts/build_bundle.py` rebuilds it.
 
 ### Check a mod with the linter
 
@@ -76,6 +76,8 @@ python scripts/beamgraph.py scaffold covet covet_mod --name mymod   # a minimal 
 python scripts/beamgraph.py verify-rules       # tests BeamGraph's rules against official content
 python scripts/beamgraph.py lint-vanilla       # what the linter reports on official vehicles
 python scripts/lint_mod.py path/to/your_mod    # checks add-on parts against their base vehicle
+python scripts/ingame_test.py --mod path/to/your_mod --model covet --config vehicles/covet/my.pc
+                                               # loads the mod in the game (throw-away user folder) and reports what loaded
 ```
 
 With the index, the linter also checks a mod's mesh names, powertrain inputs and electrics names against the game, and reports files that would replace game files.

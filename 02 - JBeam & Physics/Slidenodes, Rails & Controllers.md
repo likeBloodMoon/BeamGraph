@@ -12,6 +12,11 @@ connects_to:
 
 # Slidenodes, Rails & Controllers
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 11 statements, last on 2026-12-12
+> 7 confirmed, 4 corrected after the check. 4 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 This note covers two building blocks of a complete vehicle: the `controller` section (the docs ask for one, and the game adds `dummy` by itself when none is declared) and `rails`/`slidenodes` (steering racks, MacPherson struts, sliding doors).
 
 ## The `controller` section (`vehicleController` / `dummy`)

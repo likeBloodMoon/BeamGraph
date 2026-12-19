@@ -18,5 +18,5 @@ Read first: `06 - Repair, Migration & Troubleshooting/Mod Migration Guide (v0.37
 6. Fix the smallest thing first and retest after each change. Keep the zip name the same so the update replaces the old version.
 
 ## Done when
-- The log shows no errors from the mod, `lint_mod.py` reports 0 errors, and the user has confirmed the mod works in game.
+- The log shows no errors from the mod (`python scripts/ingame_test.py --mod <mod> ...` lists them), `lint_mod.py` reports 0 errors, and the mod has been loaded in game, by the harness or by the user.
 - The fix is listed in the mod's change notes with the game version it was tested on.

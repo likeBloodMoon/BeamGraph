@@ -12,6 +12,11 @@ connects_to:
 ---
 # Worked Example - Digital Gauge HUD App
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 2 statements, last on 2026-12-14
+> 1 confirmed, 1 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: app format from the official AngularJS tutorial (not version-specific); Vue status from 0.39/0.40 release notes. Inline markers like [S1] point to the Sources list at the end of this note.
 
 

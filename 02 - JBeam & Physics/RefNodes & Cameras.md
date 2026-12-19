@@ -12,6 +12,11 @@ connects_to:
 
 # RefNodes & Cameras
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 10 statements, last on 2026-12-12
+> 8 confirmed, 2 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 `refNodes` sets the main 3D coordinate frame for the whole vehicle. It defines the vehicle's orientation and position, and it is the frame for the cameras and for BeamNG.tech sensor mounts.
 
 ## `refNodes` coordinate frame

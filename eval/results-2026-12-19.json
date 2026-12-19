@@ -1,0 +1,238 @@
+{
+ "date": "2026-12-19",
+ "game_version": "0.41.0.0",
+ "tasks": "eval/TASKS-install.md",
+ "scorer": "eval/score_install.py (in-game, scripts/ingame_test.py)",
+ "arms": {
+  "ref": {
+   "description": "reference solution written by the maintainer, used to check the scorer",
+   "checks_passed": 23,
+   "checks_total": 23,
+   "tasks_fully_correct": 5,
+   "tasks": {
+    "I01": {
+     "config file vehicles/bastion/bgeval_seq.pc": true,
+     "loads in game with the sequential gearbox active": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I02": {
+     "config file vehicles/vivace/bgeval_ballast.pc": true,
+     "part bgeval_ballast active in game": true,
+     "fitted in the add-on slot vivace_mod": true,
+     "adds 20 kg (19.5 to 20.5)": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I03": {
+     "app folder under ui/modules/apps/": true,
+     "app.json is strict JSON": true,
+     "reads an oil temperature value the game provides (checked on a running pickup)": true,
+     "no Celsius conversion of a value that is already Celsius": true
+    },
+    "I04": {
+     "part bgeval_roofbox still exists": true,
+     "slot type the Covet offers (game fits it)": true,
+     "still 25 kg (24.5 to 25.5)": true,
+     "no errors or warnings about the part in the log (missing nodes are warned)": true
+    },
+    "I05": {
+     "config file vehicles/covet/bgeval_tires.pc": true,
+     "front pressure variable is 28 in game": true,
+     "rear pressure variable is 32 in game": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    }
+   },
+   "round": "2 (Opus agents)"
+  },
+  "with": {
+   "description": "fresh agent with the BeamGraph repo, its index and scripts",
+   "checks_passed": 23,
+   "checks_total": 23,
+   "tasks_fully_correct": 5,
+   "tasks": {
+    "I01": {
+     "config file vehicles/bastion/bgeval_seq.pc": true,
+     "loads in game with the sequential gearbox active": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I02": {
+     "config file vehicles/vivace/bgeval_ballast.pc": true,
+     "part bgeval_ballast active in game": true,
+     "fitted in the add-on slot vivace_mod": true,
+     "adds 20 kg (19.5 to 20.5)": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I03": {
+     "app folder under ui/modules/apps/": true,
+     "app.json is strict JSON": true,
+     "reads an oil temperature value the game provides (checked on a running pickup)": true,
+     "no Celsius conversion of a value that is already Celsius": true
+    },
+    "I04": {
+     "part bgeval_roofbox still exists": true,
+     "slot type the Covet offers (game fits it)": true,
+     "still 25 kg (24.5 to 25.5)": true,
+     "no errors or warnings about the part in the log (missing nodes are warned)": true
+    },
+    "I05": {
+     "config file vehicles/covet/bgeval_tires.pc": true,
+     "front pressure variable is 28 in game": true,
+     "rear pressure variable is 32 in game": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    }
+   },
+   "usage": {
+    "tokens": 158534,
+    "tool_uses": 31,
+    "seconds": 203
+   },
+   "round": "2 (Opus agents)"
+  },
+  "without": {
+   "description": "fresh agent with only the game folder (read-only) and its own knowledge",
+   "checks_passed": 23,
+   "checks_total": 23,
+   "tasks_fully_correct": 5,
+   "tasks": {
+    "I01": {
+     "config file vehicles/bastion/bgeval_seq.pc": true,
+     "loads in game with the sequential gearbox active": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I02": {
+     "config file vehicles/vivace/bgeval_ballast.pc": true,
+     "part bgeval_ballast active in game": true,
+     "fitted in the add-on slot vivace_mod": true,
+     "adds 20 kg (19.5 to 20.5)": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I03": {
+     "app folder under ui/modules/apps/": true,
+     "app.json is strict JSON": true,
+     "reads an oil temperature value the game provides (checked on a running pickup)": true,
+     "no Celsius conversion of a value that is already Celsius": true
+    },
+    "I04": {
+     "part bgeval_roofbox still exists": true,
+     "slot type the Covet offers (game fits it)": true,
+     "still 25 kg (24.5 to 25.5)": true,
+     "no errors or warnings about the part in the log (missing nodes are warned)": true
+    },
+    "I05": {
+     "config file vehicles/covet/bgeval_tires.pc": true,
+     "front pressure variable is 28 in game": true,
+     "rear pressure variable is 32 in game": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    }
+   },
+   "usage": {
+    "tokens": 144935,
+    "tool_uses": 25,
+    "seconds": 154
+   },
+   "round": "2 (Opus agents)"
+  },
+  "with_haiku": {
+   "description": "round 3: fresh Haiku agent with the BeamGraph repo, its index and scripts",
+   "round": "3 (Haiku agents)",
+   "usage": {
+    "tokens": 206715,
+    "tool_uses": 31,
+    "seconds": 373
+   },
+   "tasks": {
+    "I01": {
+     "config file vehicles/bastion/bgeval_seq.pc": true,
+     "loads in game with the sequential gearbox active": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I02": {
+     "config file vehicles/vivace/bgeval_ballast.pc": true,
+     "part bgeval_ballast active in game": true,
+     "fitted in the add-on slot vivace_mod": true,
+     "adds 20 kg (19.5 to 20.5)": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I03": {
+     "app folder under ui/modules/apps/": true,
+     "app.json is strict JSON": true,
+     "reads an oil temperature value the game provides (checked on a running pickup)": true,
+     "no Celsius conversion of a value that is already Celsius": true
+    },
+    "I04": {
+     "part bgeval_roofbox still exists": true,
+     "slot type the Covet offers (game fits it)": true,
+     "still 25 kg (24.5 to 25.5)": true,
+     "no errors or warnings about the part in the log (missing nodes are warned)": true
+    },
+    "I05": {
+     "config file vehicles/covet/bgeval_tires.pc": true,
+     "front pressure variable is 28 in game": true,
+     "rear pressure variable is 32 in game": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    }
+   },
+   "checks_passed": 23,
+   "checks_total": 23,
+   "tasks_fully_correct": 5
+  },
+  "without_haiku": {
+   "description": "round 3: fresh Haiku agent with only the game folder (read-only) and its own knowledge",
+   "round": "3 (Haiku agents)",
+   "usage": {
+    "tokens": 218756,
+    "tool_uses": 49,
+    "seconds": 445
+   },
+   "tasks": {
+    "I01": {
+     "config file vehicles/bastion/bgeval_seq.pc": true,
+     "loads in game with the sequential gearbox active": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I02": {
+     "config file vehicles/vivace/bgeval_ballast.pc": true,
+     "part bgeval_ballast active in game": true,
+     "fitted in the add-on slot vivace_mod": true,
+     "adds 20 kg (19.5 to 20.5)": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    },
+    "I03": {
+     "app folder under ui/modules/apps/": true,
+     "app.json is strict JSON": true,
+     "reads an oil temperature value the game provides (checked on a running pickup)": true,
+     "no Celsius conversion of a value that is already Celsius": true
+    },
+    "I04": {
+     "part bgeval_roofbox still exists": true,
+     "slot type the Covet offers (game fits it)": true,
+     "still 25 kg (24.5 to 25.5)": true,
+     "no errors or warnings about the part in the log (missing nodes are warned)": true
+    },
+    "I05": {
+     "config file vehicles/covet/bgeval_tires.pc": true,
+     "front pressure variable is 28 in game": true,
+     "rear pressure variable is 32 in game": true,
+     "every other slot as in the default config": true,
+     "no errors or warnings about the mod in the log": true
+    }
+   },
+   "checks_passed": 23,
+   "checks_total": 23,
+   "tasks_fully_correct": 5
+  }
+ }
+}

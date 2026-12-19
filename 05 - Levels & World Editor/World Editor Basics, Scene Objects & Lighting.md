@@ -11,6 +11,11 @@ connects_to:
 ---
 # World Editor Basics, Scene Objects & Lighting
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 18 statements, last on 2026-12-14
+> 15 confirmed, 3 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: sky/lights model since 0.39; docs last modified 2021 to 2026 (site shows 0.40.2.0). Inline markers like [S1] point to the Sources list at the end of this note.
 
 

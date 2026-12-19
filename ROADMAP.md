@@ -44,15 +44,16 @@ Goal: an agent can be pointed at the repo and work correctly without a human exp
 
 - ✅ MCP server (`scripts/beamgraph_mcp.py`): the index as tools for Claude Code, Cursor and other MCP clients (list vehicles, summary, slot tree, powertrain, part, find, rule check)
 - ✅ One-page setup guide for agent users (`Using BeamGraph with AI Agents`)
-- ✅ Stable rule IDs: `sources/rules.json` holds 128 rules with IDs like `BG-JBEAM-003`; `scripts/build_rules.py` generates `AGENTS.md` and the `Rule Index` from it and from the claims, tags each rule with its evidence, and fails when a `must` rule has no confirmed claim
+- ✅ Stable rule IDs: `sources/rules.json` holds 129 rules with IDs like `BG-JBEAM-003`; `scripts/build_rules.py` generates `AGENTS.md` and the `Rule Index` from it and from the claims, tags each rule with its evidence, and fails when a `must` rule has no confirmed claim
 - ✅ Index-aware linting: `lint_mod.py` resolves an add-on mod's nodes, groups, materials, parts, slot types, controllers, variables, mesh names, powertrain inputs and electrics names against its base vehicle and the game through the index, and reports mod files that replace game files
 - ✅ `beamgraph.py scaffold <model> <slotType> --name <prefix>`: a minimal part for a slot type taken from the index; refuses unknown slot types, existing files and the game or user folder; its output passes the linter (not yet loaded in game)
 - ✅ Skills for the common jobs: add a config, add a bolt-on part, build a HUD app, write a Lua extension, start a level from a heightmap, repair a mod after a game update, prepare a release (not yet run end to end by a fresh agent)
-- 🟡 Agent evaluation set: 10 tasks run with and without BeamGraph and scored automatically (`eval/`, `Agent Evaluation (2026-12-14)`). Result: 52 of 53 checks with BeamGraph, 53 of 53 without, so no gain on these tasks. The next round needs install-dependent tasks and in-game checks
+- 🟡 Agent evaluation set: two rounds. The first (`Agent Evaluation (2026-12-14)`) used 10 tasks scored on file contents: 52 of 53 checks with BeamGraph, 53 of 53 without. The second (`Agent Evaluation (2026-12-19)`) used 5 install-dependent tasks scored in game by `eval/score_install.py`: Opus and Haiku agents scored 23 of 23 with and without BeamGraph. No measurable gain so far; both arms hit the ceiling
+- ✅ In-game test harness (`scripts/ingame_test.py`): loads mods in a fresh user folder, spawns configs and reports parts, mass, variables, log lines and a screenshot. It found that a `.pc` with a partial `parts` map falls back to each slot's JBeam default (rule `BG-CFG-003`)
 
 Exit test: the evaluation set shows a measurable gain, and a fresh agent session completes "add a bolt-on part to a vanilla car" using only the repo.
 
-Status of the exit test (2026-12-14): the first half is not met (see the evaluation above). The second half is met as far as static checks go: a fresh agent added a ballast part to the Covet's `covet_mod` slot using only the repo and the local index, with 0 linter errors; it has not been loaded in game.
+Status of the exit test (2026-12-19): the first half is not met. Neither evaluation round showed a gain, and the second round's tasks were too easy to separate the arms. The second half is met: a fresh agent added a ballast part to the Covet's `covet_mod` slot using only the repo and the local index, and the part loads in game 0.41.0.0 (+2 nodes, +21 beams, +30.0 kg, no log lines). v1.6 ships with the first half open.
 
 ## v1.7: for people
 
@@ -62,7 +63,7 @@ Goal: someone who has never opened a `.jbeam` file can find their way.
 - ✅ `Glossary` of the terms used across the notes, each linked to its note and sources
 - ⬜ Three tested walkthroughs: first config (`.pc`), first bolt-on part, first skin. Each one is done in game before it is published
 - ⬜ "Why is it broken?" lookup rebuilt from real log messages collected from an install
-- 🟡 Website: the workflow `.github/workflows/pages.yml` builds the vault with Quartz 4 (search, backlinks, interactive graph) and publishes it to GitHub Pages; a local test build passes. Still to do: turn Pages on, and show each note's verification status at the top
+- 🟡 Website: the workflow `.github/workflows/pages.yml` builds the vault with Quartz 4 (search, backlinks, interactive graph) and publishes it to GitHub Pages at https://likebloodmoon.github.io/BeamGraph/. Each note opens with its verification status (added in v1.6)
 - 🟡 Screenshots and diagrams for the five pipelines (own images only): the README has a link-graph picture of the vault, and the Obsidian graph view is set up to show only vault notes with a colour per folder; pipeline diagrams still to do
 - ✅ Plain-language pass over the notes and docs: shorter sentences, fewer stacked terms, no decoration (2026-12-14). Putting examples before rules was not part of this pass
 

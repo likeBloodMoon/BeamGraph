@@ -13,6 +13,11 @@ connects_to:
 
 # Sky, Atmosphere & Lighting (`v0.39+`)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 13 statements, last on 2026-12-12
+> 10 confirmed, 3 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[World Editor Basics, Scene Objects & Lighting]] (TimeOfDay time values, LevelInfo, lights).
 
 Outdoor level lighting has long used one `TimeOfDay` and one `ScatterSky` object (both Torque3D classes). Since BeamNG.drive v0.39 they drive a physically based sky and night sky, which the docs describe as calibrated against JSON sky profiles that `core_celestial` loads. Most levels can leave the profile unset and use the built-in Earth defaults; no official level in 0.40.6.0 sets its own profile (see below).

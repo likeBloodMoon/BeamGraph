@@ -10,6 +10,11 @@ connects_to:
 ---
 # Mod Repository Submission & Rules
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 23 statements, last on 2026-12-14
+> 21 confirmed, 2 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: not stated. The guidelines page has no version or date; the staff posts date from 2015 to 2023. Inline markers like [S1] point to the Sources list at the end of this note.
 
 The official mod repository at beamng.com/resources is the "Mods" tab of the BeamNG site and the in-game Repository. Players can subscribe there and get updates automatically. Every upload is reviewed by hand before it goes public. Below are BeamNG's own rules for what you may upload, how a listing should look, how updates work, and what is rejected. It also covers the separate rules for posting mods in the forum's Mods section, which is the fallback for mods the repository will not accept. Before uploading, read [[Packing & Shipping a Mod]] and [[Avoiding Overwrites & Mod Conflicts]]. For the legal side, read [[Mod Licensing, EULA & Asset Rights]]. The game folder's own rule file says much the same; see [[BeamNG's Own Rules for Modders]].

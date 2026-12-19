@@ -12,6 +12,11 @@ connects_to:
 
 # Navigation Map (`map.json`)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 12 statements, last on 2026-12-12
+> 7 confirmed, 5 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Roads, AI Navgraph & Traffic Data]] (how roads, waypoints, vehicle groups and traffic fit together).
 
 `/levels/<levelname>/map.json` is an optional, hand-written navigation graph file. The docs say the navigation map is used by AI, traffic, navigation, route generation and related gameplay systems. A `map.json` adds to that graph where the one generated from `DecalRoad` objects is not enough: bridges, tunnels, multi-level overpasses, private connectors or complex junctions.

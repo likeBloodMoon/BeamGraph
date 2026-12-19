@@ -10,6 +10,11 @@ connects_to:
 ---
 # Lua Debugging, Logs & Reloading
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 14 statements, last on 2026-12-14
+> 14 confirmed. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: Lua debugger "0.27 and after"; other pages not version-stamped (docs site shows 0.40.2.0). Inline markers like [S1] point to the Sources list at the end of this note.
 
 Script mod work is mostly a loop: edit a Lua file, reload the right VM, read the console or log, and repeat. This note lists the documented keys for reloading each VM, how to write log lines, how to open the consoles, the launch arguments that help with logging and debugging, and BeamNG's VS Code Lua debugger. Read it before you start a script mod, and point users here when they need to send you a log.

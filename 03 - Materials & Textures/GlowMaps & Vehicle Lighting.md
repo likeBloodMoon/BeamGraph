@@ -13,6 +13,11 @@ connects_to:
 
 # GlowMaps & Vehicle Lighting
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 11 statements, last on 2026-12-12
+> 8 confirmed, 3 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Vehicle lighting in current BeamNG uses four parts together:
 
 - smoothed filament electrics (for example `brakelight_filament`, `lowhighbeam_filament`), which the modder declares in the JBeam `components` > `electrics` > `customValues` list and smooths through `smoothers` ([Smooth Lighting docs](https://documentation.beamng.com/modding/vehicle/smooth_lighting/));

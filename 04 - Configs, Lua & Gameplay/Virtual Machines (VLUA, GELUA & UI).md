@@ -16,6 +16,11 @@ connects_to:
 
 # Virtual Machines (`VLUA`, `GELUA` & `UI`)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 5 statements, last on 2026-12-12
+> 4 confirmed, 1 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Cross-VM Messaging (GELUA, VLUA & UI)]] (full call table and performance rules), [[Lua Extensions & Script Mods]], [[HUD App Data Flow (Streams, bngApi & guihooks)]].
 
 BeamNG runs scripts in three types of virtual machine. One VM cannot read another VM's variables in memory.

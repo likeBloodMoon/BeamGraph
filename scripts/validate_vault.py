@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BeamGraph Automated QA & Loop-Engineering Validator (v1.5.0-beta)
+BeamGraph Automated QA & Loop-Engineering Validator (v1.6.0-beta)
 Checks:
   1. Zero broken [[wikilinks]] across all vault Markdown notes.
   2. Zero orphan vault notes (every note in 00-07 + 99 has >= 1 incoming or outgoing link).
@@ -59,9 +59,9 @@ def main() -> None:
             errors.append(f"[EMPTY FILE] 0-byte file detected: {rel}")
 
     # Verify dist single-file bundle exists and is non-empty
-    dist_bundle = root / "dist" / "BeamGraph-v1.5.0-beta-SingleFile.md"
+    dist_bundle = root / "dist" / "BeamGraph-v1.6.0-beta-SingleFile.md"
     if not dist_bundle.exists() or dist_bundle.stat().st_size < 10000:
-        errors.append("[MISSING/STALE BUNDLE] Run scripts/build_bundle.py to generate dist/BeamGraph-v1.5.0-beta-SingleFile.md")
+        errors.append("[MISSING/STALE BUNDLE] Run scripts/build_bundle.py to generate dist/BeamGraph-v1.6.0-beta-SingleFile.md")
 
     # Collect valid Obsidian link targets
     valid_targets: set[str] = set()
@@ -76,7 +76,7 @@ def main() -> None:
             valid_targets.add(p.stem)
             if rel.startswith(VAULT_CONTENT_PREFIXES):
                 vault_md_files.append(p)
-        elif p.suffix == ".canvas":
+        elif p.suffix in (".canvas", ".svg", ".png", ".jpg"):
             valid_targets.add(p.name)
 
     # 1. Wikilinks + Orphan Detection
@@ -93,6 +93,13 @@ def main() -> None:
         cleaned = re.sub(r"```.*?```", "", raw, flags=re.S)
         cleaned = re.sub(r"`[^`]*`", "", cleaned)
         for target in re.findall(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]", cleaned):
+            if target.startswith("#"):
+                # link to a heading on the same page
+                heading = target[1:].strip().lower()
+                if heading not in {h.strip().lower() for h in re.findall(r"^#+ (.*)$", raw, flags=re.M)}:
+                    errors.append(f"[BROKEN LINK] {rel} -> [[{target}]] (no such heading)")
+                continue
+            target = target.split("#", 1)[0]
             if target not in valid_targets:
                 errors.append(f"[BROKEN LINK] {rel} -> [[{target}]]")
             else:
@@ -111,8 +118,8 @@ def main() -> None:
         if not p.is_file():
             continue
         rel = p.relative_to(root).as_posix()
-        if rel.startswith(("_ref/", "dist/", "node_modules/")):
-            continue
+        if rel.startswith(("_ref/", "dist/", "node_modules/", "eval/faults/")):
+            continue  # eval/faults/ holds mods that are broken on purpose
         if p.suffix in (".json", ".canvas", ".pc"):
             try:
                 parsed = json.loads(p.read_text(encoding="utf-8"))

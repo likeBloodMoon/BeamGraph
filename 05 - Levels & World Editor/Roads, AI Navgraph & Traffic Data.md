@@ -11,6 +11,11 @@ connects_to:
 ---
 # Roads, AI Navgraph & Traffic Data
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 23 statements, last on 2026-12-14
+> 22 confirmed, 1 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: not stated per page (docs site shows 0.40.2.0; Road Architect page last modified Oct 2024). Inline markers like [S1] point to the Sources list at the end of this note.
 
 

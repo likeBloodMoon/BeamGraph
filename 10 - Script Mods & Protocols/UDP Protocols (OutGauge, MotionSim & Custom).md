@@ -9,6 +9,11 @@ connects_to:
 ---
 # UDP Protocols (OutGauge, MotionSim & Custom)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 13 statements, last on 2026-12-14
+> 13 confirmed. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: custom protocols "since v0.32"; docs site navigation shows 0.40.2.0. Inline markers like [S1] point to the Sources list at the end of this note.
 
 BeamNG.drive can stream live vehicle data over UDP to outside hardware and software such as dashboards, shift lights, motion rigs and wheel-base tools. Two protocols are built in: OutGauge (dashboard data, Live for Speed format) and MotionSim (motion-platform data). Since 0.32 anyone can add their own protocol as a small vehicle-Lua file shipped as a mod. Use this note to hook up external gauges, debug a telemetry tool, or write your own output format.

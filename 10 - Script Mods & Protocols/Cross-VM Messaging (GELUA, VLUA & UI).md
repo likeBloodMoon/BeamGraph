@@ -11,6 +11,11 @@ connects_to:
 ---
 # Cross-VM Messaging (GELUA, VLUA & UI)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 12 statements, last on 2026-12-14
+> 12 confirmed. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: not stated (docs site navigation shows 0.40.2.0). Inline markers like [S1] point to the Sources list at the end of this note.
 
 BeamNG runs several separate Lua and UI worlds at once: one game-engine Lua (GELUA), one vehicle Lua (VLUA) per spawned vehicle, and HTML/JS UIs. They share no memory, so a script mod that touches more than one of them has to send messages. Usually that is a string of Lua code queued into the other VM, or a named event pushed to the UI. Use this note whenever your GE extension needs to read or change something in a vehicle, or show something in the UI. Background: [[Virtual Machines (VLUA, GELUA & UI)]]; extension basics: [[Lua Extensions & Script Mods]].

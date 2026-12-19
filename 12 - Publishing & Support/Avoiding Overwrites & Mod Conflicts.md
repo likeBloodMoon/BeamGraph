@@ -11,6 +11,11 @@ connects_to:
 ---
 # Avoiding Overwrites & Mod Conflicts
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 18 statements, last on 2026-12-14
+> 17 confirmed, 1 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: docs April 2026; asset system from 0.37 (Sept 2025); known-issues list for 0.39/0.40. Inline markers like [S1] point to the Sources list at the end of this note.
 
 Every mod is mounted into the same virtual file system as the game, so a file, JBeam part, mesh or material that shares a name with official content (or with another mod) replaces it. That can break official vehicles and other mods, and it can get your upload rejected from the repository. Below is what BeamNG checks for and how to keep your content unique. For how files are merged, see [[Mod Folder Anatomy & VFS]]; for packing, see [[Packing & Shipping a Mod]]. The game's own rule file asks for the same unique names: [[BeamNG's Own Rules for Modders]].

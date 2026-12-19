@@ -10,6 +10,11 @@ connects_to:
 ---
 # Packing & Shipping a Mod
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 17 statements, last on 2026-12-14
+> 17 confirmed. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: docs pages last modified April 2026 (0.38/0.39 era); applies to 0.40.x unless noted. Inline markers like [S1] point to the Sources list at the end of this note.
 
 A BeamNG mod is shipped as a single `.zip` that the game mounts straight from the `mods` folder of the user folder, without extracting it. Whether a mod works for other people depends almost entirely on how that zip is laid out. Use this note when you turn a mod that works on your machine (usually sitting in `mods/unpacked/`) into a file you give to someone else or upload to the repository. See [[Mod Folder Anatomy & VFS]] for how the game merges the zip into its virtual file system, and [[Avoiding Overwrites & Mod Conflicts]] for naming rules inside the zip. The game's own rule file ([[BeamNG's Own Rules for Modders]]) and [[Mod Repository Submission & Rules]] cover zip names and what to leave out.

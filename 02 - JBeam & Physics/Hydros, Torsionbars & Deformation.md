@@ -14,6 +14,11 @@ connects_to:
 
 # Hydros, Torsionbars & Deformation
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 16 statements, last on 2026-12-12
+> 12 confirmed, 4 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Actuated elements (`hydros`, `torsionHydros`), rotational springs (`torsionbars`) and damage groups (`breakGroup`, `deformGroup`) control steering, suspension articulation and what comes off in a crash.
 
 ## `hydros` and `torsionHydros`

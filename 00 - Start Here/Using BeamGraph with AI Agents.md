@@ -48,7 +48,7 @@ How to set up a coding agent (Claude Code, Cursor, Codex, Copilot) so it works f
 
 ## Task recipes (skills)
 
-Each recipe in `agent-pack/skills/` is a short list of steps with the notes to read first and a "Done when" check. The check is usually a clean `lint_mod.py` run plus a test the user does in game.
+Each recipe in `agent-pack/skills/` is a short list of steps with the notes to read first and a "Done when" check. The check is usually a clean `lint_mod.py` run plus a load in the real game: `python scripts/ingame_test.py` starts the game with a throw-away user folder, spawns the vehicle and config, and reports the parts the game chose and the log lines about the mod ([[In-Game Test Harness (ingame_test.py)]]). When the game is not on the same computer, the user does that test.
 
 | Job | Skill | Starter |
 | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ The linter also checks the parts of a mod that are not vehicles: zip layout, HUD
 - The game folder is read-only. In the user folder, write only inside your own `mods/unpacked/<your_mod>/` folder (or your own zip in `mods/`); never touch other files there. Otherwise work in the mod project.
 - Look values up instead of recalling them. When a rule in `AGENTS.md` and the index disagree, the index wins.
 - Quote only the few lines of official files that are needed, with their path. Never copy whole official files into a mod.
-- Finish with `python scripts/lint_mod.py <mod_folder_or_zip>` and report warnings as well as errors.
+- Finish with `python scripts/lint_mod.py <mod_folder_or_zip>` and report warnings as well as errors. If the game is installed, also load the mod with `python scripts/ingame_test.py` and report what it found.
 
 ## Limits
 

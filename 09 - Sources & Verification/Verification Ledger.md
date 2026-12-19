@@ -10,17 +10,17 @@ connects_to:
 
 # Verification Ledger
 
-Every claim below was checked against a primary source on 2026-12-12, 2026-12-14. The machine-readable records are in `sources/claims/`; this page and the block at the end of each note are generated from them by `scripts/build_sources.py`. Some records were later settled from a game install (0.40.6.0, and a few from 0.41.0.0); their source column says so.
+Every claim below was checked against a primary source on 2026-12-12, 2026-12-14, 2026-12-19. The machine-readable records are in `sources/claims/`; this page and the block at the end of each note are generated from them by `scripts/build_sources.py`. Some records were later settled from a game install (0.40.6.0, and a few from 0.41.0.0); their source column says so.
 
 | Status | Meaning | Claims |
 | :--- | :--- | ---: |
-| Confirmed | A primary source states it | 691 |
-| Partly right | Right idea, wrong detail; see correction | 162 |
+| Confirmed | A primary source states it | 861 |
+| Partly right | Right idea, wrong detail; see correction | 169 |
 | Contradicted | The source says otherwise | 19 |
 | Outdated | Was true for an older game version | 1 |
 | No source found | Could not be confirmed online; test against an install | 3 |
-| Advice | A recommendation, not a checkable fact | 4 |
-| **Total** | | **880** |
+| Advice | A recommendation, not a checkable fact | 12 |
+| **Total** | | **1065** |
 
 ## [[Hotkeys & Debug Overlays]]
 
@@ -218,6 +218,20 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Strings written as "$.name" get $prefix and $suffix | Confirmed | game install: lua/common/jbeam/variables.lua | A value starting with "$." is replaced by the $prefix variable + the rest of the string + the $suffix variable. |
 | $=include() replaced includeCSV | Confirmed | game install: vehicle JBeam files | include( occurs 60 times in official JBeam; includeCSV does not occur. |
 
+## [[JBeam Components (Cross-Part Data)]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| Components work in arithmetic; vec3, quat and concat are said to work, only concat is shown. | Partly right | [official docs](https://documentation.beamng.com/modding/vehicle/sections/components/) § Expressions | Arithmetic examples posZ + 0.20 and pos.X * 2; only a concat example given. **Correction:** Report implied vec3/quat examples; page only states support and shows concat. |
+| Wheel stores dually offsets that the tire flexbody reads; docs name it dualyOffsets_R in one place and dualyOffsets_RR in the other. | Partly right | [official docs](https://documentation.beamng.com/modding/vehicle/sections/components/) § Basic examples | Wheel example dualyOffsets_R; tire code references dualyOffsets_RR. **Correction:** Report did not mention the R/RR name mismatch on the page. |
+| components is a key-value store in JSON dict syntax that extends or overwrites JBeam data, for compatibility of independently chosen parts; supported from 0.32. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/components/) § Components | Intro and support note (0.32 to latest). |
+| Components are read in expressions as $components.<name>, dots for nested keys. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/components/) § Usage; Expressions | Example $= $components.cameras.MyDefault and parent.child form. |
+| A later part can add or overwrite component keys; unmentioned keys are kept (FL.diameter changed, RR added). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/components/) § Extending and overriding | Sub-part changes FL.diameter, adds somethingElse and wheels.RR. |
+| Components can be used as table values, modifier values, whole table rows and inside other row components. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/components/) § Scope | Scope lists these four uses. |
+| A component can carry an electrics block (customValues, smoothers) read as a normal electrics section, mergeable from other parts. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/components/) § Electrics section | Electrics in components read as normal, allowing deep table merging. |
+| Semi frame variants store end node names in frontFrameEndNodes; the dump upfit beams read them. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/components/) § Basic examples | Upfit beams use $=$components.frontFrameEndNodes.lastTopRight. |
+| T-Series driveshaft props take mesh names from components and use disable expressions testing .enable == nil; other parts set enable true. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/components/) § Advanced example | Driveshaft example with disable modifier and enable: true. |
+
 ## [[Occupant Slots & Split-Screen]]
 
 | Claim | Status | Source | What the source says / correction |
@@ -310,6 +324,67 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Rails and slidenodes are not directly broken by breakGroup | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/beams/) § breakGroup support table | Rails not broken directly (footnote: breakable beam between consecutive nodes); slidenodes cannot be broken by a group. Rails page itself silent. |
 | Controllers in use | Confirmed | game install: controller tables | vehicleController is listed in 108 parts; the most frequent controllers are advancedCouplerControl (686), lightbar (142), vehicleController (108), propAnimation/hPattern (90), gauges/analogOdometer (80), driveModes (63). |
 
+## [[Soundscape & Audiovisual Controllers]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| Write soundNode as "soundNode:": ["node"] as in the docs examples. | Advice (a recommendation, not a checkable fact) | game install: lua/vehicle/controller/sound/reverseWarn.lua | Follows from the code reading soundNode_nodes. |
+| soundscape maps events to clips and emitter nodes; required name and src. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/soundscape/) § Required arguments | Intro and required arguments. |
+| Optional node: (default refnode) and descriptor (default AudioDefaultLoop3D); define horn node in the part referencing the horn slot. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/soundscape/) § Optional arguments | Optional arguments and horn advice. |
+| Docs example event names: horn, indicatorStart, indicatorStop, indLoop1, indLoop2, LightOn, LightOff, handbrakeDisengaged, handbrakeEngaging. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/soundscape/) § Advanced Example | Example rows. |
+| lightbar: lightbar.lua, auxiliary, multiple; modes rows name/config, config rows electric/value/duration, defaultModeIndex 1, toggleMode(). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/lightbar/) § JBeam Properties; Public Functions | Tables on page. |
+| beaconSpin spins while lightbar is active; spinSpeed 320, electricsName beaconspin. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/beacon_spin/) § JBeam Properties | Property table. |
+| adaptiveBrakeLights flashes brake lights once ABS engages, optional ESC indication; documented defaults. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/adaptive_brake_lights/) § JBeam Properties | Property table with defaults and units. |
+| Docs example misspells blinkOffTime as blinkOnffTime. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/adaptive_brake_lights/) § Example Usage | Example has "blinkOnffTime": 0.05; table documents blinkOffTime. |
+| adaptiveBrakeLights.lua reads blinkOffTime. | Confirmed | game install: lua/vehicle/controller/braking/adaptiveBrakeLights.lua | Key blinkOffTime present, no blinkOnffTime (game 0.41.0.0). |
+| reverseWarn plays a looping beep in reverse; electricsName reverse, beepLoopName Beep_01, beepVolume 1, soundNode. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/reversewarn/) § JBeam Properties | Property table. |
+| airbrakes release sound scales with release; soundEvent Air_Brakes, soundCoolDown 0.5, electricsBrakeName brake. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/airbrakes/) § JBeam Properties | Purpose and property table. |
+| adaptiveBrakeLights, reverseWarn and airbrakes moved to braking/ and sound/; controller.lua redirects old names; official vehicles use the old names. | Confirmed | game install: lua/vehicle/controller.lua (registerRelocatedControllers); content/vehicles/*.zip!**/*.jbeam | registerRelocatedController maps airbrakes/reverseWarn to sound/, adaptiveBrakeLights to braking/; jbeam uses reverseWarn 8x, adaptiveBrakeLights 7x (game 0.41.0.0). |
+| pneumatics/airbrakes is a separate controller from the sound airbrakes. | Confirmed | game install: lua/vehicle/controller/pneumatics/airbrakes.lua; lua/vehicle/controller/sound/airbrakes.lua | Two different files; official jbeam references pneumatics/airbrakes 17x (game 0.41.0.0). |
+| reverseWarn/airbrakes read soundNode_nodes, produced from a "soundNode:" key; without it the sound uses node 0. | Confirmed | game install: lua/vehicle/controller/sound/reverseWarn.lua; lua/vehicle/controller/sound/airbrakes.lua; lua/common/jbeam/links.lua | Controllers read jbeamData.soundNode_nodes else 0; links.lua stores 'name:' node lists as name_nodes (game 0.41.0.0). |
+| shiftLights: lights start at maxRPM - rpmRange (3000), minRPM overrides; outputElectrics length sets stage count; other documented defaults. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/shiftlights/) § JBeam Properties | Property table. |
+| Docs call the multi-stage example 7 stages but list 8 outputElectrics. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/shiftlights/) § Example Usage | led0..led7 listed under a 7-stage description. |
+
+## [[Tuning Variables & Part Information]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| Use a number for information.value. | Advice (a recommendation, not a checkable fact) | game install: content/vehicles/*.zip!**/*.jbeam (information blocks) | Follows official usage (all numeric) in game 0.41.0.0. |
+| variables defines the Tuning menu sliders (fuel volume, brake/FFB multipliers, alignment, suspension). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/variables/) § Variables | Intro: variables are user-adjustable Tuning menu settings, listing these examples. |
+| A variable can replace any number as "$name"; formulas must start with $= or the parser will not compute them. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/variables/) § Using variables | Standalone use in quotes; functions start with $= and the page stresses the prefix is required. |
+| Required columns are name, type, unit, category, default, min, max, title, description; type only supports "range". | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/variables/) § Required arguments | Required arguments table lists these nine; range is the only supported type. |
+| The docs table types title as number although it is a display name and examples use strings (docs inconsistency). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/variables/) § Required arguments | Table shows number for title; description calls it the tuning screen name; examples use strings. |
+| Variables with the same category string are grouped together; subCategory splits them further. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/variables/) § Required arguments | Game gathers variables of the same category on load; subCategory subdivides. |
+| Empty unit gives a -100% to 100% slider without min/max shown, with a fixed 1% step stepDis cannot change. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/variables/) § Required arguments / Optional arguments (stepDis) | Blank unit: -100..100%, min/max hidden; stepDis note says step fixed at 1%. |
+| Optional keys: subCategory, stepDis, minDis/maxDis (display only, JBeam keeps min/max), hideInUI (default false). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/variables/) § Optional arguments | Optional arguments table lists these with hideInUI default false. |
+| Docs pattern: 0-1 bypass value displayed as 0-100 with minDis 0, maxDis 100, stepDis 1 and empty unit. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/variables/) § Advanced Example | $bypass_reb/$bypass_bump rows use these values with blank unit. |
+| information keys are optional: authors (BeamNG reserved), name, value (USD, career buy/sell), isAuxiliary (default false). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/information/) § Information | Simple dict of optional keys with these meanings. |
+| With isAuxiliary true the part only shows when 'Include auxiliary debug content' is ticked. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/information/) § Information | isAuxiliary description. |
+| Part name cannot start with $; a leading space (" $36M Pallet") works around it. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/information/) § Information | name row and workaround example. |
+| Docs table types value as string while their example uses a number. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/information/) § Information | Table lists string; example has "value":100. |
+| All information.value entries in official vehicles are numbers. | Confirmed | game install: content/vehicles/*.zip!**/*.jbeam (information blocks) | 16,880 value entries in information blocks, 0 quoted strings (game 0.41.0.0). |
+
+## [[Vehicle Mirrors (mirrors section)]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| icon defaults to mirrorInteriorMiddle and has 13 listed names; empty icon uses the UiColumn logic. | Partly right | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Optional arguments | icon row lists 13 names, default mirrorInteriorMiddle. **Correction:** Report omitted the default and the empty-icon fallback. |
+| Add only the mirrors the vehicle has, since each is an extra camera view. | Advice (a recommendation, not a checkable fact) | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Mirrors | Follows from each mirror adding a camera and the performance note. |
+| Each mirror adds a camera drawn on mesh faces with a mirror material; supported from 0.31. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Mirrors | Intro and support note. |
+| Mirrors need the Detailed Mirrors graphics option (off by default); without it they reflect but do not show the vehicle. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Mirrors | Performance cost note and fallback description. |
+| Players can adjust mirrors in the Tuning menu. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Mirrors | Intro states adjustment in Tuning menu. |
+| Required header is mesh, idRef:, id1:, id2: (position from idRef, rotation from id1/id2). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Required arguments | Required arguments list. |
+| Since 0.32 material names starting with mirror_ are accepted, allowing a custom normal map. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Required arguments | mesh row note. |
+| refBaseTranslation (m, offset from idRef) and baseRotationGlobal (deg, intrinsic +Y +Z +X) default to 0. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Optional arguments | Optional arguments rows. |
+| offsetRotationGlobal is deprecated since 0.32, overwritten by player adjustment; fix mesh normal or use mirror_* normal map. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Optional arguments | offsetRotationGlobal row. |
+| label defaults to mesh name, UiRow 0 is top, UiColumn left/mid/right guessed from _L/_L_ and _R, else mid. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Optional arguments | label, UiRow, UiColumn rows. |
+| clampX and clampZ default to [-20, 20] degrees. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Optional arguments | clampX/clampZ rows. |
+| Mirror debug app is in the Vehicle Editor Live Editor tab (Shift+F11). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) § Optional arguments (refBaseTranslation) | refBaseTranslation note. |
+| Material naming: mirror_CE concave driver side, mirror_CX convex passenger side, mirror_F flat center. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle-art/materials/mirror-workflow/) § Material Naming for Meshes | Naming list. |
+| Mirror UVs should cover the whole map area to avoid resolution issues. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle-art/materials/mirror-workflow/) § Material Naming for Meshes | UV warning. |
+| Debug: BeamNGVehicle.mirrorDebugEnabled = true in GE Lua, copy slider values to refBaseTranslation/baseRotationGlobal, save, Ctrl+R. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle-art/materials/mirror-workflow/) § JBeam Side / Debug Adjustment | Step list. |
+| Aim mirrors on the mesh side, not with nrm offset sliders; some vehicles define the same mirror in several parts (Vivace center mirror). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/vehicle-art/materials/mirror-workflow/) § Important Notes | Important notes. |
+
 ## [[GlowMaps & Vehicle Lighting]]
 
 | Claim | Status | Source | What the source says / correction |
@@ -325,6 +400,28 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Split faces of different light materials so they don't share vertices; don't Merge by Distance | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/smooth_lighting/) § Mesh advice | Separate faces using different materials so they don't share vertices; avoid re-merging e.g. Merge by Distance. |
 | Vanilla bulbs headlightBulb_halogen_55W and incandescent_white_21W mounted via slots2 with coreSlot: true | Confirmed | [official docs](https://documentation.beamng.com/modding/lighting/vehicle_lights/) | Names confirmed (also incandescent_red_21W, incandescent_amber_21W); bulb slots use slots2 with coreSlot true; emitters isAuxiliary; shared emitters in vehicles/common/lightEmitters/ since 0.39. |
 | Filament electrics and vanilla bulb parts | Confirmed | game install: vehicle JBeam files | brakelight_filament (284 uses) and lowhighbeam_filament (1,060) exist; brake_filament does not. Bulb parts headlightBulb_halogen_55W (344) and incandescent_white_21W (364) exist. materialEmissiveScaling 2,067 uses, on_intense 2,738, simpleFunction 4,547, advancedFunction 44. |
+
+## [[Skins & License Plates in JBeam (globalSkin, skinType, licenseplateFormat)]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| US plate mesh licenseplate is in vehicles/common/licenseplate.dae; the docs' empty.dae does not exist. | Partly right | game install: content/vehicles/common.zip!vehicles/common/licenseplate.dae | No empty.dae in common.zip; licenseplate.dae holds the licenseplate mesh (game 0.41.0.0). **Correction:** Docs/report say the mesh is in empty.dae at the common root; in 0.41.0.0 it is vehicles/common/licenseplate.dae. |
+| Skins swap materials while equipped; they rank below glowMaps (replace all 3 outputs) and deformGroups (replace damaged variant). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/skins/) § Skins | Intro and priority notes. |
+| globalSkin and skinName are interchangeable; some systems omit skinName in console dumps; globalSkin for main exterior paint by convention. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/skins/) § Global modifiers | Global modifiers text. |
+| Skin mapTo is <original mapTo>.<material slot>.<skin name>, e.g. pickup.skin.ambulance, usually in skin.materials.json. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/skins/) § Material syntax | Three-part mapTo description and example. |
+| Material slot: slotType containing skin_ is the slot; paint_design gives skin; skinType overrides, needed when slotType is a table. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/skins/) § Material syntax | Slot rules. |
+| Docs skinType example: slotType table skin_nine_van/skin_nine_pickup, skinType skin_body, skinName van_a uses nine_main.skin_body.van_a. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/skins/) § Advanced examples | Skin with skinType example. |
+| Covet's 14 paint skins in covet.jbeam use slotType paint_design with globalSkin, and skin.materials.json has 14 matching covet.skin.<name> materials. | Confirmed | game install: content/vehicles/covet.zip!vehicles/covet/covet.jbeam; content/vehicles/covet.zip!vehicles/covet/skin.materials.json | 14 globalSkin values (zxi, gtz, ... police) and 14 covet.skin.* mapTo values match (game 0.41.0.0). |
+| Light skin example replaces etki_lights, _dmg, _on and _on_intense with suffix .skin_lights.lights_alt. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/skins/) § Advanced examples | Alternate lights example. |
+| Dynamic Textures: auxiliary skin, slotType paint_design, globalSkin dynamicTextures; dynDecalMaterials optional (default material named after vehicle); not compatible with skinType. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/skins/) § Dynamic Textures | Dynamic Textures section. |
+| Covet's Dynamic Textures part is dynamicDecals/main.jbeam with paint_design, dynamicTextures and isAuxiliary. | Confirmed | game install: content/vehicles/covet.zip!vehicles/covet/dynamicDecals/main.jbeam | slotType paint_design, globalSkin dynamicTextures, isAuxiliary present (game 0.41.0.0). |
+| licenseplate_path defaults to vehicles/common/licenseplates/default/licensePlate-default.json and only works if slotType contains licenseplate_design. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/licenseplates/) § Global modifiers | licenseplate_path description. |
+| licenseplateFormat defaults to 30-15; official 30-15 (US) and 52-11 (EU); default only applies with _licenseplate in slotType, so 30-15 is sometimes set explicitly. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/licenseplates/) § Global modifiers | licenseplateFormat description. |
+| EU plates are in vehicles/common/licenseplates/driver_training/licenseplate-52-11.dae. | Confirmed | game install: content/vehicles/common.zip!vehicles/common/licenseplates/driver_training/licenseplate-52-11.dae | File present at this path (game 0.41.0.0). |
+| Docs list straight plus r4, r2, r1_5, r1, r0_5, r0_3 (radius m) and b45 (bent). | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/licenseplates/) § License plate models | Variant list. |
+| The 0.41 EU plate file also contains a licenseplate-52-11-r0_2 variant. | Confirmed | game install: content/vehicles/common.zip!vehicles/common/licenseplates/driver_training/licenseplate-52-11.dae | Node ids include licenseplate-52-11-r0_2 besides the documented ones (game 0.41.0.0). |
+| Custom plate variants work if material and UV map stay unchanged. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/licenseplates/) § License plate models | Custom variants note. |
+| Plate mesh goes in as a flexbody in the bumper's group, placed with pos, rear plates rotated 180 on Z. | Confirmed | [official docs](https://documentation.beamng.com/modding/vehicle/sections/licenseplates/) § Examples | Setup steps. |
 
 ## [[Skins, Dynamic Decals & License Plates]]
 
@@ -514,6 +611,7 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Thumbnail Generator fixed and updated in v0.40 | Confirmed | [patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40/) | 0.40 notes: thumbnail generator fixed and improved after breaking in 0.39; new Thumbnail Generator Showroom level. |
 | .pc files use format 2 with parts and vars | Confirmed | game install: 1,767 .pc files | 1,760 have format 2 (7 have no format key). Top-level keys: parts (1,760), model (1,474), vars (1,400), mainPartName (1,062), mainPartPath (345), coupledNodes (73), licenseName (25). No partsTree key occurs. |
 | info.json uses defaultPaintName1-3 and default_pc | Confirmed | game install: 125 vehicles/<model>/info.json files | Name, Author, Type on all 125; default_pc on 88; defaultPaintName1 on 53, defaultPaintName2 on 12, defaultPaintName3 on 8; default_color does not occur. |
+| A .pc whose parts map lists only some slots does not start from the vehicle's default config: every slot it leaves out gets that slot's own JBeam default part | Confirmed | game install: in-game test (scripts/ingame_test.py), covet, game 0.41.0.0 | A format 2 .pc with only two tire-pressure vars and an empty parts map spawned the Covet with 17 slots different from its default config DXi_M (for example a 4-speed instead of a 5-speed gearbox, steel wheels instead of alloy wheels). |
 
 ## [[Vehicle Lua (vlua) & Electrics]]
 
@@ -539,6 +637,41 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | VLUA 2000 Hz via onPhysicsStep and onGraphicsStep; GELUA update and onGuiUpdate | Confirmed | [official docs](https://documentation.beamng.com/modding/programming/virtualmachines/) | Matches; graphics at least 20 Hz guaranteed. |
 | Reload hotkeys Ctrl+R (active vehicle), Ctrl+Shift+R (all), Ctrl+L (GELUA), F5 (UI) | Confirmed | [official docs](https://documentation.beamng.com/modding/programming/virtualmachines/) | Matches; select vehicle with Tab before Ctrl-R. |
 | Cross-VM calls: obj:queueGameEngineLua, be:getPlayerVehicle(0):queueLuaCommand, be:queueAllObjectLua, BeamEngine:queueAllObjectLua, bngApi.engineLua | Confirmed | [official docs](https://documentation.beamng.com/modding/programming/virtualmachines/) § Communication | All function names match the official table. Also: BeamEngine:queueAllObjectLuaExcept, guihooks.trigger to UI. |
+
+## [[Datablocks, Particles & Precipitation]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| The Emitter tab saves to the emitter's own file or the level folder; the page does not say where the Particle tab saves. | Partly right | [official docs](https://documentation.beamng.com/world_editor/tools/particle_editor/) § Emitter; Particle | Only Emitter tab describes the two save targets. **Correction:** Report said each tab can save to its own file or the level folder; only the Emitter tab is documented that way. |
+| Prefix level datablock names with the level name to avoid collisions. | Advice (a recommendation, not a checkable fact) | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Best practices | Page asks for unique names; prefix is BeamGraph advice. |
+| Datablocks are reusable named definitions (particles, emitters, precipitation, flares, light animations, sounds, ambience, decals), usually not visible objects, referenced by name. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Overview | Overview lists these reusable definitions and says they are usually not visible level objects. |
+| A datablock file is one JSON object; each top-level key is one datablock with name (matching the key) and class. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Overview | Each top-level key defines one datablock with name, class and class-specific fields. |
+| Datablocks reference each other by name; a missing referenced block makes the effect fail or fall back to defaults. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § References between datablocks | ParticleEmitterData names ParticleData in particles; missing block may fail or fall back. |
+| Some classes use fileName, others filename; copy the spelling from existing content. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Texture and audio paths | Page says spelling differs per class and to check existing content or class docs. |
+| Never copy a persistentId to another datablock; omit it when writing by hand so the editor generates it. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Persistent IDs | Do not copy persistentId to unrelated datablocks; omit when creating manually. |
+| Saved files may contain null values or empty {} entries that tools can usually ignore. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Null and placeholder values | Null or empty entries usually mark unused slots or editor defaults. |
+| Core files (managedParticleData.json, managedParticleEmitterData.json, art/datablocks/*.datablocks.json) load before level objects. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Loading behavior; File naming | Core datablocks load before level objects; core file list includes these. |
+| On level load the engine searches the level folder for *.datablocks.json and *Data.json and loads them before scene objects. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Loading behavior | Level folder searched for both patterns before scene objects are created. |
+| Level-specific datablock files can go in levels/<level>/datablocks/. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § File naming | Level-specific files can be placed in levels/<levelName>/datablocks/. |
+| The editor saves only dirty datablocks; unnamed ones may go to art/datablocks/managedDatablocks.datablocks.json or a class-specific managed file. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Editor workflow; Default managed datablock file | Only modified objects are saved; default managed file named. |
+| Legacy TorqueScript .cs datablocks still load in some paths; new content should use JSON. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Legacy .cs datablocks | Engine still supports some .cs paths; new content should use JSON. |
+| Common problems table: not found, asset missing, loads but does nothing, duplicate names, persistent ID conflict, with causes. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) § Common issues | Common issues section lists these symptoms and causes. |
+| Official levels ship no *.datablocks.json; level datablocks are art/decals/managedDecalData.json and art/forest/managedItemData.json. Core: 7 files in art/datablocks, 4 in core/art/datablocks, particles in art_shapes.zip; 88 ParticleData, 85 ParticleEmitterData, 3 PrecipitationData, 1 ParticleEmitterNodeData. | Confirmed | game install: content/levels/*.zip!levels/*/art/{decals,forest}/managed*Data.json; gameengine.zip!art/datablocks/*.datablocks.json; gameengine.zip!core/art/datablocks/*.datablocks.json; content/art_shapes.zip!art/shapes/particles/managedParticle*Data.json | Game 0.41.0.0: scanned all level zips and core zips for datablock JSON files and counted class values. |
+| ParticleData motion fields and defaults: lifetimeMS 1000, lifetimeVarianceMS 0, dragCoefficient 0 (0-5), gravityCoefficient 0 (-10..10), inheritedVelFactor 0 (0-1), constantAcceleration 0. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particledata/) § Properties | Properties table gives these defaults and ranges. |
+| colors, sizes (m, 0-50) and times take four keys; times[0] is always 0; textureName with deprecated alias animTexName. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particledata/) § Properties | Four-key arrays; times non-decreasing with times[0]=0; animTexName deprecated alias. |
+| Flip-book: animateTexture, animTexTiling [cols, rows] max 256 tiles, animTexFrames string max 255 chars, framesPerSec 0-255. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particledata/) § Properties | Flip-book fields with stated limits. |
+| useInvAlpha true = normal alpha blending, false = additive; emitter blendStyle overrides. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particledata/) § Properties | Notes on useInvAlpha and blendStyle override. |
+| spinSpeed is ignored when the emitter enables orientParticles. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particledata/) § Properties | spinSpeed range note mentions orientParticles. |
+| All ParticleData used by one emitter should share one texture. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particledata/) § Properties | Texture sharing note. |
+| ParticleEmitterData particles is a space-separated list; one picked at random per particle. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particleemitterdata/) § Properties | particles field description. |
+| Emitter emission defaults: lifetimeMS 0 = forever, ejectionPeriodMS 100 (1-2047), ejectionVelocity 2, velocityVariance 1, ejectionOffset 0, thetaMin/Max 0/90, phiVariance 360. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particleemitterdata/) § Properties | Properties list gives these defaults and ranges. |
+| blendStyle NORMAL/ADDITIVE/SUBTRACTIVE/PREMULTALPHA, derived from useInvAlpha if omitted. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particleemitterdata/) § Properties | blendStyle values and derivation. |
+| Rendering fields sortParticles, softnessDistance 1 m, useLighting true, ambientFactor 0, renderReflection true; highResOnly false uses low-res pass with ~400 particle global cap. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particleemitterdata/) § Properties | Rendering fields; low-res pass cap roughly 400 scaled by detail. |
+| Docs inconsistency: Particle Editor says only one particle datablock per emitter is officially supported, while the format page allows a list. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/tools/particle_editor/) § Emitter | Emitter tab particles property: only one datablock officially supported; contrasts with ParticleEmitterData particles list. |
+| ParticleEmitterNodeData has only category; position, orientation, active, emitter, velocity live on ParticleEmitterNode. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particleemitternodedata/) § ParticleEmitterNodeData | Only inherited category field; node object holds the rest. |
+| PrecipitationData fields: soundProfile, dropTexture, splashTexture, dropsPerSide 4, splashesPerSide 2, optional dropShader/splashShader. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/precipitationdata/) § Properties | Properties list with defaults. |
+| Drop count, fall speed, box size, collision and wind are set on the Precipitation object. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/precipitationdata/) § Properties | Storm behaviour lives on the Precipitation scene object; field names not given. |
+| Particle Editor needs the Inspector open; it spawns a temporary emitter in front of the camera that is deleted on leaving the mode. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/tools/particle_editor/) § Basics | Basics section. |
 
 ## [[DecalRoad vs MeshRoad]]
 
@@ -609,6 +742,38 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Packages should exclude source/, authoring files, caches and editor backups. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_creation/section10/) | Exclude list in section 10. |
 | Levels can add or override ground models via levels/<levelName>/groundModels/*.json. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/groundmodels/) | Level files merge after /art/groundmodels.json. |
 | Missions live at gameplay/missions/<levelName>/<missionType>/<missionName>/. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/gameplay_data/) | Missions live outside the level folder. |
+
+## [[Level Lights, Flares & Night Lighting]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| Night window: sunset to sunrise by default; nightLightsNightStart/End on theLevelInfo (0.25 ~ 18:00, 0.75 ~ 06:00); wraps midnight; single field falls back to default; equal values disable. | Partly right | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § Time of day window | Window section. **Correction:** Report omitted that the fallback defaults are 0.25 and 0.75 and that the window can wrap past midnight; fields sit on theLevelInfo. |
+| PointLight defaults to lumens, SpotLight to candelas; radius/range only clamp contribution, no custom falloff curve. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § Overview | Overview. |
+| LightBase shared field list. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § Common LightBase fields | Field list. |
+| sourceRadius (0.40+): -1 legacy default, 0 hard, >0 penumbra; no change to range or intensity. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § Common LightBase fields | sourceRadius entry. |
+| SpotLight range, innerAngle, outerAngle; innerAngle clamped to outerAngle. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § SpotLight fields | SpotLight fields. |
+| In cd the cone width does not lower centre intensity; in lm a wider cone spreads the flux. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § Cone angle and intensity | Cone section. |
+| lux ~ cd / distance^2; 25,000 cd at 25 m ~ 40 lux. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § Cone angle and intensity | Rule of thumb with example. |
+| Cookies are grayscale masks: white full, 50% gray half, black blocks; intensity stays physical. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § Light cookies | Cookies section. |
+| IES Cookie Importer converts IES files to cookies; intensity still from lm/cd. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § IES profiles | IES section. |
+| Lights have no scale field in the Inspector; size from radius or range and angles. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § Scale behavior | Scale section. |
+| flareType references LightFlareData, flareScale scales it; flares add no real light. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/lights/) § Light flares | Flares section. |
+| Official levels: 4,566 PointLight, 9,631 SpotLight; 196 set flareType, 29 set cookie. | Confirmed | game install: content/levels/*.zip!levels/*/main/**/items.level.json | Game 0.41.0.0: counted classes and non-empty fields. |
+| LightAnimData channels brightness, color, offset, rotation with *A/*Z values, a-z *Keys over *Period, *Smooth; empty keys or period 0 = no animation. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/lightanimdata/) § Properties | Channel description and properties table. |
+| Color, offset and rot channels use arrays of three including *Smooth. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/lightanimdata/) § Properties | Defaults are array[3]. |
+| LightFlareData fields flareEnabled, flareTexture, overallScale, occlusionRadius (>0 GPU query, 0 raycasts), renderReflectPass, Elements up to 20. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/lightflaredata/) § Properties | Top-level fields. |
+| elementDist 0 corona, 1 screen centre, 2 mirrored, -1 ends list; element fields incl. elementUseLightColor. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/lightflaredata/) § Properties | Element fields. |
+| Core files define 18 LightFlareData and 8 LightAnimData. | Confirmed | game install: gameengine.zip!art/datablocks/lights.datablocks.json; gameengine.zip!core/art/datablocks/lights.datablocks.json | Game 0.41.0.0: counted classes (10+8 flares, 1+7 anims). |
+| core_environment scans nightLight lights, dayIntensity/nightIntensity lights, nightEmissive TSStatics and child-linked TSStatics. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § Overview | Overview list. |
+| Registry refreshes on mission start, editor deactivation and Inspector edits; switch has no fade; core_environment.getLightState(). | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § Overview; Advanced notes | Refresh triggers and advanced notes. |
+| nightLight truthy values 1, true, yes, on; save with isEnabled false and nightLight "1". | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § Object fields | nightLight entry. |
+| dayIntensity/nightIntensity set intensity per period; one side only changes that side. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § Object fields | Intensity entry. |
+| nightEmissive switches instanceColor (night RGB, day black, alpha kept); mesh normally uses useInstanceRenderData. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § Object fields | nightEmissive entry. |
+| nightEmissiveColor accepts normalized or 8-bit style strings. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § Object fields | nightEmissiveColor entry. |
+| child, child1... up to 256, space or comma separated; first linked light colour overrides nightEmissiveColor. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § Object fields | child entry. |
+| Fields saved in items.level.json, edited in Inspector Night Lighting section; save applies daytime state; renaming linked light needs child update. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § Storage and editing; Advanced notes | Storage section. |
+| West Coast USA night lights under levels/west_coast_usa/main/MissionGroup/nightlights/ in fixture subfolders. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/night_lighting/) § West Coast USA reference | Reference section. |
+| 8 levels have true nightLight (11,804 lights; 8,188 Italy, 3,253 WCUSA); 5,662 TSStatic set nightEmissive; no LevelInfo sets the window fields. | Confirmed | game install: content/levels/*.zip!levels/*/main/**/items.level.json | Game 0.41.0.0: counted per line. |
 
 ## [[Level Structure & items.level.json]]
 
@@ -706,6 +871,28 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Sky profiles loaded by core_celestial | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/tod/) § Relationship to ScatterSky | core_celestial reads TimeOfDay before render and pushes sun/moon/stars/profile data into ScatterSky. |
 | TimeOfDay.celestialProfile or a level-local celestial.json selects the sky profile | Confirmed | game install: lua/ge/extensions/core/celestial.lua resolveProfilePath; gameengine.zip art/skies/profiles | celestial.lua uses TimeOfDay.celestialProfile first (bare name maps to /art/skies/profiles/<name>.json, or a path), then celestial.json in the level folder. No official level uses either. |
 
+## [[Sound Datablocks (SFXTrack, SFXDescription, SFXAmbience)]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| The docs example is named exampleTunnelReverb with long decay and large envSize. | Partly right | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxenvironment/) § JSON example | Example block named exampleTunnelReverb, decay 3.2 s, envSize 18. **Correction:** Report said the example is a tunnel; the page only names it exampleTunnelReverb and does not describe it. |
+| SFXTrack pairs a sound file or FMOD event with an SFXDescription; referenced by SFXEmitter, SFXAmbience, PrecipitationData, materials and Lua audio calls. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxtrack/) § SFXTrack | Intro paragraph. |
+| SFXProfile is a deprecated alias mapped to SFXTrack; new files should use class SFXTrack. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxtrack/) § SFXTrack | Page states the alias mapping and recommendation. |
+| SFXTrack fields: description (default AudioEffects), filename (file or event:> path), preload false, ignored for streaming. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxtrack/) § Properties | Properties table. |
+| Field names match case-insensitively; older files use fileName. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxtrack/) § Properties | Notes on filename. |
+| Core sound datablocks all use class SFXProfile (41: 31 audioProfiles, 7 managedDatablocks, 3 sounds/soundsGUI); none use SFXTrack, none define SFXDescription or SFXEnvironment. | Confirmed | game install: gameengine.zip!art/datablocks/*.datablocks.json | Game 0.41.0.0: counted class values in core datablock JSON files. |
+| The engine auto-creates AudioEffects, AudioDefault3D, AudioDefaultLoop3D and AudioLoop2D. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxdescription/) § SFXDescription | Intro lists auto-created descriptions. |
+| SFXDescription playback fields and defaults (volume 1, pitch 1 > 0, isLooping, loopStopsAfterNIterations, maxLoopIterations, priority 1, useSimTime true, sourceGroup). | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxdescription/) § Playback | Playback table. |
+| Fading fields fadeInTime/fadeOutTime, fadeInEase/fadeOutEase linear, fadeLoops. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxdescription/) § Fading | Fading table. |
+| 3D fields: is3D false, referenceDistance 1, maxDistance 100 (> referenceDistance), scatterDistance, cone angles 360, coneOutsideVolume 1, rolloffFactor -1 = global. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxdescription/) § 3D spatialization | 3D table. |
+| Streaming: isStreaming, streamPacketSize 8 s, streamReadAhead 3. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxdescription/) § Streaming | Streaming table. |
+| useCustomReverb is forced off when is3D is false. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxdescription/) § Per-sound reverb | Reverb section says forced false when is3D false. |
+| SFXAmbience is assigned to LevelInfo or SFXSpace; SFXSpaces sharing one ambience count as one space. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxambience/) § SFXAmbience | Assignment paragraph. |
+| SFXAmbience fields: soundTrack (2D only, 3D rejected), environment, rolloffFactor 1, dopplerFactor 0.5, vizColor. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxambience/) § Properties | Properties list. |
+| managedDatablocks.datablocks.json holds 78 SFXAmbience entries. | Confirmed | game install: gameengine.zip!art/datablocks/managedDatablocks.datablocks.json | Game 0.41.0.0: counted class SFXAmbience. |
+| SFXEnvironment is an EAX/I3DL2-style reverb preset; defaults envSize 7.5, room -1000, roomHF -100, decayTime 1.49, decayHFRatio 0.83, reflections -2602, reflectionsDelay 0.007, reverb 200, reverbDelay 0.011, airAbsorptionHF -5. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxenvironment/) § Properties | Properties table with units and ranges. |
+| SFXEnvironment is referenced by SFXAmbience.environment. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxambience/) § Properties | environment field names an SFXEnvironment. |
+
 ## [[TSStatic & Forest System]]
 
 | Claim | Status | Source | What the source says / correction |
@@ -769,6 +956,30 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Terrain materials file is art/terrains/main.materials.json with class TerrainMaterial; groundmodelName binds to a groundmodel | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/terrain/) § main.materials.json / groundmodelName | v1.5 materials and TerrainMaterialTextureSet stored in levels/<level>/art/terrains/main.materials.json (older art/terrains/materials.json deprecated); groundmodelName links painted area to a groundmodel. Terrain Editor page alternatively mentions naming material after groundmodel name/alias. |
 | Inspect surfaces in World Editor -> Window -> Debug -> GroundModel Debug | Confirmed | game install: lua/ge/extensions/editor/groundModelDebugHelper.lua; editor/mainMenu.lua Window menu | Menu item 'GroundModel Debug' registered in World Editor Window menu, Debug group. |
 | TerrainMaterial key names | Confirmed | game install: art/terrains/*materials.json in 21 levels (191 materials) | Keys follow <map><Scale>Tex with maps baseColor, normal, roughness, ao, height and scales Base, Macro, Detail (e.g. baseColorBaseTex, normalMacroTex, heightDetailTex), plus *TexSize, *Strength, macroDistances, detailDistances, groundmodelName and internalName. |
+
+## [[Water Objects (WaterPlane, WaterBlock & River)]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| Prefer a static cubemap over fullReflect on small water. | Advice (a recommendation, not a checkable fact) | [official docs](https://documentation.beamng.com/world_editor/tools/river_editor/) § Inspector Window | Page calls fullReflect expensive; preference is BeamGraph advice. |
+| WaterPlane, WaterBlock and River inherit WaterObject (material, underwater checks, fog, planar reflections). | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § Water | Intro. |
+| WaterPlane uses only position[2] as height; rotation and scale ignored; fields material, gridSize, gridElementSize. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § WaterPlane | WaterPlane section. |
+| WaterPlane bounds are global/infinite; suited to oceans, not small water. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § WaterPlane | Bounds note. |
+| WaterPlane can show far-clip artifacts (high camera, tight far clip, terrain near far clip). | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § WaterPlane limitations | Limitations list. |
+| WaterBlock: surface from position, rotationMatrix, scale X/Y footprint and Z volume; gridElementSize clamped to smaller XY scale; gridSize alias. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § WaterBlock | WaterBlock section. |
+| River node format [x,y,z,width,depth,nx,ny,nz], Catmull-Rom spline, min 2 nodes, width 0.25-1000, depth 0.25-500, normals [0,0,1]. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § River node data; River width and depth | Node format and clamps. |
+| Legacy repeated Node fields replaced by JSON nodes array. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § Legacy River Node fields | Legacy section. |
+| River fields SegmentLength (min ~1 m), SubdivideLength, FlowMagnitudePhysics (m/s), LowLODDistance. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § River fields | Fields list. |
+| Flow runs from first to last node; reverse node order if backwards. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § FlowMagnitudePhysics | Flow direction note. |
+| Underwater tests per class; they drive fog, coverage and buoyancy-style queries. | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/water/) § Underwater checks | Underwater checks section. |
+| Official levels contain 12 WaterPlane, 28 WaterBlock, 75 River; all rivers use a nodes array. | Confirmed | game install: content/levels/*.zip!levels/*/main/**/items.level.json | Game 0.41.0.0: counted class values per line. |
+| Official rivers write segmentLength (33), subdivideLength (47), flowMagnitudePhysics (62), lowLODDistance (16) and foamRippleInfluence (68); the River Editor page writes foamDippleInfluence. | Confirmed | game install: content/levels/*.zip!levels/*/main/**/items.level.json | Game 0.41.0.0: counted key spellings on River objects. |
+| River Editor: Default Width/Depth toolbar; Alt+left-click places nodes, release Alt to finish; scaling a node changes width; Delete removes node or river. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/tools/river_editor/) § Adding and Editing Rivers | Editing steps. |
+| Rivers extend from the last node; select the first node to extend from that end; Ctrl+C/Ctrl+V copies properties. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/tools/river_editor/) § Adding and Editing Rivers | Extend and copy steps. |
+| Inspector physics: density 1000 affects buoyancy, viscosity drag, liquidType only Water, FlowMagnitudePhysics pushes vehicles. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/tools/river_editor/) § Inspector Window | Inspector general fields. |
+| Inspector wave, ripple and foam field lists. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/tools/river_editor/) § Inspector Window | Waves, ripples and foam groups. |
+| Reflections: fullReflect expensive, cubemap used otherwise, reflectTexSize, reflectMaxRateMs, reflectDetailAdjust -1 = sky and terrain only. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/tools/river_editor/) § Inspector Window | Reflections group. |
+| Underwater: waterFogDensity, wetDarkening, soundAmbience when camera underwater. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/tools/river_editor/) § Inspector Window | Underwater group. |
 
 ## [[World Editor Basics, Scene Objects & Lighting]]
 
@@ -853,6 +1064,19 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | Forest object line uses lodReflectScalar (example value 2) | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/forest/) § Fields | lodReflectScalar sets forest LOD in reflection passes, higher improves performance; example uses 2. dataFile is legacy/hidden. |
 | Starter MeshRoad line keys topMaterial/bottomMaterial/sideMaterial/textureLength/breakAngle/widthSubdivisions/nodes(8) | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) § Fields | All keys documented on MeshRoad page. |
 | Starter map.json segment with drivability 1 and autoJunction false | Confirmed | [official docs](https://documentation.beamng.com/modding/levels/level_formats/map/) § Segment fields | Valid documented keys. |
+
+## [[Agent Evaluation (2026-12-19)]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| The bolt-on ballast part a fresh agent wrote for the Covet's covet_mod slot (2026-12-14) loads in game 0.41.0.0 and adds 2 nodes, 21 beams and 30.0 kg | Confirmed | game install: in-game test (scripts/ingame_test.py), covet, game 0.41.0.0 | With the part: 802 nodes, 4,846 beams, 1,049.47 kg; without: 800 nodes, 4,825 beams, 1,019.47 kg; no error or warning about the part in the log. |
+
+## [[In-Game Test Harness (ingame_test.py)]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| Starting BeamNG.drive 0.41.0.0 with -windowed crashes at startup (parseArgs.lua calls a missing setFullScreen function) | Confirmed | game install: lua/ge/client/parseArgs.lua; game log of a -windowed start, game 0.41.0.0 | The log shows a fatal Lua error 'attempt to call global setFullScreen (a nil value)' from parseArgs.lua, then the crash reporter. |
+| The game accepts -userpath <folder>; it then uses <folder>/current/ as the user folder and loads mods placed in its mods/ and mods/unpacked/ folders | Confirmed | game install: game log line 'Virtual Filesystem: user path ... (Command line argument (-userpath))', game 0.41.0.0 | Harness runs with a fresh -userpath folder loaded the test mods from <folder>/current/mods/unpacked/ and wrote beamng.log to <folder>/current/. |
 
 ## [[Cross-VM Messaging (GELUA, VLUA & UI)]]
 
@@ -967,6 +1191,27 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | OutGauge sends plain UDP packets readable by any UDP socket client. | Confirmed | [BeamNG staff (forum)](https://www.beamng.com/goto/post?id=1377764) | BeamNG Team programmer reply, 2021. |
 | Vendors configure IP 127.0.0.1 port 4444. | Confirmed | [community](https://support.mozaracing.com/en/support/solutions/articles/70000628282-beamng-drive) | Moza support: set IP 127.0.0.1 and port 4444 in BeamNG protocols. Simucube guide forwards telemetry to Tuner on port 4444. Official protocols page gives no default port. |
 | SimHub's BeamNG telemetry uses port 63392. | Confirmed | [community](https://docs.simucube.com/TunerSoftware/games/BeamNG.html) | Simucube Tuner guide: SimHub's BeamNG telemetry configuration 'uses ports 63392'. A BeamNG forum user quotes SimHub's instructions as 127.0.0.1:63392. No SimHub page found. |
+
+## [[World Editor Tool Extensions (editor API)]]
+
+| Claim | Status | Source | What the source says / correction |
+| :--- | :--- | :--- | :--- |
+| A mod can add a uniquely named file in lua/ge/extensions/editor/ without replacing a game file. | Advice (a recommendation, not a checkable fact) | game install: lua/ge/extensions/editor/main.lua (loadAllEditorExtensions) | Follows from the install loading logic; BeamGraph advice. |
+| Shipping a modified editor/main.lua replaces a core game file; avoid it (the docs page does not mention this). | Advice (a recommendation, not a checkable fact) | [official docs](https://documentation.beamng.com/world_editor/api_reference/extending_editor/) § Extending Editor API | Page describes editing main.lua and does not mention mods; overwrite risk is BeamGraph advice. |
+| Keep helpers in your own module and assign them onto editor in onEditorInitialized with prefixed names. | Advice (a recommendation, not a checkable fact) | [official docs](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) § Step 2 | BeamGraph advice built on documented hooks. |
+| Editor written in Lua with a few C++ ops, under /lua/ge/extensions/editor, exposed as global editor. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/) § API Reference | Intro. |
+| Docs inconsistency: API Reference puts tools and test.lua in editor/extensions; Tool Extensions page puts test.lua in editor/. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/tool_extensions/) § Tool Extensions | Tool Extensions page names /lua/ge/extensions/editor/test.lua; API Reference index names /lua/ge/extensions/editor/extensions. |
+| No editor/extensions folder or test.lua; main.lua loadAllEditorExtensions loads top-level editor/*.lua files containing M.onEditor or M.onExtension as editor_<name>; per-name disable and safe mode. | Confirmed | game install: lua/ge/extensions/editor/main.lua (loadAllEditorExtensions, isFileAnEditorExtension) | Game 0.41.0.0: read loadAllEditorExtensions and isFileAnEditorExtension; listed folder. |
+| Tutorial puts the tool at /lua/ge/extensions/editor/myCoolTool.lua and UI-free ops in editor/api/. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) § Step 1 | Step 1. |
+| onEditorInitialized runs once per session and after Ctrl+L, not per visibility toggle; onEditorGui every frame while active. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) § Step 2 | Step 2. |
+| Window API addWindowMenuItem(text, callback, {experimental}), registerWindow(name, ImVec2), isWindowVisible, showWindow, beginWindow/endWindow; imgui = ui_imgui. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) § Step 2 | Step 2 code. |
+| Extension hooks onEditorAuthChanged, onEditorObjectSelectionChanged, onEditorInspectorHeaderGui; list unfinished; Created/Changed after, Delete/Change before. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/extension_event_hooks/) § Extension Event Hooks | Hook list and naming note. |
+| Tool Extensions page names onEditorVehicleCreated and onEditorCloudDelete as example hooks. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/tool_extensions/) § Tool Extensions | Optional hooks paragraph. |
+| Edit mode fields onActivate, onDeactivate, onUpdate, icon, iconTooltip, onToolbar; selectEditMode. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) § Steps 3-4 | Edit mode and toolbar steps. |
+| Clipboard callbacks onCut, onCopy, onPaste, onDuplicate, onSelectAll, onDeleteSelection, onDeselect replace Edit menu behaviour while active. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) § Step 6 | Step 6. |
+| actionMap on the edit mode overrides editor shortcuts while active. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) § Step 8 | Step 8. |
+| Undo: action tables declared without local with undo/redo(actionData); editor.history:addAction then executeAction; Ctrl+Z/Ctrl+Y. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) § Step 5 | Step 5. |
+| Extending API: editor/api/<name>.lua with initialize(editorInstance) returning only initialize; data ops only; register by editing editor/main.lua initialize. | Confirmed | [official docs](https://documentation.beamng.com/world_editor/api_reference/extending_editor/) § Extending Editor API | Steps on the page. |
 
 ## [[HUD App Data Flow (Streams, bngApi & guihooks)]]
 
@@ -1290,12 +1535,25 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [DecalRoad](https://documentation.beamng.com/modding/levels/level_classes/decalorad/) | 2026-06-24 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [Forest](https://documentation.beamng.com/modding/levels/level_classes/forest/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [GroundCover](https://documentation.beamng.com/modding/levels/level_classes/groundcover/) | 2026-07-08 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
+| [Lights (PointLight and SpotLight)](https://documentation.beamng.com/modding/levels/level_classes/lights/) | 2026-10-16 | — |
 | [MeshRoad](https://documentation.beamng.com/modding/levels/level_classes/meshroad/) | 2026-06-24 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [Sky and Weather (ScatterSky)](https://documentation.beamng.com/modding/levels/level_classes/skyweather/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [SFXSpace and SFXEmitter](https://documentation.beamng.com/modding/levels/level_classes/sound/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [TimeOfDay](https://documentation.beamng.com/modding/levels/level_classes/tod/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [TSStatic](https://documentation.beamng.com/modding/levels/level_classes/tsstatic/) | 2026-07-23 | — |
+| [Water](https://documentation.beamng.com/modding/levels/level_classes/water/) | 2026-07-08 | — |
 | [Level File Formats (index)](https://documentation.beamng.com/modding/levels/level_formats/) | 2026-06-24 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
+| [Datablocks (*.datablocks.json)](https://documentation.beamng.com/modding/levels/level_formats/datablocks/) | 2026-11-26 | — |
+| [LightAnimData](https://documentation.beamng.com/modding/levels/level_formats/datablocks/lightanimdata/) | 2026-11-26 | — |
+| [LightFlareData](https://documentation.beamng.com/modding/levels/level_formats/datablocks/lightflaredata/) | 2026-11-26 | — |
+| [ParticleData](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particledata/) | 2026-11-26 | — |
+| [ParticleEmitterData](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particleemitterdata/) | 2026-11-26 | — |
+| [ParticleEmitterNodeData](https://documentation.beamng.com/modding/levels/level_formats/datablocks/particleemitternodedata/) | 2026-11-26 | — |
+| [PrecipitationData](https://documentation.beamng.com/modding/levels/level_formats/datablocks/precipitationdata/) | 2026-11-26 | — |
+| [SFXAmbience](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxambience/) | 2026-11-26 | — |
+| [SFXDescription](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxdescription/) | 2026-11-26 | — |
+| [SFXEnvironment](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxenvironment/) | 2026-11-26 | — |
+| [SFXTrack (formerly SFXProfile)](https://documentation.beamng.com/modding/levels/level_formats/datablocks/sfxtrack/) | 2026-11-26 | — |
 | [Decal Data (managedDecalData.json and .decals.json)](https://documentation.beamng.com/modding/levels/level_formats/decals/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [Forest Data (.forest4.json and managedItemData.json)](https://documentation.beamng.com/modding/levels/level_formats/forest/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [Ground Models (groundmodels.json)](https://documentation.beamng.com/modding/levels/level_formats/groundmodels/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
@@ -1305,6 +1563,7 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [Traffic Signals (signals.json)](https://documentation.beamng.com/modding/levels/level_formats/signals/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [Sites (.sites.json)](https://documentation.beamng.com/modding/levels/level_formats/sites/) | 2026-05-28 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [Terrain Files (.ter and .terrain.json)](https://documentation.beamng.com/modding/levels/level_formats/terrain/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
+| [Night Lighting](https://documentation.beamng.com/modding/levels/night_lighting/) | 2026-07-23 | — |
 | [Lighting (index)](https://documentation.beamng.com/modding/lighting/) | 2026-07-23 | — |
 | [Physically Based Lighting - Introduction](https://documentation.beamng.com/modding/lighting/pbl/) | 2026-07-23 | 0.39 |
 | [Sky, Atmosphere, and Night Sky](https://documentation.beamng.com/modding/lighting/sky/) | 2026-07-23 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
@@ -1339,12 +1598,16 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [Beams](https://documentation.beamng.com/modding/vehicle/sections/beams/) | 2026-10-21 | 0.40.2.0 |
 | [Camera](https://documentation.beamng.com/modding/vehicle/sections/camera/) | 2026-10-19 | — |
 | [Cargo Storage](https://documentation.beamng.com/modding/vehicle/sections/cargostorage/) | 2026-10-21 | — |
+| [Components](https://documentation.beamng.com/modding/vehicle/sections/components/) | 2025-06-11 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
 | [Controller (section)](https://documentation.beamng.com/modding/vehicle/sections/controller/) | 2025-01-24 | — |
 | [Electrics (JBeam section)](https://documentation.beamng.com/modding/vehicle/sections/electrics/) | 2025-04-02 | — |
 | [Energy Storage](https://documentation.beamng.com/modding/vehicle/sections/energystorage/) | 2026-10-19 | — |
 | [Flexbodies](https://documentation.beamng.com/modding/vehicle/sections/flexbodies/) | 2026-10-19 | — |
 | [Glowmaps (JBeam section)](https://documentation.beamng.com/modding/vehicle/sections/glowmaps/) | 2026-07-23 | — |
 | [Hydros](https://documentation.beamng.com/modding/vehicle/sections/hydros/) | 2026-10-19 | — |
+| [Information](https://documentation.beamng.com/modding/vehicle/sections/information/) | 2025-06-17 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
+| [License Plates](https://documentation.beamng.com/modding/vehicle/sections/licenseplates/) | 2025-01-24 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
+| [Mirrors](https://documentation.beamng.com/modding/vehicle/sections/mirrors/) | 2026-10-19 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
 | [Nodes](https://documentation.beamng.com/modding/vehicle/sections/nodes/) | 2026-10-21 | 0.40.2.0 |
 | [Coupler System](https://documentation.beamng.com/modding/vehicle/sections/nodes/couplers/) | 2026-10-19 | — |
 | [Nodes - Fire Simulation](https://documentation.beamng.com/modding/vehicle/sections/nodes/fire/) | 2025-01-24 | — |
@@ -1354,14 +1617,17 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [Slidenodes and Rails](https://documentation.beamng.com/modding/vehicle/sections/rails/) | 2026-10-19 | — |
 | [Refnodes](https://documentation.beamng.com/modding/vehicle/sections/refnodes/) | 2026-10-19 | 0.40.2.0 |
 | [Rotators](https://documentation.beamng.com/modding/vehicle/sections/rotators/) | 2026-08-25 | — |
+| [Skins](https://documentation.beamng.com/modding/vehicle/sections/skins/) | 2025-01-24 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
 | [Slots2](https://documentation.beamng.com/modding/vehicle/sections/slots/slots2/) | 2026-10-19 | — |
 | [Sounds](https://documentation.beamng.com/modding/vehicle/sections/sounds/) | 2026-06-08 | — |
 | [Engine Sound Tuning](https://documentation.beamng.com/modding/vehicle/sections/sounds/engine_audio/) | 2026-06-08 | — |
+| [Soundscape](https://documentation.beamng.com/modding/vehicle/sections/soundscape/) | 2026-10-19 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
 | [Thrusters](https://documentation.beamng.com/modding/vehicle/sections/thrusters/) | 2025-01-24 | — |
 | [Torsionbars](https://documentation.beamng.com/modding/vehicle/sections/torsionbars/) | 2026-10-19 | — |
 | [Torsion Hydros](https://documentation.beamng.com/modding/vehicle/sections/torsionhydros/) | 2025-01-24 | — |
 | [Triangles](https://documentation.beamng.com/modding/vehicle/sections/triangles/) | 2026-10-19 | — |
 | [Triggers2](https://documentation.beamng.com/modding/vehicle/sections/triggers/triggers2/) | 2026-10-19 | 0.40.2.0 (nav link) |
+| [Variables](https://documentation.beamng.com/modding/vehicle/sections/variables/) | 2026-10-19 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
 | [Pressure Wheels](https://documentation.beamng.com/modding/vehicle/sections/wheels/) | 2026-08-25 | 0.40.2.0 |
 | [Smooth lighting emissive materials and light props](https://documentation.beamng.com/modding/vehicle/smooth_lighting/) | 2026-07-30 | 0.34 / 0.39 |
 | [Configs tutorial](https://documentation.beamng.com/modding/vehicle/tutorials/configs/) | 2023-08-17 | — |
@@ -1370,6 +1636,7 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [Generating Plate Text](https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/generating-plate-text/) | 2026-07-30 | — |
 | [Skia Template Reference](https://documentation.beamng.com/modding/vehicle/tutorials/license-plate-tutorial/template-reference/) | 2026-07-30 | — |
 | [Vehicle Art Manual (index)](https://documentation.beamng.com/modding/vehicle/vehicle-art/) | 2026-06-08 | — |
+| [Mirror Workflow](https://documentation.beamng.com/modding/vehicle/vehicle-art/materials/mirror-workflow/) | 2026-04-15 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
 | [Material and Mesh Optimization](https://documentation.beamng.com/modding/vehicle/vehicle-art/optimization/materials-and-meshes/) | 2026-04-15 | — |
 | [Glow and Emissive Textures for Lights](https://documentation.beamng.com/modding/vehicle/vehicle-art/texturing/glow-and-emissive-textures/) | 2026-08-11 | — |
 | [Vehicle Texture Setup](https://documentation.beamng.com/modding/vehicle/vehicle-art/texturing/texture-setup/) | 2026-07-23 | — |
@@ -1380,19 +1647,32 @@ Every claim below was checked against a primary source on 2026-12-12, 2026-12-14
 | [Tutorial - Updating mods to new paints](https://documentation.beamng.com/modding/vehicle/vehicle_paints/paint_tutorial/) | 2025-09-05 | — |
 | [Vehicle Systems](https://documentation.beamng.com/modding/vehicle/vehicle_system/) | 2026-04-09 | 0.40.2.0 |
 | [Controllers (vehicle system index)](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/) | 2025-01-24 | — |
+| [Adaptive Brake Lights](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/adaptive_brake_lights/) | 2025-01-24 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
+| [Air brakes](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/airbrakes/) | 2025-01-24 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
+| [Beacon Spin](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/beacon_spin/) | 2025-01-24 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
+| [Lightbar](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/lightbar/) | 2022-01-16 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
+| [Reverse Warn](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/audiovisualsystems/reversewarn/) | 2021-12-18 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
 | [Driver Safety and Electronics](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/driversafetyelectronics/) | 2021-12-02 | — |
+| [Shift Lights](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/gauges/shiftlights/) | 2025-01-24 | 0.40.2.0 (site navigation patch-notes link only, not page-specific) |
 | [Vehicle Controller](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/) | 2025-01-24 | — |
 | [Shift Logic - Automatic Gearbox](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/shiftlogic-automaticgearbox) | 2025-01-24 | — |
 | [Shift Logic - Electric Motor](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/main/vehiclecontroller/shiftlogic-electricmotor) | 2025-01-24 | — |
 | [4WD controller](https://documentation.beamng.com/modding/vehicle/vehicle_system/controller/powertraincontrols/4wd/) | 2025-01-24 | — |
 | [Electrics (vehicle system)](https://documentation.beamng.com/modding/vehicle/vehicle_system/electrics/) | 2025-01-24 | — |
 | [User folder (docs)](https://documentation.beamng.com/support/userfolder/) | 2026-07-17 | — |
+| [API Reference](https://documentation.beamng.com/world_editor/api_reference/) | 2021-12-07 | — |
+| [Create an Editor Tool Extension](https://documentation.beamng.com/world_editor/api_reference/create_editor_tool/) | 2025-01-24 | — |
+| [Extending Editor API](https://documentation.beamng.com/world_editor/api_reference/extending_editor/) | 2021-12-07 | — |
+| [Extension Event Hooks](https://documentation.beamng.com/world_editor/api_reference/extension_event_hooks/) | 2021-12-07 | — |
 | [World Editor GUI API](https://documentation.beamng.com/world_editor/api_reference/gui_api) | 2021-12-07 | — |
+| [Tool Extensions](https://documentation.beamng.com/world_editor/api_reference/tool_extensions/) | 2021-12-07 | — |
 | [World Editor overview](https://documentation.beamng.com/world_editor/overview) | 2021-12-07 | — |
 | [Audio Ribbon Editor - Interface](https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/interface/) | 2025-12-03 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [Audio Ribbon Editor - Overview](https://documentation.beamng.com/world_editor/tools/audio_ribbon_editor/overview/) | 2025-12-03 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [Biome Tool](https://documentation.beamng.com/world_editor/tools/biome_tool/) | 2025-04-02 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [Decal Editor](https://documentation.beamng.com/world_editor/tools/decal_editor/) | 2025-01-24 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
+| [Particle Editor](https://documentation.beamng.com/world_editor/tools/particle_editor/) | 2025-01-24 | — |
+| [River Editor](https://documentation.beamng.com/world_editor/tools/river_editor/) | 2021-12-07 | — |
 | [Terrain Editor](https://documentation.beamng.com/world_editor/tools/terrain_editor) | 2025-01-24 | 0.40.2.0 (site nav 'Patch Notes' link only, not page-specific) |
 | [BeamNG/Blender-JBeam-Editor (GitHub README)](https://github.com/BeamNG/Blender-JBeam-Editor) | — | — |
 | [Grille/Blender_BeamNG_CDAE (GitHub README)](https://github.com/Grille/Blender_BeamNG_CDAE) | — | — |

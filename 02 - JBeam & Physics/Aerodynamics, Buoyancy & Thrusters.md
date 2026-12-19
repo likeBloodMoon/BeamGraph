@@ -12,6 +12,11 @@ connects_to:
 
 # Aerodynamics, Buoyancy & Thrusters
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 7 statements, last on 2026-12-12
+> 7 confirmed. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Besides the structural frame, the JBeam `beams`, `triangles` and `thrusters` tables also cover damper kinematics, aerodynamic drag and downforce, inflatable flotation volumes, ground physics on triangles, and rocket propulsion.
 
 ## Special `beams` types

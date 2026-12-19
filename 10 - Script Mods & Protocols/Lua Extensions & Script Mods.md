@@ -11,6 +11,11 @@ connects_to:
 ---
 # Lua Extensions & Script Mods
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 30 statements, last on 2026-12-14
+> 28 confirmed, 2 corrected after the check. 7 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: not stated on the official pages (docs site shows 0.40.2.0 patch notes in its navigation); forum sources are from 2024–2025. Inline markers like [S1] point to the Sources list at the end of this note.
 
 A "script mod" adds behaviour with Lua code instead of (or on top of) new vehicle physics. In BeamNG the unit of Lua code is an extension: a Lua file that returns a table of functions, which the game loads by name and then calls through event hooks. Use this note when you want a mod that runs code in the game engine (traffic tweaks, UI helpers, gameplay logic) or a small piece of Lua attached to one vehicle. How the separate Lua worlds talk to each other is in [[Cross-VM Messaging (GELUA, VLUA & UI)]]; background on the VMs themselves is in [[Virtual Machines (VLUA, GELUA & UI)]].

@@ -15,6 +15,11 @@ connects_to:
 
 # Performance & Optimization Checklist
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 8 statements, last on 2026-12-12
+> 4 confirmed, 4 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Checklist to run before release, to keep VRAM use, GPU draw calls and 2000 Hz physics CPU load low on players' PCs (BeamNG.drive runs on Windows and Linux).
 
 See also: [[Packing & Shipping a Mod]], [[Mod Repository Submission & Rules]] (no unused files, keep file size small).

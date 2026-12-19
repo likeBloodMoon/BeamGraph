@@ -13,6 +13,11 @@ connects_to:
 
 # Skins, Dynamic Decals & Skia License Plates
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 16 statements, last on 2026-12-12
+> 13 confirmed, 3 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 BeamNG draws custom vehicle liveries with `UV1` + `colorPaletteMap`, plus `@DynamicTexture*` tokens for the Livery Creator. Custom license plates are rendered from Skia templates (`*.sktemplate.json`, `version: 3`).
 
 ## 1. Skins and dynamic decal material tokens

@@ -10,6 +10,11 @@ connects_to:
 ---
 # Custom Input Actions & Key Bindings
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 20 statements, last on 2026-12-14
+> 19 confirmed, 1 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: features dated 0.7.0.0 and 0.25 on the pages; pages modified 2022–2026. Inline markers like [S1] point to the Sources list at the end of this note.
 
 When a mod needs a key (or button, or axis) to do something, it defines an action in a JSON file and separately ships a binding that ties a control on a device to that action. The action says what Lua runs and where. The binding says which key. Action maps decide which bindings are active and in what priority. Use this note to add a hotkey for a GE script mod, or a vehicle-only control (winch, cannon, light bar) for a vehicle mod.

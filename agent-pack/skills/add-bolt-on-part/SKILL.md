@@ -20,4 +20,4 @@ Read first: `02 - JBeam & Physics/JBeam Anatomy & Slots.md`, skill `wire-slots2-
 
 ## Done when
 - `python scripts/beamgraph.py extract` has been run, and `python scripts/lint_mod.py <mod>` shows 0 errors with the index (references checked against the base vehicle) and no `[OVERWRITE]` warnings.
-- The part shows in the slot's dropdown in game and does not break other parts. Ask the user to check, and say if it has not been checked.
+- The part loads in game: `python scripts/ingame_test.py --mod <mod> --model <model> --config <a .pc that fits the part> --expect-part <part>` passes (part active, no error or warning about the mod in the log). It starts the game with a throw-away user folder and quits by itself. If the game cannot be started here, ask the user to check the slot's dropdown, and say it has not been checked.

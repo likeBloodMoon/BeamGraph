@@ -10,6 +10,11 @@ connects_to:
 
 # Level Audio (`SFXSpace`, `SFXEmitter` & Audio Ribbons)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 8 statements, last on 2026-12-12
+> 5 confirmed, 3 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 BeamNG levels play environmental FMOD audio through point and zone emitters (`SFXEmitter` / `SFXSpace`) and through Audio Ribbons, which follow a spline.
 
 ## `SFXEmitter` and `SFXSpace`

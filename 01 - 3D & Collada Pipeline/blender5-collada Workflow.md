@@ -13,6 +13,11 @@ connects_to:
 
 # `blender5-collada` Workflow
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 5 statements, last on 2026-12-12
+> 5 confirmed. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Blender 5.0+ removed Blender's built-in C++ OpenCOLLADA importer and exporter. `blender5-collada` is the vault maintainer's own add-on. According to its README, it is a pure-Python port of Blender 4.5.1's Collada import and export (no compiled binaries; Windows, Linux and macOS), with BeamNG `.cdae` support and fixes for split normals and sharp edges. It reads `.dae` and the `.zae`, `.kmz` and `.zip` archives, imports `.cdae` v31 files (game 0.40.x), and has an experimental `.cdae` export for static meshes only that the README says is not yet confirmed in game, so it recommends `.dae` for mods. These feature statements come from the project itself; no independent source has tested them yet.
 
 ## Names in the `.dae` that other files use

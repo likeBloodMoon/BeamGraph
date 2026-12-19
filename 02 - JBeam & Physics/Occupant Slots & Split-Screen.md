@@ -14,6 +14,11 @@ connects_to:
 
 # Occupant Slots & Split-Screen
 
+<!-- beamgraph:status:start -->
+> [!warning] Checked: 15 statements, last on 2026-12-12
+> 10 confirmed, 4 corrected after the check, 1 still without a source. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 BeamNG.drive v0.40 added the occupant system. It puts physical driver and passenger characters (or test dummies, up to 6 seats per vehicle) into the seats. Local split-screen multiplayer, interior camera alignment, appearance sync with walking mode and occupant mass distribution all depend on it. Modders do not write an `occupantSlots` section: that is an advanced internal section of the default `occupant_generic` part in `vehicles/common/passengers`. Instead, add one `seat_occupant` `slots2` row per seat, plus `"occupantSystem": {"enabled": true, "version": 1}`.
 
 ## How it connects

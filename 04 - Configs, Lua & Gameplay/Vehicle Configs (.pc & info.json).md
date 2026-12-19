@@ -12,6 +12,11 @@ connects_to:
 
 # Vehicle Configs (`.pc` & `info.json`)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 12 statements, last on 2026-12-19
+> 5 confirmed, 7 corrected after the check. 4 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Each trim you can pick in BeamNG's Vehicle Selector is made of three files in `/vehicles/<vehiclename>/`: a `.pc` configuration file, an `info_<configname>.json` card, and a thumbnail image (`.jpg` or `.png`).
 
 ## Format 2 `.pc` file (`sport.pc`)
@@ -44,6 +49,7 @@ Save it from the Parts Configurator (`Ctrl + W` -> *Save & Load*):
 ```
 
 - `parts` maps every `slotType` or `slots2` `name` ([[JBeam Anatomy & Slots]]) to the active part key.
+- A slot that `parts` leaves out does not take the part the default config chose. It takes that slot's own default from the JBeam `slots`/`slots2` row. Tested in game 0.41.0.0: a Covet `.pc` with an empty `parts` map spawned with 17 slots different from the default config `DXi_M` (a 4-speed gearbox instead of the 5-speed, steel wheels instead of alloys, other bumpers). So to make "the default config with one change", copy the whole `parts` map and `vars` of the default `.pc` (named by `default_pc` in `info.json`), then change the one entry. `python scripts/beamgraph.py query <model> config` prints the default config's parts.
 - `vars` overrides tuning `$variables` (tire pressures, gear ratios, alignment, fuel). A value must use the unit and fall inside the range that the vehicle's `variables` section gives for it. `$tirepressure_F`/`_R` are psi by convention: they feed `pressurePSI`, and official configs set values such as 26 (the BeamGraph kart uses 24, range 12 to 36). Writing pascals here (for example 210000) gives an absurd or clamped pressure.
 - `paints` holds up to 3 RGBA + PBR paint definitions, multiplied onto the `R`/`G`/`B` channels of `colorPaletteMap` in [[main.materials.json (PBR 1.5)]]. The alpha channel is a legacy chrominess value that PBR does not use; keep it at `1`.
 - `licenseName` is also written to saved configs. For mod configs, the docs say to remove `paints` and `licenseName` and to set default paints in the info file with `defaultPaintName1` to `defaultPaintName3` instead.
@@ -60,7 +66,7 @@ Save it from the Parts Configurator (`Ctrl + W` -> *Save & Load*):
 
 ## Sources & verification status
 
-Checked claim by claim on 2026-12-12: 1 outdated, 6 partly right, 4 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
+Checked claim by claim on 2026-12-12: 1 outdated, 6 partly right, 5 confirmed. Anything not listed here has not been checked yet. Full table: [[Verification Ledger]].
 
 **Outdated**
 
@@ -81,5 +87,6 @@ Checked claim by claim on 2026-12-12: 1 outdated, 6 partly right, 4 confirmed. A
 - Thumbnail Generator fixed and updated in v0.40 ([patch notes](https://beamng.com/game/news/patch/beamng-drive-v0-40/))
 - .pc files use format 2 with parts and vars (game install: 1,767 .pc files). Measured: 1,760 have format 2 (7 have no format key). Top-level keys: parts (1,760), model (1,474), vars (1,400), mainPartName (1,062), mainPartPath (345), coupledNodes (73), licenseName (25). No partsTree key occurs.
 - info.json uses defaultPaintName1-3 and default_pc (game install: 125 vehicles/<model>/info.json files). Measured: Name, Author, Type on all 125; default_pc on 88; defaultPaintName1 on 53, defaultPaintName2 on 12, defaultPaintName3 on 8; default_color does not occur.
+- A .pc whose parts map lists only some slots does not start from the vehicle's default config: every slot it leaves out gets that slot's own JBeam default part (game install: in-game test (scripts/ingame_test.py), covet, game 0.41.0.0). Measured: A format 2 .pc with only two tire-pressure vars and an empty parts map spawned the Covet with 17 slots different from its default config DXi_M (for example a 4-speed instead of a 5-speed gearbox, steel wheels instead of alloy wheels).
 
 <!-- beamgraph:sources:end -->

@@ -151,6 +151,10 @@ In Lua the tool recognises four patterns:
 - `--name` may only contain letters, digits and `_`.
 - The result passes `lint_mod.py` against the same index. It does nothing in game until you add nodes and meshes.
 
+## Loading a mod in the game
+
+The index and the linter check files. To see what the game itself does with a mod, load it with `python scripts/ingame_test.py`: see [[In-Game Test Harness (ingame_test.py)]].
+
 ## Linting with the index
 
 `python scripts/lint_mod.py <mod folder or zip>` uses `_ref/` automatically when it exists. Use `--ref <folder>` for another location, or `--no-ref` to ignore it.

@@ -1,0 +1,36 @@
+{
+"bgeval_roofbox": {
+    "information": {
+        "authors": "bgeval",
+        "name": "Roof Box (25 kg)",
+        "value": 200
+    },
+    "slotType": "covet_roofbox",
+    "nodes": [
+        ["id", "posX", "posY", "posZ"],
+        {"nodeMaterial": "|NM_METAL"},
+        {"frictionCoef": 0.5},
+        {"collision": true, "selfCollision": false},
+        {"group": "bgeval_roofbox"},
+        {"nodeWeight": 6.25},
+        ["rbox1l",  0.35, 0.50, 1.45],
+        ["rbox1r", -0.35, 0.50, 1.45],
+        ["rbox2l",  0.35, 1.00, 1.43],
+        ["rbox2r", -0.35, 1.00, 1.43],
+        {"group": ""}
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamSpring": 1001000, "beamDamp": 100},
+        {"beamDeform": 40000, "beamStrength": "FLT_MAX"},
+        ["rbox1l", "rbox1r"], ["rbox2l", "rbox2r"],
+        ["rbox1l", "rbox2l"], ["rbox1r", "rbox2r"],
+        ["rbox1l", "rbox2r"], ["rbox1r", "rbox2l"],
+        ["rbox1l", "rf5l"], ["rbox1l", "rf5"],
+        ["rbox1r", "rf5r"], ["rbox1r", "rf5"],
+        ["rbox2l", "rf6l"], ["rbox2l", "rf6"],
+        ["rbox2r", "rf6r"], ["rbox2r", "rf6"],
+        {"beamPrecompression": 1, "beamType": "|NORMAL", "beamLongBound": 1.0, "beamShortBound": 1.0}
+    ]
+}
+}

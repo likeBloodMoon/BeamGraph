@@ -9,6 +9,11 @@ connects_to:
 ---
 # Translations & Locales for Mods
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 18 statements, last on 2026-12-14
+> 16 confirmed, 2 corrected after the check. 3 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: per-language folder system introduced in 0.39; older behaviour from 2021–2025 forum posts. Inline markers like [S1] point to the Sources list at the end of this note.
 
 

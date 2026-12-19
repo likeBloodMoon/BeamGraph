@@ -14,6 +14,11 @@ connects_to:
 
 # `DecalRoad` vs. `MeshRoad`
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 13 statements, last on 2026-12-12
+> 9 confirmed, 4 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Roads, AI Navgraph & Traffic Data]] (editor workflow, Road Architect, navgraph and traffic).
 
 | Feature | `DecalRoad` | `MeshRoad` |

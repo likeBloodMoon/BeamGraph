@@ -16,6 +16,11 @@ connects_to:
 
 # `main.materials.json` (PBR 1.5)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 24 statements, last on 2026-12-12
+> 14 confirmed, 10 corrected after the check. 5 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 `main.materials.json` defines the surface materials for vehicles, props and level meshes in the Materials v1.5 format (`"version": 1.5`). "PBR 1.5" is shorthand used in this vault, not an official BeamNG name.
 
 ## How it connects

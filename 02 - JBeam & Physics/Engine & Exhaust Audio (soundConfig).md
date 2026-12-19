@@ -12,6 +12,11 @@ connects_to:
 
 # Engine & Exhaust Audio (`soundConfig`)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 8 statements, last on 2026-12-12
+> 5 confirmed, 3 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 A combustion vehicle has two main engine audio layers in JBeam. The docs give sound paths as `event:` references; they do not name the audio engine. The game install does: game 0.40.6.0 ships FMOD bank files under `art/sound/fmod/desktop/` (30 `.bank` files in `content/art_sound.zip`) and FMOD plugin libraries in `Bin64`, so the audio engine is FMOD (measured on game 0.40.6.0). Starter, shutoff, afterfire, turbo, supercharger, transmission, tire, wind and impact sounds are mixed around them.
 
 1. `soundConfig` is the engine bay layer: valvetrain and intake/induction sound, emitted near the engine block.

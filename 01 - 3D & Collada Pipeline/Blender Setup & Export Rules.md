@@ -14,6 +14,11 @@ connects_to:
 
 # Blender Setup & Export Rules
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 8 statements, last on 2026-12-12
+> 6 confirmed, 1 corrected after the check, 1 advice. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Every `.dae` mesh you export for BeamNG (a vehicle flexbody, a rotating wheel or a level building) needs the right scene scale, orientation, origins, UVs and split normals.
 
 ## 1. Units and the BeamNG coordinate system

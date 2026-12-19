@@ -19,6 +19,11 @@ connects_to:
 
 # Console Error & Symptom Index
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 10 statements, last on 2026-12-12
+> 4 confirmed, 6 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Quick lookup from common in-game bugs and console (`~`) errors to their causes and fixes.
 
 See also: [[User Folder, Mods Manager & Troubleshooting]] (Safe Mode, Clear Cache, `beamng.log`), [[Packing & Shipping a Mod]], [[Avoiding Overwrites & Mod Conflicts]] ("duplicate files found").

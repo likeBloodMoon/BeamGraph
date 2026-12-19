@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-BeamGraph Single-File Bundle Builder (v1.5.0-beta)
+BeamGraph Single-File Bundle Builder (v1.6.0-beta)
 Compiles the Obsidian Vault notes into one portable Markdown handbook inside
-`dist/BeamGraph-v1.5.0-beta-SingleFile.md` for mobile Obsidian readers and LLM uploads.
+`dist/BeamGraph-v1.6.0-beta-SingleFile.md` for mobile Obsidian readers and LLM uploads.
 
 Usage:
     python scripts/build_bundle.py
@@ -44,15 +44,15 @@ def main() -> None:
     vault_root = Path(__file__).resolve().parent.parent
     dist_dir = vault_root / "dist"
     dist_dir.mkdir(exist_ok=True)
-    out_file = dist_dir / "BeamGraph-v1.5.0-beta-SingleFile.md"
+    out_file = dist_dir / "BeamGraph-v1.6.0-beta-SingleFile.md"
 
     parts: list[str] = [
         "---",
-        "title: BeamGraph v1.5.0-beta — Complete Offline Handbook",
+        "title: BeamGraph v1.6.0-beta — Complete Offline Handbook",
         "sources_checked: 2026-12-12",
         "---",
         "",
-        "# BeamGraph v1.5.0-beta — Complete BeamNG.drive Modding Handbook",
+        "# BeamGraph v1.6.0-beta — Complete BeamNG.drive Modding Handbook",
         "",
         "> Single-file compilation of the entire **BeamGraph** Obsidian Vault for phone reading and AI coding context.",
         "",

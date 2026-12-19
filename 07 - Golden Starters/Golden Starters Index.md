@@ -15,6 +15,11 @@ connects_to:
 
 # Golden Starters Index
 
+<!-- beamgraph:status:start -->
+> [!note] Not checked claim by claim
+> No statement on this page has been checked against a source yet. See [[Verification Ledger]] for what has been.
+<!-- beamgraph:status:end -->
+
 Minimal starter files to copy into a new mod. The UI, script and translation starters below were loaded in game 0.40.6.0 on 2026-12-14; the vehicle and level starters have not been tested in game yet.
 
 ## Vehicle starters (in `07 - Golden Starters/`)

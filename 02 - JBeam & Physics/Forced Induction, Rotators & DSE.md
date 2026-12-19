@@ -14,6 +14,11 @@ connects_to:
 
 # Forced Induction, Rotators & Driver Safety & Electronics (DSE)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 11 statements, last on 2026-12-12
+> 5 confirmed, 6 corrected after the check. 3 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Besides the base engine and tires, detailed vehicles also wire up forced induction (`turbocharger` / `supercharger`), automatic shift logic and drive modes (`vehicleController` / `driveModes`), driving and safety electronics (DSE: the ESC/TCS `drivingDynamics` stack in BeamNG's release notes, and also the name of an official controller category), and `rotators` for driven parts that are not tires.
 
 ## Forced induction (`turbocharger` and `supercharger`)

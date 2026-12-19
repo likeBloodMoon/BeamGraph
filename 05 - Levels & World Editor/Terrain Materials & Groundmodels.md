@@ -13,6 +13,11 @@ connects_to:
 
 # Terrain Materials & Groundmodels
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 14 statements, last on 2026-12-12
+> 10 confirmed, 4 corrected after the check. 4 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Terrain & Heightmap Import]] (heightmap import, `.ter` layout, TerrainBlock fields).
 
 A BeamNG terrain links a `TerrainBlock` heightmap (`.ter` + `.terrain.json`) to PBR 1.5 `TerrainMaterial` definitions, and each material binds a painted layer to a physical groundmodel.

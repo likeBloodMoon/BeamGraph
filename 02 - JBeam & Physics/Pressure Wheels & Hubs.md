@@ -13,6 +13,11 @@ connects_to:
 
 # Pressure Wheels & Hubs
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 17 statements, last on 2026-12-12
+> 7 confirmed, 10 corrected after the check. 3 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 `pressureWheels` generates a soft-body rim and pneumatic tire at load time (nodes, rim/hub beams, sidewall/tread beams and collision triangles) around an axle pair of suspension nodes (`node1:` and `node2:`).
 
 ## Structural wiring example

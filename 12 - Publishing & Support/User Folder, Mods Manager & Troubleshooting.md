@@ -11,6 +11,11 @@ connects_to:
 ---
 # User Folder, Mods Manager & Troubleshooting
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 26 statements, last on 2026-12-14
+> 24 confirmed, 2 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: user-folder layout from 0.37 (Sept 2025); docs updated through July–Oct 2026; known issues for 0.40. Inline markers like [S1] point to the Sources list at the end of this note.
 
 Every mod you test or support ends up in the player's user folder. Most "my mod is broken" reports are solved with BeamNG's own launcher tools: Safe Mode, Clear Cache and Clean Install. This note covers where the user folder lives since 0.37, how repository mods and manual mods are installed and managed, which support steps BeamNG documents, and where the logs are. Use it to debug your own mod or to answer bug reports from players. For background, see [[Mod Folder Anatomy & VFS]] and [[New to BeamNG Modding]]. To look up an error, see [[Console Error & Symptom Index]]. For version changes, see [[Mod Migration Guide (v0.37 to v0.40)]].

@@ -13,6 +13,11 @@ connects_to:
 
 # Blender Tooling Matrix (Blender 4.5 / 5.0+)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 4 statements, last on 2026-12-12
+> 3 confirmed, 1 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Blender 5.0+ no longer has its built-in C++ OpenCOLLADA module. BeamNG modders use three Blender add-ons instead, depending on whether they need general `.dae` import and export, access to binary `.cdae` files, or direct `.jbeam` editing.
 
 ## How the tools compare

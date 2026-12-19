@@ -10,6 +10,11 @@ connects_to:
 ---
 # Vehicle Dashboard Screens (HTML Textures)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 6 statements, last on 2026-12-14
+> 4 confirmed, 2 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: controller pages not version-specific (ETK page last modified Nov 2021); genericGauges from a 2021 staff post; guihooks change in 0.39. Inline markers like [S1] point to the Sources list at the end of this note.
 
 

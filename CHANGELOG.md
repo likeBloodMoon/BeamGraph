@@ -1,11 +1,29 @@
 # Changelog
 
-## Unreleased
+## v1.6.0-beta (2026-12-19): agent toolkit, tested in game
 
-### Example kart
-- Rebuilt in Blender 5.3.1 with real meshes (17 meshes, 58 nodes, 350 beams) and tested in game 0.41.0.0: it spawns, drives and steers. Lints with 0 errors against the 0.41 index.
-- Its emissive maps use `.color.png`, like official content.
-- `test_beamgraph.py` uses the new kart's node positions.
+### In-game testing
+- `scripts/ingame_test.py` starts BeamNG.drive with a fresh user folder and one or more mods, spawns a vehicle with a config, and reports the active parts, slot choices, node, beam and part counts, mass, electrics names, tuning variables, matching log lines and an optional screenshot. `--spawn` runs several configs in one start. Note: `In-Game Test Harness (ingame_test.py)`.
+- The skills for configs, bolt-on parts and repairs now end with this check, and `beamgraph.py scaffold` suggests it.
+- The ballast part from the v1.6 exit test loads in game 0.41.0.0: +2 nodes, +21 beams, +30.0 kg, no log lines.
+
+### Found by testing in game
+- A `.pc` file with a partial `parts` map does not start from the default config. Every slot it leaves out takes that slot's own JBeam default: a Covet config with an empty map differed from `DXi_M` in 17 slots. New rule `BG-CFG-003`; the configs note and the add-config skill say to copy the full `parts` map and `vars`.
+- `-windowed` crashes game 0.41 at startup, and `-userpath` uses `<folder>/current`.
+
+### Agent evaluation
+- Five install-dependent tasks (`eval/TASKS-install.md`) scored in game by `eval/score_install.py` (23 checks). With and without BeamGraph, Opus agents and Haiku agents all scored 23 of 23. Note: `Agent Evaluation (2026-12-19)`.
+
+### New reference notes from the official docs
+- JBeam: tuning variables and part information, `components`, `mirrors`, `soundscape` and the audiovisual controllers, skins and plates in JBeam.
+- Levels: datablocks and particles, sound datablocks, water objects, level lights and flares.
+- Script mods: World Editor tool extensions.
+- 181 new claims checked against the docs and game 0.41.0.0 files. Mistakes found in the official docs are noted where they matter.
+
+### Notes and tools
+- Every note now opens with a box that says how many of its statements were checked and when, or that it was not checked claim by claim (`build_sources.py`).
+- The validator checks same-page heading links and accepts image files as link targets.
+- The example kart was rebuilt in Blender 5.3.1 with real meshes (17 meshes, 58 nodes, 350 beams) and tested in game 0.41.0.0: it spawns, drives and steers. Its emissive maps use `.color.png`, like official content.
 
 ## v1.5.1-beta (2026-12-15): fixes from the outside review, and game 0.41
 

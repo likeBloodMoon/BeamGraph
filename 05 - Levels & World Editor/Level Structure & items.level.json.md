@@ -17,6 +17,11 @@ connects_to:
 
 # Level Structure & `items.level.json`
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 10 statements, last on 2026-12-12
+> 8 confirmed, 2 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Level Folder Anatomy & info.json]] (folder layout, full `info.json` keys, `.link` files, packaging).
 
 Every BeamNG level mounts under `/levels/<levelname>/`. Its scene hierarchy is stored as line-delimited JSON in `items.level.json`, next to the binary terrain file and the instanced forest files.

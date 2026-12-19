@@ -18,6 +18,11 @@ connects_to:
 
 # Mod Folder Anatomy & VFS
 
+<!-- beamgraph:status:start -->
+> [!warning] Checked: 7 statements, last on 2026-12-12
+> 4 confirmed, 2 corrected after the check, 1 still without a source. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Packing & Shipping a Mod]] · [[Avoiding Overwrites & Mod Conflicts]] · [[User Folder, Mods Manager & Troubleshooting]]
 
 At runtime BeamNG.drive overlays the base archives, unpacked mod folders and packed `.zip` mods into one Virtual File System (VFS). Every path in JBeam, `main.materials.json`, `items.level.json` and Lua resolves from that virtual root.

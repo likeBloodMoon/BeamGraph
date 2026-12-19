@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CLAIMS_DIR = ROOT / "sources" / "claims"
 OUT_DIR = ROOT / "09 - Sources & Verification"
 START, END = "<!-- beamgraph:sources:start -->", "<!-- beamgraph:sources:end -->"
+S_START, S_END = "<!-- beamgraph:status:start -->", "<!-- beamgraph:status:end -->"
+VAULT_DIRS = ("01", "02", "03", "04", "05", "06", "07", "10", "11", "12")  # notes that make checkable statements
 
 STATUS_ORDER = ["contradicted", "outdated", "partly", "unverified", "advice", "confirmed"]
 STATUS_LABEL = {
@@ -98,6 +100,44 @@ def note_block(claims: list[dict]) -> str:
         lines.append("")
     lines.append(END)
     return "\n".join(lines)
+
+
+def status_box(claims: list[dict]) -> str:
+    """Short verification status shown under the note's title (Obsidian callout, also rendered by Quartz)."""
+    if not claims:
+        return "\n".join([S_START, "> [!note] Not checked claim by claim",
+                           "> No statement on this page has been checked against a source yet. "
+                           "See [[Verification Ledger]] for what has been.", S_END])
+    counts = Counter(c["status"] for c in claims)
+    dates = sorted({c.get("fetched_on") for c in claims if c.get("fetched_on")})
+    when = dates[-1] if dates else "unknown date"
+    checked = len(claims)
+    fixed = counts["partly"] + counts["contradicted"] + counts["outdated"]
+    parts = [f"{counts['confirmed']} confirmed"]
+    if fixed:
+        parts.append(f"{fixed} corrected after the check")
+    if counts["advice"]:
+        parts.append(f"{counts['advice']} advice")
+    if counts["unverified"]:
+        parts.append(f"{counts['unverified']} still without a source")
+    kind = "warning" if counts["unverified"] else "success"
+    installs = sum(1 for c in claims if c.get("source_type") == "install")
+    extra = f" {installs} of them measured in a game install." if installs else ""
+    return "\n".join([S_START, f"> [!{kind}] Checked: {checked} statements, last on {when}",
+                       f"> {', '.join(parts)}.{extra} Details in "
+                       f"[[#Sources & verification status|the list at the end]].", S_END])
+
+
+def inject_status(note_path: Path, box: str) -> None:
+    """Put the status box right after the first '# ' heading (or replace the old one)."""
+    text = note_path.read_text(encoding="utf-8")
+    pattern = re.compile(re.escape(S_START) + r".*?" + re.escape(S_END) + r"\n?", re.S)
+    text = pattern.sub("", text)
+    m = re.search(r"^# .*\n", text, re.M)
+    if not m:
+        return
+    text = text[:m.end()] + "\n" + box + "\n\n" + text[m.end():].lstrip("\n")
+    note_path.write_text(text, encoding="utf-8")
 
 
 def inject(note_path: Path, block: str) -> None:
@@ -195,8 +235,20 @@ def main() -> None:
         path = ROOT / note
         if path.exists() and path.suffix == ".md" and path.parent != ROOT and "agent-pack" not in path.parts:
             inject(path, note_block(group))
+            inject_status(path, status_box(group))
             injected += 1
-    print(f"[OK] {len(claims)} claims -> ledger, {len(need)} install checks, {injected} notes annotated. "
+    # notes with no checked claims get an honest "not checked" box
+    unchecked = 0
+    claimed = {(ROOT / n).resolve() for n in by_note}
+    for d in sorted(ROOT.glob("[0-9][0-9] - *")):
+        if not d.name.startswith(VAULT_DIRS):
+            continue
+        for path in sorted(d.rglob("*.md")):
+            if path.resolve() not in claimed:
+                inject_status(path, status_box([]))
+                unchecked += 1
+    print(f"[OK] {len(claims)} claims -> ledger, {len(need)} install checks, {injected} notes annotated, "
+          f"{unchecked} marked not checked. "
           + ", ".join(f"{STATUS_LABEL[s]}: {totals[s]}" for s in STATUS_ORDER))
 
 

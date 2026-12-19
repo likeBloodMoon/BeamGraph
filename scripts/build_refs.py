@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BeamGraph Local Reference Generator (v1.5.0-beta)
+BeamGraph Local Reference Generator (v1.6.0-beta)
 Scans a user's local BeamNG.drive installation to build offline Obsidian & AI
 grounding notes inside `_ref/` without redistributing copyrighted game files.
 

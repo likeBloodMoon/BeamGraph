@@ -11,6 +11,11 @@ connects_to:
 
 # Energy Storage & Fire Simulation
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 9 statements, last on 2026-12-12
+> 8 confirmed, 1 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 `energyStorage` models fuel tanks, nitrous bottles, EV battery packs and compressed air tanks. It ties fluid mass to node weights, supplies [[Powertrain Architecture]], and works with BeamNG's node-based fire simulation.
 
 ## `energyStorage` types

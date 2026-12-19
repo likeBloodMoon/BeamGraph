@@ -17,6 +17,11 @@ connects_to:
 
 # Hotkeys & Debug Overlays
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 10 statements, last on 2026-12-12
+> 7 confirmed, 3 corrected after the check. 3 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Lua Debugging, Logs & Reloading]] (action names, log levels, launch arguments, VS Code debugger), [[Custom Input Actions & Key Bindings]] (adding your own keys).
 
 To test changes quickly in BeamNG, reload the virtual machine you changed instead of restarting the game, and use the live physics and audio debug views.

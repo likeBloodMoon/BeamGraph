@@ -9,7 +9,7 @@ beamng_latest_at_check: "0.41.0"
 
 # BeamGraph: BeamNG.drive modding knowledge graph
 
-BeamGraph (`v1.5.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see [[Verification Ledger]]. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see [[Linter Findings on Official Content (game 0.40.6.0)]]). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
+BeamGraph (`v1.6.0-beta`) is a set of notes on BeamNG.drive modding. Its claims were checked against sources on 2026-12-12 and against a game 0.40.6.0 install; see [[Verification Ledger]]. BeamNG.drive 0.41 came out on 2026-12-15: its release notes list no JBeam, Lua, material, UI-app, level or World Editor changes, and a re-run of the install checks on 0.41.0.0 found one change that matters to modders (official vehicles dropped most dummy glowMap-key materials; see [[Linter Findings on Official Content (game 0.40.6.0)]]). Counts in the notes are from 0.40.6.0 unless they say otherwise. The notes describe how the files connect across Blender, JBeam, PBR 1.5 materials, the Lua VMs and World Editor levels.
 
 Obsidian canvases (diagrams of how the files connect):
 
@@ -51,6 +51,10 @@ Obsidian canvases (diagrams of how the files connect):
 - [[Hydros, Torsionbars & Deformation]]: `hydros`, `torsionHydros`, anisotropic `torsionbars`, which sections support `breakGroup`, and the CPU cost of `deformGroup`.
 - [[Energy Storage & Fire Simulation]]: `fuelTank`, `n2oTank`, `electricBattery`, `pressureTank`, `flashPoint` and `containerBeam` ruptures.
 - [[Engine & Exhaust Audio (soundConfig)]]: the two layers `soundConfig` and `soundConfigExhaust`, exhaust node muffling and afterfire, and Engine Audio Debug.
+- [[Tuning Variables & Part Information]]: the `variables` section behind the tuning sliders, and the `information` block of a part.
+- [[JBeam Components (Cross-Part Data)]]: the `components` key-value store that keeps parts the player picks separately compatible with each other.
+- [[Vehicle Mirrors (mirrors section)]]: extra cameras drawn onto mirror faces, the required columns and the Detailed Mirrors option.
+- [[Soundscape & Audiovisual Controllers]]: event sounds from the `soundscape` section and the small controllers for lightbars, beacons, beeps and shift lights.
 
 ## 03 - Materials and textures
 
@@ -58,6 +62,7 @@ Obsidian canvases (diagrams of how the files connect):
 - [[Texture Suffixes & DDS Cooking]]: what the Texture Cooker does with each suffix (`*.color.png`, OpenGL `Y+` `*.normal.png`, grayscale `*.data.png` to BC4, and `*.dataR.png`).
 - [[GlowMaps & Vehicle Lighting]]: `glowMap` thresholds (`0.0001` / `0.5`), `materialEmissiveScaling` and `slots2` bulbs.
 - [[Skins, Dynamic Decals & License Plates]]: liveries on `UV1`, `@DynamicTexture*` tokens, and Skia plates in `version: 3` `*.sktemplate.json` files.
+- [[Skins & License Plates in JBeam (globalSkin, skinType, licenseplateFormat)]]: the JBeam keys that make a skin selectable and choose the plate format.
 
 ## 04 - Configs, Lua and gameplay
 
@@ -86,6 +91,10 @@ Obsidian canvases (diagrams of how the files connect):
 - [[Terrain & Heightmap Import]]: heightmap rules, the `.ter` format, square size and height, and real-world elevation data.
 - [[Roads, AI Navgraph & Traffic Data]]: road tools, how AI traffic finds roads, vehicle groups and the Traffic Manager.
 - [[World Editor Basics, Scene Objects & Lighting]]: opening and saving in the World Editor, TSStatic, prefabs, forest, sky and lights.
+- [[Datablocks, Particles & Precipitation]]: datablock files, particle emitters and rain or snow objects.
+- [[Sound Datablocks (SFXTrack, SFXDescription, SFXAmbience)]]: the sound datablock classes official levels and vehicles use.
+- [[Water Objects (WaterPlane, WaterBlock & River)]]: the three water classes in `items.level.json` and the fields they share from `WaterObject`.
+- [[Level Lights, Flares & Night Lighting]]: point and spot lights, light flares and what makes a level work at night.
 
 ## 06 - Repair, migration and troubleshooting
 
@@ -103,6 +112,7 @@ Obsidian canvases (diagrams of how the files connect):
 - [[Dogfood Mod Audit & Rating]]: an automated audit and a frank rating of `examples/beamgraph_kart.zip`.
 - [[Case Study - Pillar Pod Digital Gauges]]: the first linter run on a published add-on mod, with a fault-injection test.
 - [[Agent Evaluation (2026-12-14)]]: ten tasks done by agents with and without BeamGraph, and what the result showed.
+- [[Agent Evaluation (2026-12-19)]]: five tasks that need the installed game, each result loaded and checked in game.
 
 ## 09 - Sources and verification
 
@@ -111,6 +121,7 @@ Obsidian canvases (diagrams of how the files connect):
 - [[Linter Findings on Official Content (game 0.40.6.0)]]: what the linter reports on the official vehicles, kind by kind, and what was decided for each.
 - [[Install Cross-Check List]]: claims to settle by reading a real BeamNG.drive install.
 - [[Local Vehicle Data (beamgraph CLI)]]: a read-only extractor and query tool for your own install. It lists parts, slots, node and beam counts and powertrain values, with the file each came from.
+- [[In-Game Test Harness (ingame_test.py)]]: starts the game with a mod, spawns a config and reports the parts, mass and log lines it got.
 - [[What Official Content Uses (game 0.40.6.0)]]: section, key, class and file names with counts, measured from the official vehicles and levels.
 - [[How the Game Loads JBeam]]: what the game's own Lua does with JBeam: load order, slots, `$.` names, `optional`, wheel defaults and the controller fallback.
 
@@ -121,6 +132,7 @@ Obsidian canvases (diagrams of how the files connect):
 - [[Custom Input Actions & Key Bindings]]: new actions, action maps and default bindings in a mod.
 - [[UDP Protocols (OutGauge, MotionSim & Custom)]]: telemetry output for dashboards and motion rigs.
 - [[Lua Debugging, Logs & Reloading]]: logging, the console, the Lua debugger and reload keys.
+- [[World Editor Tool Extensions (editor API)]]: adding your own tool window to the World Editor from Lua.
 
 ## 11 - UI and HUD apps
 

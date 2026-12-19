@@ -13,6 +13,11 @@ connects_to:
 
 # `GroundCover` & Foliage Scatter
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 7 statements, last on 2026-12-12
+> 4 confirmed, 3 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 `GroundCover` scatters grass billboards, flowers and sparse clutter procedurally at runtime, inside square grid cells around the camera. You do not have to store thousands of static objects in `items.level.json`.
 
 ## How it connects

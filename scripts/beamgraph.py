@@ -55,7 +55,7 @@ import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-TOOL_VERSION = "1.5.0-beta"
+TOOL_VERSION = "1.6.0-beta"
 VAULT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REF = VAULT_ROOT / "_ref"
 STEAM_APP_ID = "284160"
@@ -2079,7 +2079,9 @@ def cmd_scaffold(args) -> int:
           f"     .dae and materials next to the .jbeam, with names that start with '{args.name}' so they cannot collide\n"
           "     with game files. A part without a mesh is fine: delete the `flexbodies` table.")
     print(f"  4. Check it:  python scripts/lint_mod.py \"{out}\"")
-    print("  5. Load the vehicle in game and choose the part in that slot of the parts menu.")
+    print("  5. Load it in game: choose the part in that slot of the parts menu, or let the harness do it:\n"
+          f"     python scripts/ingame_test.py --mod \"{out}\" --model {args.model} --config <.pc with the part> "
+          f"--expect-part {part_name}")
     return 0
 
 

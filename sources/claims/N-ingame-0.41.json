@@ -1,0 +1,59 @@
+{
+ "agent": "N-ingame",
+ "fetched_on": "2026-12-19",
+ "game_version": "0.41.0.0",
+ "method": "Mods loaded in BeamNG.drive 0.41.0.0 by scripts/ingame_test.py with a throw-away user folder; facts read from the parts the game chose, the vehicle data and the game log. No game files copied.",
+ "pages_consulted": [],
+ "missing_topics": [],
+ "notes": "",
+ "claims": [
+  {
+   "id": "N-ingame-001",
+   "note": "04 - Configs, Lua & Gameplay/Vehicle Configs (.pc & info.json).md",
+   "claim": "A .pc whose parts map lists only some slots does not start from the vehicle's default config: every slot it leaves out gets that slot's own JBeam default part",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "in-game test (scripts/ingame_test.py), covet, game 0.41.0.0",
+   "evidence": "A format 2 .pc with only two tire-pressure vars and an empty parts map spawned the Covet with 17 slots different from its default config DXi_M (for example a 4-speed instead of a 5-speed gearbox, steel wheels instead of alloy wheels).",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "N-ingame-002",
+   "note": "09 - Sources & Verification/In-Game Test Harness (ingame_test.py).md",
+   "claim": "Starting BeamNG.drive 0.41.0.0 with -windowed crashes at startup (parseArgs.lua calls a missing setFullScreen function)",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "lua/ge/client/parseArgs.lua; game log of a -windowed start, game 0.41.0.0",
+   "evidence": "The log shows a fatal Lua error 'attempt to call global setFullScreen (a nil value)' from parseArgs.lua, then the crash reporter.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "N-ingame-003",
+   "note": "09 - Sources & Verification/In-Game Test Harness (ingame_test.py).md",
+   "claim": "The game accepts -userpath <folder>; it then uses <folder>/current/ as the user folder and loads mods placed in its mods/ and mods/unpacked/ folders",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "game log line 'Virtual Filesystem: user path ... (Command line argument (-userpath))', game 0.41.0.0",
+   "evidence": "Harness runs with a fresh -userpath folder loaded the test mods from <folder>/current/mods/unpacked/ and wrote beamng.log to <folder>/current/.",
+   "correction": null,
+   "install_check": null
+  },
+  {
+   "id": "N-ingame-004",
+   "note": "08 - QA & Dogfood Test Report/Agent Evaluation (2026-12-19).md",
+   "claim": "The bolt-on ballast part a fresh agent wrote for the Covet's covet_mod slot (2026-12-14) loads in game 0.41.0.0 and adds 2 nodes, 21 beams and 30.0 kg",
+   "status": "confirmed",
+   "source_type": "install",
+   "source_url": null,
+   "source_section": "in-game test (scripts/ingame_test.py), covet, game 0.41.0.0",
+   "evidence": "With the part: 802 nodes, 4,846 beams, 1,049.47 kg; without: 800 nodes, 4,825 beams, 1,019.47 kg; no error or warning about the part in the log.",
+   "correction": null,
+   "install_check": null
+  }
+ ]
+}

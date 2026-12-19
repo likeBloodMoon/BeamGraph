@@ -120,6 +120,7 @@ Rules that say MUST, never or always have confirmed evidence or are BeamGraph po
 - Config sanity (advice; `v0.40.5` fixed some vanilla Percheron configs, no new rule): keep `.pc` starting-fuel variables such as `$fuel` at or below the capacity of the storage they actually feed (`$fuel` may feed other tank names or an `electricBattery` in kWh). `BG-CFG-001` [docs]
 - Every JBeam part must declare a non-empty `slotType`: the loader logs `part does not have a slot type` and ignores a part without one (no official part lacks it). `BG-CFG-002` [install]
 - Cameras: `C` cycles cameras. There is no camera ring feature, and Ctrl+C has no in-game camera function in 0.40.6.0. `BG-INPUT-001` [install]
+- A `.pc` config meant as "the default config with one change" must copy the whole `parts` map (and `vars`) of the default config and then change that one entry. Slots a `.pc` leaves out get each slot's own JBeam default, not the default config's choice (in game 0.41 a Covet `.pc` with an empty `parts` map differed from its default config in 17 slots). `BG-CFG-003` [install]
 
 ## 6. Spec first, then verify before delivery
 - Before editing files, write a compact task spec listing target files, BeamNG constraints and pass criteria. Avoid dumping entire vaults into a single prompt. `BG-QA-001` [policy]

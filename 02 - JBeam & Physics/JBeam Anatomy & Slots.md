@@ -21,6 +21,11 @@ connects_to:
 
 # JBeam Anatomy & Slots
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 25 statements, last on 2026-12-12
+> 18 confirmed, 7 corrected after the check. 10 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 `.jbeam` files define a vehicle's physics skeleton, its modular slot hierarchy and its runtime controllers. They use a relaxed JSON syntax that allows `//` comments, optional commas, `$=` math expressions and `$=include(...)` for loading table data from CSV/XLSX.
 
 ## Scope modifiers, `$=` expressions and namespace variables

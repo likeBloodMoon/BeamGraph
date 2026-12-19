@@ -12,6 +12,11 @@ connects_to:
 
 # Couplers & Cargo Storage
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 13 statements, last on 2026-12-12
+> 10 confirmed, 3 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Couplers weld or latch two nodes together, either between a vehicle and a trailer or between body panels. `cargoStorage` scales node weights and beam properties at runtime for Career Mode deliveries and for vehicle occupants.
 
 ## Node couplers (`couplerTag`, `couplerLock`, `couplerWeld`)

@@ -15,6 +15,11 @@ connects_to:
 
 # `TSStatic` & Forest System
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 13 statements, last on 2026-12-12
+> 6 confirmed, 7 corrected after the check. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[World Editor Basics, Scene Objects & Lighting]] (Forest Editor tools, brushes, prefabs, TSStatic fields).
 
 Static 3D level assets are either `TSStatic` objects (individual scene objects) or `Forest` items (instanced scatter, stored in spatial buckets).

@@ -11,6 +11,11 @@ connects_to:
 ---
 # Bus Routes (buslines.json)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 10 statements, last on 2026-12-14
+> 8 confirmed, 2 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: not stated (bus page last modified 2025-01-24). Inline markers like [S1] point to the Sources list at the end of this note.
 
 

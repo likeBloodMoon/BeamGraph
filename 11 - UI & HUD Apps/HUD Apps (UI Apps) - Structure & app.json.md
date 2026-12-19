@@ -12,6 +12,11 @@ connects_to:
 ---
 # HUD Apps (UI Apps) - Structure & app.json
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 34 statements, last on 2026-12-14
+> 31 confirmed, 3 corrected after the check. 8 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: app-creation page not version-specific (last modified Aug 2025, site nav shows 0.40.2.0); UI changes from 0.39 and 0.40 release notes. Inline markers like [S1] point to the Sources list at the end of this note.
 
 

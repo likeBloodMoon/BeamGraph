@@ -23,6 +23,11 @@ connects_to:
 
 # Vehicle Lua (`vlua`) & Electrics
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 10 statements, last on 2026-12-14
+> 7 confirmed, 3 corrected after the check. 6 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Lua Extensions & Script Mods]], [[Custom Input Actions & Key Bindings]], [[HUD App Data Flow (Streams, bngApi & guihooks)]] (electrics keys and units for gauges).
 
 There are two ways to drive the global `electrics.values` vehicle signal bus: declarative JBeam `electrics` sections (v0.34+) and Vehicle Lua (`vlua`) modules that load automatically.

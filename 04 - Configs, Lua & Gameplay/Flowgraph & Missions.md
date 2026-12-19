@@ -14,6 +14,11 @@ connects_to:
 
 # Flowgraph & Missions
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 8 statements, last on 2026-12-12
+> 7 confirmed, 1 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Missions & Legacy Scenarios]] (mission folders, Mission Editor, `info.json` keys) and [[Flowgraph Files & Editor (.flow.json)]] (editor, pins, variables).
 
 BeamNG's Flowgraph is a node-based visual scripting system for building scenarios, missions, custom triggers and interactive gameplay loops without writing Lua boilerplate. It runs in `GELUA`: in game 0.40.6.0 its code (manager, graph, nodes, modules) lives in `lua/ge/extensions/flowgraph/`. The Flowgraph docs don't state the VM.

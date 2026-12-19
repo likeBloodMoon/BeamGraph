@@ -14,6 +14,11 @@ connects_to:
 
 # `triggers2` & Interaction Maps (v0.31–v0.40)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 11 statements, last on 2026-12-12
+> 10 confirmed, 1 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Bus Routes (buslines.json)]] uses level LUA Triggers for bus stops. Those are scene objects, not this vehicle `triggers2` section.
 
 `triggers2` places clickable 3D hot-spots on a vehicle and wires them to action maps in `*.interaction.json` files.

@@ -9,6 +9,11 @@ connects_to:
 ---
 # Mod Licensing, EULA & Asset Rights
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 18 statements, last on 2026-12-14
+> 17 confirmed, 1 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: not stated (EULA and policy pages are not tied to a game version). Inline markers like [S1] point to the Sources list at the end of this note.
 
 This note covers what BeamNG's legal texts say about making and sharing mods: what the EULA lets you do with the game's files, what rights you give BeamNG when you upload, which official code you may reuse, and when you need permission. It is a plain summary of the official texts and is not legal advice. Read the linked pages yourself before acting on it. For the repository rules that come from these terms, see [[Mod Repository Submission & Rules]]. The game also ships its own short rule file, summarised in [[BeamNG's Own Rules for Modders]]; its content-rights rule agrees with this page.

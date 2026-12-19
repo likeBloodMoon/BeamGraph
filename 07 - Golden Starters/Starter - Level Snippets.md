@@ -13,6 +13,11 @@ connects_to:
 
 # Starter - Level Snippets
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 4 statements, last on 2026-12-12
+> 3 confirmed, 1 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Templates to copy for level files. They follow BeamNG's line-delimited JSON and spline formats.
 
 ## 1. Line-delimited `main/items.level.json` (never wrap it in `[...]`)

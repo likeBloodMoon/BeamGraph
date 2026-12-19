@@ -19,6 +19,11 @@ connects_to:
 
 # UI Stack & CEF Architecture
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 12 statements, last on 2026-12-12
+> 5 confirmed, 7 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[HUD Apps (UI Apps) - Structure & app.json]], [[Vue UI Mods (game README, 0.40.6)]], [[HUD App Data Flow (Streams, bngApi & guihooks)]], [[Vehicle Dashboard Screens (HTML Textures)]].
 
 BeamNG's UI VM runs inside an embedded Chromium Embedded Framework (CEF) process. Since v0.39 Vue is the main UI framework, and legacy Angular screens still run through an Angular host while they are migrated ([v0.39 notes](https://beamng.com/game/news/patch/beamng-drive-v0-39/)). Check the Vue major version in your install. Developer and editor overlays run natively in Dear ImGui.

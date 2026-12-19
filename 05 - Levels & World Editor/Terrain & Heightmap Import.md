@@ -11,6 +11,11 @@ connects_to:
 ---
 # Terrain & Heightmap Import
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 22 statements, last on 2026-12-14
+> 19 confirmed, 3 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: terrain file version 9; docs last modified Jun 2026 (site shows 0.40.2.0). Inline markers like [S1] point to the Sources list at the end of this note.
 
 

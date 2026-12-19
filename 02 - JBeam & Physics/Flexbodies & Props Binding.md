@@ -14,6 +14,11 @@ connects_to:
 
 # Flexbodies & Props Binding
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 8 statements, last on 2026-12-12
+> 6 confirmed, 2 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 BeamNG binds the 3D meshes exported with [[blender5-collada Workflow]] to JBeam physics in two ways:
 
 - `flexbodies` are deformable meshes. Their vertices follow the moving physics node groups by smooth interpolation.

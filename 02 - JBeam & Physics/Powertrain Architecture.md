@@ -14,6 +14,11 @@ connects_to:
 
 # Powertrain Architecture
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 14 statements, last on 2026-12-12
+> 12 confirmed, 2 corrected after the check. 7 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 BeamNG simulates a drivetrain as a directed tree of devices that pass torque along. The tree is declared in JBeam `"powertrain"` tables, and Lua modules in `lua/vehicle/powertrain/` run it.
 
 ## Tree wiring example (engine → clutch → gearbox → diff → wheels)

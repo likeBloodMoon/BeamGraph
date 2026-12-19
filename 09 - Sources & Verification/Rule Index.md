@@ -10,12 +10,12 @@ connects_to:
 
 # Rule Index
 
-The 128 rules of `agent-pack/AGENTS.md`, each with a stable ID, its evidence and the claims behind it. The claims and their sources are in [[Verification Ledger]], under the notes named in the last column, and in `sources/claims/`. This page and `AGENTS.md` are generated from `sources/rules.json` by `scripts/build_rules.py`.
+The 129 rules of `agent-pack/AGENTS.md`, each with a stable ID, its evidence and the claims behind it. The claims and their sources are in [[Verification Ledger]], under the notes named in the last column, and in `sources/claims/`. This page and `AGENTS.md` are generated from `sources/rules.json` by `scripts/build_rules.py`.
 
 | Evidence | Meaning | Rules |
 | :--- | :--- | ---: |
 | docs | Confirmed by official docs, patch notes or BeamNG staff | 68 |
-| install | Confirmed by reading the files of a real install | 16 |
+| install | Confirmed by reading the files of a real install | 17 |
 | docs+install | Both | 29 |
 | community | Community reports only | 2 |
 | heuristic | No confirmed source; treat it as advice and check the user's install | 3 |
@@ -150,6 +150,7 @@ Strength is `must` (hard rule, needs confirmed evidence), `should` (recommended)
 | BG-CFG-001 | Config sanity (advice; `v0.40.5` fixed some vanilla Percheron configs, no new rule): keep `.pc` starting-fuel variables such as `$fuel` at or below the capacity of the storage they actually feed (`$fuel` may feed other tank names or an `electricBattery` in kWh). | advice | docs | 2 | 2 partly | B-powertrain-lua-068 (correction), E-versions-ui-gameplay-025 (correction) |  |
 | BG-CFG-002 | Every JBeam part must declare a non-empty `slotType`: the loader logs `part does not have a slot type` and ignores a part without one (no official part lacks it). | must | install | 2 | 2 confirmed | F-install-002, B-powertrain-lua-069 | [[JBeam Anatomy & Slots]] |
 | BG-INPUT-001 | Cameras: `C` cycles cameras. There is no camera ring feature, and Ctrl+C has no in-game camera function in 0.40.6.0. | advice | install | 2 | 1 partly, 1 contradicted | C-materials-pipeline-084 (correction), E-versions-ui-gameplay-015 (correction) | [[Hotkeys & Debug Overlays]], [[Mod Migration Guide (v0.37 to v0.40)]] |
+| BG-CFG-003 | A `.pc` config meant as "the default config with one change" must copy the whole `parts` map (and `vars`) of the default config and then change that one entry. Slots a `.pc` leaves out get each slot's own JBeam default, not the default config's choice (in game 0.41 a Covet `.pc` with an empty `parts` map differed from its default config in 17 slots). | must | install | 1 | 1 confirmed | N-ingame-001 | [[Vehicle Configs (.pc & info.json)]] |
 
 ## 6. Spec first, then verify before delivery
 

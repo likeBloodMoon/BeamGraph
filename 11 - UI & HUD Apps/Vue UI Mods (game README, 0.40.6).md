@@ -11,6 +11,11 @@ connects_to:
 
 # Vue UI Mods (game README, 0.40.6)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 8 statements, last on 2026-12-14
+> 8 confirmed. 8 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Written from the modding README that ships inside the game (`ui/ui-vue/mods/README.md`) and from a read-only look at a 0.40.6.0 install on 2026-12-14. The README is BeamNG's text and is not copied here; this is a summary in our own words with our own examples. Read the original in your install for the full detail.
 
 Since 0.39 the game's interface is built mainly with Vue. Besides HUD apps (see [[HUD Apps (UI Apps) - Structure & app.json]]), there is a separate, newer way to change the interface: Vue UI mods. A Vue UI mod is a folder of Vue single-file components (`.vue`) that the game compiles at runtime. It can put a component into a named spot in the menus, add buttons and tabs to the pause menu, or add whole new screens.

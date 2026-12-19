@@ -14,6 +14,11 @@ connects_to:
 ---
 # Level Folder Anatomy & info.json
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 22 statements, last on 2026-12-14
+> 21 confirmed, 1 corrected after the check. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: docs pages last modified June to July 2026 (site shows 0.40.2.0 patch notes); assets/ folder since 0.37. Inline markers like [S1] point to the Sources list at the end of this note.
 
 

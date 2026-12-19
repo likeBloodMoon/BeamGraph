@@ -17,6 +17,11 @@ connects_to:
 
 # Mod Migration Guide (`v0.37` → `v0.40`)
 
+<!-- beamgraph:status:start -->
+> [!warning] Checked: 19 statements, last on 2026-12-12
+> 10 confirmed, 8 corrected after the check, 1 still without a source. 1 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 Breaking changes and upgrade checklists for repairing older BeamNG mods so they run on v0.40.x.
 
 See also: [[User Folder, Mods Manager & Troubleshooting]] (user folder, post-update backups) and [[Avoiding Overwrites & Mod Conflicts]] (0.37 shared `assets/` folder).

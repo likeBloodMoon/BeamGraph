@@ -12,6 +12,11 @@ connects_to:
 
 # Texture Suffixes, DDS Cooking & Streaming
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 14 statements, last on 2026-12-12
+> 11 confirmed, 3 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 BeamNG's Texture Cooker reads the suffix in the file name of each 8-bit PNG source texture. From it, the cooker sets the colour space, channel handling, mipmaps and the GPU block compression of the `.dds` file.
 
 ## Texture Cooker suffixes (official table)

@@ -16,6 +16,11 @@ connects_to:
 
 # Sites, Traffic Signals & Level Decals
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 13 statements, last on 2026-12-12
+> 8 confirmed, 3 corrected after the check, 2 advice. 2 of them measured in a game install. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 See also: [[Roads, AI Navgraph & Traffic Data]] (traffic setup), [[Level Folder Anatomy & info.json]] (where gameplay files sit), [[Bus Routes (buslines.json)]].
 
 Besides terrain, roads and static meshes, a complete BeamNG level uses three JSON systems: sites for gameplay zones, signals for traffic light timing, and decals for projected grime and markings on surfaces.

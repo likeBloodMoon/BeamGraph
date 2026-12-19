@@ -9,6 +9,11 @@ connects_to:
 ---
 # Flowgraph Files & Editor (.flow.json)
 
+<!-- beamgraph:status:start -->
+> [!success] Checked: 15 statements, last on 2026-12-14
+> 14 confirmed, 1 corrected after the check. Details in [[#Sources & verification status|the list at the end]].
+<!-- beamgraph:status:end -->
+
 > Researched 2026-12-14 · Game version in sources: not stated (pages last modified 2021 to 2025). Inline markers like [S1] point to the Sources list at the end of this note.
 
 

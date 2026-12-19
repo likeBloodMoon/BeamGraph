@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BeamGraph End-to-End Automated Test & Regression Suite (v1.5.0-beta)
+BeamGraph End-to-End Automated Test & Regression Suite (v1.6.0-beta)
 Verifies:
   1. Vault bundle generation (build_bundle.py) & full vault validation (validate_vault.py)
   2. Dogfood mod clean pass (examples/beamgraph_kart.zip -> 0 errors, no warning about the game's occupant part)
@@ -825,6 +825,37 @@ def test_electrics_names() -> None:
     print("[PASS] 10. Electrics names (dotted, bracket, alias and module patterns, electrics.json without Lua text, query, MCP tool, own Lua value, typo suggestion, silent without index)")
 
 
+def test_ingame_harness_offline() -> None:
+    """The in-game harness without the game: log parsing, harness mod layout, job fields."""
+    import importlib.util, tempfile
+    spec = importlib.util.spec_from_file_location("ingame_test", ROOT / "scripts" / "ingame_test.py")
+    it = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(it)
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        log = td / "beamng.log"
+        log.write_text("  1.50000|I|GELua.bgtest_harness.bgtest| state settle\n"
+                       " 12.25000|E|libs.jbeam| missing node 'rf5l' in part bgeval_roofbox\n"
+                       "not a log line\n", encoding="utf-8")
+        rows = it.read_log(log)
+        assert len(rows) == 2, rows
+        assert rows[1]["level"] == "E" and rows[1]["src"] == "libs.jbeam" and "rf5l" in rows[1]["msg"]
+        assert it.read_log(td / "missing.log") == []
+        assert it.NOISE.search("D3D12MA warning") and not it.NOISE.search("missing node")
+        mods = td / "mods"
+        it.build_harness(mods, {"model": "covet", "config": "vehicles/covet/x.pc"})
+        root = mods / "unpacked" / "bgtest_harness"
+        for rel in ("lua/ge/extensions/bgtest/harness.lua", "scripts/bgtest_harness/modScript.lua", "bgtest/job.json"):
+            assert (root / rel).is_file(), rel
+        assert json.loads((root / "bgtest/job.json").read_text(encoding="utf-8"))["model"] == "covet"
+        ms = (root / "scripts/bgtest_harness/modScript.lua").read_text(encoding="utf-8")
+        assert "setExtensionUnloadMode" in ms
+    lua = (ROOT / "scripts" / "ingame" / "harness.lua").read_text(encoding="utf-8")
+    for needle in ("bgtest_result.json", "replaceVehicle", "doScreenshot", "screenshot_ok", "spawns"):
+        assert needle in lua, needle
+    print("[PASS] 11. In-game harness offline checks (log parsing, harness mod layout, job file, screenshot wait)")
+
+
 if __name__ == "__main__":
     test_vault_pipeline()
     test_dogfood_mod()
@@ -836,4 +867,5 @@ if __name__ == "__main__":
     test_rulebook()
     test_index_aware_linting()
     test_electrics_names()
-    print("\nALL BEAMGRAPH v1.5.0-beta QA TESTS PASSED.")
+    test_ingame_harness_offline()
+    print("\nALL BEAMGRAPH v1.6.0-beta QA TESTS PASSED.")
