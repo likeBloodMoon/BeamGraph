@@ -38,7 +38,20 @@ BeamGraph is a set of notes and tools for making BeamNG.drive mods. It has an Ob
 
 On game 0.41.0.0 the extractor reads all 127 official vehicle folders without a parse error, and the linter's findings on official vehicles are explained in `09 - Sources & Verification/Linter Findings on Official Content (game 0.40.6.0).md`. After each game release, `scripts/game_update.py` re-reads the install, compares it with the previous version and reruns the in-game checks.
 
-This is a beta. The three walkthroughs and the UI, script and translation starters were tested in game; unless a note says otherwise, the rest has not been. Two evaluations with AI agents showed no gain from BeamGraph (`08 - QA & Dogfood Test Report/Agent Evaluation (2026-12-19).md`). If you find something wrong, open an issue with the "statement is wrong or outdated" form.
+This is a beta. The three walkthroughs and every starter file were tested in game; unless a note says otherwise, the rest has not been. If you find something wrong, open an issue with the "statement is wrong or outdated" form.
+
+## Does it help AI agents?
+
+In the fourth evaluation round (2026-12-19), AI agents did four modding tasks: a license plate design, a translated Lua function, a new level and a Flowgraph mission. Each task rests on something the game files do not make obvious. Every result was loaded in BeamNG.drive 0.41.0.0 and scored on 21 checks from what the game did with it.
+
+| Agents had | Small model, 3 runs | Mean | Large model |
+| :--- | :--- | ---: | ---: |
+| BeamGraph + game folder | 21, 21, 21 | 21.0 | 21 |
+| Game folder only | 19, 17, 20 | 18.7 | 21 |
+| BeamGraph only | 21, 21, 21 | 21.0 | 21 |
+| Nothing | 9, 4, 5 | 6.0 | 12 |
+
+With BeamGraph, the small model was right every time and used 14% fewer tokens than with the game folder alone. The tasks were chosen from BeamGraph's own in-game findings, so they favour it. The first three rounds, on tasks the game folder answers well, showed no difference. Against the rule set before the run, the gain over the game folder alone (2.3 checks) is below the 3-check threshold. Details: `08 - QA & Dogfood Test Report/Agent Evaluation (2026-12-19).md`.
 
 ## Ways to use it
 
