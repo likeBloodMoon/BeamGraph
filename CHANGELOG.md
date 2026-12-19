@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (v1.8 work)
+## v1.8.0-beta (2026-12-19): depth and upkeep
 
 ### Keeping up with game updates
 - `beamgraph.py snapshot` saves a summary of the local index in `_ref/snapshots/`, and `beamgraph.py diff OLD NEW` lists what changed between two game versions: vehicles, parts, slot types, configs, JBeam sections, controllers, electrics names, level classes and fields.
